@@ -185,7 +185,7 @@ export function agUiReducer(s: AgUiState, e: Ev): AgUiState {
         try {
           output = JSON.parse(content)
         } catch {
-          output = content
+          // Not JSON: the text itself is the output.
         }
       }
       return { ...s, toolCalls: s.toolCalls.map((c) => (c.callId === str(e.toolCallId) ? { ...c, status: "finished", output } : c)) }

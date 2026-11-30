@@ -28,7 +28,8 @@ export type UiNode = { type: string; props: Record<string, unknown>; children?: 
 
 export type UiCheck = { node: UiNode | null; problems: string[] }
 
-const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v)
+/** Whether a value is a plain object (not null, not a list). */
+export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v)
 
 function checkValue(f: UiField, v: unknown, path: string, problems: string[], partial: boolean): { ok: boolean; value?: unknown } {
   const fail = (msg: string) => {

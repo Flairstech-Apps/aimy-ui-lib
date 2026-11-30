@@ -33,13 +33,11 @@ type Ctx = {
   keep: (id?: string) => void
   putBack: (id?: string) => void
   touched: (id: string) => void
-  fields: React.RefObject<Map<string, Field>>
 }
 
 const StagingContext = createContext<Ctx | null>(null)
 
-const said = (f: Field | undefined, v: unknown) =>
-  f?.show ? f.show(v) : v === "" || v === null || v === undefined ? "empty" : typeof v === "object" ? JSON.stringify(v) : String(v)
+const said = (v: unknown) => (v === "" || v === null || v === undefined ? "empty" : typeof v === "object" ? JSON.stringify(v) : String(v))
 
 export function StagingProvider({ children }: { children: React.ReactNode }) {
   const fields = useRef(new Map<string, Field>())
@@ -83,7 +81,7 @@ export function StagingProvider({ children }: { children: React.ReactNode }) {
   // The person's own edit to a staged field means they took it: it stops being AiMY's.
   const touched = useCallback((id: string) => setEntries((es) => es.filter((e) => e.id !== id)), [])
 
-  const value = useMemo(() => ({ entries, register, stage, keep, putBack, touched, fields }), [entries, register, stage, keep, putBack, touched])
+  const value = useMemo(() => ({ entries, register, stage, keep, putBack, touched }), [entries, register, stage, keep, putBack, touched])
   return <StagingContext value={value}>{children}</StagingContext>
 }
 
@@ -114,7 +112,6 @@ export function useStaged(id: string, field: Field) {
           return latest.current.value
         },
         onChange: (v) => latest.current.onChange(v),
-        show: (v) => (latest.current.show ? latest.current.show(v) : said(undefined, v)),
       }),
     [ctx, id]
   )
@@ -129,7 +126,7 @@ export function useStaged(id: string, field: Field) {
     },
     keep: () => ctx?.keep(id),
     putBack: () => ctx?.putBack(id),
-    show: (v: unknown) => (field.show ? field.show(v) : said(undefined, v)),
+    show: (v: unknown) => (field.show ? field.show(v) : said(v)),
   }
 }
 

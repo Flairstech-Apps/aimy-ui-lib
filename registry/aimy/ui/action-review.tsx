@@ -109,7 +109,7 @@ export function ActionReview({ actions, onSubmit, resolved, resolvedBy, askedAt,
       setSent(false)
     }
   }
-  const shown = actions.length ? actions : sent ? kept : actions
+  const shown = !actions.length && sent ? kept : actions
   const record = resolved ?? (sent ? (answers as ReviewDecision[]) : undefined)
   const given = answers.filter(Boolean).length
 
@@ -347,7 +347,7 @@ function EditArgs({
   const entries = Object.entries(action.args)
   const [draft, setDraft] = useState<Draft>(() =>
     Object.fromEntries(
-      entries.map(([k, v]) => [k, typeof v === "boolean" ? v : typeof v === "string" ? v : typeof v === "number" ? String(v) : show(v)])
+      entries.map(([k, v]) => [k, typeof v === "boolean" ? v : show(v)])
     )
   )
   const [errors, setErrors] = useState<Record<string, string>>({})

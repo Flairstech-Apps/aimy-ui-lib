@@ -60,7 +60,7 @@ export function StackTrace({ error, openFile, className }: StackTraceProps) {
           <Bug className="size-3.5 text-err-text" aria-hidden="true" />
         </span>
         <span className="min-w-0 [overflow-wrap:anywhere]">
-          <span className="font-semibold text-err-text">{e.name || "Error"}: </span>
+          <span className="font-semibold text-err-text">{e.name}: </span>
           <span className="font-mono text-ink">{e.message}</span>
         </span>
       </figcaption>

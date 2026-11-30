@@ -2,7 +2,7 @@
 
 import { Check, ChevronDown, X } from "lucide-react"
 import { useState } from "react"
-import { actionWords, type DescribeTool, type ToolCallLike } from "@/lib/agent-run"
+import { actionWords, asArgs, type DescribeTool, type ToolCallLike } from "@/lib/agent-run"
 import { cn } from "@/lib/utils"
 
 // What each tool call found, drawn as the right part: LangChain's tool-call
@@ -26,7 +26,6 @@ type ToolResultsProps = {
   className?: string
 }
 
-const asArgs = (v: unknown) => (v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {})
 const pretty = (v: unknown) => (typeof v === "string" ? v : JSON.stringify(v, null, 2))
 
 export function ToolResults({ calls, renderers = {}, describe, className }: ToolResultsProps) {

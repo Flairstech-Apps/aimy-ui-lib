@@ -78,7 +78,8 @@ const humanize = (name: string) => {
   return words.join(" ")
 }
 
-const asArgs = (v: unknown): Record<string, unknown> =>
+/** A tool call's arguments as an object; anything else reads as none. */
+export const asArgs = (v: unknown): Record<string, unknown> =>
   v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {}
 
 const errorText = (e: unknown) =>

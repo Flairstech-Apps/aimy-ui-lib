@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useMemo, useReducer } from "react"
+import { useMemo, useReducer } from "react"
 import { GenerativeUI } from "@/components/generative-ui"
 import { a2uiAction, applyA2ui, surfaceToUi, type A2uiSurfaces } from "@/lib/a2ui"
 import type { UiCatalog } from "@/lib/generative-ui"
@@ -18,7 +18,7 @@ import type { UiCatalog } from "@/lib/generative-ui"
 /** Holds every surface the agent has opened, folded from its messages. */
 export function useA2ui() {
   const [surfaces, apply] = useReducer((s: A2uiSurfaces, m: unknown) => applyA2ui(s, m), {})
-  return { surfaces, apply: useCallback((m: unknown) => apply(m), []) }
+  return { surfaces, apply }
 }
 
 type A2uiSurfaceViewProps = {

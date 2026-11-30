@@ -17,7 +17,7 @@
 // Nothing the agent sends runs as code: unknown parts and props are dropped by
 // checkUi, the same as any generative answer.
 
-import { uiSchema, type UiCatalog, type UiNode } from "./generative-ui"
+import { isObj, uiSchema, type UiCatalog, type UiNode } from "./generative-ui"
 
 export const AIMY_CATALOG_ID = "https://aimy-ui-lib.aimy.flairstech.com/a2ui/catalog.json"
 
@@ -67,7 +67,6 @@ export type A2uiSurface = {
 
 export type A2uiSurfaces = Record<string, A2uiSurface>
 
-const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v)
 
 /** JSON Pointer ("/a/0/b") read. */
 export function readPointer(root: unknown, path: string): unknown {
