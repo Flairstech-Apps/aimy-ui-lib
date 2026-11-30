@@ -41,7 +41,7 @@ type AnswerOriginProps = {
 export function AnswerOrigin({ origin, detail, className }: AnswerOriginProps) {
   const o = ORIGINS[origin]
   return (
-    <p data-slot="answer-origin" data-origin={origin} className={cn("flex items-start gap-1.5 text-2xs font-semibold", o.ink, className)}>
+    <p data-slot="answer-origin" data-origin={origin} className={cn("flex items-start gap-1.5 text-2xs font-semibold [overflow-wrap:anywhere]", o.ink, className)}>
       <span className="flex h-[1lh] shrink-0 items-center">
         <o.Icon className="size-3" aria-hidden="true" />
       </span>

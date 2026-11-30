@@ -2555,7 +2555,8 @@
       "registryDependencies": [
         "@aimy/theme",
         "@aimy/utils",
-        "@aimy/copy-button"
+        "@aimy/copy-button",
+        "@aimy/button"
       ],
       "files": [
         {
@@ -2574,7 +2575,8 @@
       ],
       "registryDependencies": [
         "@aimy/theme",
-        "@aimy/utils"
+        "@aimy/utils",
+        "@aimy/button"
       ],
       "files": [
         {

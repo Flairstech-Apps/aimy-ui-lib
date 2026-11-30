@@ -289,6 +289,9 @@ function visualProblems(root = document.body, options = {}) {
             if (el instanceof SVGElement)
                 continue;
             const s = getComputedStyle(el);
+            // Text hidden on purpose for screen readers (.sr-only: a 1px clipped box) is meant to be cut.
+            if (el.closest(".sr-only") || s.clipPath === "inset(50%)" || s.clip === "rect(0px, 0px, 0px, 0px)")
+                continue;
             if (el.scrollWidth - el.clientWidth <= tol || el.clientWidth === 0)
                 continue;
             const over = spill(el);

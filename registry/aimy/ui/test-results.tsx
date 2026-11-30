@@ -2,6 +2,7 @@
 
 import { Check, ChevronDown, MinusCircle, X } from "lucide-react"
 import { useState } from "react"
+import { Button } from "@/components/button"
 import { cn } from "@/lib/utils"
 
 // What a test run found (AI Elements' Test Results): a head that says it in
@@ -24,13 +25,27 @@ export function TestResults({ suites, className }: { suites: TestSuite[]; classN
   const all = suites.flatMap((s) => s.tests)
   const count = (k: TestCase["status"]) => all.filter((t) => t.status === k).length
   const failed = count("failed")
-  const summary = [failed ? `${failed} failed` : "", `${count("passed")} passed`, count("skipped") ? `${count("skipped")} skipped` : ""].filter(Boolean).join(", ")
+  const passed = count("passed")
+  const skipped = count("skipped")
+  // What ran, in words. "Everything passed" only when something passed and nothing failed.
+  const summary = !all.length
+    ? "No tests ran"
+    : !failed && !passed
+      ? `Nothing ran: ${skipped} skipped`
+      : [failed ? `${failed} failed` : "", `${passed} passed`, skipped ? `${skipped} skipped` : ""].filter(Boolean).join(", ")
+  const next = failed
+    ? `. Fix the ${failed === 1 ? "failure" : "failures"} below first.`
+    : !passed
+      ? ". Check why nothing ran."
+      : skipped
+        ? ". Everything that ran passed."
+        : ". Everything passed."
   const ordered = [...suites].sort((a, b) => Number(b.tests.some((t) => t.status === "failed")) - Number(a.tests.some((t) => t.status === "failed")))
   return (
     <section data-slot="test-results" aria-label="Test results" className={cn("flex flex-col gap-2", className)}>
-      <p className={cn("text-meta font-semibold", failed ? "text-err-text" : "text-ok-text")} role="status">
+      <p className={cn("text-meta font-semibold", failed ? "text-err-text" : passed ? "text-ok-text" : "text-warn-text")} role="status">
         {summary}
-        <span className="font-medium text-ink">{failed ? `. Fix the ${failed === 1 ? "failure" : "failures"} below first.` : ". Everything passed."}</span>
+        <span className="font-medium text-ink">{next}</span>
       </p>
       <ul className="flex flex-col gap-1.5">
         {ordered.map((s) => (
@@ -41,9 +56,24 @@ export function TestResults({ suites, className }: { suites: TestSuite[]; classN
   )
 }
 
+function suiteWords(suite: TestSuite) {
+  const n = (k: TestCase["status"]) => suite.tests.filter((t) => t.status === k).length
+  if (!suite.tests.length) return "No tests"
+  if (n("failed")) return `${n("failed")} failed`
+  if (!n("passed")) return `${n("skipped")} skipped`
+  return `${n("passed")} passed${n("skipped") ? `, ${n("skipped")} skipped` : ""}`
+}
+
+/** In a big suite the failures are listed and the rest wait behind one button. */
+const SHOWN = 20
+
 function Suite({ suite }: { suite: TestSuite }) {
   const failing = suite.tests.filter((t) => t.status === "failed").length
   const [open, setOpen] = useState(failing > 0)
+  const [all, setAll] = useState(false)
+  const ordered = [...suite.tests].sort((x, y) => Number(y.status === "failed") - Number(x.status === "failed"))
+  const list = all ? ordered : ordered.slice(0, Math.max(SHOWN, failing))
+  const rest = ordered.length - list.length
   return (
     <li className="rounded-lg border border-edge bg-card">
       <button
@@ -57,7 +87,7 @@ function Suite({ suite }: { suite: TestSuite }) {
         </span>
         <span className="min-w-0 flex-1 font-mono font-semibold text-ink [overflow-wrap:anywhere]">{suite.name}</span>
         <span className={cn("font-semibold", failing ? "text-err-text" : "text-ink-secondary")}>
-          {failing ? `${failing} failed` : `${suite.tests.length} passed`}
+          {suiteWords(suite)}
         </span>
         <span className="flex h-[1lh] shrink-0 items-center">
           <ChevronDown className={cn("size-3.5 text-ink-secondary transition-[rotate] duration-(--t-base) ease-out", open && "rotate-180")} aria-hidden="true" />
@@ -65,7 +95,7 @@ function Suite({ suite }: { suite: TestSuite }) {
       </button>
       {open ? (
         <ol className="flex flex-col gap-1 px-3 pb-3 ps-8 text-xs">
-          {suite.tests.map((t, i) => {
+          {list.map((t, i) => {
             const m = MARK[t.status]
             return (
               <li key={i} className="flex flex-col">
@@ -86,6 +116,13 @@ function Suite({ suite }: { suite: TestSuite }) {
             )
           })}
         </ol>
+      ) : null}
+      {open && rest > 0 ? (
+        <div className="px-3 pb-3 ps-8">
+          <Button size="sm" variant="text" onClick={() => setAll(true)}>
+            Show {rest.toLocaleString("en-GB")} more {rest === 1 ? "test" : "tests"}
+          </Button>
+        </div>
       ) : null}
     </li>
   )

@@ -118,7 +118,7 @@ export function AgentPlan({ items, planning, earlier, title = "Plan", onChange, 
                   </span>
                 </div>
                 {it.note && state !== "done" ? (
-                  <div className="agent-step-meta font-medium text-warn-text">{it.note}</div>
+                  <div className="agent-step-meta font-medium text-warn-text [overflow-wrap:anywhere]">{it.note}</div>
                 ) : null}
               </div>
               {onChange && state === "pending" ? (

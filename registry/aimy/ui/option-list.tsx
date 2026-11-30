@@ -34,6 +34,7 @@ export function OptionList({ question, options, multiple, onPick, picked, classN
     setSent(values)
     onPick(values)
   }
+  if (!options.length) return null
   return (
     <div data-slot="option-list" className={cn("flex flex-col gap-2", className)}>
       {question ? (

@@ -74,7 +74,7 @@
 }
 .b-cur[open]::details-content { height: auto; }
 .b-cur-sum {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: flex-start; gap: 8px; max-width: 100%;
   list-style: none; cursor: pointer; user-select: none;
   font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--d100);
   transition: color var(--t-fast) var(--ease-out);
@@ -82,11 +82,13 @@
 .b-cur-sum::-webkit-details-marker { display: none; }
 .b-cur-sum:hover { color: var(--d50); }
 .b-cur-sum:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: var(--r-xs); }
-.b-cur-sum > svg { flex: none; width: 16px; height: 16px; color: var(--d200); transition: transform 250ms var(--ease-out); }
+.b-cur-sum > svg { flex: none; width: 16px; height: 16px; margin-block: calc((1lh - 16px) / 2); color: var(--d200); transition: transform 250ms var(--ease-out); }
+/* A long title (a link, a name) wraps; the clock and the chevron stay beside its first line. */
+.b-cur-say { min-width: 0; overflow-wrap: anywhere; }
 .b-cur[open] > .b-cur-sum > svg { transform: rotate(180deg); }
 /* Digits are all one width (the tabular Poppins digits in fonts.css), and the box holds "10.0s" from
    the start, so the chevron beside the clock never moves while it ticks. */
-.b-cur-time { min-width: 5ch; font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--d200); font-variant-numeric: tabular-nums; }
+.b-cur-time { flex: none; min-width: 5ch; font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--d200); font-variant-numeric: tabular-nums; }
 .b-cur-time:empty { display: none; }
 /* The words that are still happening: a light passes across them, readable at every frame. */
 .b-cur.is-live .b-cur-say,
@@ -151,14 +153,14 @@
 }
 .b-cur-step.is-done .b-cur-pin > svg { stroke-dashoffset: 0; opacity: 1; }
 .b-cur-body { display: flex; flex-direction: column; min-width: 0; }
-.b-cur-label { font-size: var(--fs-xs); line-height: 20px; font-weight: var(--fw-semibold); color: var(--d100); }
+.b-cur-label { font-size: var(--fs-xs); line-height: 20px; font-weight: var(--fw-semibold); color: var(--d100); overflow-wrap: anywhere; }
 .b-cur-step.is-fail .b-cur-label { color: var(--err-text); }
 .b-cur-saidw {
   display: grid; grid-template-rows: 0fr; opacity: 0;
   transition: grid-template-rows 350ms var(--ease-out), opacity 250ms var(--ease-out) 80ms;
 }
 .b-cur-step:is(.is-done, .is-fail) .b-cur-saidw { grid-template-rows: 1fr; opacity: 1; }
-.b-cur-said { min-height: 0; overflow: hidden; font-size: var(--fs-xs); line-height: 20px; color: var(--d200); }
+.b-cur-said { min-height: 0; overflow: hidden; overflow-wrap: anywhere; font-size: var(--fs-xs); line-height: 20px; color: var(--d200); }
 .b-cur-said::before { content: ''; display: block; height: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .b-cur::details-content, .b-cur-step, .b-cur-saidw, .b-cur-note, .b-cur-row::after,
@@ -414,7 +416,8 @@ button.ver-item:focus-visible { outline: 2px solid var(--brand); outline-offset:
 .agent-step.running .agent-step-ico { border-color: var(--accent); }
 .agent-step.failed .agent-step-ico { background: var(--err-bg); color: var(--err-text); border-color: transparent; }
 .mini-spin {
-  width: 10px; height: 10px; border-radius: 50%;
+  /* 10px at the default text size; larger when the reader enlarges text, so it stays in its first-line slot. */
+  width: 0.625rem; height: 0.625rem; border-radius: 50%;
   border: 1.5px solid var(--accent-dim); border-top-color: var(--accent);
   animation: aimy-mini-spin 0.7s linear infinite;
 }

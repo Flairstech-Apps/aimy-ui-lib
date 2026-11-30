@@ -126,11 +126,15 @@ export function AimyPet({
     if (!speech || !engine || !box.current) return
     const sp = engine.speech.create(box.current, { focus: false, anchor: typeof speech === "object" ? speech.anchor : "bottom-right" })
     bubble.current = sp
+    // A pet mounted straight into a state (needsYou, sharing) says her line for it now, not only on her next move.
+    const pet = engine.cast.CAST[character]
+    if (ctl.current) sp.forState(ctl.current.machine.state, pet, ctl.current.machine, { onChoose: typeof speech === "object" ? speech.onChoose : undefined })
     return () => {
       sp.hide()
       sp.el.remove()
       bubble.current = null
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [speech, ready])
 
   // After the bubble exists, so her first lines are said too.

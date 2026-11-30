@@ -38,8 +38,14 @@ type ReasoningProps = {
   className?: string
 }
 
-/** The newest whole sentence of a growing text, or the growing tail if no sentence has ended yet. */
+/** The newest whole sentence of a growing text, or its last words: never more than about 25 words. */
 function newest(text: string) {
+  const s = latestSentence(text)
+  const words = s.split(/\s+/)
+  return words.length > 25 ? `… ${words.slice(-25).join(" ")}` : s
+}
+
+function latestSentence(text: string) {
   const t = text.trim()
   const ends = [...t.matchAll(/[.!?](?=\s|$)/g)].map((m) => m.index)
   const last = ends.at(-1)
@@ -72,14 +78,14 @@ export function Reasoning({ steps, text, streaming, summary, defaultOpen, classN
         >
           <div className="ms-1.5 flex flex-col gap-2 border-s border-hairline ps-3 text-xs text-ink-secondary">
             {paragraphs.map((p, i) => (
-              <p key={i} className="whitespace-pre-line">
+              <p key={i} className="whitespace-pre-line [overflow-wrap:anywhere]">
                 {p}
               </p>
             ))}
           </div>
         </Disclosure>
         {streaming && !open && body ? (
-          <p className="ms-1.5 border-s border-hairline ps-3 text-xs text-ink-secondary">{newest(body)}</p>
+          <p className="ms-1.5 border-s border-hairline ps-3 text-xs text-ink-secondary [overflow-wrap:anywhere]">{newest(body)}</p>
         ) : null}
       </div>
     )

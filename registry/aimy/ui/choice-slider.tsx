@@ -32,7 +32,9 @@ type ChoiceSliderProps = {
 }
 
 export function ChoiceSlider({ label, min, max, step = 1, defaultValue, unit = "", format, means, onPick, picked, className }: ChoiceSliderProps) {
-  const [v, setV] = useState(defaultValue ?? min)
+  // The start value is kept inside the range, so the button never sends something the range doesn't allow.
+  const clamp = (n: number) => Math.min(max, Math.max(min, n))
+  const [v, setV] = useState(() => clamp(defaultValue ?? min))
   const [sent, setSent] = useState<number | null>(null)
   const id = useId()
   const done = picked ?? sent
@@ -59,8 +61,12 @@ export function ChoiceSlider({ label, min, max, step = 1, defaultValue, unit = "
         disabled={done !== null}
         aria-valuetext={means ? `${say(shown)}: ${means(shown)}` : say(shown)}
         onChange={(e) => setV(Number(e.target.value))}
-        className="h-1.5 w-full cursor-pointer appearance-none rounded-pill accent-brand disabled:cursor-default"
-        style={{ background: `linear-gradient(to right, var(--brand) ${pct}%, var(--w10) ${pct}%)` }}
+        // A 24px target with the 6px track drawn through its middle.
+        className="h-6 w-full cursor-pointer appearance-none bg-transparent accent-brand disabled:cursor-default"
+        style={{
+          background: `linear-gradient(to right, var(--brand) ${pct}%, var(--w10) ${pct}%) center / 100% 6px no-repeat`,
+          borderRadius: "var(--r-pill)",
+        }}
       />
       <div className="flex justify-between text-2xs font-medium text-ink-secondary tabular-nums" aria-hidden="true">
         <span>{say(min)}</span>

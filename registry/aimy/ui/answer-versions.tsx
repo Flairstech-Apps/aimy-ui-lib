@@ -29,7 +29,7 @@ export function AnswerVersions({ count, index, onIndexChange, className }: Answe
         <ChevronLeft className="rtl:-scale-x-100" aria-hidden="true" />
       </IconButton>
       <span className="min-w-[4.5ch] text-center text-2xs font-semibold text-ink-secondary tabular-nums" aria-live="polite">
-        {index + 1} of {count}
+        {(index + 1).toLocaleString("en-GB")} of {count.toLocaleString("en-GB")}
       </span>
       <IconButton size="sm" variant="toolbar" label="Later answer" disabled={index >= count - 1} onClick={() => onIndexChange(index + 1)}>
         <ChevronRight className="rtl:-scale-x-100" aria-hidden="true" />

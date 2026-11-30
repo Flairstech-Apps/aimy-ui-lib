@@ -1,4 +1,7 @@
+"use client"
+
 import { ExternalLink } from "lucide-react"
+import { useState } from "react"
 import { cn } from "@/lib/utils"
 
 // A link in AiMY's reply, shown as what it is (Tool UI's Link Preview): the
@@ -19,7 +22,19 @@ type LinkPreviewProps = {
   className?: string
 }
 
+/** Whether an address may be followed: http, https or mailto only. */
+export function isSafeLink(url: string) {
+  try {
+    return ["http:", "https:", "mailto:"].includes(new URL(url).protocol)
+  } catch {
+    return false
+  }
+}
+
 export function LinkPreview({ url, title, description, site, image, className }: LinkPreviewProps) {
+  const [broken, setBroken] = useState(false)
+  // Only web and mail addresses become links: an agent's javascript: or data: link never runs.
+  const safe = isSafeLink(url)
   let host = site
   if (!host) {
     try {
@@ -31,8 +46,8 @@ export function LinkPreview({ url, title, description, site, image, className }:
   return (
     <a
       data-slot="link-preview"
-      href={url}
-      target="_blank"
+      href={safe ? url : undefined}
+      target={safe ? "_blank" : undefined}
       rel="noopener noreferrer"
       className={cn(
         "group flex items-stretch overflow-hidden rounded-lg border border-edge bg-card transition-[border-color,background-color] duration-(--t-fast) ease-out hover:border-edge-hover hover:bg-w03",
@@ -40,15 +55,19 @@ export function LinkPreview({ url, title, description, site, image, className }:
       )}
     >
       <span className="flex min-w-0 flex-1 flex-col gap-0.5 px-3 py-2.5">
-        <span className="text-xs font-semibold text-ink underline-offset-2 group-hover:underline [overflow-wrap:anywhere]">{title}</span>
+        <span className="text-xs font-semibold text-ink underline-offset-2 group-hover:underline [overflow-wrap:anywhere]">{title.trim() || host}</span>
         {description ? <span className="text-xs text-ink-secondary [overflow-wrap:anywhere]">{description}</span> : null}
         <span className="mt-0.5 flex items-center gap-1 text-2xs font-semibold text-ink-secondary">
           {host}
-          <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
-          <span className="sr-only">(opens in a new tab)</span>
+          {safe ? (
+            <>
+              <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </>
+          ) : null}
         </span>
       </span>
-      {image ? <img src={image} alt="" className="w-24 shrink-0 object-cover" loading="lazy" /> : null}
+      {image && !broken ? <img src={image} alt="" className="w-24 shrink-0 object-cover" loading="lazy" onError={() => setBroken(true)} /> : null}
     </a>
   )
 }

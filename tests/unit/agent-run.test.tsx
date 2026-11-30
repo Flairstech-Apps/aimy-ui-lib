@@ -52,7 +52,7 @@ describe("agent-run adapters", () => {
     expect(steps.map((s) => [s.id, s.label, s.state, s.result])).toEqual([
       ["a", "Search contacts", "live", undefined],
       ["b", "Send email", "done", undefined],
-      ["c", "Crm lookup", "fail", "The CRM didn't answer"],
+      ["c", "CRM lookup", "fail", "The CRM didn't answer"],
     ])
     expect(stepsFromToolCalls([{ name: "x", status: "finished" }], () => null)).toEqual([])
   })

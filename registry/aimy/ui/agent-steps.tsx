@@ -34,6 +34,14 @@ type AgentStepsProps = {
   className?: string
 }
 
+/** "6.0s" under a minute, then "21m 25s", then "2h 5m": a long run rolls up instead of reading 1284.5s. */
+export function duration(seconds: number) {
+  const s = Math.max(0, seconds)
+  if (s < 60) return s.toFixed(1) + "s"
+  if (s < 3600) return `${Math.floor(s / 60)}m ${Math.floor(s % 60)}s`
+  return `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`
+}
+
 export function AgentSteps({
   steps,
   live,
@@ -45,7 +53,7 @@ export function AgentSteps({
   onOpenChange,
   className,
 }: AgentStepsProps) {
-  const time = seconds.toFixed(1) + "s"
+  const time = duration(seconds)
   const failed = steps.some((s) => s.state === "fail")
   return (
     <details

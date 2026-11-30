@@ -67,9 +67,15 @@ export type DescribeTool = (call: {
   status: "running" | "finished" | "error"
 }) => { label: string; result?: string } | null
 
+// Words a tool name writes in lower case that people write in capitals.
+const ACRONYMS = new Set(["crm", "api", "url", "id", "ids", "pdf", "csv", "sms", "ai", "qa", "hr", "sql", "json", "html", "ui", "sso", "kpi", "okr", "faq", "eta", "vat", "uk", "us", "eu", "emea"])
+
 const humanize = (name: string) => {
   const s = name.replace(/[_-]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").trim().toLowerCase()
-  return s.charAt(0).toUpperCase() + s.slice(1)
+  const words = s.split(/\s+/).map((w) => (ACRONYMS.has(w) ? w.toUpperCase() : w))
+  const first = words[0] ?? ""
+  if (first && first === first.toLowerCase()) words[0] = first.charAt(0).toUpperCase() + first.slice(1)
+  return words.join(" ")
 }
 
 const asArgs = (v: unknown): Record<string, unknown> =>

@@ -46,7 +46,8 @@ type StackTraceProps = {
 }
 
 export function StackTrace({ error, openFile, className }: StackTraceProps) {
-  const e = typeof error === "string" ? { name: "Error", message: error.split("\n")[0], stack: error } : error
+  const given = typeof error === "string" ? { name: "Error", message: error.split("\n")[0], stack: error } : error
+  const e = { name: given.name || "Error", message: given.message?.trim() || "No message came with this error.", stack: given.stack }
   const frames = parseStack(e.stack ?? "")
   const [showAll, setShowAll] = useState(false)
   const own = frames.filter((f) => !f.library)

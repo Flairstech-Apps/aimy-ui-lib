@@ -63,16 +63,20 @@ export function ActionAutonomy({ rules, onChange, className }: ActionAutonomyPro
 function Row({ rule: r, onSet }: { rule: ActionRule; onSet: (r: ActionRule) => void }) {
   const limitId = useId()
   return (
-    <li className="flex flex-col gap-2 px-4 py-3">
+    <li className="@container flex flex-col gap-2 px-4 py-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="min-w-0 flex-1 basis-56 text-xs font-semibold text-ink [overflow-wrap:anywhere]">{r.label}</span>
         {r.locked ? (
-          <span className="flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
-            <Lock className="size-3.5" aria-hidden="true" />
-            Always asks · {r.locked}
+          <span className="flex min-w-0 flex-1 basis-56 items-start gap-1.5 text-xs font-semibold text-ink-secondary">
+            <span className="flex h-[1lh] shrink-0 items-center">
+              <Lock className="size-3.5" aria-hidden="true" />
+            </span>
+            <span className="[overflow-wrap:anywhere]">Always asks · {r.locked}</span>
           </span>
         ) : (
+          // Three choices in a row while there is room; one under another on a narrow column (the form changes, it is never squeezed).
           <Segmented
+            className="@max-[26rem]:w-full @max-[26rem]:flex-col @max-[26rem]:items-stretch @max-[26rem]:rounded-lg"
             label={r.label}
             options={OPTIONS.filter((o) => o.value !== "over" || r.limit)}
             value={r.level}
@@ -85,7 +89,7 @@ function Row({ rule: r, onSet }: { rule: ActionRule; onSet: (r: ActionRule) => v
           className="flex flex-wrap items-center gap-2 text-xs text-ink"
           onSubmit={(e) => {
             e.preventDefault()
-            const v = Number(new FormData(e.currentTarget).get("over"))
+            const v = Number(String(new FormData(e.currentTarget).get("over")).replace(/[,\s]/g, ""))
             if (Number.isFinite(v) && v >= 0 && r.limit) onSet({ ...r, limit: { ...r.limit, over: v } })
           }}
         >
@@ -96,9 +100,10 @@ function Row({ rule: r, onSet }: { rule: ActionRule; onSet: (r: ActionRule) => v
               id={limitId}
               name="over"
               inputMode="decimal"
-              defaultValue={String(r.limit.over)}
+              defaultValue={r.limit.over.toLocaleString("en-GB")}
               onBlur={(e) => e.currentTarget.form?.requestSubmit()}
-              className="w-24 tabular-nums"
+              // As wide as its number, never cutting a digit off.
+              className="w-auto min-w-24 tabular-nums [field-sizing:content]"
             />
           </span>
         </form>

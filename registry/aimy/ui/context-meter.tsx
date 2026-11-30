@@ -27,7 +27,9 @@ type ContextMeterProps = {
 }
 
 export function ContextMeter({ used, limit, onSummarise, onNewChat, className }: ContextMeterProps) {
-  const r = limit > 0 ? Math.min(1, used / limit) : 0
+  // Without a known limit (or a count) there is nothing true to say.
+  if (!(limit > 0) || !Number.isFinite(used)) return null
+  const r = Math.min(1, Math.max(0, used) / limit)
   const pct = Math.round(r * 100)
   const level = r >= 0.95 ? "full" : r >= 0.8 ? "near" : "fine"
   const words =

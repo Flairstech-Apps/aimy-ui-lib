@@ -50,8 +50,23 @@ type ActionReviewProps = {
   className?: string
 }
 
+/** A value as JSON text, for the edit fields (where it is checked before it is sent). */
 const show = (v: unknown) =>
   typeof v === "string" ? v : typeof v === "number" || typeof v === "boolean" ? String(v) : JSON.stringify(v, null, 2)
+
+/** A value as a person reads it: lists one item a line, objects as "label: value" lines, yes and no in words. Never raw JSON. */
+function display(v: unknown, depth = 0): string {
+  if (typeof v === "string") return v
+  if (typeof v === "boolean") return v ? "Yes" : "No"
+  if (typeof v === "number") return v.toLocaleString("en-GB")
+  if (v === null || v === undefined) return "None"
+  if (Array.isArray(v)) return v.length ? v.map((x) => display(x, depth + 1)).join(depth ? ", " : "\n") : "None"
+  if (typeof v === "object") {
+    const parts = Object.entries(v as Record<string, unknown>).map(([k, x]) => `${actionWords(k)}: ${display(x, depth + 1)}`)
+    return parts.length ? parts.join(depth ? "; " : "\n") : "None"
+  }
+  return String(v)
+}
 
 const labelOf = (a: ReviewAction, key: string) => a.labels?.[key] ?? actionWords(key)
 
@@ -250,7 +265,13 @@ function ReviewCard({
               <>
                 <div className="flex flex-wrap gap-2">
                   {action.allowed.includes("approve") ? (
-                    <Button size="sm" variant="brand" onClick={() => onDecide({ type: "approve" })}>
+                    // An agent's verb can be long: the button wraps rather than run past the card.
+                    <Button
+                      size="sm"
+                      variant="brand"
+                      className="h-auto max-w-full py-1 text-start whitespace-normal [overflow-wrap:anywhere]"
+                      onClick={() => onDecide({ type: "approve" })}
+                    >
                       {action.verb ?? "Go ahead"}
                     </Button>
                   ) : null}
@@ -297,14 +318,17 @@ function Args({ action }: { action: ReviewAction }) {
   const rows = Object.entries(action.args).filter(([, v]) => v !== undefined && v !== null && v !== "")
   if (!rows.length) return null
   return (
-    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs">
-      {rows.map(([k, v]) => (
-        <div key={k} className="contents">
-          <dt className="text-ink-secondary">{labelOf(action, k)}</dt>
-          <dd className="font-semibold whitespace-pre-wrap text-ink [overflow-wrap:anywhere]">{show(v)}</dd>
-        </div>
-      ))}
-    </dl>
+    // Side by side while the card has room; each label above its value on a narrow card, so the values keep the width.
+    <div className="@container">
+      <dl className="grid grid-cols-1 gap-x-3 gap-y-1 text-xs @min-[22rem]:grid-cols-[auto_minmax(0,1fr)]">
+        {rows.map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="text-ink-secondary">{labelOf(action, k)}</dt>
+            <dd className="mb-1 font-semibold whitespace-pre-wrap text-ink [overflow-wrap:anywhere] @min-[22rem]:mb-0">{display(v)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   )
 }
 
