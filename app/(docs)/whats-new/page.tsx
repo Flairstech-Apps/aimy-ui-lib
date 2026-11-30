@@ -36,7 +36,8 @@ const ENTRIES: Entry[] = [
     label: "2.2.0",
     type: "Release",
     date: "30 Nov 2026",
-    title: "Agents at work",
+    title: "Agents, standards & pets",
+    before: "If your code handles every TurnStatus in a switch, add the two new ones, cut and refused.",
     items: [
       { kind: "new", name: "Agent runs", href: c("agent-run"), text: "Map an agent's stream once (LangChain, LangGraph, Deep Agents or your own) and show its plan, steps, reasoning summary, approvals and how it ended." },
       { kind: "new", name: "AgentPlan", href: c("agent-plan"), text: "AiMY's own plan for a task: how far it is, the step in progress, and why a blocked step is waiting." },
@@ -62,6 +63,7 @@ const ENTRIES: Entry[] = [
       { kind: "changed", name: "Rules for agents", href: "/ai-tools/", text: "A short core every agent reads (AGENTS.md went from 63 KB to 11 KB), with each topic and component family in its own file, read only when the task needs it; the MCP server pages its answers and sends source only when asked." },
       { kind: "changed", name: "Orb, Thinking", href: c("orb"), text: "Their animation loops stop off screen and in hidden tabs; pets are drawn when they come into view and their engine loads only when one is shown." },
       { kind: "changed", name: "Agent bridge", href: c("agent-bridge"), text: "Knows what the person changed by hand and asks before changing it again; beforeAct cancels a change with a reason." },
+      { kind: "fixed", name: "AgentSteps", href: c("agent-steps"), text: "A long step or result wraps on a narrow card, with its time and chevron on the first line; long runs read in minutes (21m 24s); tool names keep their capitals (CRM lookup)." },
     ],
     run: BOTH,
   },
