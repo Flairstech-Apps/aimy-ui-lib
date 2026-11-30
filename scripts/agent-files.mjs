@@ -9,6 +9,10 @@
 //   starter-next/…                             both again, in the Next.js starter
 //   public/llms.txt                           the docs site's index for agents
 //   …/.claude/skills/aimy-ui-*/SKILL.md       the task skills (agents/skills/*.md), in both starters
+//   …/.agents/skills/aimy-ui*/SKILL.md        the same skills for Codex, Gemini CLI, Cursor and Windsurf
+//   …/GEMINI.md                               Gemini CLI's rules file, importing AGENTS.md
+//   …/.github/instructions/aimy-ui.instructions.md  the rules for Copilot (its code review reads only these)
+//   registry.json, the init item's files      so `add …/r/init.json` installs all of the above
 //   public/skills/<name>/SKILL.md             every skill, served for init and the MCP server
 //   public/agents/components.json             every component with its group and docs page, for the MCP server
 //
@@ -155,11 +159,57 @@ globalThis.aimyVisualAudit = { visualProblems, describeVisualProblems }
 })(); // ends in ; so code pasted after it runs on its own
 `
 }
+// Every agent, not only Claude. AGENTS.md is read as it is by Codex, Copilot, Cursor and Windsurf. Gemini CLI
+// reads GEMINI.md, which imports it. Copilot's code review reads only its instruction files, so the rules go
+// there too. Skills go where each agent looks: .claude/skills (Claude Code; Copilot and Cursor read it too) and
+// .agents/skills (Codex, Gemini CLI, Cursor, Windsurf).
+const gemini = `<!-- Written by scripts/agent-files.mjs. Gemini CLI reads this file; the rules live in AGENTS.md. -->
+
+@./AGENTS.md
+`
+const copilot = `---
+applyTo: "**"
+description: AiMY UI's rules for every screen in an AiMY product.
+---
+
+${header}
+
+${rules}
+
+The component index and the docs for each part are in AGENTS.md at the project root and at ${SITE}/llms.txt.
+`
+const SKILL_DIRS = [".claude/skills", ".agents/skills"]
+const STARTERS = ["starter", "starter-next"]
+for (const s of STARTERS) {
+  out[`${s}/GEMINI.md`] = gemini
+  out[`${s}/.github/instructions/aimy-ui.instructions.md`] = copilot
+  for (const d of SKILL_DIRS) {
+    out[`${s}/${d}/aimy-ui/SKILL.md`] = skill
+    for (const k of SKILLS) out[`${s}/${d}/${k.name}/SKILL.md`] = k.text
+  }
+}
 out["public/skills/aimy-ui/SKILL.md"] = skill
-for (const k of SKILLS) {
-  out[`starter/.claude/skills/${k.name}/SKILL.md`] = k.text
-  out[`starter-next/.claude/skills/${k.name}/SKILL.md`] = k.text
-  out[`public/skills/${k.name}/SKILL.md`] = k.text
+for (const k of SKILLS) out[`public/skills/${k.name}/SKILL.md`] = k.text
+
+// The init item installs all of it, so it is listed here and written into registry.json.
+{
+  const files = [
+    { path: "agents/AGENTS.md", type: "registry:file", target: "~/AGENTS.md" },
+    { path: "starter/GEMINI.md", type: "registry:file", target: "~/GEMINI.md" },
+    {
+      path: "starter/.github/instructions/aimy-ui.instructions.md",
+      type: "registry:file",
+      target: "~/.github/instructions/aimy-ui.instructions.md",
+    },
+  ]
+  for (const d of SKILL_DIRS)
+    for (const n of ["aimy-ui", ...SKILLS.map((k) => k.name)])
+      files.push({ path: `starter/${d}/${n}/SKILL.md`, type: "registry:file", target: `~/${d}/${n}/SKILL.md` })
+  const init = registry.items.find((i) => i.name === "init")
+  if (JSON.stringify(init.files) !== JSON.stringify(files)) {
+    init.files = files
+    out["registry.json"] = JSON.stringify(registry, null, 2) + "\n"
+  }
 }
 
 const check = process.argv.includes("--check")

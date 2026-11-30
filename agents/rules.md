@@ -24,8 +24,15 @@ Installing needs no token. The shadcn commands take everything from the site, in
 
 ## Tools for agents
 
-- The AiMY UI MCP server: `claude mcp add --transport http aimy-ui https://aimy-ui-lib.aimy.flairstech.com/mcp`. It searches the components, returns a component's code and install commands, and gives these rules.
-- The skills, installed with the rules by `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/init.json`: `aimy-ui` (these rules and the component index), `aimy-ui-build` (build a screen from a brief), `aimy-ui-review` (check a screen's code against these rules), `aimy-ui-visual-review` (check how a screen looks, rendered: alignment, spacing, overflow, contrast, both themes, desk and phone widths, measured with `https://aimy-ui-lib.aimy.flairstech.com/agents/visual-audit.js`) and `aimy-ui-upgrade` (take a new release without losing the app's edits).
+- The AiMY UI MCP server, at `https://aimy-ui-lib.aimy.flairstech.com/mcp` (Streamable HTTP, no sign-in). It searches the components, returns a component's code and install commands, and gives these rules. Connect it in whichever agent the project uses:
+  - Claude Code: `claude mcp add --transport http aimy-ui https://aimy-ui-lib.aimy.flairstech.com/mcp`
+  - Codex: `codex mcp add aimy-ui --url https://aimy-ui-lib.aimy.flairstech.com/mcp`
+  - Gemini CLI: `gemini mcp add --transport http aimy-ui https://aimy-ui-lib.aimy.flairstech.com/mcp`
+  - VS Code with Copilot: `.vscode/mcp.json` with `{ "servers": { "aimy-ui": { "type": "http", "url": "https://aimy-ui-lib.aimy.flairstech.com/mcp" } } }`
+  - Cursor: `.cursor/mcp.json` with `{ "mcpServers": { "aimy-ui": { "url": "https://aimy-ui-lib.aimy.flairstech.com/mcp" } } }`
+  - Windsurf: `mcp_config.json` with `{ "mcpServers": { "aimy-ui": { "serverUrl": "https://aimy-ui-lib.aimy.flairstech.com/mcp" } } }`
+- The rules reach every agent from one command, `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/init.json`: `AGENTS.md` (Codex, Copilot, Cursor, Windsurf), `GEMINI.md` (Gemini CLI, importing AGENTS.md), `.github/instructions/aimy-ui.instructions.md` (Copilot, including its code review), and the skills in `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex, Gemini CLI, Cursor, Windsurf).
+- The skills, installed with the rules: `aimy-ui` (these rules and the component index), `aimy-ui-build` (build a screen from a brief), `aimy-ui-review` (check a screen's code against these rules), `aimy-ui-visual-review` (check how a screen looks, rendered: alignment, spacing, overflow, contrast, both themes, desk and phone widths, measured with `https://aimy-ui-lib.aimy.flairstech.com/agents/visual-audit.js`) and `aimy-ui-upgrade` (take a new release without losing the app's edits).
 
 ## The rules every screen follows
 
@@ -35,7 +42,7 @@ Doctrine, from the AiMY Knowledge-to-Action doctrine and the products:
 - Classify every action into one of the four entry modes (prompt, investigate, reviewed action, direct action) with `EntryAction`, and declare the work state of every surfaced item with `WorkState`.
 - AI never applies a change silently. A change AiMY proposes is shown for Accept, Edit or Reject (`ChangeReview`, `Suggestion`); a direct action happens at once and ends in a toast with Undo.
 - Pair every insight with its next step. A number in a sentence opens the set it counts.
-- Generated content, confirmation of a workflow and drill-through go to the AiMY Canvas, not to a new page.
+- The AiMY Canvas (`Canvas`) is where AI lives in a product, and the best practice for it: a conversation, an answer, generated content, a draft, confirmation of a workflow and drill-through all open in the canvas, over the work they are about, with "Based on" naming that work. Never put them on a new page, and never in a side sheet (`Sheet`) or a side panel, unless the brief explicitly asks for a side sheet. A `Sheet` is for settings, connections and the rail as a drawer, not for AI.
 - One-click inline controls with toast undo. No modal, picker, choice list or drag as the only way to do something. Ask before anything destructive with a typed confirmation, never a plain "Are you sure?".
 - When space runs out, change a component's form (a drawer, a menu, its own line). Never hide it, and never shrink it past use.
 - Mark AI with the AiMY mark (`AimyMark`), never with sparkles.

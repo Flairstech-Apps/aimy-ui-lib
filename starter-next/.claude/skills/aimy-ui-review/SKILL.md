@@ -30,7 +30,7 @@ Find every place the work breaks an AiMY rule, say what a person would notice, a
 - A direct action happens at once and ends in a toast with Undo. Flag a direct action with no Undo, and an Undo that does not restore what was there.
 - Each action declares its entry mode (`EntryAction`) and each surfaced item its work state (`WorkState`).
 - An insight comes with its next step, and a number in a sentence opens the set it counts.
-- Generated content, confirmation of a workflow and drill-through open in the AiMY Canvas, not a new page.
+- A conversation, an answer, generated content, a draft, confirmation of a workflow and drill-through open in the AiMY Canvas (`Canvas`), over the work they are about. Flag any of them on a new page, in a `Sheet` or in a side panel, unless the brief explicitly asked for a side sheet.
 
 ### Controls and layout
 

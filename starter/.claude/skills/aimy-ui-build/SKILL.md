@@ -19,7 +19,7 @@ Build from the library's parts. Nothing on the screen is a new design: when a pa
    - Copy in: `npx shadcn@latest add @aimy/<name>`, or by address with no setup: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/<name>.json`.
    - Or import from `@flairstech-aimy/ui`.
 6. **Compose.** The shell first (`AppShell`, `Topnav`, `Rail`, `Page`), then the content. Any spacing between parts comes from the theme's tokens.
-7. **Wire the doctrine.** Each action declares its entry mode and each item its work state. What AiMY proposes is shown for Accept, Edit or Reject; a direct action ends in a toast with Undo. AI is marked with `AimyMark`.
+7. **Wire the doctrine.** Each action declares its entry mode and each item its work state. What AiMY proposes is shown for Accept, Edit or Reject; a direct action ends in a toast with Undo. AI is marked with `AimyMark`. Anything AiMY says or makes (a conversation, an answer, a draft, a drill-through) opens in the `Canvas`, never in a `Sheet` or a side panel, unless the brief explicitly asks for a side sheet.
 8. **Write the copy.** Plain English, a verb on every button, errors that say what to do next.
 9. **Check it.** Both themes, 1536px and phone width, the keyboard alone. If the `aimy-ui-review` and `aimy-ui-visual-review` skills are present, run both on what you built: one reads the code, the other looks at the screen.
 
@@ -147,7 +147,7 @@ Build from the library's parts. Nothing on the screen is a new design: when a pa
 - **Response actions** (`@aimy/response-actions`): What a person can do with one answer (Knowledge's .msg-acts): Copy, Retry, the N sources it stands on, and Useful / Not useful (mutually exclusive, toggles). https://aimy-ui-lib.aimy.flairstech.com/components/response-actions/
 - **Suggestions** (`@aimy/suggestions`): One-click questions: openers centred in an empty conversation, follow-ups under an answer. https://aimy-ui-lib.aimy.flairstech.com/components/suggestions/
 - **Reasoning** (`@aimy/reasoning`): How AiMY got to an answer, folded under it: 'How this was answered' with steps that say what AiMY did and why (Knowledge's act-log; Sales' 'Why AiMY wrote it this way'). https://aimy-ui-lib.aimy.flairstech.com/components/reasoning/
-- **Canvas** (`@aimy/canvas`): The AiMY canvas: glass over the page from under the topbar, with 'Based on' (what the conversation is about), a chats column that becomes a drawer below 900px, the thread (a polite live log, 53rem wide) and the canvas Composer on the same edges. https://aimy-ui-lib.aimy.flairstech.com/components/canvas/
+- **Canvas** (`@aimy/canvas`): The AiMY canvas, where AI lives in a product: every conversation, answer, draft, workflow confirmation and drill-through opens here, never in a Sheet or side panel unless the brief explicitly asks for one. https://aimy-ui-lib.aimy.flairstech.com/components/canvas/
 - **Peek** (`@aimy/peek`): AiMY's answer in a card that rises out of the float bar (Sales' .b-peek, Knowledge's .aimy-peek): thinks, then answers; three lines then a fade; press to open the canvas; one-click questions under it. https://aimy-ui-lib.aimy.flairstech.com/components/peek/
 
 ### AI: trust

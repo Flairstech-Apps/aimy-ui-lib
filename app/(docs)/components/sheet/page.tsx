@@ -21,6 +21,10 @@ export default function Page() {
       <Section title="Rules">
         <div className="flex flex-col gap-3">
           <DoDont doText="Use a sheet for settings or detail that sits beside the work." dontText="Use a sheet for a two-field form. Use a popover." />
+          <DoDont
+            doText="Open anything AiMY says or makes (a conversation, an answer, a draft, a drill-through) in the Canvas."
+            dontText="Put AI in a sheet or a side panel, unless the brief explicitly asks for a side sheet."
+          />
         </div>
       </Section>
       <Source>

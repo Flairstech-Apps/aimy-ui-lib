@@ -28,6 +28,10 @@ export default function Page() {
       <Section title="Rules">
         <div className="flex flex-col gap-3">
           <DoDont
+            doText="Open everything AiMY says or makes here: a conversation, an answer, a draft, confirmation of a workflow, a drill-through. The canvas is where AI lives in a product."
+            dontText="Put AI on a new page, in a Sheet or in a side panel. Use a side sheet only when the brief explicitly asks for one."
+          />
+          <DoDont
             doText="Say what the conversation is based on."
             dontText="Open a conversation with no context, or move the work behind it."
           />

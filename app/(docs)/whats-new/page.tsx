@@ -33,6 +33,18 @@ const c = (name: string) => `/components/${name}/`
 
 const ENTRIES: Entry[] = [
   {
+    label: "Agents",
+    type: "Site",
+    date: "30 Nov 2026",
+    title: "Rules for every agent",
+    items: [
+      { kind: "new", name: "init", href: "/ai-tools/", text: "Puts the rules and skills where Codex, Gemini CLI, Copilot, Cursor and Windsurf look, not only Claude: GEMINI.md, Copilot's instructions file and .agents/skills." },
+      { kind: "new", name: "MCP server", href: "/ai-tools/", text: "Connect it from Codex, Gemini CLI and Windsurf too." },
+      { kind: "changed", name: "Canvas", href: c("canvas"), text: "The rules say AI lives in the canvas: answers, drafts and drill-throughs open there, never in a side sheet unless the brief asks for one." },
+    ],
+    run: "npx shadcn@latest add @aimy/init --overwrite",
+  },
+  {
     label: "2.1.4",
     type: "Patch",
     date: "24 Nov 2026",

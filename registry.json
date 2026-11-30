@@ -34,7 +34,7 @@
       "name": "init",
       "type": "registry:item",
       "title": "Init",
-      "description": "Starts AiMY UI in an existing React app in one command: the theme and fonts, cn, the theme toggle, toast with undo, and the rules for AI agents (AGENTS.md, the aimy-ui Claude skill, and the build, review, visual review and upgrade skills), so the first screen an agent builds already follows AiMY's doctrine.",
+      "description": "Starts AiMY UI in an existing React app in one command: the theme and fonts, cn, the theme toggle, toast with undo, and the rules for AI agents, for every agent and not only Claude: AGENTS.md (Codex, Copilot, Cursor, Windsurf), GEMINI.md (Gemini CLI), Copilot's instructions file, and the aimy-ui, build, review, visual review, presentations and upgrade skills in .claude/skills and .agents/skills, so the first screen any agent builds already follows AiMY's doctrine.",
       "dependencies": [],
       "registryDependencies": [
         "@aimy/theme",
@@ -47,6 +47,16 @@
           "path": "agents/AGENTS.md",
           "type": "registry:file",
           "target": "~/AGENTS.md"
+        },
+        {
+          "path": "starter/GEMINI.md",
+          "type": "registry:file",
+          "target": "~/GEMINI.md"
+        },
+        {
+          "path": "starter/.github/instructions/aimy-ui.instructions.md",
+          "type": "registry:file",
+          "target": "~/.github/instructions/aimy-ui.instructions.md"
         },
         {
           "path": "starter/.claude/skills/aimy-ui/SKILL.md",
@@ -77,6 +87,36 @@
           "path": "starter/.claude/skills/aimy-ui-visual-review/SKILL.md",
           "type": "registry:file",
           "target": "~/.claude/skills/aimy-ui-visual-review/SKILL.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/SKILL.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui-build/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui-build/SKILL.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui-presentations/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui-presentations/SKILL.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui-review/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui-review/SKILL.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui-upgrade/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui-upgrade/SKILL.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui-visual-review/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui-visual-review/SKILL.md"
         }
       ]
     },
@@ -1222,7 +1262,7 @@
       "name": "sheet",
       "type": "registry:component",
       "title": "Sheet",
-      "description": "A panel that slides in from the side over the page, with a scrim: the rail as a drawer below the rail rung, settings and connection sheets. Title, scrolling body, Escape or the scrim closes, focus returns. Slides with transitions.dev panel reveal (07). Keeps clear of a phone's status bar, home indicator and, on its side, a landscape notch.",
+      "description": "A panel that slides in from the side over the page, with a scrim: the rail as a drawer below the rail rung, settings and connection sheets. Never for AI: a conversation, an answer, a draft or a drill-through opens in the Canvas, unless the brief explicitly asks for a side sheet. Title, scrolling body, Escape or the scrim closes, focus returns. Slides with transitions.dev panel reveal (07). Keeps clear of a phone's status bar, home indicator and, on its side, a landscape notch.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1525,7 +1565,7 @@
       "name": "canvas",
       "type": "registry:component",
       "title": "Canvas",
-      "description": "The AiMY canvas: glass over the page from under the topbar, with 'Based on' (what the conversation is about), a chats column that becomes a drawer below 900px, the thread (a polite live log, 53rem wide) and the canvas Composer on the same edges. Focus goes to the composer; Escape or × closes and returns focus. 400ms in, 350ms out. Keeps the backdrop-filter, as the doctrine requires. The meeting slot holds a NoteTaker with layout=\"canvas\" in place of the thread and composer (Knowledge's meeting view). On a phone it keeps clear of a landscape notch and its composer rises above the home indicator (needs viewport-fit=cover).",
+      "description": "The AiMY canvas, where AI lives in a product: every conversation, answer, draft, workflow confirmation and drill-through opens here, never in a Sheet or side panel unless the brief explicitly asks for one. Glass over the page from under the topbar, with 'Based on' (what the conversation is about), a chats column that becomes a drawer below 900px, the thread (a polite live log, 53rem wide) and the canvas Composer on the same edges. Focus goes to the composer; Escape or × closes and returns focus. 400ms in, 350ms out. Keeps the backdrop-filter, as the doctrine requires. The meeting slot holds a NoteTaker with layout=\"canvas\" in place of the thread and composer (Knowledge's meeting view). On a phone it keeps clear of a landscape notch and its composer rises above the home indicator (needs viewport-fit=cover).",
       "dependencies": [
         "lucide-react"
       ],

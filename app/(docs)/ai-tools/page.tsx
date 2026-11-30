@@ -8,7 +8,7 @@ const SITE = "https://aimy-ui-lib.aimy.flairstech.com"
 const SKILLS: [string, string][] = [
   [
     "aimy-ui",
-    "The rules every AiMY screen follows, and which component to use for what. Claude reads it whenever it builds AiMY UI.",
+    "The rules every AiMY screen follows, and which component to use for what. Your agent reads it whenever it builds AiMY UI.",
   ],
   [
     "aimy-ui-build",
@@ -32,39 +32,63 @@ const SKILLS: [string, string][] = [
   ],
 ]
 
+const MCP: [string, string][] = [
+  ["Claude Code", `claude mcp add --transport http aimy-ui ${SITE}/mcp`],
+  ["Codex (CLI, IDE extension and app)", `codex mcp add aimy-ui --url ${SITE}/mcp`],
+  ["Gemini CLI", `gemini mcp add --transport http aimy-ui ${SITE}/mcp`],
+  [
+    "VS Code with Copilot, in .vscode/mcp.json",
+    `{
+  "servers": {
+    "aimy-ui": { "type": "http", "url": "${SITE}/mcp" }
+  }
+}`,
+  ],
+  [
+    "Cursor, in .cursor/mcp.json",
+    `{
+  "mcpServers": {
+    "aimy-ui": { "url": "${SITE}/mcp" }
+  }
+}`,
+  ],
+  [
+    "Windsurf, in mcp_config.json",
+    `{
+  "mcpServers": {
+    "aimy-ui": { "serverUrl": "${SITE}/mcp" }
+  }
+}`,
+  ],
+]
+
+const RULES: [string, string][] = [
+  ["AGENTS.md", "Codex, Copilot, Cursor and Windsurf read it as it is."],
+  ["GEMINI.md", "Gemini CLI reads it; it imports AGENTS.md, so the rules live in one place."],
+  [".github/instructions/aimy-ui.instructions.md", "Copilot, including its code review on pull requests."],
+  [".claude/skills/", "the skills for Claude Code."],
+  [".agents/skills/", "the same skills for Codex, Gemini CLI, Cursor and Windsurf."],
+]
+
 export default function AiTools() {
   return (
     <>
       <PageHeader
         title="Tools for AI agents"
-        lead="Claude Code, Copilot and Cursor can build with AiMY UI the way a person who knows it would: an MCP server that knows every component, and skills for the common jobs."
+        lead="Claude Code, Codex, Gemini CLI, Copilot, Cursor and Windsurf can build with AiMY UI the way a person who knows it would: an MCP server that knows every component, the rules in the file each agent reads, and skills for the common jobs."
       />
 
       <Section
         title="The MCP server"
-        lead="Connect it once. Your agent can then search the components, take one with its code and install commands, and read the rules, from inside the conversation."
+        lead="Connect it once, in whichever agent you use. Your agent can then search the components, take one with its code and install commands, and read the rules, from inside the conversation."
       >
         <div className="flex flex-col gap-5">
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-semibold text-ink">Claude Code</p>
-            <CodeBlock>{`claude mcp add --transport http aimy-ui ${SITE}/mcp`}</CodeBlock>
-          </div>
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-semibold text-ink">VS Code with Copilot, in .vscode/mcp.json</p>
-            <CodeBlock>{`{
-  "servers": {
-    "aimy-ui": { "type": "http", "url": "${SITE}/mcp" }
-  }
-}`}</CodeBlock>
-          </div>
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-semibold text-ink">Cursor, in .cursor/mcp.json</p>
-            <CodeBlock>{`{
-  "mcpServers": {
-    "aimy-ui": { "url": "${SITE}/mcp" }
-  }
-}`}</CodeBlock>
-          </div>
+          {MCP.map(([who, code]) => (
+            <div key={who} className="flex flex-col gap-2">
+              <p className="text-xs font-semibold text-ink">{who}</p>
+              <CodeBlock>{code}</CodeBlock>
+            </div>
+          ))}
         </div>
         <ul data-ai="li" className="mt-6 flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
           <li>
@@ -87,9 +111,16 @@ export default function AiTools() {
 
       <Section
         title="The skills"
-        lead="One command puts them in your project, with AGENTS.md for agents that read it. Run it again with --overwrite to take a newer version."
+        lead="One command puts the rules and the skills in your project, in the file each agent reads. Run it again with --overwrite to take a newer version."
       >
         <CodeBlock>{`npx shadcn@latest add ${SITE}/r/init.json`}</CodeBlock>
+        <ul data-ai="li" className="mt-6 flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
+          {RULES.map(([file, words]) => (
+            <li key={file}>
+              <Code>{file}</Code>: {words}
+            </li>
+          ))}
+        </ul>
         <ul data-ai="li" className="mt-6 flex max-w-[46rem] flex-col gap-4 text-body text-ink-secondary">
           {SKILLS.map(([name, words]) => (
             <li key={name}>
@@ -101,7 +132,8 @@ export default function AiTools() {
           ))}
         </ul>
         <p data-ai="p" className="mt-4 max-w-[46rem] text-meta text-ink-secondary">
-          Both starters ship with all four. Each is a plain SKILL.md file, so you can also read it or copy it by hand.
+          Both starters ship with all of them, for every agent. Each is a plain SKILL.md file, so you can also read it
+          or copy it by hand.
         </p>
       </Section>
 
@@ -115,7 +147,7 @@ export default function AiTools() {
               Check the server is connected
             </h3>
             <p data-ai="p" className="mt-1.5 text-body text-ink-secondary">
-              In Claude Code, type <Code>/mcp</Code>: aimy-ui should say connected. In VS Code, open the MCP servers
+              In Claude Code, Codex or Gemini CLI, type <Code>/mcp</Code>: aimy-ui should say connected. In VS Code, open the MCP servers
               list from the Command Palette (MCP: List Servers) and start aimy-ui if it is stopped. In Cursor, it shows
               under Settings, then MCP, with a green dot.
             </p>
@@ -167,6 +199,14 @@ export default function AiTools() {
               <li>
                 Claude Code, from the MCP server: <Code>/mcp__aimy-ui__aimy-ui-review src/App.tsx</Code>. The text after
                 the name is what to review, or for build, what to build.
+              </li>
+              <li>
+                Codex: type <Code>$</Code> and choose the skill, such as <Code>$aimy-ui-review</Code>, followed by what
+                it is for.
+              </li>
+              <li>
+                Gemini CLI: say which one, such as &quot;Use the aimy-ui-review skill on my changes&quot;.{" "}
+                <Code>/skills list</Code> shows the ones it found.
               </li>
               <li>
                 VS Code with Copilot, in agent mode: type <Code>/</Code> and choose the aimy-ui prompt, such as{" "}
