@@ -20,3 +20,6 @@ public/npm/
 # They stay on this machine: the repo is public.
 /app/(docs)/lab/
 /components/lab/
+
+# Agents' benchmark answers (bench/agent/README.md)
+/answers/

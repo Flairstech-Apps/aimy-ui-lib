@@ -28,7 +28,8 @@ Installing needs no token. The shadcn commands take everything from the site, in
 
 ## Tools for agents
 
-- The AiMY UI MCP server, at `https://aimy-ui-lib.aimy.flairstech.com/mcp` (Streamable HTTP, no sign-in). It searches the components, returns a component's code and install commands, gives these rules, and checks code against them (`check_code`: run it on every file you wrote before showing it; mark a deliberate exception with `// aimy-allow <rule>: <why>`). Connect it in whichever agent the project uses:
+- The AiMY UI MCP server, at `https://aimy-ui-lib.aimy.flairstech.com/mcp` (Streamable HTTP, no sign-in). It searches the components, returns a component's code and install commands, gives these rules, and checks code against them (`check_code`: run it on every file you wrote before showing it; mark a deliberate exception with `// aimy-allow <rule>: <why>`). In hosts with MCP Apps (Claude, ChatGPT, VS Code, Goose), `show_component` shows the person a part in AiMY's look before you build with it.
+- Every docs page is also Markdown (add `.md` to its address), and each docs section has its own index at `/llms/<section>.txt`. Connect it in whichever agent the project uses:
   - Claude Code: `claude mcp add --transport http aimy-ui https://aimy-ui-lib.aimy.flairstech.com/mcp`
   - Codex: `codex mcp add aimy-ui --url https://aimy-ui-lib.aimy.flairstech.com/mcp`
   - Gemini CLI: `gemini mcp add --transport http aimy-ui https://aimy-ui-lib.aimy.flairstech.com/mcp`
@@ -98,6 +99,14 @@ An agent at work (AiMY running tools, from LangChain or any agent backend; map t
 - An answer says where its parts come from (`AnswerPart`): your sources, a tool, or AiMY's general knowledge, labelled and in warn ink; a source that didn't answer is said first.
 - A tool's result is drawn as the library part that fits (`ToolResults` renderers: CandidateCards, ChatTable); anything else is a plain card in words, with exactly what went in and came out one click away. Never raw JSON in the open.
 - Build and test agent screens before the backend exists with `useMockStream` (`@aimy/agent-mock`), shaped like LangChain's `useStream`.
+- AiMY's suggestions for a form are tried on the real fields (`StagingProvider`, `useStaged`, `StagedBar`, `StagedNote`): each changed field says what it was, with Keep and Put back; nothing is saved until the person keeps it.
+- The bridge knows what the person changed by hand (`bridge.noteEdit`), shows it in read_screen, and asks before changing that part again. App rules no autonomy level covers ("not on a locked record") go in `beforeAct`, which cancels a change with a sentence AiMY reads.
+- One history for both: `ChangeHistory` records AiMY's and the person's changes, each with Undo, and takes back only AiMY's when asked.
+- When AiMY needs the person to choose, it asks in the thread: `OptionList` for choices, `QuestionFlow` for several questions, `ChoiceSlider` for a number with what it means. Never a modal or a dropdown.
+- Long conversations: `Checkpoint` to go back (at once, with Undo); `ContextMeter` when the conversation is nearly too long for AiMY, with Summarise and carry on.
+- For developer products, AiMY's output is `CodeDiff`, `TerminalOutput`, `TestResults` and `StackTrace`; never a stack trace for anyone else (use `RecoveryState`).
+- Open standards: agents that speak A2UI draw only from the catalogue (`A2uiSurfaceView`, catalog at /a2ui/catalog.json); agents that speak AG-UI are read with `useAgUiRun` into the same parts.
+- The composer takes the person's earlier questions (`history`): up arrow brings one back. Search results mark what matched (`Highlight`, `fuzzyScore`). Shortcuts are written once (`useShortcut("mod+k")`, `formatShortcut`, `ariaKeyshortcuts`). Anything fixed to a phone's bottom edge adds `var(--keyboard-inset, 0px)` (`useAvoidKeyboard`).
 
 Results inside a chat reply:
 
@@ -166,6 +175,8 @@ Icons are Lucide only, on the 24 grid at stroke 2.
 - **Avatar** (`@aimy/avatar`): A person as their photo (with the face ring) or initials on the avatar gradient; AiMY as its mark on the AiMY tile, so AiMY is never shown with a person's face. https://aimy-ui-lib.aimy.flairstech.com/components/avatar/
 - **Face stack** (`@aimy/face-stack`): Sales' face stack: faces over each other as one group, the first on top, each ringed in the ground colour, the rest past four as one more circle with the count. https://aimy-ui-lib.aimy.flairstech.com/components/face-stack/
 - **Call recording** (`@aimy/call-recording`): Sales' recording strip from the call log: the recording of a call, or the message left on a missed one, as a voice note. https://aimy-ui-lib.aimy.flairstech.com/components/call-recording/
+- **Search highlighting** (`@aimy/highlight`): The letters of a result that matched the search, marked in the text's own ink on the brand's dim ground, so nothing gets fainter. https://aimy-ui-lib.aimy.flairstech.com/components/highlight/
+- **Shortcuts** (`@aimy/shortcuts`): Keyboard shortcuts written once and shown right on every platform: formatShortcut ("Ctrl K", "⌘K"), ariaKeyshortcuts, matchesShortcut, useShortcut (skips unmodified keys while typing), and useAvoidKeyboard, which keeps bottom bars above a phone's on-screen keyboard through --keyboard-inset. https://aimy-ui-lib.aimy.flairstech.com/components/shortcuts/
 
 ### Forms
 
@@ -263,6 +274,14 @@ Icons are Lucide only, on the 24 grid at stroke 2.
 - **Ranked list** (`@aimy/ranked-list`): Results best first, one per row, each with its reason in two lines and the Fit badge; the row opens the result. https://aimy-ui-lib.aimy.flairstech.com/components/ranked-list/
 - **File drop** (`@aimy/file-drop`): Where files come in: drop them or press to choose. https://aimy-ui-lib.aimy.flairstech.com/components/file-drop/
 - **Upload results** (`@aimy/upload-results`): A batch counted by status (Added, Added with warnings, Not added), each a number, an icon and a word, filtering the rows below; it opens on what needs a person, and each row has its fix: Open, See warnings, Upload again. https://aimy-ui-lib.aimy.flairstech.com/components/upload-results/
+- **Option list** (`@aimy/option-list`): AiMY offers choices and the person picks, in the thread: one press picks and sends a single choice; several are ticked then sent; each can say what it means; picked, it stays as the record. https://aimy-ui-lib.aimy.flairstech.com/components/option-list/
+- **Question flow** (`@aimy/question-flow`): Several questions from AiMY, one at a time, where an answer can lead to a different next question: choices move on in one click, Back keeps every answer, the last sends them all; answered, it reads back as questions and answers. https://aimy-ui-lib.aimy.flairstech.com/components/question-flow/
+- **Choice slider** (`@aimy/choice-slider`): A number AiMY asks the person to choose, on the browser's own range control, with the value and what it means in words beside it and a button named with the value. https://aimy-ui-lib.aimy.flairstech.com/components/choice-slider/
+- **Link preview** (`@aimy/link-preview`): A link in AiMY's reply as what it is: title, a line about it, the site always shown, its image when it has one; the whole card is the link and says it opens in a new tab. https://aimy-ui-lib.aimy.flairstech.com/components/link-preview/
+- **Code diff** (`@aimy/code-diff`): A change to a file line by line: the file and lines added and removed in words, each line marked with a sign and a tint (never colour alone), long unchanged runs folded, wrapping instead of scrolling sideways. https://aimy-ui-lib.aimy.flairstech.com/components/code-diff/
+- **Terminal output** (`@aimy/terminal-output`): A command AiMY ran and what it printed: the command with Copy, Running, Finished or Failed with its exit code in words, and the output in mono, wrapping, held to a height. https://aimy-ui-lib.aimy.flairstech.com/components/terminal-output/
+- **Test results** (`@aimy/test-results`): What a test run found: the counts in words with what to do, failing suites first and open with their messages, passed suites folded; passed, failed or skipped in words beside each mark. https://aimy-ui-lib.aimy.flairstech.com/components/test-results/
+- **Stack trace** (`@aimy/stack-trace`): An error with where it happened, for developer products: kind and message first, the project's own frames shown (each can open the file), library frames folded and counted. https://aimy-ui-lib.aimy.flairstech.com/components/stack-trace/
 
 ### AI: conversation
 
@@ -278,6 +297,8 @@ Icons are Lucide only, on the 24 grid at stroke 2.
 - **Peek** (`@aimy/peek`): AiMY's answer in a card that rises out of the float bar (Sales' .b-peek, Knowledge's .aimy-peek): thinks, then answers; three lines then a fade; press to open the canvas; one-click questions under it. https://aimy-ui-lib.aimy.flairstech.com/components/peek/
 - **Message queue** (`@aimy/message-queue`): What a person sends while AiMY is still working waits above the composer ("Sends after this run"), each changeable, removable with Undo, or sent now after stopping the run; useMessageQueue sends them one per run when AiMY is free. https://aimy-ui-lib.aimy.flairstech.com/components/message-queue/
 - **Answer versions** (`@aimy/answer-versions`): Every answer a question has had: "2 of 3" with the earlier and later versions beside it, so retrying or changing the question never loses an earlier answer. https://aimy-ui-lib.aimy.flairstech.com/components/answer-versions/
+- **Checkpoint** (`@aimy/checkpoint`): A point in the conversation to go back to: a hairline across the thread naming the moment, its time, and Go back to here (done at once, with Undo in a toast). https://aimy-ui-lib.aimy.flairstech.com/components/checkpoint/
+- **Context meter** (`@aimy/context-meter`): How much of the conversation AiMY can still keep in mind, said for what it means: quiet below 80%, then that AiMY may lose track of the start, with Summarise and carry on or Start a new chat with a summary; tokens behind the words. https://aimy-ui-lib.aimy.flairstech.com/components/context-meter/
 
 ### AI: trust
 
@@ -301,6 +322,8 @@ Icons are Lucide only, on the 24 grid at stroke 2.
 - **Tool results** (`@aimy/tool-results`): What each tool call found, drawn as the right part: a renderer per tool name draws a finished call as a library part (CandidateCards, ChatTable); any other call, and any call running or failed, is a plain card saying what it does, where it is, and, folded, exactly what went in and came out. https://aimy-ui-lib.aimy.flairstech.com/components/tool-results/
 - **Helper agents** (`@aimy/helper-agents`): Work AiMY hands to helper agents (Deep Agents' subagents) as cards under the step that started them: name, what it was asked, Working, Done or Didn't finish, its newest words or result, its own steps. https://aimy-ui-lib.aimy.flairstech.com/components/helper-agents/
 - **Run status** (`@aimy/run-status`): RunStatus answers "What is AiMY doing?" from the plan, the steps and what waits on the person, without touching the run. https://aimy-ui-lib.aimy.flairstech.com/components/run-status/
+- **Staged changes** (`@aimy/staged-changes`): AiMY's suggested values tried on the real fields: StagingProvider, useStaged per field, useStaging().stage(changes) to fill them; StagedNote under each changed field ("AiMY changed this from Draft", Keep, Put back) and StagedBar for the form (Keep all, Put all back with Undo). https://aimy-ui-lib.aimy.flairstech.com/components/staged-changes/
+- **Change history** (`@aimy/change-history`): One history of what changed on a screen and who changed it, AiMY or the person, each with Undo; Take back AiMY's changes undoes only AiMY's, newest first, leaving the person's edits. https://aimy-ui-lib.aimy.flairstech.com/components/change-history/
 - **Change review** (`@aimy/change-review`): A governed or irreversible change, reviewed before it runs (Knowledge's commit surface): Now → After, why, 'What this will do' (changes, cautions, what is skipped), Reversible for 24h, and a typed word for destructive changes. https://aimy-ui-lib.aimy.flairstech.com/components/change-review/
 - **Version list** (`@aimy/version-list`): A document's versions (Knowledge's versionList). https://aimy-ui-lib.aimy.flairstech.com/components/version-list/
 - **Activity** (`@aimy/activity`): What happened, who did it and when (Sales' activity rows): the subject, the outcome in its tone, then who and when, with the note under it. https://aimy-ui-lib.aimy.flairstech.com/components/activity/
@@ -327,6 +350,11 @@ Icons are Lucide only, on the 24 grid at stroke 2.
 - **Voice mode**: https://aimy-ui-lib.aimy.flairstech.com/components/voice-mode/
 - **Note taker** (`@aimy/note-taker`): AiMY takes notes in a meeting, hearing only you. https://aimy-ui-lib.aimy.flairstech.com/components/note-taker/
 - **Meeting in the canvas**: https://aimy-ui-lib.aimy.flairstech.com/components/note-canvas/
+
+### AI: standards
+
+- **A2UI** (`@aimy/a2ui-surface`): An A2UI surface drawn with AiMY's own parts: useA2ui folds the agent's messages, A2uiSurfaceView draws a surface through GenerativeUI (catalogue parts only, anything else dropped and named) and sends a person's actions back as A2UI action messages. https://aimy-ui-lib.aimy.flairstech.com/components/a2ui-surface/
+- **AG-UI** (`@aimy/ag-ui`): AG-UI (CopilotKit's open agent-to-app protocol) folded into the shapes the AI parts read: useAgUiRun / agUiReducer take every event (runs, text, reasoning, tool calls with streamed args, state snapshots and JSON Patch deltas, activities, steps, subagents, interrupts, custom events) and give messages, reasoning, tool calls, the agent's state (its plan), helpers and how the run ended. https://aimy-ui-lib.aimy.flairstech.com/components/ag-ui/
 
 ### Also in the registry
 

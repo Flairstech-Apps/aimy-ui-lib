@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AiMY UI component</title>
+    <!--
+      The MCP App view for the AiMY UI server's show_component tool (MCP Apps, spec 2026-01-26).
+      It runs in the host's sandboxed iframe and talks to the host with JSON-RPC over postMessage:
+      ui/initialize, then ui/notifications/initialized; it draws when the tool's result arrives.
+      The component is drawn from the docs site's own server render, in the host's theme, with the
+      site's stylesheets (allowed by the resource's CSP), so it looks exactly as it ships. Its controls
+      don't run here: open the docs for the live part. {{ORIGIN}} is filled in by the server.
+    -->
+    <style>
+      html, body { margin: 0; background: transparent; }
+      body { font: 14px/1.5 system-ui, sans-serif; }
+      .shell { padding: 12px; }
+      .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+      .head h1 { font-size: 15px; margin: 0; }
+      .head p { margin: 2px 0 0; }
+      .acts { display: flex; gap: 8px; }
+      .acts button { font: inherit; font-weight: 600; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+      .note { margin: 8px 0 0; font-size: 12px; }
+      .err { color: #c53030; }
+    </style>
+  </head>
+  <body>
+    <div class="shell" id="app"><p>Loading the component…</p></div>
+    <script>
+      ;(() => {
+        const ORIGIN = "{{ORIGIN}}"
+        let nextId = 1
+        const waiting = new Map()
+        let theme = "dark"
+        let shown = null
+
+        const send = (msg) => window.parent.postMessage({ jsonrpc: "2.0", ...msg }, "*")
+        const request = (method, params) =>
+          new Promise((resolve, reject) => {
+            const id = nextId++
+            waiting.set(id, { resolve, reject })
+            send({ id, method, params })
+          })
+        const notify = (method, params) => send({ method, params })
+
+        const reportSize = () => {
+          const el = document.documentElement
+          notify("ui/notifications/size-changed", { width: el.scrollWidth, height: el.scrollHeight })
+        }
+
+        const app = document.getElementById("app")
+        const say = (html) => {
+          app.innerHTML = html
+          reportSize()
+        }
+        const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
+
+        async function draw(info) {
+          if (!info || !info.name) return
+          shown = info
+          document.documentElement.setAttribute("data-theme", theme)
+          try {
+            const res = await fetch(`${ORIGIN}/components/${encodeURIComponent(info.name)}/`, { credentials: "omit" })
+            if (!res.ok) throw new Error(`The docs page answered ${res.status}.`)
+            const doc = new DOMParser().parseFromString(await res.text(), "text/html")
+            // The site's stylesheets, absolute, once.
+            for (const link of doc.querySelectorAll('link[rel="stylesheet"]')) {
+              const href = new URL(link.getAttribute("href"), ORIGIN).href
+              if (!document.querySelector(`link[href="${href}"]`)) {
+                const l = document.createElement("link")
+                l.rel = "stylesheet"
+                l.href = href
+                l.onload = reportSize
+                document.head.appendChild(l)
+              }
+            }
+            const frame = doc.querySelector(`[data-theme="${theme}"] .docs-stage`) || doc.querySelector(".docs-stage")
+            if (!frame) throw new Error("The docs page has no preview to show.")
+            // Images and links point at the site.
+            for (const el of frame.querySelectorAll("[src]")) el.setAttribute("src", new URL(el.getAttribute("src"), ORIGIN).href)
+            for (const el of frame.querySelectorAll("a[href]")) el.setAttribute("href", new URL(el.getAttribute("href"), ORIGIN).href)
+            for (const el of frame.querySelectorAll("script")) el.remove()
+            say(`
+              <div data-theme="${theme}" class="bg-body text-ink" style="border-radius:12px;padding:14px">
+                <div class="head">
+                  <div><h1>${esc(info.title)}</h1><p class="text-ink-secondary">${esc(info.summary)}</p></div>
+                  <div class="acts">
+                    <button type="button" data-act="docs" class="bg-raised text-ink border border-edge">Open the docs</button>
+                    <button type="button" data-act="install" class="bg-brand text-on-brand border-0">Install it</button>
+                  </div>
+                </div>
+                <div class="docs-stage" style="border-radius:10px;padding:16px">${frame.innerHTML}</div>
+                <p class="note text-ink-secondary">How it looks, from the docs. Its controls run in your app and on the docs page.</p>
+              </div>`)
+          } catch (e) {
+            say(`<p class="err">Couldn't show ${esc(info.title || info.name)}: ${esc(e.message)}</p><p><a href="${esc(info.docs)}" target="_blank" rel="noopener">Open the docs</a></p>`)
+          }
+        }
+
+        app.addEventListener("click", async (e) => {
+          const act = e.target.closest && e.target.closest("[data-act]")
+          if (!act || !shown) return
+          if (act.dataset.act === "docs") await request("ui/open-link", { url: shown.docs }).catch(() => {})
+          if (act.dataset.act === "install")
+            await request("ui/message", {
+              role: "user",
+              content: { type: "text", text: `Install ${shown.title} in this project: ${shown.install}` },
+            }).catch(() => {})
+        })
+
+        window.addEventListener("message", (event) => {
+          if (event.source !== window.parent) return
+          const m = event.data
+          if (!m || m.jsonrpc !== "2.0") return
+          if (m.id !== undefined && !m.method) {
+            const w = waiting.get(m.id)
+            if (!w) return
+            waiting.delete(m.id)
+            return m.error ? w.reject(new Error(m.error.message)) : w.resolve(m.result)
+          }
+          switch (m.method) {
+            case "ui/notifications/tool-input":
+              if (m.params?.arguments?.name && !shown) say(`<p>Loading ${esc(m.params.arguments.name)}…</p>`)
+              break
+            case "ui/notifications/tool-result":
+              draw(m.params?.structuredContent)
+              break
+            case "ui/notifications/tool-cancelled":
+              say(`<p>Cancelled.</p>`)
+              break
+            case "ui/notifications/host-context-changed":
+              if (m.params?.theme && m.params.theme !== theme) {
+                theme = m.params.theme
+                if (shown) draw(shown)
+              }
+              break
+            case "ui/resource-teardown":
+            case "ping":
+              send({ id: m.id, result: {} })
+              break
+            default:
+              if (m.id !== undefined) send({ id: m.id, error: { code: -32601, message: `Not handled: ${m.method}` } })
+          }
+        })
+
+        request("ui/initialize", {
+          protocolVersion: "2026-01-26",
+          appInfo: { name: "AiMY UI component preview", version: "1.0.0" },
+          appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
+        })
+          .then((r) => {
+            if (r?.hostContext?.theme) theme = r.hostContext.theme
+            notify("ui/notifications/initialized", {})
+          })
+          .catch(() => notify("ui/notifications/initialized", {}))
+      })()
+    </script>
+  </body>
+</html>

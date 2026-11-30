@@ -42,6 +42,7 @@
     "starter",
     "starter-next",
     "package",
-    "out"
+    "out",
+    "bench"
   ]
 }

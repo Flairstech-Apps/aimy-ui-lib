@@ -1,0 +1,18 @@
+# AiMY UI: Foundations
+
+> 14 pages. Each link is the page as Markdown; drop .md for the page with live previews.
+
+- [Colour](https://aimy-ui-lib.aimy.flairstech.com/foundations/color.md)
+- [Typography](https://aimy-ui-lib.aimy.flairstech.com/foundations/typography.md)
+- [Spacing](https://aimy-ui-lib.aimy.flairstech.com/foundations/spacing.md)
+- [Radius](https://aimy-ui-lib.aimy.flairstech.com/foundations/radius.md)
+- [Elevation](https://aimy-ui-lib.aimy.flairstech.com/foundations/elevation.md)
+- [Motion](https://aimy-ui-lib.aimy.flairstech.com/foundations/motion.md)
+- [Layers](https://aimy-ui-lib.aimy.flairstech.com/foundations/layers.md)
+- [Breakpoints](https://aimy-ui-lib.aimy.flairstech.com/foundations/breakpoints.md)
+- [Icons](https://aimy-ui-lib.aimy.flairstech.com/foundations/icons.md)
+- [Logo](https://aimy-ui-lib.aimy.flairstech.com/foundations/logo.md)
+- [Focus](https://aimy-ui-lib.aimy.flairstech.com/foundations/focus.md)
+- [Direction](https://aimy-ui-lib.aimy.flairstech.com/foundations/direction.md)
+- [Behaviours](https://aimy-ui-lib.aimy.flairstech.com/foundations/behaviors.md)
+- [Writing](https://aimy-ui-lib.aimy.flairstech.com/foundations/writing.md)

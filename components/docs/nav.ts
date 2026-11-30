@@ -46,6 +46,8 @@ const LIBRARY: NavGroup[] = [
       { href: "/components/avatar/", label: "Avatar" },
       { href: "/components/face-stack/", label: "Face stack" },
       { href: "/components/call-recording/", label: "Call recording" },
+      { href: "/components/highlight/", label: "Search highlighting" },
+      { href: "/components/shortcuts/", label: "Shortcuts" },
     ],
   },
   {
@@ -161,6 +163,14 @@ const LIBRARY: NavGroup[] = [
       { href: "/components/ranked-list/", label: "Ranked list" },
       { href: "/components/file-drop/", label: "File drop" },
       { href: "/components/upload-results/", label: "Upload results" },
+      { href: "/components/option-list/", label: "Option list" },
+      { href: "/components/question-flow/", label: "Question flow" },
+      { href: "/components/choice-slider/", label: "Choice slider" },
+      { href: "/components/link-preview/", label: "Link preview" },
+      { href: "/components/code-diff/", label: "Code diff" },
+      { href: "/components/terminal-output/", label: "Terminal output" },
+      { href: "/components/test-results/", label: "Test results" },
+      { href: "/components/stack-trace/", label: "Stack trace" },
     ],
   },
   {
@@ -178,6 +188,8 @@ const LIBRARY: NavGroup[] = [
       { href: "/components/peek/", label: "Peek" },
       { href: "/components/message-queue/", label: "Message queue" },
       { href: "/components/answer-versions/", label: "Answer versions" },
+      { href: "/components/checkpoint/", label: "Checkpoint" },
+      { href: "/components/context-meter/", label: "Context meter" },
     ],
   },
   {
@@ -205,6 +217,8 @@ const LIBRARY: NavGroup[] = [
       { href: "/components/tool-results/", label: "Tool results" },
       { href: "/components/helper-agents/", label: "Helper agents" },
       { href: "/components/run-status/", label: "Run status" },
+      { href: "/components/staged-changes/", label: "Staged changes" },
+      { href: "/components/change-history/", label: "Change history" },
       { href: "/components/change-review/", label: "Change review" },
       { href: "/components/version-list/", label: "Version list" },
       { href: "/components/activity/", label: "Activity" },
@@ -235,6 +249,13 @@ const LIBRARY: NavGroup[] = [
       { href: "/components/voice-mode/", label: "Voice mode" },
       { href: "/components/note-taker/", label: "Note taker" },
       { href: "/components/note-canvas/", label: "Meeting in the canvas" },
+    ],
+  },
+  {
+    label: "AI: standards",
+    items: [
+      { href: "/components/a2ui-surface/", label: "A2UI" },
+      { href: "/components/ag-ui/", label: "AG-UI" },
     ],
   },
 ]

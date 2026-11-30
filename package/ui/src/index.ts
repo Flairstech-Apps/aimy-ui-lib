@@ -158,6 +158,58 @@ export { RunStatus, RunBanner } from "../../../registry/aimy/ui/run-status"
 export { AnswerVersions } from "../../../registry/aimy/ui/answer-versions"
 export { AnswerOrigin, AnswerPart, type Origin } from "../../../registry/aimy/ui/answer-origin"
 export { ActionAutonomy } from "../../../registry/aimy/ui/action-autonomy"
+export {
+  a2uiCatalog,
+  applyA2ui,
+  surfaceToUi,
+  a2uiAction,
+  readPointer,
+  writePointer,
+  AIMY_CATALOG_ID,
+  type A2uiSurface,
+  type A2uiSurfaces,
+  type A2uiComponent,
+} from "../../../registry/aimy/lib/a2ui"
+export { A2uiSurfaceView, useA2ui } from "../../../registry/aimy/ui/a2ui-surface"
+export {
+  agUiReducer,
+  agUiType,
+  agUiAnswer,
+  applyJsonPatch,
+  useAgUiRun,
+  AG_UI_START,
+  type AgUiState,
+  type AgUiMessage,
+  type AgUiHelper,
+} from "../../../registry/aimy/lib/ag-ui"
+export { StagingProvider, useStaging, useStaged, StagedNote, StagedBar } from "../../../registry/aimy/ui/staged-changes"
+export {
+  ChangeHistory,
+  createChangeHistory,
+  useChangeHistory,
+  type Change,
+  type ChangeBy,
+  type ChangeHistoryStore,
+} from "../../../registry/aimy/ui/change-history"
+export { Checkpoint } from "../../../registry/aimy/ui/checkpoint"
+export { OptionList, type Option } from "../../../registry/aimy/ui/option-list"
+export { QuestionFlow, type Question } from "../../../registry/aimy/ui/question-flow"
+export { ChoiceSlider } from "../../../registry/aimy/ui/choice-slider"
+export { ContextMeter } from "../../../registry/aimy/ui/context-meter"
+export { CodeDiff, diffLines, type DiffLine } from "../../../registry/aimy/ui/code-diff"
+export { TerminalOutput } from "../../../registry/aimy/ui/terminal-output"
+export { TestResults, type TestCase, type TestSuite } from "../../../registry/aimy/ui/test-results"
+export { StackTrace, parseStack, type Frame } from "../../../registry/aimy/ui/stack-trace"
+export { LinkPreview } from "../../../registry/aimy/ui/link-preview"
+export { Highlight } from "../../../registry/aimy/ui/highlight"
+export { fuzzyScore, matchRanges, matchSegments } from "../../../registry/aimy/lib/text-match"
+export {
+  formatShortcut,
+  ariaKeyshortcuts,
+  matchesShortcut,
+  useShortcut,
+  useAvoidKeyboard,
+} from "../../../registry/aimy/lib/shortcuts"
 export { ChangeReview, type Effect } from "../../../registry/aimy/ui/change-review"
 export { ConflictPair } from "../../../registry/aimy/ui/conflict-pair"
 export { VersionList, type Version } from "../../../registry/aimy/ui/version-list"

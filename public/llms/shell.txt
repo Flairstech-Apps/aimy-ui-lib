@@ -1,0 +1,12 @@
+# AiMY UI: Shell
+
+> 8 pages. Each link is the page as Markdown; drop .md for the page with live previews.
+
+- [App shell](https://aimy-ui-lib.aimy.flairstech.com/components/app-shell.md): The frame every AiMY product sits in: topnav, rail, page. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/app-shell.json`
+- [Background](https://aimy-ui-lib.aimy.flairstech.com/components/ambient-background.md): The wash Sales and Knowledge draw behind the whole app: two ellipse glows on the ground, below every surface (fixed, z-index 0, no pointer), with each theme's own alphas, and the dark ground they are calibrated on (#171a1c). Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/ambient-background.json`
+- [Top navigation](https://aimy-ui-lib.aimy.flairstech.com/components/topnav.md): The bar: Knowledge's markup with Sales' values. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/topnav.json`
+- [Side navigation](https://aimy-ui-lib.aimy.flairstech.com/components/side-nav.md): The pages of a product down the left, in two forms. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/side-nav.json`
+- [Scroll dot](https://aimy-ui-lib.aimy.flairstech.com/components/scroll-dot.md): QA's scroll indicator, opt-in per scrolling area: a translucent accent dot in place of the native bar that trails a flame sized by scroll speed and lands with a squash when the scroll stops. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/scroll-dot.json`
+- [Rail doors](https://aimy-ui-lib.aimy.flairstech.com/components/rail-door.md)
+- [Notification center](https://aimy-ui-lib.aimy.flairstech.com/components/notification-center.md): The bell and Sales' panel: Needs you with the unread count and Mark all read; a row per thing with a severity dot beside its type in words, when, one sentence and one action; a question for AiMY at the foot. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/notification-center.json`
+- [Diary](https://aimy-ui-lib.aimy.flairstech.com/components/diary.md): Sales' diary: the month (count, Today, the months either side; a Monday-first grid with up to three dots a day by kind, today marked) and the chosen day beside it (hour or all day, kind in words, who, what, who set the time), add one, and the next three. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/diary.json`

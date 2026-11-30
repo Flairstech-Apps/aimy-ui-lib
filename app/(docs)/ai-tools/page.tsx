@@ -108,6 +108,10 @@ export default function AiTools() {
             sees the screen.
           </li>
           <li>
+            <Code>show_component</Code>: shows a part to you in AiMY&apos;s look, in the conversation, in hosts that
+            support MCP Apps (Claude, ChatGPT, VS Code, Goose); elsewhere it answers with the docs and install command.
+          </li>
+          <li>
             <Code>get_skill</Code>: any of the skills below as instructions. Clients that show MCP prompts also list
             them as prompts, such as <Code>/aimy-ui-review</Code>.
           </li>
@@ -242,6 +246,17 @@ Not checked: motion and focus in a real browser.`}</CodeBlock>
         <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
           <li>
             <Code>/llms.txt</Code> lists every component with its page; <Code>/AGENTS.md</Code> has the rules.
+          </li>
+          <li>
+            Every docs page is also Markdown: add <Code>.md</Code> to its address. Each section has its own index at{" "}
+            <Code>/llms/&lt;section&gt;.txt</Code>.
+          </li>
+          <li>
+            Agents that speak A2UI can build from <Code>/a2ui/catalog.json</Code>, AiMY&apos;s parts as an A2UI catalog.
+          </li>
+          <li>
+            The agent benchmark in the repo (<Code>bench/agent</Code>) scores how well an agent builds AiMY screens:
+            five briefs, and <Code>pnpm bench:agent answers</Code> to score what it wrote.
           </li>
           <li>Every docs page has Copy for AI, which copies the page as clean markdown, without the live previews.</li>
         </ul>

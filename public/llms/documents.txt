@@ -1,0 +1,6 @@
+# AiMY UI: Documents
+
+> 2 pages. Each link is the page as Markdown; drop .md for the page with live previews.
+
+- [Document page](https://aimy-ui-lib.aimy.flairstech.com/components/document.md): Knowledge's document page: the paper and the details beside it (one column below 1100px of its own width). Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/document.json`
+- [Writing tools](https://aimy-ui-lib.aimy.flairstech.com/components/doc-editor.md): Knowledge's writing tools: SelectionMenu (Bold, Italic, Underline, then what AiMY can do with the selected words), WritingToolbar (add a block, formats, headings, lists, quote, undo, redo, AiMY), BlockMenu ('+' or '/' on an empty line) and AiMenu (AiMY for the whole document), wired together in DocEditor over a contenteditable body. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/doc-editor.json`

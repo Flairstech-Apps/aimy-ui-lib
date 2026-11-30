@@ -123,16 +123,36 @@ ${rules}
 
 ${index.join("\n").trim()}
 `
+// One index per docs section, linking each page's Markdown (written by scripts/page-md.mjs after the build).
+const slug = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+const sections = {}
+for (const g of groups) {
+  const lines = g.items.map((it) => {
+    const name = it.href.replace(/^\/components\//, "").replace(/\/$/, "")
+    const item = byName.get(name)
+    const md = `${SITE}${it.href.replace(/\/$/, "")}.md`
+    return `- [${it.label}](${md})${item ? `: ${firstSentence(item.description)} Install: \`npx shadcn@latest add ${SITE}/r/${name}.json\`` : ""}`
+  })
+  sections[`public/llms/${slug(g.label)}.txt`] = `# AiMY UI: ${g.label}\n\n> ${g.items.length} pages. Each link is the page as Markdown; drop .md for the page with live previews.\n\n${lines.join("\n")}\n`
+}
+const llmsSections = groups.map((g) => `- [${g.label}](${SITE}/llms/${slug(g.label)}.txt)`).join("\n")
+
 const llms = `# AiMY UI
 
 > The AI-native component library for AiMY products at FlairsTech: React and TypeScript, Tailwind v4 tokens, copied in with shadcn or imported from @flairstech-aimy/ui. Every component documents what AiMY Sales and Knowledge already draw.
 
-Install by address, with no setup: \`npx shadcn@latest add ${SITE}/r/<name>.json\`. Rules for agents: ${SITE}/AGENTS.md. MCP server: ${SITE}/mcp. Skills: ${["aimy-ui", ...SKILLS.map((k) => k.name)].map((n) => `${SITE}/skills/${n}/SKILL.md`).join(", ")}.
+Install by address, with no setup: \`npx shadcn@latest add ${SITE}/r/<name>.json\`. Rules for agents: ${SITE}/AGENTS.md. MCP server: ${SITE}/mcp. Skills: ${["aimy-ui", ...SKILLS.map((k) => k.name)].map((n) => `${SITE}/skills/${n}/SKILL.md`).join(", ")}. Every docs page is also Markdown: add .md to its address (${SITE}/components/button.md). A2UI catalog: ${SITE}/a2ui/catalog.json.
+
+## Sections
+
+${llmsSections}
 
 ${index.join("\n").replace(/^### /gm, "## ").trim()}
 `
 
+
 const out = {
+  ...sections,
   "agents/AGENTS.md": agents,
   "starter/AGENTS.md": agents,
   "starter/.claude/skills/aimy-ui/SKILL.md": skill,

@@ -1,0 +1,14 @@
+{
+  "$comment": "Gzipped limits in KB, checked by scripts/size-budget.mjs in pnpm build. item is the default per registry item; items lists the larger ones by name. Raise a limit on purpose, in the change that needs it.",
+  "item": 9,
+  "items": {
+    "init": 140,
+    "behaviors": 60,
+    "deck": 14,
+    "recovery": 12,
+    "behaviors-testing": 11,
+    "behaviors-agent": 11
+  },
+  "tokens": 90,
+  "registry": 640
+}

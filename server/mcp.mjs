@@ -9,7 +9,8 @@
 // AGENTS.md and skills/<name>/SKILL.md, all written by scripts/agent-files.mjs.
 
 import { readFile } from "node:fs/promises"
-import { join } from "node:path"
+import { dirname, join } from "node:path"
+import { fileURLToPath } from "node:url"
 import { checkSource } from "./doctrine-rules.mjs"
 
 const VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"]
@@ -40,7 +41,25 @@ const SKILL_ARG = {
   },
 }
 
+// MCP Apps (spec 2026-01-26): show_component answers with a live view in hosts that support it
+// (Claude, ChatGPT, VS Code, Goose); other hosts get the same answer as text.
+const UI_EXT = "io.modelcontextprotocol/ui"
+const APP_MIME = "text/html;profile=mcp-app"
+const PREVIEW_URI = "ui://aimy-ui/preview"
+const PREVIEW_HTML = join(dirname(fileURLToPath(import.meta.url)), "mcp-app-preview.html")
+
 const TOOLS = [
+  {
+    name: "show_component",
+    description:
+      "Show one AiMY UI component to the person, drawn in AiMY's look in both themes, with its docs and install command. Use it when the person wants to see a part before choosing it, or to show what you are about to build with.",
+    inputSchema: {
+      type: "object",
+      properties: { name: { type: "string", description: 'The component\'s name, as search_components returns it, e.g. "action-review".' } },
+      required: ["name"],
+    },
+    _meta: { ui: { resourceUri: PREVIEW_URI } },
+  },
   {
     name: "search_components",
     description:
@@ -205,6 +224,32 @@ function checkCode({ files }) {
   )
 }
 
+async function showComponent(ctx, { name }) {
+  const list = await components(ctx)
+  const c = list.find((x) => x.name === String(name ?? "").trim().toLowerCase())
+  if (!c) return fail(`There is no component called ${name}. Find one with search_components.`)
+  const summary = (c.description ?? "").split(/(?<=[.!?])\s/)[0]
+  const install = `npx shadcn@latest add ${ctx.origin}/r/${c.name}.json`
+  return {
+    content: [{ type: "text", text: `${c.title}: ${summary}\nDocs: ${c.docs ?? ctx.origin}\nInstall: ${install}` }],
+    structuredContent: { name: c.name, title: c.title, summary, docs: c.docs ?? `${ctx.origin}/components/${c.name}/`, install },
+  }
+}
+
+async function previewResource(ctx) {
+  const html = (await readFile(PREVIEW_HTML, "utf8")).replaceAll("{{ORIGIN}}", ctx.origin)
+  return {
+    contents: [
+      {
+        uri: PREVIEW_URI,
+        mimeType: APP_MIME,
+        text: html,
+        _meta: { ui: { csp: { connectDomains: [ctx.origin], resourceDomains: [ctx.origin] }, prefersBorder: true } },
+      },
+    ],
+  }
+}
+
 async function getSkill(ctx, name) {
   if (!Object.hasOwn(SKILLS, name)) return null
   return load(ctx, `skills/${name}/SKILL.md`)
@@ -216,7 +261,12 @@ async function call(ctx, method, params = {}) {
       const asked = params.protocolVersion
       return {
         protocolVersion: VERSIONS.includes(asked) ? asked : VERSIONS[0],
-        capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } },
+        capabilities: {
+          tools: { listChanged: false },
+          prompts: { listChanged: false },
+          resources: { listChanged: false },
+          extensions: { [UI_EXT]: { mimeTypes: [APP_MIME] } },
+        },
         serverInfo: { name: "aimy-ui", title: "AiMY UI", version: ctx.version },
         instructions:
           "AiMY UI is the component library for AiMY products. Before building or reviewing AiMY UI, read get_rules. Find parts with search_components and take their code with get_component. Run check_code on what you wrote before showing it. Never build a lookalike of a library component; if a part is missing, say so.",
@@ -232,12 +282,27 @@ async function call(ctx, method, params = {}) {
       if (params.name === "get_component") return getComponent(ctx, args)
       if (params.name === "get_rules") return text(await load(ctx, "AGENTS.md"))
       if (params.name === "check_code") return checkCode(args)
+      if (params.name === "show_component") return showComponent(ctx, args)
       if (params.name === "get_skill") {
         const s = await getSkill(ctx, args.name)
         return s ? text(s) : fail(`Unknown skill. Choose one of: ${Object.keys(SKILLS).join(", ")}.`)
       }
       throw Object.assign(new Error(`Unknown tool: ${params.name}`), { code: -32602 })
     }
+    case "resources/list":
+      return {
+        resources: [
+          {
+            uri: PREVIEW_URI,
+            name: "AiMY UI component preview",
+            description: "Shows one AiMY UI component in AiMY's look, for show_component.",
+            mimeType: APP_MIME,
+          },
+        ],
+      }
+    case "resources/read":
+      if (params.uri === PREVIEW_URI) return previewResource(ctx)
+      throw Object.assign(new Error(`Unknown resource: ${params.uri}`), { code: -32002 })
     case "prompts/list":
       return {
         prompts: Object.entries(SKILLS).map(([name, description]) => ({

@@ -1,0 +1,8 @@
+# AiMY UI: Start here
+
+> 4 pages. Each link is the page as Markdown; drop .md for the page with live previews.
+
+- [Install](https://aimy-ui-lib.aimy.flairstech.com/start.md)
+- [How to adopt](https://aimy-ui-lib.aimy.flairstech.com/adopt.md)
+- [Tools for AI agents](https://aimy-ui-lib.aimy.flairstech.com/ai-tools.md)
+- [What's new](https://aimy-ui-lib.aimy.flairstech.com/whats-new.md)

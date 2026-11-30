@@ -519,6 +519,18 @@ async function handle(req, res) {
 }
 
 async function serveStatic(req, res, pathname, url) {
+  // A cross-origin read's preflight, while the library is open (and Chrome's private-network one, when the
+  // reader is a sandboxed view and the site is on this machine).
+  if (req.method === "OPTIONS" && OPEN) {
+    res.writeHead(204, {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, HEAD",
+      "Access-Control-Allow-Headers": "*",
+      "Access-Control-Allow-Private-Network": "true",
+      "Access-Control-Max-Age": "600",
+    })
+    return res.end()
+  }
   if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, "Method not allowed")
   const found = await locate(pathname)
   if (found.redirect) {
@@ -527,6 +539,10 @@ async function serveStatic(req, res, pathname, url) {
   }
   if (found.missing) return notFound(req, res)
   const cache = pathname.startsWith("/_next/static/") ? "private, max-age=31536000, immutable" : undefined
+  // While the library is open, its pages, styles and fonts can be read from other origins: the MCP App
+  // view (show_component) fetches a docs page from the host's sandbox, and fonts are always fetched with
+  // CORS. Never with credentials, and never while the library is locked.
+  if (OPEN) res.setHeader("Access-Control-Allow-Origin", "*")
   return serveFile(req, res, found.file, { cache })
 }
 

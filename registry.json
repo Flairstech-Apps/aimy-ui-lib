@@ -230,7 +230,7 @@
       "name": "behaviors-agent",
       "type": "registry:lib",
       "title": "Agent bridge behaviour",
-      "description": "What lets AiMY see and work the screen: parts register as surfaces (state and actions), the bridge lists them as tools for a model's tool use and WebMCP, runs tool calls through the confirmation ladder (ask, tell, log; what can't be undone always asks), lights up the part it acts on, announces it, and keeps an activity list with Undo. useAgentSurface shows a part to it.",
+      "description": "What lets AiMY see and work the screen: parts register as surfaces (state and actions), the bridge lists them as tools for a model's tool use and WebMCP, runs tool calls through the confirmation ladder (ask, tell, log; what can't be undone always asks), lights up the part it acts on, announces it, and keeps an activity list with Undo. useAgentSurface shows a part to it. beforeAct cancels any change with a sentence; noteEdit tells AiMY what the person changed by hand, shown in read_screen, and AiMY asks before changing that part again.",
       "files": [
         {
           "path": "registry/aimy/lib/behaviors-agent.ts",
@@ -1420,6 +1420,66 @@
       ]
     },
     {
+      "name": "a2ui",
+      "type": "registry:lib",
+      "title": "A2UI",
+      "description": "A2UI (Google's open agent-to-user interface standard, 1.0 and v0.9) for the library: a2uiCatalog exports the generative UI catalogue as an A2UI catalog (prop schemas, children rules, rules text, catalog id); applyA2ui folds createSurface, updateComponents, updateDataModel and deleteSurface (and v0.8 names); surfaceToUi turns a surface into the tree GenerativeUI draws, resolving data bindings; a2uiAction writes what a person did back to the agent.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@aimy/generative-ui-core"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/lib/a2ui.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "ag-ui",
+      "type": "registry:lib",
+      "title": "AG-UI",
+      "description": "AG-UI (CopilotKit's open agent-to-app protocol) folded into the shapes the AI parts read: useAgUiRun / agUiReducer take every event (runs, text, reasoning, tool calls with streamed args, state snapshots and JSON Patch deltas, activities, steps, subagents, interrupts, custom events) and give messages, reasoning, tool calls, the agent's state (its plan), helpers and how the run ended. Reads SCREAMING_SNAKE or PascalCase names and the old THINKING_* ones.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@aimy/agent-run"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/lib/ag-ui.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "text-match",
+      "type": "registry:lib",
+      "title": "Text match",
+      "description": "Forgiving search: fuzzyScore ranks results (\"kstrl\" finds Kestrel Logistics; whole words and starts of words count most; case and accents ignored), matchRanges and matchSegments say which letters matched, for Highlight.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/aimy/lib/text-match.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "shortcuts",
+      "type": "registry:lib",
+      "title": "Shortcuts",
+      "description": "Keyboard shortcuts written once and shown right on every platform: formatShortcut (\"Ctrl K\", \"⌘K\"), ariaKeyshortcuts, matchesShortcut, useShortcut (skips unmodified keys while typing), and useAvoidKeyboard, which keeps bottom bars above a phone's on-screen keyboard through --keyboard-inset.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/aimy/lib/shortcuts.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "thinking",
       "type": "registry:component",
       "title": "ThinkingIndicator and ThinkMark",
@@ -1482,6 +1542,29 @@
       "files": [
         {
           "path": "registry/aimy/ui/generative-ui.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/aimy/ui/generative-ui-catalog.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "a2ui-surface",
+      "type": "registry:component",
+      "title": "A2uiSurfaceView",
+      "description": "An A2UI surface drawn with AiMY's own parts: useA2ui folds the agent's messages, A2uiSurfaceView draws a surface through GenerativeUI (catalogue parts only, anything else dropped and named) and sends a person's actions back as A2UI action messages.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/generative-ui",
+        "@aimy/a2ui"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/a2ui-surface.tsx",
           "type": "registry:component"
         }
       ]
@@ -1571,7 +1654,7 @@
       "name": "composer",
       "type": "registry:component",
       "title": "Composer",
-      "description": "Where a person asks AiMY, as the products' voice.js arranges it. variant float (one line over the work) or canvas (several lines). Enter sends; nothing empty is sent. The mic dictates: a red waveform and clock replace the field, cancel or keep (keep puts the words in the field). onVoice turns the empty send slot into the voice button. generating rides the beam and turns send into stop. onAttach adds the clip; a file is a row inside the bar, saying not uploaded until it is. unavailable (a sentence saying what still works) keeps the bar and the text; a question sent then goes when AiMY is back. usage puts Knowledge's ring on the AiMY mark, opening the numbers on hover, focus or press.",
+      "description": "Where a person asks AiMY, as the products' voice.js arranges it. variant float (one line over the work) or canvas (several lines). Enter sends; nothing empty is sent. The mic dictates: a red waveform and clock replace the field, cancel or keep (keep puts the words in the field). onVoice turns the empty send slot into the voice button. generating rides the beam and turns send into stop. onAttach adds the clip; a file is a row inside the bar, saying not uploaded until it is. unavailable (a sentence saying what still works) keeps the bar and the text; a question sent then goes when AiMY is back. usage puts Knowledge's ring on the AiMY mark, opening the numbers on hover, focus or press. With history, up arrow brings back earlier questions and down arrow returns to what was being typed.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1971,6 +2054,264 @@
       "files": [
         {
           "path": "registry/aimy/ui/tool-results.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "staged-changes",
+      "type": "registry:component",
+      "title": "Staged changes",
+      "description": "AiMY's suggested values tried on the real fields: StagingProvider, useStaged per field, useStaging().stage(changes) to fill them; StagedNote under each changed field (\"AiMY changed this from Draft\", Keep, Put back) and StagedBar for the form (Keep all, Put all back with Undo). The person's own edit to a staged field keeps it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/aimy-mark",
+        "@aimy/button",
+        "@aimy/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/staged-changes.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "change-history",
+      "type": "registry:component",
+      "title": "ChangeHistory",
+      "description": "One history of what changed on a screen and who changed it, AiMY or the person, each with Undo; Take back AiMY's changes undoes only AiMY's, newest first, leaving the person's edits. createChangeHistory, useChangeHistory.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/button",
+        "@aimy/segmented",
+        "@aimy/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/change-history.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "checkpoint",
+      "type": "registry:component",
+      "title": "Checkpoint",
+      "description": "A point in the conversation to go back to: a hairline across the thread naming the moment, its time, and Go back to here (done at once, with Undo in a toast).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/button"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/checkpoint.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "option-list",
+      "type": "registry:component",
+      "title": "OptionList",
+      "description": "AiMY offers choices and the person picks, in the thread: one press picks and sends a single choice; several are ticked then sent; each can say what it means; picked, it stays as the record.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/button"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/option-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "question-flow",
+      "type": "registry:component",
+      "title": "QuestionFlow",
+      "description": "Several questions from AiMY, one at a time, where an answer can lead to a different next question: choices move on in one click, Back keeps every answer, the last sends them all; answered, it reads back as questions and answers.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/button",
+        "@aimy/textarea",
+        "@aimy/option-list"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/question-flow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "choice-slider",
+      "type": "registry:component",
+      "title": "ChoiceSlider",
+      "description": "A number AiMY asks the person to choose, on the browser's own range control, with the value and what it means in words beside it and a button named with the value.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/button"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/choice-slider.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:component",
+      "title": "ContextMeter",
+      "description": "How much of the conversation AiMY can still keep in mind, said for what it means: quiet below 80%, then that AiMY may lose track of the start, with Summarise and carry on or Start a new chat with a summary; tokens behind the words.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/button",
+        "@aimy/progress"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/context-meter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "code-diff",
+      "type": "registry:component",
+      "title": "CodeDiff",
+      "description": "A change to a file line by line: the file and lines added and removed in words, each line marked with a sign and a tint (never colour alone), long unchanged runs folded, wrapping instead of scrolling sideways. diffLines.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/code-diff.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "terminal-output",
+      "type": "registry:component",
+      "title": "TerminalOutput",
+      "description": "A command AiMY ran and what it printed: the command with Copy, Running, Finished or Failed with its exit code in words, and the output in mono, wrapping, held to a height.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/terminal-output.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "test-results",
+      "type": "registry:component",
+      "title": "TestResults",
+      "description": "What a test run found: the counts in words with what to do, failing suites first and open with their messages, passed suites folded; passed, failed or skipped in words beside each mark.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/test-results.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stack-trace",
+      "type": "registry:component",
+      "title": "StackTrace",
+      "description": "An error with where it happened, for developer products: kind and message first, the project's own frames shown (each can open the file), library frames folded and counted. parseStack reads V8 and Firefox stacks.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/button"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/stack-trace.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "link-preview",
+      "type": "registry:component",
+      "title": "LinkPreview",
+      "description": "A link in AiMY's reply as what it is: title, a line about it, the site always shown, its image when it has one; the whole card is the link and says it opens in a new tab.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/link-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "highlight",
+      "type": "registry:component",
+      "title": "Highlight",
+      "description": "The letters of a result that matched the search, marked in the text's own ink on the brand's dim ground, so nothing gets fainter.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/text-match"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/highlight.tsx",
           "type": "registry:component"
         }
       ]

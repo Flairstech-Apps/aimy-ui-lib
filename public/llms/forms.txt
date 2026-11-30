@@ -1,0 +1,16 @@
+# AiMY UI: Forms
+
+> 12 pages. Each link is the page as Markdown; drop .md for the page with live previews.
+
+- [Inputs](https://aimy-ui-lib.aimy.flairstech.com/components/field.md): Wraps a form control with its label above and help or an error below, and wires them up: the control gets the id, aria-describedby and aria-invalid. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/field.json`
+- [Search field](https://aimy-ui-lib.aimy.flairstech.com/components/search-field.md): Find-as-you-type with a search icon, a clear button that appears only when there is text, and Escape to clear. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/search-field.json`
+- [Select](https://aimy-ui-lib.aimy.flairstech.com/components/select.md): The only select control; never a native <select>. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/select.json`
+- [Combobox](https://aimy-ui-lib.aimy.flairstech.com/components/combobox.md): Choose one option by typing to narrow a long list (an owner, a company, a product). Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/combobox.json`
+- [Multi-select](https://aimy-ui-lib.aimy.flairstech.com/components/multi-select.md): Several choices behind one trigger: Knowledge's .k-multi. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/multi-select.json`
+- [Tag input](https://aimy-ui-lib.aimy.flairstech.com/components/tag-input.md): Values typed in as tags: Knowledge's .tag-input. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/tag-input.json`
+- [Inline edit](https://aimy-ui-lib.aimy.flairstech.com/components/inline-edit.md): Rename or change one value where it sits: at rest it reads as its text with a pencil on hover and focus; pressed, it becomes the box field in the same size. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/inline-edit.json`
+- [Checkbox](https://aimy-ui-lib.aimy.flairstech.com/components/checkbox.md): A 17px box: brand fill and a white tick when on, a dash for some (checked="indeterminate"). Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/checkbox.json`
+- [Switch](https://aimy-ui-lib.aimy.flairstech.com/components/switch.md): An on/off switch, 36 by 20: the brand when on. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/switch.json`
+- [Segmented](https://aimy-ui-lib.aimy.flairstech.com/components/segmented.md): Two to five mutually exclusive options in a pill, as a radiogroup: arrow keys move and choose. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/segmented.json`
+- [Copy button](https://aimy-ui-lib.aimy.flairstech.com/components/copy-button.md): Copies a value and says so in words: Copy, then Copied for 1.4s (or Press Ctrl+C if the browser refuses), announced to screen readers. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/copy-button.json`
+- [Date picker](https://aimy-ui-lib.aimy.flairstech.com/components/date-picker.md): A date or range filter: a pill like Select that opens quick choices and the Calendar. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/date-picker.json`

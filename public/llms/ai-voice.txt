@@ -1,0 +1,8 @@
+# AiMY UI: AI: voice
+
+> 4 pages. Each link is the page as Markdown; drop .md for the page with live previews.
+
+- [Orb](https://aimy-ui-lib.aimy.flairstech.com/components/orb.md): The Silk orb: hair-fine strands of light on a turning drum (ported from the products' voice.js). Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/orb.json`
+- [Voice mode](https://aimy-ui-lib.aimy.flairstech.com/components/voice-mode.md)
+- [Note taker](https://aimy-ui-lib.aimy.flairstech.com/components/note-taker.md): AiMY takes notes in a meeting, hearing only you. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/note-taker.json`
+- [Meeting in the canvas](https://aimy-ui-lib.aimy.flairstech.com/components/note-canvas.md)

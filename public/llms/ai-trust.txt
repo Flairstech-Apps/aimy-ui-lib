@@ -1,0 +1,10 @@
+# AiMY UI: AI: trust
+
+> 6 pages. Each link is the page as Markdown; drop .md for the page with live previews.
+
+- [Citations & sources](https://aimy-ui-lib.aimy.flairstech.com/components/citation.md): A numbered marker in an answer that points at its source (Knowledge's .cite). Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/citation.json`
+- [Trust state](https://aimy-ui-lib.aimy.flairstech.com/components/trust-state.md): The trust condition of a source, on the source (Knowledge's statusBadge): current (No issues), outdated (Out of date), conflicting, draft, unowned, unused, superseded (also says Not in answers). Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/trust-state.json`
+- [Trust disclosure](https://aimy-ui-lib.aimy.flairstech.com/components/trust-disclosure.md): What an answer is grounded on, said under it (Knowledge's .trust-disclosure): rows in ok, warn, err or none tone, and the warm exclusion ground when nothing could answer, with DisclosureAction for the way forward. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/trust-disclosure.json`
+- [Confidence & score](https://aimy-ui-lib.aimy.flairstech.com/components/confidence.md): How sure AiMY is about a group of facts, in words, with why (Sales' .b-conf): ok (a check), old (May be out of date, Check again), gap (Partly known), none (Not known yet, Find out more), busy (Checking again). Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/confidence.json`
+- [Answer origin](https://aimy-ui-lib.aimy.flairstech.com/components/answer-origin.md): Where a part of AiMY's answer comes from, said where it is read: your sources, a tool AiMY ran, AiMY's general knowledge (warn ink, may be out of date), or a source AiMY couldn't reach. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/answer-origin.json`
+- [When AiMY is unavailable](https://aimy-ui-lib.aimy.flairstech.com/components/unavailable.md)
