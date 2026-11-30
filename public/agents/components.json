@@ -637,6 +637,20 @@
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/peek/"
   },
   {
+    "name": "message-queue",
+    "title": "Message queue",
+    "group": "AI: conversation",
+    "description": "What a person sends while AiMY is still working waits above the composer (\"Sends after this run\"), each changeable, removable with Undo, or sent now after stopping the run; useMessageQueue sends them one per run when AiMY is free.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/message-queue/"
+  },
+  {
+    "name": "answer-versions",
+    "title": "Answer versions",
+    "group": "AI: conversation",
+    "description": "Every answer a question has had: \"2 of 3\" with the earlier and later versions beside it, so retrying or changing the question never loses an earlier answer. Draws nothing for one answer.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/answer-versions/"
+  },
+  {
     "name": "citation",
     "title": "Citations & sources",
     "group": "AI: trust",
@@ -665,6 +679,13 @@
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/confidence/"
   },
   {
+    "name": "answer-origin",
+    "title": "Answer origin",
+    "group": "AI: trust",
+    "description": "Where a part of AiMY's answer comes from, said where it is read: your sources, a tool AiMY ran, AiMY's general knowledge (warn ink, may be out of date), or a source AiMY couldn't reach.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/answer-origin/"
+  },
+  {
     "name": "work-state",
     "title": "Work state",
     "group": "AI: actions",
@@ -689,14 +710,14 @@
     "name": "agent-run",
     "title": "Agent runs",
     "group": "AI: actions",
-    "description": "What an agent run shows a person, and adapters from LangChain (LangChain 1.x, LangGraph, Deep Agents) to it: planFromTodos (write_todos), stepsFromToolCalls (running, finished, error into AgentSteps rows, never blank), reviewFromInterrupt and toResume (human-in-the-loop approve, edit, reject, respond, camelCase or snake_case), reasoningFrom (provider reasoning summaries only, empty blocks dropped), textFrom, refusalFrom and endedAs (normalized_finish_reason into a Message status).",
+    "description": "What an agent run shows a person, and adapters from LangChain (LangChain 1.x, LangGraph, Deep Agents) to it: planFromTodos (write_todos), stepsFromToolCalls (running, finished, error into AgentSteps rows, never blank), reviewFromInterrupt and toResume (human-in-the-loop approve, edit, reject, respond, camelCase or snake_case), reasoningFrom (provider reasoning summaries only, empty blocks dropped), textFrom, refusalFrom and endedAs (normalized_finish_reason into a Message status). Also planToTodos, describeRun, helpersFrom, shouldAsk, toInterruptOn and since.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-run/"
   },
   {
     "name": "agent-plan",
     "title": "Agent plan",
     "group": "AI: actions",
-    "description": "AiMY's own plan for a task of several steps (LangChain write_todos): how far it is in words with a thin bar, done items ticked in full ink, the one in progress turning, waiting ones numbered, a blocked item with its reason in warn ink, \"Making a plan\" before the list exists, and a mark when the plan came from an earlier request. Sits above AiMY's words in the canvas.",
+    "description": "AiMY's own plan for a task of several steps (LangChain write_todos): how far it is in words with a thin bar, done items ticked in full ink, the one in progress turning, waiting ones numbered, a blocked item with its reason in warn ink, \"Making a plan\" before the list exists, and a mark when the plan came from an earlier request. Sits above AiMY's words in the canvas. With onChange, people steer it: move, take out (Undo) and add the steps AiMY hasn't started; planToTodos sends the list back.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-plan/"
   },
   {
@@ -710,8 +731,36 @@
     "name": "action-review",
     "title": "Action review",
     "group": "AI: actions",
-    "description": "AiMY asks before it acts: an agent's human-in-the-loop interrupt as cards in the thread, one per action, each with what it will do as a question, the exact values, and the answers it allows: the action's own verb to go ahead, Change it (values become fields, JSON checked), Don't do it with what to do instead, or an answer for a question tool. A batch goes to AiMY together once every card is answered; answered cards fold into the record of who decided what. Never a modal or side sheet.",
+    "description": "AiMY asks before it acts: an agent's human-in-the-loop interrupt as cards in the thread, one per action, each with what it will do as a question, the exact values, and the answers it allows: the action's own verb to go ahead, Change it (values become fields, JSON checked), Don't do it with what to do instead, or an answer for a question tool. A batch goes to AiMY together once every card is answered; answered cards fold into the record of who decided what. Never a modal or side sheet. With askedAt, it says how long AiMY has been waiting once that passes ten minutes.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/action-review/"
+  },
+  {
+    "name": "action-autonomy",
+    "title": "Action autonomy",
+    "group": "AI: actions",
+    "description": "Which of AiMY's actions it may take without asking, tool by tool: Always ask, Ask over a limit (an amount the person sets) or Do it, then tell me; irreversible ones locked to asking with the reason; every change in a toast with Undo. The rules become LangChain's interrupt_on (toInterruptOn) or a shouldAsk check.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/action-autonomy/"
+  },
+  {
+    "name": "tool-results",
+    "title": "Tool results",
+    "group": "AI: actions",
+    "description": "What each tool call found, drawn as the right part: a renderer per tool name draws a finished call as a library part (CandidateCards, ChatTable); any other call, and any call running or failed, is a plain card saying what it does, where it is, and, folded, exactly what went in and came out. Never blank, never raw JSON in the open.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tool-results/"
+  },
+  {
+    "name": "helper-agents",
+    "title": "Helper agents",
+    "group": "AI: actions",
+    "description": "Work AiMY hands to helper agents (Deep Agents' subagents) as cards under the step that started them: name, what it was asked, Working, Done or Didn't finish, its newest words or result, its own steps. A head counts how many are done; with five or more, finished cards fold.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/helper-agents/"
+  },
+  {
+    "name": "run-status",
+    "title": "Run status",
+    "group": "AI: actions",
+    "description": "RunStatus answers \"What is AiMY doing?\" from the plan, the steps and what waits on the person, without touching the run. RunBanner shows a run that outlives the screen: still working, needs your answer, finished or couldn't finish, how long, and the one action that takes you to it.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/run-status/"
   },
   {
     "name": "change-review",

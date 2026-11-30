@@ -10,6 +10,7 @@
 
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
+import { checkSource } from "./doctrine-rules.mjs"
 
 const VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 const SKILLS = {
@@ -69,6 +70,29 @@ const TOOLS = [
     description:
       "Get the rules every AiMY screen follows (doctrine, accessibility, writing, what never to do) and the index of which component to use for what. Read before building or reviewing AiMY UI.",
     inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "check_code",
+    description:
+      "Check code against AiMY's doctrine rules before showing it to anyone: no transition-all, no coloured left stripes, no native <select>, no muted or faint text, spacing on the 4px scale, no gradient text, motion and colour only from tokens. Returns each break with its file, line, rule and why. Run it on every file you wrote or changed; fix what it finds, or mark a deliberate exception with // aimy-allow <rule>: <why>.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        files: {
+          type: "array",
+          description: "The files to check (at most 20, 200 KB each).",
+          items: {
+            type: "object",
+            properties: {
+              path: { type: "string", description: "The file's path, for the report." },
+              content: { type: "string", description: "The file's full text." },
+            },
+            required: ["path", "content"],
+          },
+        },
+      },
+      required: ["files"],
+    },
   },
   {
     name: "get_skill",
@@ -162,6 +186,25 @@ async function getComponent(ctx, { name } = {}) {
   return text(parts.filter(Boolean).join("\n\n"))
 }
 
+function checkCode({ files }) {
+  if (!Array.isArray(files) || !files.length) return fail("Give files: [{ path, content }], at least one.")
+  if (files.length > 20) return fail("Check at most 20 files at a time.")
+  const problems = []
+  for (const f of files) {
+    if (!f || typeof f.content !== "string") return fail("Each file needs a path and its content as text.")
+    if (f.content.length > 200_000) return fail(`${f.path} is over 200 KB; check it in parts.`)
+    problems.push(...checkSource(f.content, String(f.path ?? "code").slice(0, 300)))
+  }
+  const list = problems.map((p) => `- ${p.file}:${p.line} [${p.rule}] ${p.why}\n  ${p.code.slice(0, 200)}`)
+  const n = (k, word) => `${k} ${word}${k === 1 ? "" : "s"}`
+  return text(
+    (problems.length
+      ? `${n(problems.length, "break")} of AiMY's rules in ${n(files.length, "file")}:\n\n${list.join("\n")}`
+      : `No pattern breaks in ${n(files.length, "file")}.`) +
+      "\n\nThis checks patterns only. It can't see the rendered screen or judge the words: run aimy-ui-review for the rules a person reads, and aimy-ui-visual-review for how it looks."
+  )
+}
+
 async function getSkill(ctx, name) {
   if (!Object.hasOwn(SKILLS, name)) return null
   return load(ctx, `skills/${name}/SKILL.md`)
@@ -176,7 +219,7 @@ async function call(ctx, method, params = {}) {
         capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } },
         serverInfo: { name: "aimy-ui", title: "AiMY UI", version: ctx.version },
         instructions:
-          "AiMY UI is the component library for AiMY products. Before building or reviewing AiMY UI, read get_rules. Find parts with search_components and take their code with get_component. Never build a lookalike of a library component; if a part is missing, say so.",
+          "AiMY UI is the component library for AiMY products. Before building or reviewing AiMY UI, read get_rules. Find parts with search_components and take their code with get_component. Run check_code on what you wrote before showing it. Never build a lookalike of a library component; if a part is missing, say so.",
       }
     }
     case "ping":
@@ -188,6 +231,7 @@ async function call(ctx, method, params = {}) {
       if (params.name === "search_components") return searchComponents(ctx, args)
       if (params.name === "get_component") return getComponent(ctx, args)
       if (params.name === "get_rules") return text(await load(ctx, "AGENTS.md"))
+      if (params.name === "check_code") return checkCode(args)
       if (params.name === "get_skill") {
         const s = await getSkill(ctx, args.name)
         return s ? text(s) : fail(`Unknown skill. Choose one of: ${Object.keys(SKILLS).join(", ")}.`)

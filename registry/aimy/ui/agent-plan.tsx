@@ -1,7 +1,11 @@
 "use client"
 
-import { Check, ListChecks } from "lucide-react"
+import { ArrowDown, ArrowUp, Check, ListChecks, Plus, X } from "lucide-react"
+import { useId, useState } from "react"
+import { IconButton } from "@/components/icon-button"
+import { Input } from "@/components/input"
 import { Progress } from "@/components/progress"
+import { toast } from "@/components/toast"
 import { planProgress, type PlanItem } from "@/lib/agent-run"
 import { cn } from "@/lib/utils"
 
@@ -23,6 +27,14 @@ import { cn } from "@/lib/utils"
 // side sheet or a panel of its own.
 //
 //   <AgentPlan items={planFromTodos(stream.values?.todos)} planning={stream.isLoading} />
+//
+// People steer it. With onChange, the steps AiMY hasn't started can be moved
+// up or down, taken out (toast with Undo) and added to ("Add a step", Enter),
+// one click each; done and in-progress steps stay as they are. Send the new
+// list back to AiMY with the next message or as its state (planToTodos), so
+// it follows the person's plan, not its old one.
+//
+//   <AgentPlan items={plan} onChange={(next) => steer(planToTodos(next))} />
 
 type AgentPlanProps = {
   items: PlanItem[]
@@ -31,10 +43,14 @@ type AgentPlanProps = {
   /** The plan came from an earlier request. */
   earlier?: boolean
   title?: string
+  /** Lets people move, take out and add the steps AiMY hasn't started. Called with the whole new list. */
+  onChange?: (items: PlanItem[]) => void
   className?: string
 }
 
-export function AgentPlan({ items, planning, earlier, title = "Plan", className }: AgentPlanProps) {
+export function AgentPlan({ items, planning, earlier, title = "Plan", onChange, className }: AgentPlanProps) {
+  const [adding, setAdding] = useState("")
+  const addId = useId()
   if (!items.length) {
     if (!planning) return null
     return (
@@ -45,6 +61,26 @@ export function AgentPlan({ items, planning, earlier, title = "Plan", className 
     )
   }
   const { done, total, current } = planProgress(items)
+  const firstOpen = items.findIndex((it) => it.status === "pending")
+  const move = (i: number, by: -1 | 1) => {
+    const j = i + by
+    if (!onChange || j < firstOpen || j >= items.length) return
+    const next = [...items]
+    ;[next[i], next[j]] = [next[j]!, next[i]!]
+    onChange(next)
+  }
+  const remove = (i: number) => {
+    if (!onChange) return
+    const was = items
+    onChange(items.filter((_, j) => j !== i))
+    toast("Step taken out of the plan", { sub: items[i]!.text, onUndo: () => onChange(was) })
+  }
+  const add = () => {
+    const text = adding.trim()
+    if (!onChange || !text) return
+    onChange([...items, { text, status: "pending" }])
+    setAdding("")
+  }
   const finished = done === total
   return (
     <section
@@ -85,10 +121,45 @@ export function AgentPlan({ items, planning, earlier, title = "Plan", className 
                   <div className="agent-step-meta font-medium text-warn-text">{it.note}</div>
                 ) : null}
               </div>
+              {onChange && state === "pending" ? (
+                <span className="ms-auto flex shrink-0 items-center">
+                  <IconButton size="sm" variant="toolbar" label={`Move up: ${it.text}`} disabled={i <= firstOpen} onClick={() => move(i, -1)}>
+                    <ArrowUp aria-hidden="true" />
+                  </IconButton>
+                  <IconButton size="sm" variant="toolbar" label={`Move down: ${it.text}`} disabled={i === items.length - 1} onClick={() => move(i, 1)}>
+                    <ArrowDown aria-hidden="true" />
+                  </IconButton>
+                  <IconButton size="sm" variant="toolbar" label={`Take out: ${it.text}`} onClick={() => remove(i)}>
+                    <X aria-hidden="true" />
+                  </IconButton>
+                </span>
+              ) : null}
             </li>
           )
         })}
       </ol>
+      {onChange ? (
+        <form
+          className="flex items-center gap-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            add()
+          }}
+        >
+          <label htmlFor={addId} className="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-ink-secondary">
+            <Plus className="size-3.5" aria-hidden="true" />
+            Add a step
+          </label>
+          <Input
+            id={addId}
+            variant="line"
+            enterKeyHint="done"
+            value={adding}
+            onChange={(e) => setAdding(e.target.value)}
+            className="min-w-0 flex-1 text-xs"
+          />
+        </form>
+      ) : null}
     </section>
   )
 }

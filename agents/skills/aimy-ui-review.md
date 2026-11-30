@@ -36,6 +36,8 @@ Find every place the work breaks an AiMY rule, say what a person would notice, a
 - Flag any side-effecting tool (send, write, delete, spend) that runs without an `ActionReview`, an approval asked in a modal or side sheet, a go-ahead button that says Approve instead of the action's verb, and `respond` offered for a tool with side effects.
 - Flag raw chain-of-thought, encrypted reasoning or token counts reaching the screen or the browser; only the provider's summary is shown.
 - Flag an answer that claims an action without a tool result, and a length-limited or refused turn shown as an error instead of `status="cut"` or `"refused"`.
+- Flag a composer that blocks typing during a run (use `QueuedMessages`), a plan people can't change, a retry that replaces the earlier answer (use `AnswerVersions`), background knowledge not labelled (`AnswerPart origin="knowledge"`), and a tool result shown as raw JSON (use `ToolResults`).
+- If the AiMY UI MCP server is connected, run `check_code` on the files under review and include what it finds.
 
 ### Controls and layout
 

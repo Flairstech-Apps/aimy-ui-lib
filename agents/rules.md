@@ -24,7 +24,7 @@ Installing needs no token. The shadcn commands take everything from the site, in
 
 ## Tools for agents
 
-- The AiMY UI MCP server, at `https://aimy-ui-lib.aimy.flairstech.com/mcp` (Streamable HTTP, no sign-in). It searches the components, returns a component's code and install commands, and gives these rules. Connect it in whichever agent the project uses:
+- The AiMY UI MCP server, at `https://aimy-ui-lib.aimy.flairstech.com/mcp` (Streamable HTTP, no sign-in). It searches the components, returns a component's code and install commands, gives these rules, and checks code against them (`check_code`: run it on every file you wrote before showing it; mark a deliberate exception with `// aimy-allow <rule>: <why>`). Connect it in whichever agent the project uses:
   - Claude Code: `claude mcp add --transport http aimy-ui https://aimy-ui-lib.aimy.flairstech.com/mcp`
   - Codex: `codex mcp add aimy-ui --url https://aimy-ui-lib.aimy.flairstech.com/mcp`
   - Gemini CLI: `gemini mcp add --transport http aimy-ui https://aimy-ui-lib.aimy.flairstech.com/mcp`
@@ -86,7 +86,14 @@ An agent at work (AiMY running tools, from LangChain or any agent backend; map t
 - AiMY never says it did something without the tool's result to show for it. When a source didn't answer, it says so first and plainly; anything from its own background knowledge is labelled as such.
 - How a turn ended comes from the finish reason (`endedAs`): a length limit is `status="cut"` (keeps the words, says to carry on), a refusal is `status="refused"` (said plainly, not as an error), an error is `failed` with Retry.
 - Retry and editing an earlier question run the tools again, and what they did is not undone. When a run acted, Retry says what will run again (`ResponseActions retryRepeats`).
-- While a run is going, the composer stays open: a question about the run is answered from the plan and the steps, and a change of course applies after the run, or the person stops it and sends the change.
+- People steer a run. The plan takes changes to the steps AiMY hasn't started (`AgentPlan onChange`, sent back with `planToTodos`). While a run is going the composer stays open: what is sent waits in `QueuedMessages` ("Sends after this run"), changeable, removable with Undo, or sent now after stopping the run. "What is AiMY doing?" (`RunStatus`) answers from the plan and the steps, never by guessing or interrupting.
+- A run outlives the screen. Coming back, `RunBanner` says it is still working, needs an answer, finished or couldn't finish, with the one action that goes there; a review waiting over ten minutes says how long (`ActionReview askedAt`).
+- Work handed to helper agents shows as `HelperAgents` cards under the step that started them; one failing never hides the others.
+- Retrying or changing a question keeps the earlier answers (`AnswerVersions`, "2 of 3").
+- What AiMY may do without asking is the person's setting, per action (`ActionAutonomy`: always ask, ask over a limit, do it then tell me); anything irreversible stays locked to asking. Drive the agent from it (`toInterruptOn`, `shouldAsk`).
+- An answer says where its parts come from (`AnswerPart`): your sources, a tool, or AiMY's general knowledge, labelled and in warn ink; a source that didn't answer is said first.
+- A tool's result is drawn as the library part that fits (`ToolResults` renderers: CandidateCards, ChatTable); anything else is a plain card in words, with exactly what went in and came out one click away. Never raw JSON in the open.
+- Build and test agent screens before the backend exists with `useMockStream` (`@aimy/agent-mock`), shaped like LangChain's `useStream`.
 
 Results inside a chat reply:
 

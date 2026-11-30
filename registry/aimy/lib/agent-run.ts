@@ -277,3 +277,132 @@ export function endedAs(reason: unknown): { status: TurnStatus; note?: string } 
       return { status: "done" }
   }
 }
+
+/* ---------- Steering: the plan back to the agent ---------- */
+
+/** A plan a person changed, as write_todos' list, to send back with the next message or as the agent's state. */
+export function planToTodos(items: PlanItem[]) {
+  return items.map((i) => ({ content: i.text, status: i.status }))
+}
+
+/** The sentence a person reads when they ask what AiMY is doing: from the plan, the steps and what waits on them. Never a guess. */
+export function describeRun(run: {
+  plan?: PlanItem[]
+  steps?: { label: string; state: "wait" | "live" | "done" | "fail" }[]
+  waiting?: number
+  running?: boolean
+}): string {
+  const plan = run.plan ?? []
+  const steps = run.steps ?? []
+  const { done, total, current } = planProgress(plan)
+  const live = steps.filter((s) => s.state === "live").map((s) => s.label)
+  const failed = steps.filter((s) => s.state === "fail").map((s) => s.label)
+  const parts: string[] = []
+  if (run.waiting) parts.push(run.waiting === 1 ? "AiMY is waiting for your answer before it carries on." : `AiMY is waiting for your answers to ${run.waiting} things before it carries on.`)
+  else if (!run.running) parts.push(total && done < total ? `AiMY stopped with ${total - done} of ${total} steps open.` : "AiMY isn't working on anything now.")
+  else if (live.length) parts.push(`AiMY is ${live.length === 1 ? live[0]!.charAt(0).toLowerCase() + live[0]!.slice(1) : `doing ${live.length} things at once: ${live.join("; ")}`}.`)
+  else if (current) parts.push(`AiMY is on “${current.text}”.`)
+  else parts.push("AiMY is working out what to do next.")
+  if (total) parts.push(`${done} of ${total} steps are done${current && run.running && live.length ? `, and it is on “${current.text}”` : ""}.`)
+  if (failed.length) parts.push(`${failed.length === 1 ? "One step" : `${failed.length} steps`} didn't work: ${failed.join("; ")}.`)
+  return parts.join(" ")
+}
+
+/* ---------- Helpers: work AiMY hands to other agents ---------- */
+
+export type HelperStatus = "running" | "done" | "failed"
+
+/** One helper agent (a Deep Agents subagent): what it was asked, where it is, and what it said. */
+export type Helper = {
+  /** The id of the tool call that started it, so its card sits under that step. */
+  id: string
+  name: string
+  /** What it was asked to do. */
+  task?: string
+  status: HelperStatus
+  /** Its newest words while it works, or its result when done. */
+  latest?: string
+}
+
+type RawHelper = { id?: unknown; name?: unknown; status?: unknown; output?: unknown; description?: unknown; task?: unknown }
+
+/** `stream.subagents` (Deep Agents' discovery snapshots, a Map or an array) as helpers. */
+export function helpersFrom(subagents: unknown): Helper[] {
+  const list: RawHelper[] =
+    subagents instanceof Map ? [...subagents.values()] : Array.isArray(subagents) ? subagents : []
+  return list
+    .filter((h) => h && (typeof h.id === "string" || typeof h.name === "string"))
+    .map((h, i) => {
+      const s = String(h.status ?? "running")
+      const status: HelperStatus = /complete|done|success|finished/.test(s) ? "done" : /error|fail/.test(s) ? "failed" : "running"
+      const task = typeof h.task === "string" ? h.task : typeof h.description === "string" ? h.description : undefined
+      const out = typeof h.output === "string" ? h.output : textFrom(h.output)
+      return {
+        id: typeof h.id === "string" ? h.id : `helper-${i}`,
+        name: typeof h.name === "string" ? actionWords(h.name) : "Helper",
+        status,
+        ...(task ? { task } : {}),
+        ...(out ? { latest: out } : {}),
+      }
+    })
+}
+
+/* ---------- Autonomy per action ---------- */
+
+/** How free AiMY is with one tool: always ask, ask over a limit, or act and then tell. */
+export type ActionLevel = "ask" | "over" | "tell"
+
+export type ActionRule = {
+  /** The tool's name, as the agent calls it. */
+  name: string
+  /** The kind of action in words: "Send an email outside the company". */
+  label: string
+  level: ActionLevel
+  /** For "over": which value is compared, and the limit. AiMY asks when the value is above it. */
+  limit?: { arg: string; over: number; unit?: string }
+  /** Why this one always asks, whatever is set: "Can't be undone". */
+  locked?: string
+}
+
+/** Whether AiMY must ask before this call. Unknown tools and locked rules always ask. */
+export function shouldAsk(rules: ActionRule[], name: string, args: Record<string, unknown> = {}): boolean {
+  const r = rules.find((x) => x.name === name)
+  if (!r || r.locked || r.level === "ask") return true
+  if (r.level === "tell") return false
+  const v = Number(args[r.limit?.arg ?? ""])
+  return !r.limit || !Number.isFinite(v) || v > r.limit.over
+}
+
+/**
+ * The rules as LangChain's `interrupt_on` (HumanInTheLoopMiddleware, Deep
+ * Agents): "tell" tools don't interrupt; the rest allow approve, edit and
+ * reject (locked ones approve and reject only). Rules with a limit carry it
+ * as `limit`, for the backend's `when` predicate: ask only when
+ * `args[limit.arg] > limit.over`.
+ */
+export function toInterruptOn(rules: ActionRule[]) {
+  const out: Record<string, false | { allowed_decisions: ReviewDecisionType[]; limit?: { arg: string; over: number } }> = {}
+  for (const r of rules) {
+    if (r.level === "tell" && !r.locked) {
+      out[r.name] = false
+      continue
+    }
+    out[r.name] = {
+      allowed_decisions: r.locked ? ["approve", "reject"] : ["approve", "edit", "reject"],
+      ...(r.level === "over" && r.limit && !r.locked ? { limit: { arg: r.limit.arg, over: r.limit.over } } : {}),
+    }
+  }
+  return out
+}
+
+/** "2 hours", "5 minutes", "a moment": how long since then, in words. */
+export function since(then: Date | number, now = Date.now()): string {
+  const ms = now - (typeof then === "number" ? then : then.getTime())
+  const min = Math.floor(ms / 60000)
+  if (min < 1) return "a moment"
+  if (min < 60) return `${min} ${min === 1 ? "minute" : "minutes"}`
+  const h = Math.floor(min / 60)
+  if (h < 24) return `${h} ${h === 1 ? "hour" : "hours"}`
+  const d = Math.floor(h / 24)
+  return `${d} ${d === 1 ? "day" : "days"}`
+}

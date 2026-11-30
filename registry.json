@@ -1393,7 +1393,7 @@
       "name": "agent-run",
       "type": "registry:lib",
       "title": "Agent run",
-      "description": "What an agent run shows a person, and adapters from LangChain (LangChain 1.x, LangGraph, Deep Agents) to it: planFromTodos (write_todos), stepsFromToolCalls (running, finished, error into AgentSteps rows, never blank), reviewFromInterrupt and toResume (human-in-the-loop approve, edit, reject, respond, camelCase or snake_case), reasoningFrom (provider reasoning summaries only, empty blocks dropped), textFrom, refusalFrom and endedAs (normalized_finish_reason into a Message status).",
+      "description": "What an agent run shows a person, and adapters from LangChain (LangChain 1.x, LangGraph, Deep Agents) to it: planFromTodos (write_todos), stepsFromToolCalls (running, finished, error into AgentSteps rows, never blank), reviewFromInterrupt and toResume (human-in-the-loop approve, edit, reject, respond, camelCase or snake_case), reasoningFrom (provider reasoning summaries only, empty blocks dropped), textFrom, refusalFrom and endedAs (normalized_finish_reason into a Message status). Also planToTodos, describeRun, helpersFrom, shouldAsk, toInterruptOn and since.",
       "dependencies": [],
       "registryDependencies": [
         "@aimy/ai-types"
@@ -1401,6 +1401,20 @@
       "files": [
         {
           "path": "registry/aimy/lib/agent-run.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-mock",
+      "type": "registry:lib",
+      "title": "Mock agent stream",
+      "description": "useMockStream(script): a scripted agent run shaped like LangChain's useStream (messages with reasoning and text blocks, values.todos, toolCalls changing in place, an interrupt that waits for submit(null, { command: { resume } }), how it ended, stop), so screens can be built, demoed and tested with no backend and pointed at the real stream by changing one line. streamWords splits text into word chunks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/aimy/lib/agent-mock.ts",
           "type": "registry:lib"
         }
       ]
@@ -1895,7 +1909,7 @@
       "name": "agent-plan",
       "type": "registry:component",
       "title": "AgentPlan",
-      "description": "AiMY's own plan for a task of several steps (LangChain write_todos): how far it is in words with a thin bar, done items ticked in full ink, the one in progress turning, waiting ones numbered, a blocked item with its reason in warn ink, \"Making a plan\" before the list exists, and a mark when the plan came from an earlier request. Sits above AiMY's words in the canvas.",
+      "description": "AiMY's own plan for a task of several steps (LangChain write_todos): how far it is in words with a thin bar, done items ticked in full ink, the one in progress turning, waiting ones numbered, a blocked item with its reason in warn ink, \"Making a plan\" before the list exists, and a mark when the plan came from an earlier request. Sits above AiMY's words in the canvas. With onChange, people steer it: move, take out (Undo) and add the steps AiMY hasn't started; planToTodos sends the list back.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1903,7 +1917,10 @@
         "@aimy/theme",
         "@aimy/utils",
         "@aimy/progress",
-        "@aimy/agent-run"
+        "@aimy/agent-run",
+        "@aimy/icon-button",
+        "@aimy/input",
+        "@aimy/toast"
       ],
       "files": [
         {
@@ -1916,7 +1933,7 @@
       "name": "action-review",
       "type": "registry:component",
       "title": "ActionReview",
-      "description": "AiMY asks before it acts: an agent's human-in-the-loop interrupt as cards in the thread, one per action, each with what it will do as a question, the exact values, and the answers it allows: the action's own verb to go ahead, Change it (values become fields, JSON checked), Don't do it with what to do instead, or an answer for a question tool. A batch goes to AiMY together once every card is answered; answered cards fold into the record of who decided what. Never a modal or side sheet.",
+      "description": "AiMY asks before it acts: an agent's human-in-the-loop interrupt as cards in the thread, one per action, each with what it will do as a question, the exact values, and the answers it allows: the action's own verb to go ahead, Change it (values become fields, JSON checked), Don't do it with what to do instead, or an answer for a question tool. A batch goes to AiMY together once every card is answered; answered cards fold into the record of who decided what. Never a modal or side sheet. With askedAt, it says how long AiMY has been waiting once that passes ten minutes.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1934,6 +1951,152 @@
       "files": [
         {
           "path": "registry/aimy/ui/action-review.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tool-results",
+      "type": "registry:component",
+      "title": "ToolResults",
+      "description": "What each tool call found, drawn as the right part: a renderer per tool name draws a finished call as a library part (CandidateCards, ChatTable); any other call, and any call running or failed, is a plain card saying what it does, where it is, and, folded, exactly what went in and came out. Never blank, never raw JSON in the open.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/agent-run"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/tool-results.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "helper-agents",
+      "type": "registry:component",
+      "title": "HelperAgents",
+      "description": "Work AiMY hands to helper agents (Deep Agents' subagents) as cards under the step that started them: name, what it was asked, Working, Done or Didn't finish, its newest words or result, its own steps. A head counts how many are done; with five or more, finished cards fold.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/progress",
+        "@aimy/agent-run"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/helper-agents.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "message-queue",
+      "type": "registry:component",
+      "title": "QueuedMessages",
+      "description": "What a person sends while AiMY is still working waits above the composer (\"Sends after this run\"), each changeable, removable with Undo, or sent now after stopping the run; useMessageQueue sends them one per run when AiMY is free.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/icon-button",
+        "@aimy/input",
+        "@aimy/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/message-queue.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "run-status",
+      "type": "registry:component",
+      "title": "RunStatus & RunBanner",
+      "description": "RunStatus answers \"What is AiMY doing?\" from the plan, the steps and what waits on the person, without touching the run. RunBanner shows a run that outlives the screen: still working, needs your answer, finished or couldn't finish, how long, and the one action that takes you to it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/button",
+        "@aimy/agent-run"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/run-status.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "answer-versions",
+      "type": "registry:component",
+      "title": "AnswerVersions",
+      "description": "Every answer a question has had: \"2 of 3\" with the earlier and later versions beside it, so retrying or changing the question never loses an earlier answer. Draws nothing for one answer.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/icon-button"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/answer-versions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "answer-origin",
+      "type": "registry:component",
+      "title": "AnswerOrigin & AnswerPart",
+      "description": "Where a part of AiMY's answer comes from, said where it is read: your sources, a tool AiMY ran, AiMY's general knowledge (warn ink, may be out of date), or a source AiMY couldn't reach.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/answer-origin.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "action-autonomy",
+      "type": "registry:component",
+      "title": "ActionAutonomy",
+      "description": "Which of AiMY's actions it may take without asking, tool by tool: Always ask, Ask over a limit (an amount the person sets) or Do it, then tell me; irreversible ones locked to asking with the reason; every change in a toast with Undo. The rules become LangChain's interrupt_on (toInterruptOn) or a shouldAsk check.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/input",
+        "@aimy/segmented",
+        "@aimy/toast",
+        "@aimy/agent-run"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/action-autonomy.tsx",
           "type": "registry:component"
         }
       ]

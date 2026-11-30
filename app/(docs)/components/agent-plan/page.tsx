@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { AgentPlanDemo } from "@/components/docs/agent-run-demos"
+import { PlanSteerDemo } from "@/components/docs/agent-steer-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
 import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
 
@@ -14,9 +15,17 @@ export default function Page() {
           <AgentPlanDemo />
         </ThemePair>
       </Section>
+      <Section
+        title="Steer it"
+        lead="Move, take out and add the steps AiMY hasn't started; the new list goes back to AiMY."
+      >
+        <ThemePair>
+          <PlanSteerDemo />
+        </ThemePair>
+      </Section>
       <Install name="agent-plan" exports="AgentPlan" />
       <Section title="Use it">
-        <CodeBlock>{"<AgentPlan items={planFromTodos(stream.values?.todos)} planning={stream.isLoading} />"}</CodeBlock>
+        <CodeBlock>{"<AgentPlan items={planFromTodos(stream.values?.todos)} planning={stream.isLoading}\n  onChange={(next) => steer({ todos: planToTodos(next) })} />"}</CodeBlock>
       </Section>
       <Section title="Rules">
         <div className="flex flex-col gap-3">

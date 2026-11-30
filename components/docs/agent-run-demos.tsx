@@ -26,7 +26,7 @@ const SUMMARY = [
   "The contract ends on 31 December and Dana is the owner on record. I'll draft a short email in her own style and ask before sending it, because it goes outside the company.",
 ]
 
-const EMAIL: ReviewAction = {
+export const EMAIL: ReviewAction = {
   name: "send_email",
   title: "Send the renewal email to Dana Whitfield?",
   verb: "Send the email",
@@ -39,7 +39,7 @@ const EMAIL: ReviewAction = {
   allowed: ["approve", "edit", "reject"],
 }
 
-const describe: DescribeTool = ({ name, status }) => {
+export const describe: DescribeTool = ({ name, status }) => {
   const words: Record<string, [string, string]> = {
     search_contracts: ["Finding Kestrel's contract", "The 2025 annual plan, ending 31 December"],
     draft_email: ["Drafting the email to Dana", "Three lines, in Dana's own style"],

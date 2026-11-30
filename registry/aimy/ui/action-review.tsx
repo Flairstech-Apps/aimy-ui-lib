@@ -8,7 +8,7 @@ import { Checkbox } from "@/components/checkbox"
 import { Field } from "@/components/field"
 import { Input } from "@/components/input"
 import { Textarea } from "@/components/textarea"
-import { actionWords, type ReviewAction, type ReviewDecision } from "@/lib/agent-run"
+import { actionWords, since, type ReviewAction, type ReviewDecision } from "@/lib/agent-run"
 import { cn } from "@/lib/utils"
 
 // AiMY asks before it acts: an agent's human-in-the-loop interrupt (LangChain
@@ -45,6 +45,8 @@ type ActionReviewProps = {
   resolved?: ReviewDecision[]
   /** Who answered and when, for the record: "Nour · 14:06". */
   resolvedBy?: string
+  /** When AiMY asked. After ten minutes the cards say how long AiMY has been waiting, since a run may sit paused for days. */
+  askedAt?: Date | number
   className?: string
 }
 
@@ -71,24 +73,34 @@ function said(a: ReviewAction, d: ReviewDecision) {
   }
 }
 
-export function ActionReview({ actions, onSubmit, resolved, resolvedBy, className }: ActionReviewProps) {
+export function ActionReview({ actions, onSubmit, resolved, resolvedBy, askedAt, className }: ActionReviewProps) {
+  const [now] = useState(() => Date.now())
+  const waited = askedAt !== undefined && now - +askedAt > 10 * 60000 ? since(askedAt, now) : undefined
   const [answers, setAnswers] = useState<(ReviewDecision | undefined)[]>(() => actions.map(() => undefined))
   const [sent, setSent] = useState(false)
   // A new interrupt is a new review: start again (adjusting state when a prop changes, not in an effect).
   // Compared by content, so a parent that rebuilds the array on every render doesn't wipe the answers.
   const key = JSON.stringify(actions.map((a) => [a.name, a.args]))
   const [asked, setAsked] = useState(key)
+  // What was asked, kept: once the answers are sent the agent resumes and its interrupt clears (actions
+  // turn empty), but the answered cards stay in the thread as the record.
+  const [kept, setKept] = useState(actions)
   if (asked !== key) {
     setAsked(key)
-    setAnswers(actions.map(() => undefined))
-    setSent(false)
+    // Cleared after sending: keep the record. Anything else, even the same question again, is a new review.
+    if (!(sent && !actions.length)) {
+      setKept(actions)
+      setAnswers(actions.map(() => undefined))
+      setSent(false)
+    }
   }
+  const shown = actions.length ? actions : sent ? kept : actions
   const record = resolved ?? (sent ? (answers as ReviewDecision[]) : undefined)
   const given = answers.filter(Boolean).length
 
   const answer = (i: number, d: ReviewDecision | undefined) => {
     if (record) return
-    const next = actions.map((_, j) => (j === i ? d : answers[j]))
+    const next = shown.map((_, j) => (j === i ? d : answers[j]))
     setAnswers(next)
     if (d && next.every(Boolean)) {
       setSent(true)
@@ -96,24 +108,27 @@ export function ActionReview({ actions, onSubmit, resolved, resolvedBy, classNam
     }
   }
 
-  if (!actions.length) return null
-  const many = actions.length > 1
+  if (!shown.length) return null
+  const many = shown.length > 1
   return (
     <section
       data-slot="action-review"
       aria-label={record ? "What you decided" : "AiMY is waiting for your answer"}
       className={cn("flex flex-col gap-2", className)}
     >
+      {waited && !record ? (
+        <p className="text-xs font-semibold text-warn-text">AiMY has been waiting for your answer for {waited}. Nothing has run.</p>
+      ) : null}
       {many && !record ? (
         <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-xs font-semibold text-ink">
-          <span>AiMY wants to do {actions.length} things. Answer each; they go to AiMY together.</span>
+          <span>AiMY wants to do {shown.length} things. Answer each; they go to AiMY together.</span>
           <span className="font-medium text-ink-secondary tabular-nums" aria-live="polite">
-            {given} of {actions.length} answered
+            {given} of {shown.length} answered
           </span>
         </p>
       ) : null}
       <ol className="flex flex-col gap-2">
-        {actions.map((a, i) => (
+        {shown.map((a, i) => (
           <li key={i}>
             <ReviewCard
               action={a}

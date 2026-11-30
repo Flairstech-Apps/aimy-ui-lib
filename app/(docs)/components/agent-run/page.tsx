@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { AgentRunDemo } from "@/components/docs/agent-run-demos"
+import { MockStreamDemo } from "@/components/docs/agent-steer-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
 import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
 
@@ -27,6 +28,19 @@ const ended = endedAs(last?.response_metadata?.normalized_finish_reason)
   <StreamingText text={textFrom(last)} streaming={stream.isLoading} />
 </Message>`
 
+const MOCK = `import { useMockStream, streamWords } from "@/lib/agent-mock"
+
+const stream = useMockStream([
+  { todos: [{ content: "Find Kestrel's contract", status: "in_progress" }, …] },
+  ...streamWords("I'll find the contract first. ", 40, "reasoning"),
+  { tool: { id: "t1", name: "search_contracts", status: "running" } },
+  { tool: { id: "t1", name: "search_contracts", status: "finished", output: { ends: "2026-12-31" } }, after: 900 },
+  { interrupt: { actionRequests: [{ name: "send_email", args }], reviewConfigs: [{ actionName: "send_email", allowedDecisions: ["approve", "edit", "reject"] }] },
+    then: (resume) => [...streamWords("Sent."), { end: "stop" }] },
+])
+// Later, the same screen on the real agent:
+// const stream = useStream({ apiUrl, assistantId })`
+
 export default function Page() {
   return (
     <>
@@ -45,6 +59,15 @@ export default function Page() {
         lead="Map the stream once; every part reads the same shapes. Another backend maps to the same types."
       >
         <CodeBlock>{WIRING}</CodeBlock>
+      </Section>
+      <Section
+        title="Build it before the backend exists"
+        lead="useMockStream plays a scripted run shaped like useStream: the plan, tool calls, a reasoning summary, an interrupt that waits for your answer, and the reply. Swap it for useStream when the agent is ready."
+      >
+        <ThemePair>
+          <MockStreamDemo />
+        </ThemePair>
+        <CodeBlock>{MOCK}</CodeBlock>
       </Section>
       <Section title="Rules">
         <div className="flex flex-col gap-3">

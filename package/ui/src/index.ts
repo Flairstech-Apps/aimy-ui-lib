@@ -139,7 +139,25 @@ export {
   type ReviewAction,
   type ReviewDecision,
   type ReviewDecisionType,
+  planToTodos,
+  describeRun,
+  helpersFrom,
+  shouldAsk,
+  toInterruptOn,
+  since,
+  type Helper,
+  type HelperStatus,
+  type ActionLevel,
+  type ActionRule,
 } from "../../../registry/aimy/lib/agent-run"
+export { useMockStream, streamWords, type MockEvent, type MockTodo } from "../../../registry/aimy/lib/agent-mock"
+export { ToolResults } from "../../../registry/aimy/ui/tool-results"
+export { HelperAgents } from "../../../registry/aimy/ui/helper-agents"
+export { QueuedMessages, useMessageQueue, type Queued } from "../../../registry/aimy/ui/message-queue"
+export { RunStatus, RunBanner } from "../../../registry/aimy/ui/run-status"
+export { AnswerVersions } from "../../../registry/aimy/ui/answer-versions"
+export { AnswerOrigin, AnswerPart, type Origin } from "../../../registry/aimy/ui/answer-origin"
+export { ActionAutonomy } from "../../../registry/aimy/ui/action-autonomy"
 export { ChangeReview, type Effect } from "../../../registry/aimy/ui/change-review"
 export { ConflictPair } from "../../../registry/aimy/ui/conflict-pair"
 export { VersionList, type Version } from "../../../registry/aimy/ui/version-list"

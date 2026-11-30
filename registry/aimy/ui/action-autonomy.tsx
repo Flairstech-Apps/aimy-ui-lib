@@ -1,0 +1,108 @@
+"use client"
+
+import { Lock } from "lucide-react"
+import { useId } from "react"
+import { Input } from "@/components/input"
+import { Segmented } from "@/components/segmented"
+import { toast } from "@/components/toast"
+import type { ActionLevel, ActionRule } from "@/lib/agent-run"
+import { cn } from "@/lib/utils"
+
+// Which of AiMY's actions it may take without asking, tool by tool: the
+// agent-side twin of the bridge's AskPolicy. Each row is one kind of action
+// with three answers: Always ask; Ask over a limit (an amount the person
+// sets, such as over £500); Do it, then tell me (it acts, the toast offers
+// Undo). Anything that can't be undone, or touches scoring, compliance or
+// permissions, is locked to asking and says why. Every change says so in a
+// toast with Undo.
+//
+// The rules drive the agent: toInterruptOn(rules) is LangChain's interrupt_on
+// (limits go to the backend's `when` check), and shouldAsk(rules, name, args)
+// answers the same question in a JavaScript backend.
+//
+//   <ActionAutonomy rules={rules} onChange={setRules} />
+
+type ActionAutonomyProps = {
+  rules: ActionRule[]
+  onChange: (rules: ActionRule[]) => void
+  className?: string
+}
+
+const OPTIONS: { value: ActionLevel; label: string }[] = [
+  { value: "ask", label: "Always ask" },
+  { value: "over", label: "Ask over a limit" },
+  { value: "tell", label: "Do it, then tell me" },
+]
+
+const said = (r: ActionRule) =>
+  r.level === "ask"
+    ? `AiMY will always ask before: ${r.label.toLowerCase()}`
+    : r.level === "tell"
+      ? `AiMY will do it, then tell you: ${r.label.toLowerCase()}`
+      : `AiMY will ask over ${r.limit?.unit ?? ""}${r.limit?.over.toLocaleString("en-GB") ?? ""}: ${r.label.toLowerCase()}`
+
+export function ActionAutonomy({ rules, onChange, className }: ActionAutonomyProps) {
+  const set = (i: number, next: ActionRule) => {
+    const was = rules
+    onChange(rules.map((r, j) => (j === i ? next : r)))
+    toast(said(next), { onUndo: () => onChange(was) })
+  }
+  return (
+    <ul
+      data-slot="action-autonomy"
+      aria-label="What AiMY may do without asking"
+      className={cn("flex flex-col divide-y divide-hairline rounded-lg border border-edge bg-card", className)}
+    >
+      {rules.map((r, i) => (
+        <Row key={r.name} rule={r} onSet={(next) => set(i, next)} />
+      ))}
+    </ul>
+  )
+}
+
+function Row({ rule: r, onSet }: { rule: ActionRule; onSet: (r: ActionRule) => void }) {
+  const limitId = useId()
+  return (
+    <li className="flex flex-col gap-2 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="min-w-0 flex-1 basis-56 text-xs font-semibold text-ink [overflow-wrap:anywhere]">{r.label}</span>
+        {r.locked ? (
+          <span className="flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
+            <Lock className="size-3.5" aria-hidden="true" />
+            Always asks · {r.locked}
+          </span>
+        ) : (
+          <Segmented
+            label={r.label}
+            options={OPTIONS.filter((o) => o.value !== "over" || r.limit)}
+            value={r.level}
+            onValueChange={(v) => onSet({ ...r, level: v as ActionLevel })}
+          />
+        )}
+      </div>
+      {!r.locked && r.level === "over" && r.limit ? (
+        <form
+          className="flex flex-wrap items-center gap-2 text-xs text-ink"
+          onSubmit={(e) => {
+            e.preventDefault()
+            const v = Number(new FormData(e.currentTarget).get("over"))
+            if (Number.isFinite(v) && v >= 0 && r.limit) onSet({ ...r, limit: { ...r.limit, over: v } })
+          }}
+        >
+          <label htmlFor={limitId}>AiMY asks when it is over</label>
+          <span className="inline-flex items-center gap-1">
+            {r.limit.unit ? <span aria-hidden="true">{r.limit.unit}</span> : null}
+            <Input
+              id={limitId}
+              name="over"
+              inputMode="decimal"
+              defaultValue={String(r.limit.over)}
+              onBlur={(e) => e.currentTarget.form?.requestSubmit()}
+              className="w-24 tabular-nums"
+            />
+          </span>
+        </form>
+      ) : null}
+    </li>
+  )
+}

@@ -103,6 +103,11 @@ export default function AiTools() {
             <Code>get_rules</Code>: the doctrine, accessibility and writing rules, and the component index.
           </li>
           <li>
+            <Code>check_code</Code>: checks the files an agent wrote against the rules (motion and colour from tokens,
+            spacing on the scale, no muted text, no native select) and lists each break with its line, before anyone
+            sees the screen.
+          </li>
+          <li>
             <Code>get_skill</Code>: any of the skills below as instructions. Clients that show MCP prompts also list
             them as prompts, such as <Code>/aimy-ui-review</Code>.
           </li>
