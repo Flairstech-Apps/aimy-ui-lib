@@ -1,6 +1,6 @@
 "use client"
 
-import { Ban } from "lucide-react"
+import { Ban, CircleAlert, Scissors } from "lucide-react"
 import { Avatar } from "@/components/avatar"
 import { ThinkingIndicator } from "@/components/thinking"
 import type { Person, Speaker, TurnStatus } from "@/lib/ai-types"
@@ -27,7 +27,14 @@ import { cn } from "@/lib/utils"
 //   <Message speaker="aimy" status="streaming"><StreamingText text={t} streaming /></Message>
 //
 // Anything after the bubble (ResponseActions, follow-up Suggestions) goes in
-// `after`, which starts where AiMY's bubble starts.
+// `after`, which starts where AiMY's bubble starts. Anything AiMY shows before
+// its words (its plan, its steps, its reasoning summary) goes in `before`,
+// above the bubble; it shows while AiMY thinks too, so the person sees the
+// work start. A turn cut off by a length limit keeps what was written and
+// says so; a refusal says so plainly, in the ink of a note, not an error.
+//
+//   <Message speaker="aimy" status={endedAs(reason).status} note={endedAs(reason).note}
+//     before={<><AgentPlan items={plan} /><Reasoning text={summary} streaming={busy} /></>}>…</Message>
 
 type MessageProps = {
   speaker: Speaker
@@ -36,13 +43,27 @@ type MessageProps = {
   author?: Person
   /** What the think-mark says while AiMY works. */
   thinkingLabel?: string | string[]
+  /** Above AiMY's words: its plan, steps or reasoning summary. */
+  before?: React.ReactNode
+  /** The line under a cut, refused or failed turn, in place of the default. */
+  note?: string
   /** Under the bubble: actions, follow-ups, sources. */
   after?: React.ReactNode
   className?: string
   children?: React.ReactNode
 }
 
-export function Message({ speaker, status = "done", author, thinkingLabel, after, className, children }: MessageProps) {
+export function Message({
+  speaker,
+  status = "done",
+  author,
+  thinkingLabel,
+  before,
+  note,
+  after,
+  className,
+  children,
+}: MessageProps) {
   const aimy = speaker === "aimy"
   const thinking = aimy && status === "thinking"
   return (
@@ -52,6 +73,7 @@ export function Message({ speaker, status = "done", author, thinkingLabel, after
       data-status={status}
       className={cn("flex flex-col gap-1.5 px-1", !aimy && "items-end", className)}
     >
+      {before && aimy ? <div className="flex w-full flex-col gap-2 pb-1">{before}</div> : null}
       <div className={cn("flex w-full items-start gap-3", !aimy && "flex-row-reverse")}>
         {aimy ? null : (
           <span className="mt-0.5 shrink-0">
@@ -77,7 +99,23 @@ export function Message({ speaker, status = "done", author, thinkingLabel, after
             ) : null}
             {status === "failed" ? (
               <p className="mt-2 text-xs font-semibold text-err-text">
-                AiMY couldn&apos;t finish this answer. Nothing was lost.
+                {note ?? "AiMY couldn't finish this answer. Nothing was lost."}
+              </p>
+            ) : null}
+            {status === "cut" ? (
+              <p className="mt-2 flex items-start gap-1.5 text-xs font-semibold text-warn-text">
+                <span className="flex h-[1lh] shrink-0 items-center">
+                  <Scissors className="size-3" aria-hidden="true" />
+                </span>
+                {note ?? "AiMY ran out of room before it finished. Ask it to carry on."}
+              </p>
+            ) : null}
+            {status === "refused" ? (
+              <p className="flex items-start gap-1.5 text-body text-ink">
+                <span className="flex h-[1lh] shrink-0 items-center">
+                  <CircleAlert className="size-3.5 text-ink-secondary" aria-hidden="true" />
+                </span>
+                {note ?? "AiMY can't help with this one. Try asking it another way."}
               </p>
             ) : null}
           </div>

@@ -72,6 +72,7 @@
 @media (prefers-reduced-motion: reduce) {
   .t-think-text::before,
   .b-cur-step.is-live .b-cur-label,
+  .aimy-shine,
   .b-cur-step.is-live .b-cur-pin::after,
   .b-about-g.is-checking::before,
   .nt-rec,

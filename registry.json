@@ -1390,6 +1390,22 @@
       ]
     },
     {
+      "name": "agent-run",
+      "type": "registry:lib",
+      "title": "Agent run",
+      "description": "What an agent run shows a person, and adapters from LangChain (LangChain 1.x, LangGraph, Deep Agents) to it: planFromTodos (write_todos), stepsFromToolCalls (running, finished, error into AgentSteps rows, never blank), reviewFromInterrupt and toResume (human-in-the-loop approve, edit, reject, respond, camelCase or snake_case), reasoningFrom (provider reasoning summaries only, empty blocks dropped), textFrom, refusalFrom and endedAs (normalized_finish_reason into a Message status).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@aimy/ai-types"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/lib/agent-run.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "thinking",
       "type": "registry:component",
       "title": "ThinkingIndicator and ThinkMark",
@@ -1460,7 +1476,7 @@
       "name": "message",
       "type": "registry:component",
       "title": "Message",
-      "description": "One conversation turn in Sales' shape: 16px text, 12px corners with the square one on the speaker's side. Your turn is a bubble up to 540px on the accent's dim ground beside your 28px round face. AiMY's turn has no mark, takes 95% of the thread from its left edge, and sits on the Knowledge gate's see-through ground. Surfaces in ai.css (.aimy-msg-bubble). status thinking shows the think-mark instead of a bubble; stopped keeps the text and says Stopped; failed says nothing was lost. `after` holds ResponseActions or follow-up Suggestions, starting where AiMY's bubble starts.",
+      "description": "One conversation turn in Sales' shape: 16px text, 12px corners with the square one on the speaker's side. Your turn is a bubble up to 540px on the accent's dim ground beside your 28px round face. AiMY's turn has no mark, takes 95% of the thread from its left edge, and sits on the Knowledge gate's see-through ground. Surfaces in ai.css (.aimy-msg-bubble). status thinking shows the think-mark instead of a bubble; stopped keeps the text and says Stopped; failed says nothing was lost. `after` holds ResponseActions or follow-up Suggestions, starting where AiMY's bubble starts. Its before slot holds AiMY's plan, steps or reasoning summary above the words; status cut keeps a turn stopped by a length limit and says so, refused says plainly that AiMY can't help.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1482,7 +1498,7 @@
       "name": "response-actions",
       "type": "registry:component",
       "title": "ResponseActions",
-      "description": "What a person can do with one answer (Knowledge's .msg-acts): Copy, Retry, the N sources it stands on, and Useful / Not useful (mutually exclusive, toggles). Each says what happened in a toast. Always shown, in secondary ink. Needs <Toaster /> at the root.",
+      "description": "What a person can do with one answer (Knowledge's .msg-acts): Copy, Retry, the N sources it stands on, and Useful / Not useful (mutually exclusive, toggles). Each says what happened in a toast. Always shown, in secondary ink. Needs <Toaster /> at the root. With retryRepeats, Retry says it runs the run's actions again, since retrying does not undo them.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1520,7 +1536,7 @@
       "name": "reasoning",
       "type": "registry:component",
       "title": "Reasoning",
-      "description": "How AiMY got to an answer, folded under it: 'How this was answered' with steps that say what AiMY did and why (Knowledge's act-log; Sales' 'Why AiMY wrote it this way'). Opens with the accordion (21). Not a 'Thought for Ns' timer: neither product uses one.",
+      "description": "How AiMY got to an answer, folded under it: 'How this was answered' with steps that say what AiMY did and why (Knowledge's act-log; Sales' 'Why AiMY wrote it this way'). Opens with the accordion (21). Not a 'Thought for Ns' timer: neither product uses one. With text and streaming, it shows a model provider's reasoning summary above the answer, folded, with the newest sentence in full while it streams; never raw chain-of-thought.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1871,6 +1887,53 @@
       "files": [
         {
           "path": "registry/aimy/ui/agent-steps.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-plan",
+      "type": "registry:component",
+      "title": "AgentPlan",
+      "description": "AiMY's own plan for a task of several steps (LangChain write_todos): how far it is in words with a thin bar, done items ticked in full ink, the one in progress turning, waiting ones numbered, a blocked item with its reason in warn ink, \"Making a plan\" before the list exists, and a mark when the plan came from an earlier request. Sits above AiMY's words in the canvas.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/progress",
+        "@aimy/agent-run"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/agent-plan.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "action-review",
+      "type": "registry:component",
+      "title": "ActionReview",
+      "description": "AiMY asks before it acts: an agent's human-in-the-loop interrupt as cards in the thread, one per action, each with what it will do as a question, the exact values, and the answers it allows: the action's own verb to go ahead, Change it (values become fields, JSON checked), Don't do it with what to do instead, or an answer for a question tool. A batch goes to AiMY together once every card is answered; answered cards fold into the record of who decided what. Never a modal or side sheet.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/aimy-mark",
+        "@aimy/button",
+        "@aimy/checkbox",
+        "@aimy/field",
+        "@aimy/input",
+        "@aimy/textarea",
+        "@aimy/agent-run"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/action-review.tsx",
           "type": "registry:component"
         }
       ]

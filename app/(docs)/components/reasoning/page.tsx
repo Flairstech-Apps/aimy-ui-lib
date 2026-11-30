@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { ReasoningStreamDemo } from "@/components/docs/agent-run-demos"
 import { ReasoningDemo } from "@/components/docs/ai1-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
 import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
@@ -14,10 +15,18 @@ export default function Page() {
           <ReasoningDemo />
         </ThemePair>
       </Section>
+      <Section
+        title="A reasoning summary, as it streams"
+        lead="When the model provider sends one: above the answer, folded, with its newest sentence in full while it arrives."
+      >
+        <ThemePair>
+          <ReasoningStreamDemo />
+        </ThemePair>
+      </Section>
       <Install name="reasoning" exports="Reasoning" />
       <Section title="Use it">
         <CodeBlock>
-          {'<Reasoning steps={[{ what: "Searched 214 documents", why: "Your question named refunds" }]} />'}
+          {'<Reasoning steps={[{ what: "Searched 214 documents", why: "Your question named refunds" }]} />\n<Reasoning text={reasoningFrom(message)} streaming={busy} />'}
         </CodeBlock>
       </Section>
       <Section title="Rules">
@@ -25,6 +34,10 @@ export default function Page() {
           <DoDont
             doText="Write each step as something AiMY did, and why."
             dontText="Show raw model reasoning or a token count."
+          />
+          <DoDont
+            doText="Show only the summary the provider sends, folded above the answer; one per model call."
+            dontText="Send raw thinking or encrypted reasoning to the browser, or open the summary by default."
           />
         </div>
       </Section>
@@ -34,7 +47,10 @@ export default function Page() {
           what AiMY did and why. Sales does the same for an email draft (&quot;Why AiMY wrote it this way&quot;). The
           design system&apos;s &quot;Thought for 8s&quot; disclosure is used by neither product, so this follows the
           products: steps a person can check, not a timer. Opens with transitions.dev&apos;s accordion (21). Steps are
-          in primary and secondary ink, where Knowledge used faint.
+          in primary and secondary ink, where Knowledge used faint. The streamed summary follows Agent Lab&apos;s
+          Activity (OpenAI&apos;s reasoning summaries, LangChain&apos;s <code>reasoning</code> blocks): only the
+          provider&apos;s summary is shown, never raw thinking; it is folded, as LangChain&apos;s pattern recommends, and
+          its words shine while they arrive.
         </p>
       </Source>
       <A11y items={["A disclosure button that reports open or closed; the steps are an ordered list."]} />

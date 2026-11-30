@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { TurnEndingsDemo } from "@/components/docs/agent-run-demos"
 import { MessageDemo } from "@/components/docs/ai1-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
 import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
@@ -14,11 +15,19 @@ export default function Page() {
           <MessageDemo />
         </ThemePair>
       </Section>
+      <Section
+        title="Cut off, and refused"
+        lead="An answer stopped by a length limit keeps its words and says what to do; a refusal is said plainly, never as an error."
+      >
+        <ThemePair>
+          <TurnEndingsDemo />
+        </ThemePair>
+      </Section>
       <Install name="message" exports="Message" />
       <Section title="Use it">
         <CodeBlock>
           {
-            '<Message speaker="user" author={me}>Who is due today?</Message>\n<Message speaker="aimy" status={turn.status} thinkingLabel="Reading the record…"\n  after={<ResponseActions text={turn.text} onRetry={retry} />}>\n  <StreamingText text={turn.text} streaming={turn.status === "streaming"} />\n</Message>'
+            '<Message speaker="user" author={me}>Who is due today?</Message>\n<Message speaker="aimy" status={turn.status} thinkingLabel="Reading the record…"\n  after={<ResponseActions text={turn.text} onRetry={retry} />}>\n  <StreamingText text={turn.text} streaming={turn.status === "streaming"} />\n</Message>\n\n// An agent run: its plan and reasoning above the words; how it ended from the finish reason.\n<Message speaker="aimy" status={endedAs(reason).status} note={endedAs(reason).note}\n  before={<><AgentPlan items={plan} /><Reasoning text={summary} streaming={busy} /></>}>…</Message>'
           }
         </CodeBlock>
       </Section>

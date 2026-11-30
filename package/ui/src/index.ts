@@ -119,6 +119,27 @@ export { WorkState, workStateLabel } from "../../../registry/aimy/ui/work-state"
 export { EntryAction } from "../../../registry/aimy/ui/entry-action"
 export { Suggestion } from "../../../registry/aimy/ui/suggestion"
 export { AgentSteps, type AgentStep, type AgentStepState } from "../../../registry/aimy/ui/agent-steps"
+export { AgentPlan } from "../../../registry/aimy/ui/agent-plan"
+export { ActionReview } from "../../../registry/aimy/ui/action-review"
+export {
+  planFromTodos,
+  planProgress,
+  stepsFromToolCalls,
+  reviewFromInterrupt,
+  toResume,
+  actionWords,
+  textFrom,
+  reasoningFrom,
+  refusalFrom,
+  endedAs,
+  type PlanItem,
+  type PlanStatus,
+  type ToolCallLike,
+  type DescribeTool,
+  type ReviewAction,
+  type ReviewDecision,
+  type ReviewDecisionType,
+} from "../../../registry/aimy/lib/agent-run"
 export { ChangeReview, type Effect } from "../../../registry/aimy/ui/change-review"
 export { ConflictPair } from "../../../registry/aimy/ui/conflict-pair"
 export { VersionList, type Version } from "../../../registry/aimy/ui/version-list"

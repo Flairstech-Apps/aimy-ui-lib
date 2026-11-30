@@ -12,8 +12,10 @@ export type Speaker = "user" | "aimy"
  * - done: complete
  * - stopped: the person stopped it; whatever was written stays
  * - failed: it could not answer; say so and offer Retry
+ * - cut: it ran out of room (a length or context limit); what was written stays
+ * - refused: the model declined; say so plainly, never as an error
  */
-export type TurnStatus = "thinking" | "streaming" | "done" | "stopped" | "failed"
+export type TurnStatus = "thinking" | "streaming" | "done" | "stopped" | "failed" | "cut" | "refused"
 
 export type Person = { name: string; src?: string }
 

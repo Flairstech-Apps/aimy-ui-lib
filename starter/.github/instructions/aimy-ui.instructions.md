@@ -83,6 +83,18 @@ Conversations:
 
 - AiMY's turns in a `Message` carry no mark and take 95% of the thread; only the person's turns show a face. Never add the AiMY mark beside a message.
 
+An agent at work (AiMY running tools, from LangChain or any agent backend; map the stream once with `@aimy/agent-run`):
+
+- Show the run in the canvas, above AiMY's words (`Message` `before`), in this order: the plan (`AgentPlan`), the reasoning summary (`Reasoning text`), the steps (`AgentSteps`), then anything waiting on the person (`ActionReview`). Never in a side sheet, a panel of its own, or behind a spinner.
+- A task of three steps or more shows AiMY's plan. One item is in progress at a time; a blocked item stays open and says why; nothing is ticked that didn't finish. A plan from an earlier request says so. If AiMY stops with items open, its answer says which and why.
+- Every tool call is a step in words, never a blank card: what it is doing while it runs, what it found when done, the reason when it fails. The same call changes in place; parallel calls resolve on their own (`stepsFromToolCalls`).
+- AiMY asks before anything with side effects (sending, writing, deleting, spending), in the thread with `ActionReview`: a question that names the action, the exact values, the action's own verb on the go-ahead button. Read-only calls never ask. Risky actions allow only go ahead or don't; allow changing the values only where that is safe; use an answer (respond) only for a tool that asks the person something. A batch is answered card by card and sent together. A no carries what to do instead, so AiMY doesn't simply retry.
+- Reasoning shows only the summary the model provider sends, folded above the answer, its newest sentence visible while it streams. Never raw chain-of-thought, encrypted reasoning or token counts, on screen or in what reaches the browser. After the answer, "How this was answered" (`Reasoning steps`) says what AiMY did and why, in steps a person can check.
+- AiMY never says it did something without the tool's result to show for it. When a source didn't answer, it says so first and plainly; anything from its own background knowledge is labelled as such.
+- How a turn ended comes from the finish reason (`endedAs`): a length limit is `status="cut"` (keeps the words, says to carry on), a refusal is `status="refused"` (said plainly, not as an error), an error is `failed` with Retry.
+- Retry and editing an earlier question run the tools again, and what they did is not undone. When a run acted, Retry says what will run again (`ResponseActions retryRepeats`).
+- While a run is going, the composer stays open: a question about the run is answered from the plan and the steps, and a change of course applies after the run, or the person stops it and sends the change.
+
 Results inside a chat reply:
 
 - Every result AiMY draws in a reply sits in a `WidgetFrame`: its name in sentence case, a count or order, Open in the canvas, and a foot that opens the rest. No paginator and no sideways scrolling in a reply.

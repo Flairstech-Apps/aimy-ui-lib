@@ -90,7 +90,8 @@
 .b-cur-time:empty { display: none; }
 /* The words that are still happening: a light passes across them, readable at every frame. */
 .b-cur.is-live .b-cur-say,
-.b-cur-step.is-live .b-cur-label {
+.b-cur-step.is-live .b-cur-label,
+.aimy-shine {
   background: linear-gradient(90deg, var(--d100) 0%, var(--d100) 38%, var(--d50) 50%, var(--d100) 62%, var(--d100) 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text; background-clip: text;
@@ -98,7 +99,8 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .b-cur.is-live .b-cur-say,
-  .b-cur-step.is-live .b-cur-label { animation: b-cur-shine 1.8s linear infinite; }
+  .b-cur-step.is-live .b-cur-label,
+  .aimy-shine { animation: b-cur-shine 1.8s linear infinite; }
 }
 @keyframes b-cur-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
 .b-cur-note {

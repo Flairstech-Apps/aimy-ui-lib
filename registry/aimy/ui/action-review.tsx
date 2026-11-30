@@ -1,0 +1,384 @@
+"use client"
+
+import { Ban, Check, MessageSquareReply, Pencil } from "lucide-react"
+import { useId, useState } from "react"
+import { AimyMark } from "@/components/aimy-mark"
+import { Button } from "@/components/button"
+import { Checkbox } from "@/components/checkbox"
+import { Field } from "@/components/field"
+import { Input } from "@/components/input"
+import { Textarea } from "@/components/textarea"
+import { actionWords, type ReviewAction, type ReviewDecision } from "@/lib/agent-run"
+import { cn } from "@/lib/utils"
+
+// AiMY asks before it acts: an agent's human-in-the-loop interrupt (LangChain
+// HumanInTheLoopMiddleware, Deep Agents interrupt_on) as cards in the thread,
+// one per action, in the order the agent asked. Each card says what AiMY will
+// do as a question, exactly what it will send (the arguments, named), and the
+// answers that action allows:
+//
+// - approve: one click, the action's own verb ("Send the email"), brand.
+// - edit: "Change it" turns the values into fields in place; "Go ahead with
+//   changes" sends them. Keep edits small: a big change can make AiMY re-plan.
+// - reject: "Don't do it", with an optional line saying what to do instead,
+//   which goes back to AiMY so it doesn't simply try again.
+// - respond: for an action that is a question to the person (an ask-user
+//   tool), the card is the question and the answer field. Never offer it for
+//   an action with side effects: AiMY would read the answer as the result.
+//
+// A batch is answered card by card; each answer can be changed until the last
+// one is given, and then they all go to AiMY together (LangChain takes one
+// decision per action, never part of a batch). Answered, a card folds to one
+// line saying what was decided, by whom and when, and stays in the thread as
+// the record. It is never a modal or a side sheet: the work it is about stays
+// in view.
+//
+//   const actions = reviewFromInterrupt(stream.interrupt, describe)
+//   <ActionReview actions={actions}
+//     onSubmit={(d) => stream.submit(null, { command: { resume: toResume(d, actions) } })} />
+
+type ActionReviewProps = {
+  actions: ReviewAction[]
+  /** Called once, with one decision per action in order, when the last one is answered. */
+  onSubmit: (decisions: ReviewDecision[]) => void
+  /** Already answered (after a reload, or from history): shown as the record, read only. */
+  resolved?: ReviewDecision[]
+  /** Who answered and when, for the record: "Nour · 14:06". */
+  resolvedBy?: string
+  className?: string
+}
+
+const show = (v: unknown) =>
+  typeof v === "string" ? v : typeof v === "number" || typeof v === "boolean" ? String(v) : JSON.stringify(v, null, 2)
+
+const labelOf = (a: ReviewAction, key: string) => a.labels?.[key] ?? actionWords(key)
+
+const titleOf = (a: ReviewAction) => a.title ?? `${actionWords(a.name)}?`
+
+const isQuestion = (a: ReviewAction) => a.allowed.includes("respond") && !a.allowed.includes("approve")
+
+function said(a: ReviewAction, d: ReviewDecision) {
+  const verb = a.verb ? a.verb.charAt(0).toLowerCase() + a.verb.slice(1) : undefined
+  switch (d.type) {
+    case "approve":
+      return { icon: Check, tone: "text-ok-text", text: verb ? `You let AiMY ${verb}` : "You said go ahead" }
+    case "edit":
+      return { icon: Pencil, tone: "text-ok-text", text: "You changed it, then said go ahead" }
+    case "reject":
+      return { icon: Ban, tone: "text-ink", text: d.message ? `You said no: “${d.message}”` : "You said no" }
+    case "respond":
+      return { icon: MessageSquareReply, tone: "text-ink", text: `You answered: “${d.message}”` }
+  }
+}
+
+export function ActionReview({ actions, onSubmit, resolved, resolvedBy, className }: ActionReviewProps) {
+  const [answers, setAnswers] = useState<(ReviewDecision | undefined)[]>(() => actions.map(() => undefined))
+  const [sent, setSent] = useState(false)
+  // A new interrupt is a new review: start again (adjusting state when a prop changes, not in an effect).
+  // Compared by content, so a parent that rebuilds the array on every render doesn't wipe the answers.
+  const key = JSON.stringify(actions.map((a) => [a.name, a.args]))
+  const [asked, setAsked] = useState(key)
+  if (asked !== key) {
+    setAsked(key)
+    setAnswers(actions.map(() => undefined))
+    setSent(false)
+  }
+  const record = resolved ?? (sent ? (answers as ReviewDecision[]) : undefined)
+  const given = answers.filter(Boolean).length
+
+  const answer = (i: number, d: ReviewDecision | undefined) => {
+    if (record) return
+    const next = actions.map((_, j) => (j === i ? d : answers[j]))
+    setAnswers(next)
+    if (d && next.every(Boolean)) {
+      setSent(true)
+      onSubmit(next as ReviewDecision[])
+    }
+  }
+
+  if (!actions.length) return null
+  const many = actions.length > 1
+  return (
+    <section
+      data-slot="action-review"
+      aria-label={record ? "What you decided" : "AiMY is waiting for your answer"}
+      className={cn("flex flex-col gap-2", className)}
+    >
+      {many && !record ? (
+        <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-xs font-semibold text-ink">
+          <span>AiMY wants to do {actions.length} things. Answer each; they go to AiMY together.</span>
+          <span className="font-medium text-ink-secondary tabular-nums" aria-live="polite">
+            {given} of {actions.length} answered
+          </span>
+        </p>
+      ) : null}
+      <ol className="flex flex-col gap-2">
+        {actions.map((a, i) => (
+          <li key={i}>
+            <ReviewCard
+              action={a}
+              decision={record?.[i] ?? answers[i]}
+              final={Boolean(record)}
+              by={record ? resolvedBy : undefined}
+              onDecide={(d) => answer(i, d)}
+            />
+          </li>
+        ))}
+      </ol>
+      {sent && !resolved ? (
+        <p className="sr-only" role="status">
+          Sent to AiMY.
+        </p>
+      ) : null}
+    </section>
+  )
+}
+
+function ReviewCard({
+  action,
+  decision,
+  final,
+  by,
+  onDecide,
+}: {
+  action: ReviewAction
+  decision?: ReviewDecision
+  final: boolean
+  by?: string
+  onDecide: (d: ReviewDecision | undefined) => void
+}) {
+  const [editing, setEditing] = useState(false)
+  const [note, setNote] = useState("")
+  const noteId = useId()
+  const question = isQuestion(action)
+
+  if (decision) {
+    const s = said(action, decision)
+    const Icon = s.icon
+    return (
+      <div
+        role="group"
+        aria-label={titleOf(action)}
+        className="flex items-start gap-2 rounded-lg border border-edge px-3 py-2 text-xs transition-[background-color] duration-(--t-slow) ease-out starting:bg-brand-dim"
+      >
+        <span className="flex h-[1lh] shrink-0 items-center">
+          <Icon className={cn("size-3.5", s.tone)} aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold text-ink [overflow-wrap:anywhere]">{titleOf(action).replace(/\?$/, "")}</p>
+          <p className={cn("font-medium [overflow-wrap:anywhere]", s.tone)}>
+            {s.text}
+            {by ? <span className="text-ink-secondary"> · {by}</span> : null}
+          </p>
+        </div>
+        {!final ? (
+          <Button size="sm" variant="text" onClick={() => onDecide(undefined)}>
+            Change your answer
+          </Button>
+        ) : null}
+      </div>
+    )
+  }
+
+  return (
+    <div
+      role="group"
+      aria-label={titleOf(action)}
+      className="flex items-start gap-3 rounded-lg border border-edge bg-brand-dim p-3 transition-[opacity,translate] duration-(--t-slow) ease-out starting:translate-y-1 starting:opacity-0"
+    >
+      <span className="flex h-[1lh] shrink-0 items-center text-meta">
+        <AimyMark title="" className="h-3.5 w-3" />
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div>
+          <p className="text-meta font-semibold text-ink [overflow-wrap:anywhere]">{titleOf(action)}</p>
+          {action.description ? (
+            <p className="mt-0.5 text-xs text-ink-secondary [overflow-wrap:anywhere]">{action.description}</p>
+          ) : null}
+        </div>
+        {editing ? (
+          <EditArgs
+            action={action}
+            onCancel={() => setEditing(false)}
+            onSave={(args) => {
+              setEditing(false)
+              const same = JSON.stringify(args) === JSON.stringify(action.args)
+              onDecide(same ? { type: "approve" } : { type: "edit", args })
+            }}
+          />
+        ) : (
+          <>
+            {question ? null : <Args action={action} />}
+            {question ? (
+              <form
+                className="flex flex-col gap-2"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  if (note.trim()) onDecide({ type: "respond", message: note.trim() })
+                }}
+              >
+                <Field label="Your answer" id={noteId}>
+                  <Textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} />
+                </Field>
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm" variant="brand" type="submit" aria-disabled={!note.trim() || undefined}>
+                    Send your answer
+                  </Button>
+                  {action.allowed.includes("reject") ? (
+                    <Button size="sm" type="button" onClick={() => onDecide({ type: "reject" })}>
+                      Skip this question
+                    </Button>
+                  ) : null}
+                </div>
+              </form>
+            ) : (
+              <>
+                <div className="flex flex-wrap gap-2">
+                  {action.allowed.includes("approve") ? (
+                    <Button size="sm" variant="brand" onClick={() => onDecide({ type: "approve" })}>
+                      {action.verb ?? "Go ahead"}
+                    </Button>
+                  ) : null}
+                  {action.allowed.includes("edit") ? (
+                    <Button size="sm" onClick={() => setEditing(true)}>
+                      Change it
+                    </Button>
+                  ) : null}
+                  {action.allowed.includes("reject") ? (
+                    <Button
+                      size="sm"
+                      onClick={() => onDecide({ type: "reject", ...(note.trim() ? { message: note.trim() } : {}) })}
+                    >
+                      Don&apos;t do it
+                    </Button>
+                  ) : null}
+                </div>
+                {action.allowed.includes("reject") ? (
+                  <Field label="What should AiMY do instead?" optional id={noteId}>
+                    <Input
+                      variant="line"
+                      value={note}
+                      onChange={(e) => setNote(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && note.trim()) {
+                          e.preventDefault()
+                          onDecide({ type: "reject", message: note.trim() })
+                        }
+                      }}
+                    />
+                  </Field>
+                ) : null}
+              </>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
+/** Exactly what AiMY will send, named, so the person says yes to the values and not only to a sentence. */
+function Args({ action }: { action: ReviewAction }) {
+  const rows = Object.entries(action.args).filter(([, v]) => v !== undefined && v !== null && v !== "")
+  if (!rows.length) return null
+  return (
+    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs">
+      {rows.map(([k, v]) => (
+        <div key={k} className="contents">
+          <dt className="text-ink-secondary">{labelOf(action, k)}</dt>
+          <dd className="font-semibold whitespace-pre-wrap text-ink [overflow-wrap:anywhere]">{show(v)}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+type Draft = Record<string, string | boolean>
+
+/** The values as fields: words, numbers and yes/no as themselves; anything nested as JSON, checked before it is sent. */
+function EditArgs({
+  action,
+  onSave,
+  onCancel,
+}: {
+  action: ReviewAction
+  onSave: (args: Record<string, unknown>) => void
+  onCancel: () => void
+}) {
+  const entries = Object.entries(action.args)
+  const [draft, setDraft] = useState<Draft>(() =>
+    Object.fromEntries(
+      entries.map(([k, v]) => [k, typeof v === "boolean" ? v : typeof v === "string" ? v : typeof v === "number" ? String(v) : show(v)])
+    )
+  )
+  const [errors, setErrors] = useState<Record<string, string>>({})
+  const save = () => {
+    const out: Record<string, unknown> = {}
+    const bad: Record<string, string> = {}
+    for (const [k, v] of entries) {
+      const d = draft[k]
+      if (typeof v === "boolean") out[k] = d
+      else if (typeof v === "number") {
+        const n = Number(d)
+        if (String(d).trim() === "" || !Number.isFinite(n)) bad[k] = "Enter a number."
+        else out[k] = n
+      } else if (typeof v === "string") out[k] = d
+      else {
+        try {
+          out[k] = JSON.parse(String(d))
+        } catch {
+          bad[k] = "This isn't valid JSON. Check the brackets and quotes."
+        }
+      }
+    }
+    setErrors(bad)
+    if (!Object.keys(bad).length) onSave(out)
+  }
+  return (
+    <form
+      className="flex flex-col gap-3"
+      onSubmit={(e) => {
+        e.preventDefault()
+        save()
+      }}
+    >
+      {entries.map(([k, v]) =>
+        typeof v === "boolean" ? (
+          <Checkbox
+            key={k}
+            label={labelOf(action, k)}
+            checked={draft[k] === true}
+            onCheckedChange={(c) => setDraft((d) => ({ ...d, [k]: c === true }))}
+          />
+        ) : (
+          <Field key={k} label={labelOf(action, k)} error={errors[k]}>
+            {typeof v === "string" && v.length <= 60 && !v.includes("\n") ? (
+              <Input value={String(draft[k])} onChange={(e) => setDraft((d) => ({ ...d, [k]: e.target.value }))} />
+            ) : typeof v === "number" ? (
+              <Input
+                inputMode="decimal"
+                value={String(draft[k])}
+                onChange={(e) => setDraft((d) => ({ ...d, [k]: e.target.value }))}
+              />
+            ) : (
+              <Textarea
+                value={String(draft[k])}
+                rows={Math.min(8, String(draft[k]).split("\n").length + 1)}
+                className={typeof v === "string" ? undefined : "font-mono text-xs"}
+                onChange={(e) => setDraft((d) => ({ ...d, [k]: e.target.value }))}
+              />
+            )}
+          </Field>
+        )
+      )}
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="brand" type="submit">
+          Go ahead with changes
+        </Button>
+        <Button size="sm" type="button" onClick={onCancel}>
+          Keep it as it was
+        </Button>
+      </div>
+    </form>
+  )
+}

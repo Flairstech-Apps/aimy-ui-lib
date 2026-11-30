@@ -30,6 +30,13 @@ Find every place the work breaks an AiMY rule, say what a person would notice, a
 - An insight comes with its next step, and a number in a sentence opens the set it counts.
 - A conversation, an answer, generated content, a draft, confirmation of a workflow and drill-through open in the AiMY Canvas (`Canvas`), over the work they are about. Flag any of them on a new page, in a `Sheet` or in a side panel, unless the brief explicitly asked for a side sheet.
 
+### An agent at work
+
+- A run shows in the canvas above AiMY's words: `AgentPlan`, the reasoning summary, `AgentSteps`, then `ActionReview`. Flag a run hidden behind a spinner, a tool call drawn as a blank or raw-JSON card, or a plan item ticked that didn't finish.
+- Flag any side-effecting tool (send, write, delete, spend) that runs without an `ActionReview`, an approval asked in a modal or side sheet, a go-ahead button that says Approve instead of the action's verb, and `respond` offered for a tool with side effects.
+- Flag raw chain-of-thought, encrypted reasoning or token counts reaching the screen or the browser; only the provider's summary is shown.
+- Flag an answer that claims an action without a tool result, and a length-limited or refused turn shown as an error instead of `status="cut"` or `"refused"`.
+
 ### Controls and layout
 
 - Nothing is reachable only through a modal, a picker, a choice list or drag. There is a one-click inline way, with Undo.

@@ -577,7 +577,7 @@
     "name": "message",
     "title": "Message",
     "group": "AI: conversation",
-    "description": "One conversation turn in Sales' shape: 16px text, 12px corners with the square one on the speaker's side. Your turn is a bubble up to 540px on the accent's dim ground beside your 28px round face. AiMY's turn has no mark, takes 95% of the thread from its left edge, and sits on the Knowledge gate's see-through ground. Surfaces in ai.css (.aimy-msg-bubble). status thinking shows the think-mark instead of a bubble; stopped keeps the text and says Stopped; failed says nothing was lost. `after` holds ResponseActions or follow-up Suggestions, starting where AiMY's bubble starts.",
+    "description": "One conversation turn in Sales' shape: 16px text, 12px corners with the square one on the speaker's side. Your turn is a bubble up to 540px on the accent's dim ground beside your 28px round face. AiMY's turn has no mark, takes 95% of the thread from its left edge, and sits on the Knowledge gate's see-through ground. Surfaces in ai.css (.aimy-msg-bubble). status thinking shows the think-mark instead of a bubble; stopped keeps the text and says Stopped; failed says nothing was lost. `after` holds ResponseActions or follow-up Suggestions, starting where AiMY's bubble starts. Its before slot holds AiMY's plan, steps or reasoning summary above the words; status cut keeps a turn stopped by a length limit and says so, refused says plainly that AiMY can't help.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/message/"
   },
   {
@@ -605,7 +605,7 @@
     "name": "response-actions",
     "title": "Response actions",
     "group": "AI: conversation",
-    "description": "What a person can do with one answer (Knowledge's .msg-acts): Copy, Retry, the N sources it stands on, and Useful / Not useful (mutually exclusive, toggles). Each says what happened in a toast. Always shown, in secondary ink. Needs <Toaster /> at the root.",
+    "description": "What a person can do with one answer (Knowledge's .msg-acts): Copy, Retry, the N sources it stands on, and Useful / Not useful (mutually exclusive, toggles). Each says what happened in a toast. Always shown, in secondary ink. Needs <Toaster /> at the root. With retryRepeats, Retry says it runs the run's actions again, since retrying does not undo them.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/response-actions/"
   },
   {
@@ -619,7 +619,7 @@
     "name": "reasoning",
     "title": "Reasoning",
     "group": "AI: conversation",
-    "description": "How AiMY got to an answer, folded under it: 'How this was answered' with steps that say what AiMY did and why (Knowledge's act-log; Sales' 'Why AiMY wrote it this way'). Opens with the accordion (21). Not a 'Thought for Ns' timer: neither product uses one.",
+    "description": "How AiMY got to an answer, folded under it: 'How this was answered' with steps that say what AiMY did and why (Knowledge's act-log; Sales' 'Why AiMY wrote it this way'). Opens with the accordion (21). Not a 'Thought for Ns' timer: neither product uses one. With text and streaming, it shows a model provider's reasoning summary above the answer, folded, with the newest sentence in full while it streams; never raw chain-of-thought.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/reasoning/"
   },
   {
@@ -686,11 +686,32 @@
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/suggestion/"
   },
   {
+    "name": "agent-run",
+    "title": "Agent runs",
+    "group": "AI: actions",
+    "description": "What an agent run shows a person, and adapters from LangChain (LangChain 1.x, LangGraph, Deep Agents) to it: planFromTodos (write_todos), stepsFromToolCalls (running, finished, error into AgentSteps rows, never blank), reviewFromInterrupt and toResume (human-in-the-loop approve, edit, reject, respond, camelCase or snake_case), reasoningFrom (provider reasoning summaries only, empty blocks dropped), textFrom, refusalFrom and endedAs (normalized_finish_reason into a Message status).",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-run/"
+  },
+  {
+    "name": "agent-plan",
+    "title": "Agent plan",
+    "group": "AI: actions",
+    "description": "AiMY's own plan for a task of several steps (LangChain write_todos): how far it is in words with a thin bar, done items ticked in full ink, the one in progress turning, waiting ones numbered, a blocked item with its reason in warn ink, \"Making a plan\" before the list exists, and a mark when the plan came from an earlier request. Sits above AiMY's words in the canvas.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-plan/"
+  },
+  {
     "name": "agent-steps",
     "title": "Agent steps",
     "group": "AI: actions",
     "description": "AiMY's work step by step while it runs (Sales' curation trace): what it is doing with a running clock, a line saying the person can leave, steps that appear as they start, beat while live and tick with what they found. Done reads 'Curated in 6.0s'.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-steps/"
+  },
+  {
+    "name": "action-review",
+    "title": "Action review",
+    "group": "AI: actions",
+    "description": "AiMY asks before it acts: an agent's human-in-the-loop interrupt as cards in the thread, one per action, each with what it will do as a question, the exact values, and the answers it allows: the action's own verb to go ahead, Change it (values become fields, JSON checked), Don't do it with what to do instead, or an answer for a question tool. A batch goes to AiMY together once every card is answered; answered cards fold into the record of who decided what. Never a modal or side sheet.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/action-review/"
   },
   {
     "name": "change-review",

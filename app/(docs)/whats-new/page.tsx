@@ -33,6 +33,21 @@ const c = (name: string) => `/components/${name}/`
 
 const ENTRIES: Entry[] = [
   {
+    label: "2.2.0",
+    type: "Release",
+    date: "30 Nov 2026",
+    title: "Agents at work",
+    items: [
+      { kind: "new", name: "Agent runs", href: c("agent-run"), text: "Map an agent's stream once (LangChain, LangGraph, Deep Agents or your own) and show its plan, steps, reasoning summary, approvals and how it ended." },
+      { kind: "new", name: "AgentPlan", href: c("agent-plan"), text: "AiMY's own plan for a task: how far it is, the step in progress, and why a blocked step is waiting." },
+      { kind: "new", name: "ActionReview", href: c("action-review"), text: "AiMY asks before it acts: go ahead with the action's own verb, change the values, say no with what to do instead, or answer its question." },
+      { kind: "changed", name: "Reasoning", href: c("reasoning"), text: "Shows a model's reasoning summary as it streams, folded above the answer; never raw thinking." },
+      { kind: "changed", name: "Message", href: c("message"), text: "The run goes above AiMY's words; an answer cut off by a length limit, or a refusal, says so plainly." },
+      { kind: "changed", name: "ResponseActions", href: c("response-actions"), text: "Retry says when it runs the answer's actions again." },
+    ],
+    run: BOTH,
+  },
+  {
     label: "Agents",
     type: "Site",
     date: "30 Nov 2026",
