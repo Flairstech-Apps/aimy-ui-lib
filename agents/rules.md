@@ -24,7 +24,7 @@ Installing needs no token. The shadcn commands take everything from the site, in
 
 ## Tools for agents
 
-- The AiMY UI MCP server, at `https://aimy-ui-lib.aimy.flairstech.com/mcp` (Streamable HTTP, no sign-in). It searches the components, returns a component's code and install commands, gives these rules, and checks code against them (`check_code`: run it on every file you wrote before showing it; mark a deliberate exception with `// aimy-allow <rule>: <why>`). In hosts with MCP Apps (Claude, ChatGPT, VS Code, Goose), `show_component` shows the person a part in AiMY's look before you build with it.
+- The AiMY UI MCP server, at `https://aimy-ui-lib.aimy.flairstech.com/mcp` (Streamable HTTP, no sign-in). It finds components (a page at a time), says how to install one (its source only when asked), gives these rules by topic, and checks code against them (`check_code`: run it on every file you wrote before showing it; mark a deliberate exception with `// aimy-allow <rule>: <why>`). In hosts with MCP Apps (Claude, ChatGPT, VS Code, Goose), `show_component` shows the person a part in AiMY's look before you build with it.
 - Every docs page is also Markdown (add `.md` to its address), and each docs section has its own index at `/llms/<section>.txt`. Connect it in whichever agent the project uses:
   - Claude Code: `claude mcp add --transport http aimy-ui https://aimy-ui-lib.aimy.flairstech.com/mcp`
   - Codex: `codex mcp add aimy-ui --url https://aimy-ui-lib.aimy.flairstech.com/mcp`
@@ -145,6 +145,14 @@ Behaviours (building a part the library doesn't have):
 - Give every page one `CommandBar` (`@aimy/command-bar`) inside the `AgentProvider`; add the app's own commands with `useCommand` (they are AiMY's tools too; AiMY asks before running one unless it says `undoable: true` or a `level`, and `undoable: false` asks the person too). Ctrl+Z outside a field takes back the last change; never hand-write another undo.
 - When AiMY answers with interface, give the model `uiPrompt(AIMY_UI)` and `showUiTool(AIMY_UI)` and draw its answer with `GenerativeUI` (`@aimy/generative-ui`); never render model HTML or code. Send `onProblems` back to the model.
 - Test it with `@aimy/behaviors-testing`: `ariaProblems` and `singleTabStopProblems` must come back empty.
+- Anything that animates in a loop (a canvas, a requestAnimationFrame loop, a pet) stops while it is off screen or the tab is hidden (`useOnScreen`). Load anything heavy the first time it is shown, with a dynamic import, as `AimyPet` loads its engine; an optional CSS sheet (`@flairstech-aimy/tokens/pet.css`) is imported only by the apps that use it.
+
+Pets (AiMY's desktop pets):
+
+- Each product has its own pet (`PET_FOR_PRODUCT`: Sales Lilac, Knowledge Wisp, Talent Indigo, QA Pixel, Voice Orb), in the product's chosen look (pixel, sticker or glossy), drawn with `AimyPet`. Never two pets for one product.
+- Move her with the product's real events through her handle (`send("typing")`, `send("submit")`, `send("reply")`, `send("replyDone")`, `send("meetingStart")` …), never by forcing states in product code; an event her state machine doesn't allow is refused and reported.
+- Her bubble (`speech`) says her line and offers one-click choices; it never takes focus and never asks for a confirmation to close. Before she records a meeting, consent comes first (`askConsent`, then `agree`).
+- Import `@flairstech-aimy/tokens/pet.css` once in an app that shows a pet.
 
 Never:
 

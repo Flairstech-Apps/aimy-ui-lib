@@ -63,23 +63,26 @@ const TOOLS = [
   {
     name: "search_components",
     description:
-      'Search AiMY UI\'s components by what you need ("a table that sorts", "AI proposes a change", "voice"). Returns each match\'s name, group, what it is and its docs page. Leave query empty to list them all.',
+      'Find AiMY UI components by what the screen needs ("a table that sorts", "AI asks before acting"). Returns names and one line each, best first, a page at a time.',
     inputSchema: {
       type: "object",
       properties: {
-        query: { type: "string", description: "What the screen needs, in plain words. Empty lists every component." },
-        limit: { type: "number", description: "Most results to return. Default 12; ignored when listing all." },
+        query: { type: "string", description: "What the screen needs, in plain words. Empty lists every component, a page at a time." },
+        limit: { type: "number", description: "How many to return. Default 10, at most 50." },
+        offset: { type: "number", description: "Skip this many, for the next page. The answer says what to pass." },
+        detail: { type: "string", enum: ["concise", "detailed"], description: "concise (default): name and one line. detailed: also the group, the full description and the docs page." },
       },
     },
   },
   {
     name: "get_component",
     description:
-      "Get one AiMY UI component by name: what it is, its docs page, how to install it, what it depends on, and its full source code.",
+      "Get one AiMY UI component by name: what it is, how to install it, what it brings with it, and its docs page. Add source: true only when you need to read or change its code.",
     inputSchema: {
       type: "object",
       properties: {
         name: { type: "string", description: 'The component\'s name, as search_components returns it, e.g. "button".' },
+        source: { type: "boolean", description: "Also return its full source. Off by default: installing it copies the code for you." },
       },
       required: ["name"],
     },
@@ -87,8 +90,11 @@ const TOOLS = [
   {
     name: "get_rules",
     description:
-      "Get the rules every AiMY screen follows (doctrine, accessibility, writing, what never to do) and the index of which component to use for what. Read before building or reviewing AiMY UI.",
-    inputSchema: { type: "object", properties: {} },
+      "Get AiMY UI's rules. With no topic: the core every screen follows (doctrine, accessibility, writing, what never to do) and the list of topics and component families. With a topic: just that one, such as \"rules-an-agent-at-work\" or \"components-forms\". Read the core before building or reviewing AiMY UI.",
+    inputSchema: {
+      type: "object",
+      properties: { topic: { type: "string", description: "A topic or family from the core's list, without .md." } },
+    },
   },
   {
     name: "check_code",
@@ -135,45 +141,67 @@ async function load(ctx, path) {
 const components = async (ctx) => JSON.parse(await load(ctx, "agents/components.json"))
 
 // A plain score: whole words in the name and title count most, then the group, then the description.
+// Words that say nothing about which part is meant.
+const STOP = new Set(["the", "and", "for", "with", "that", "this", "from", "into", "when", "what", "which", "before", "after", "your", "some", "show", "shows", "need", "needs", "want", "like", "part", "component", "screen", "page"])
+// A word's stem, so "approval" finds "approve" and "sorting" finds "sorts".
+const stem = (w) => (w.length > 5 ? w.slice(0, Math.max(4, w.length - 3)) : w)
+
+// Whole words in the name and title count most, then the group, then the description; a part whose
+// description says it many times beats one that mentions it once.
 function score(c, words) {
   const name = `${c.name} ${c.title}`.toLowerCase()
   const group = c.group.toLowerCase()
   const desc = (c.description ?? "").toLowerCase()
   let s = 0
+  let hit = 0
   for (const w of words) {
-    if (name.includes(w)) s += 5
-    if (group.includes(w)) s += 2
-    if (desc.includes(w)) s += 1
+    if (STOP.has(w)) continue
+    const st = stem(w)
+    const n = desc.split(st).length - 1
+    const inName = name.includes(st)
+    const inGroup = group.includes(st)
+    s += (inName ? 6 : 0) + (inGroup ? 2 : 0) + Math.min(3, n)
+    if (inName || inGroup || n) hit++
   }
-  return s
+  // Every meaningful word found beats a few found many times.
+  return s + hit * 4
 }
 
 const line = (c) =>
   `- ${c.name} (${c.group}): ${(c.description ?? "").split(/(?<=[.!?])\s/)[0]}${c.docs ? ` Docs: ${c.docs}` : ""}`
 
-async function searchComponents(ctx, { query = "", limit = 12 } = {}) {
-  const all = await components(ctx)
-  const words = String(query)
+const brief = (c) => `- ${c.name}: ${(c.description ?? "").split(/(?<=[.!?])\s/)[0]}`
+const words = (q) =>
+  String(q ?? "")
     .toLowerCase()
     .split(/[^a-z0-9]+/)
     .filter((w) => w.length > 2)
-  if (!words.length) return text(`${all.length} components:\n\n${all.map(line).join("\n")}`)
-  const hits = all
-    .map((c) => ({ c, s: score(c, words) }))
-    .filter((h) => h.s > 0)
-    .sort((a, b) => b.s - a.s)
-    .slice(0, Math.max(1, Math.min(Number(limit) || 12, 50)))
-  if (!hits.length) {
+
+async function searchComponents(ctx, { query = "", limit = 10, offset = 0, detail = "concise" } = {}) {
+  const all = await components(ctx)
+  const ws = words(query)
+  const ranked = ws.length
+    ? all
+        .map((c) => ({ c, s: score(c, ws) }))
+        .filter((h) => h.s > 0)
+        .sort((a, b) => b.s - a.s)
+        .map((h) => h.c)
+    : all
+  if (!ranked.length) {
     return text(
-      `No component matches "${query}". Call search_components with an empty query to see them all. If the screen needs a part the library does not have, say so rather than building a lookalike.`
+      `No component matches "${query}". Try other words, or an empty query to list them. If the screen needs a part the library does not have, say so rather than building a lookalike.`
     )
   }
-  return text(
-    `${hits.length} matches for "${query}":\n\n${hits.map((h) => line(h.c)).join("\n")}\n\nCall get_component with a name for its code.`
-  )
+  const size = Math.max(1, Math.min(Number(limit) || 10, 50))
+  const from = Math.max(0, Number(offset) || 0)
+  const page = ranked.slice(from, from + size)
+  const more = ranked.length - from - page.length
+  const head = ws.length ? `${ranked.length} ${ranked.length === 1 ? "match" : "matches"} for "${query}"` : `${ranked.length} components`
+  const tail = more > 0 ? `\n\n${more} more: call again with offset ${from + page.length}.` : ""
+  return text(`${head}${from ? `, from ${from + 1}` : ""}:\n\n${page.map(detail === "detailed" ? line : brief).join("\n")}${tail}\n\nget_component gives one with how to install it.`)
 }
 
-async function getComponent(ctx, { name } = {}) {
+async function getComponent(ctx, { name, source = false } = {}) {
   const slug = String(name ?? "")
     .trim()
     .toLowerCase()
@@ -184,7 +212,14 @@ async function getComponent(ctx, { name } = {}) {
   try {
     item = JSON.parse(await load(ctx, `r/${slug}.json`))
   } catch {
-    return fail(`There is no component called "${slug}". Call search_components to find the right name.`)
+    const all = await components(ctx)
+    const near = all
+      .map((c) => ({ c, s: score(c, words(slug.replace(/-/g, " "))) }))
+      .filter((h) => h.s > 0)
+      .sort((a, b) => b.s - a.s)
+      .slice(0, 3)
+      .map((h) => h.c.name)
+    return fail(`There is no component called "${slug}".${near.length ? ` Did you mean ${near.join(", ")}?` : " Find it with search_components."}`)
   }
   const deps = (item.registryDependencies ?? []).map((d) => d.replace(/^.*\/r\/(.+)\.json$/, "$1"))
   const parts = [
@@ -197,10 +232,14 @@ async function getComponent(ctx, { name } = {}) {
     "- Or import it from the package: `@flairstech-aimy/ui` (with `@flairstech-aimy/ui/styles.css`).",
     deps.length ? `It brings these AiMY UI parts with it: ${deps.join(", ")}.` : "",
     item.dependencies?.length ? `npm packages it needs: ${item.dependencies.join(", ")}.` : "",
-    "## Source",
-    ...(item.files ?? []).map(
-      (f) => `### ${f.target ?? f.path}\n\n\`\`\`${f.path.endsWith(".css") ? "css" : "tsx"}\n${f.content ?? ""}\n\`\`\``
-    ),
+    ...(source
+      ? [
+          "## Source",
+          ...(item.files ?? []).map(
+            (f) => `### ${f.target ?? f.path}\n\n\`\`\`${f.path.endsWith(".css") ? "css" : "tsx"}\n${f.content ?? ""}\n\`\`\``
+          ),
+        ]
+      : [`Its source (${(item.files ?? []).length} ${(item.files ?? []).length === 1 ? "file" : "files"}) is copied in when you install it; call again with source: true only to read or change it.`]),
   ]
   return text(parts.filter(Boolean).join("\n\n"))
 }
@@ -214,7 +253,9 @@ function checkCode({ files }) {
     if (f.content.length > 200_000) return fail(`${f.path} is over 200 KB; check it in parts.`)
     problems.push(...checkSource(f.content, String(f.path ?? "code").slice(0, 300)))
   }
-  const list = problems.map((p) => `- ${p.file}:${p.line} [${p.rule}] ${p.why}\n  ${p.code.slice(0, 200)}`)
+  const CAP = 25
+  const list = problems.slice(0, CAP).map((p) => `- ${p.file}:${p.line} [${p.rule}] ${p.why}\n  ${p.code.slice(0, 200)}`)
+  if (problems.length > CAP) list.push(`- ${problems.length - CAP} more: fix these, then check again, or check fewer files.`)
   const n = (k, word) => `${k} ${word}${k === 1 ? "" : "s"}`
   return text(
     (problems.length
@@ -222,6 +263,17 @@ function checkCode({ files }) {
       : `No pattern breaks in ${n(files.length, "file")}.`) +
       "\n\nThis checks patterns only. It can't see the rendered screen or judge the words: run aimy-ui-review for the rules a person reads, and aimy-ui-visual-review for how it looks."
   )
+}
+
+async function getRules(ctx, { topic } = {}) {
+  if (!topic) return text(await load(ctx, "AGENTS.md"))
+  const t = String(topic).trim().toLowerCase().replace(/\.md$/, "")
+  if (!/^(rules|components)-[a-z0-9-]+$/.test(t)) return fail('Give a topic from the core\'s list, such as "rules-phones" or "components-forms".')
+  try {
+    return text(await load(ctx, `agents/reference/${t}.md`))
+  } catch {
+    return fail(`There is no topic "${t}". Call get_rules with no topic for the list.`)
+  }
 }
 
 async function showComponent(ctx, { name }) {
@@ -269,7 +321,7 @@ async function call(ctx, method, params = {}) {
         },
         serverInfo: { name: "aimy-ui", title: "AiMY UI", version: ctx.version },
         instructions:
-          "AiMY UI is the component library for AiMY products. Before building or reviewing AiMY UI, read get_rules. Find parts with search_components and take their code with get_component. Run check_code on what you wrote before showing it. Never build a lookalike of a library component; if a part is missing, say so.",
+          "AiMY UI is the component library for AiMY products. Before building or reviewing AiMY UI, read get_rules (the core; ask for a topic only when the task needs it). Find parts with search_components and install them as get_component says; ask for source only to read or change it. Run check_code on what you wrote before showing it. Never build a lookalike of a library component; if a part is missing, say so.",
       }
     }
     case "ping":
@@ -280,7 +332,7 @@ async function call(ctx, method, params = {}) {
       const args = params.arguments ?? {}
       if (params.name === "search_components") return searchComponents(ctx, args)
       if (params.name === "get_component") return getComponent(ctx, args)
-      if (params.name === "get_rules") return text(await load(ctx, "AGENTS.md"))
+      if (params.name === "get_rules") return getRules(ctx, args)
       if (params.name === "check_code") return checkCode(args)
       if (params.name === "show_component") return showComponent(ctx, args)
       if (params.name === "get_skill") {

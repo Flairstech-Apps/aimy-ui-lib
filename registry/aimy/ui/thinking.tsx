@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useOnScreen } from "@/lib/use-on-screen"
 import { MARK_BOX, MARK_GRADIENT, MARK_ICON } from "@/components/aimy-mark"
 import { cn, cssDuration } from "@/lib/utils"
 
@@ -153,9 +154,11 @@ function frame(cv: HTMLCanvasElement, css: number, ms: number) {
 /** The particle mark on its own (26px; 22px in a peek card). */
 export function ThinkMark({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
+  // A thread can hold many: only the ones on screen, in a visible tab, spend frames.
+  const onScreen = useOnScreen(ref)
   useEffect(() => {
     const cv = ref.current
-    if (!cv) return
+    if (!cv || !onScreen) return
     const css = cv.clientWidth || 26
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
     if (still) {
@@ -170,7 +173,7 @@ export function ThinkMark({ className }: { className?: string }) {
     }
     step()
     return () => cancelAnimationFrame(raf)
-  }, [])
+  }, [onScreen])
   return (
     <canvas
       ref={ref}

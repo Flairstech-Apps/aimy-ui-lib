@@ -93,14 +93,15 @@ export default function AiTools() {
         <ul data-ai="li" className="mt-6 flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
           <li>
             <Code>search_components</Code>: finds parts by what the screen needs, such as &quot;a table that sorts&quot;
-            or &quot;AI proposes a change&quot;.
+            or &quot;AI proposes a change&quot;, ten at a time, one line each (ask for detailed to get more).
           </li>
           <li>
-            <Code>get_component</Code>: one component with its docs page, install commands, what it depends on, and its
-            full source.
+            <Code>get_component</Code>: one component with its docs page, install commands and what it brings with it;
+            its full source only with <Code>source: true</Code>, since installing it copies the code anyway.
           </li>
           <li>
-            <Code>get_rules</Code>: the doctrine, accessibility and writing rules, and the component index.
+            <Code>get_rules</Code>: the core rules every screen follows and the list of topics; ask for a topic (such as{" "}
+            <Code>rules-phones</Code> or <Code>components-forms</Code>) only when the task needs it.
           </li>
           <li>
             <Code>check_code</Code>: checks the files an agent wrote against the rules (motion and colour from tokens,

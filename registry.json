@@ -89,6 +89,136 @@
           "target": "~/.claude/skills/aimy-ui-visual-review/SKILL.md"
         },
         {
+          "path": "starter/.claude/skills/aimy-ui/reference/rules-moving-between-pages.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/rules-moving-between-pages.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/rules-phones.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/rules-phones.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/rules-conversations.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/rules-conversations.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/rules-an-agent-at-work.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/rules-an-agent-at-work.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/rules-results-inside-a-chat-reply.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/rules-results-inside-a-chat-reply.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/rules-errors-and-recovery.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/rules-errors-and-recovery.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/rules-presentations.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/rules-presentations.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/rules-behaviours.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/rules-behaviours.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/rules-pets.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/rules-pets.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-components.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-components.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-forms.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-forms.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-containers-and-navigation.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-containers-and-navigation.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-feedback-and-overlays.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-feedback-and-overlays.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-shell.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-shell.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-documents.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-documents.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-presentations.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-presentations.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-data-display.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-data-display.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-charts.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-charts.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-chat-widgets.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-chat-widgets.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-ai-conversation.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-ai-conversation.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-ai-trust.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-ai-trust.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-ai-actions.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-ai-actions.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-ai-memory.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-ai-memory.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-ai-voice.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-ai-voice.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-ai-standards.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-ai-standards.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-also-in-the-registry.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-also-in-the-registry.md"
+        },
+        {
           "path": "starter/.agents/skills/aimy-ui/SKILL.md",
           "type": "registry:file",
           "target": "~/.agents/skills/aimy-ui/SKILL.md"
@@ -117,6 +247,136 @@
           "path": "starter/.agents/skills/aimy-ui-visual-review/SKILL.md",
           "type": "registry:file",
           "target": "~/.agents/skills/aimy-ui-visual-review/SKILL.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/rules-moving-between-pages.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/rules-moving-between-pages.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/rules-phones.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/rules-phones.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/rules-conversations.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/rules-conversations.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/rules-an-agent-at-work.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/rules-an-agent-at-work.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/rules-results-inside-a-chat-reply.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/rules-results-inside-a-chat-reply.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/rules-errors-and-recovery.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/rules-errors-and-recovery.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/rules-presentations.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/rules-presentations.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/rules-behaviours.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/rules-behaviours.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/rules-pets.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/rules-pets.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-components.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-components.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-forms.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-forms.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-containers-and-navigation.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-containers-and-navigation.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-feedback-and-overlays.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-feedback-and-overlays.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-shell.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-shell.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-documents.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-documents.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-presentations.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-presentations.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-data-display.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-data-display.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-charts.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-charts.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-chat-widgets.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-chat-widgets.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-ai-conversation.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-ai-conversation.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-ai-trust.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-ai-trust.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-ai-actions.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-ai-actions.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-ai-memory.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-ai-memory.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-ai-voice.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-ai-voice.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-ai-standards.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-ai-standards.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-also-in-the-registry.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-also-in-the-registry.md"
         }
       ]
     },
@@ -132,6 +392,20 @@
       "files": [
         {
           "path": "registry/aimy/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-on-screen",
+      "type": "registry:lib",
+      "title": "useOnScreen",
+      "description": "Whether an element is worth animating: on screen (or near it) and in a tab the person can see. The orb, the think-mark and the pets stop their frame loops when it turns false.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/aimy/lib/use-on-screen.ts",
           "type": "registry:lib"
         }
       ]
@@ -1483,12 +1757,13 @@
       "name": "thinking",
       "type": "registry:component",
       "title": "ThinkingIndicator and ThinkMark",
-      "description": "AiMY at work before any words: the particle think-mark (the AiMY mark scattering and gathering, ported from the products) and a line saying what it does. Pass one label or several beats to step through; the line shimmers and swaps with transitions.dev thinking states (28). Under reduced motion the mark is drawn once, at rest. Use while a turn's status is thinking; never a spinner.",
+      "description": "AiMY at work before any words: the particle think-mark (the AiMY mark scattering and gathering, ported from the products) and a line saying what it does. Pass one label or several beats to step through; the line shimmers and swaps with transitions.dev thinking states (28). Under reduced motion the mark is drawn once, at rest. Use while a turn's status is thinking; never a spinner. The think-mark draws only while on screen in a visible tab.",
       "dependencies": [],
       "registryDependencies": [
         "@aimy/theme",
         "@aimy/utils",
-        "@aimy/aimy-mark"
+        "@aimy/aimy-mark",
+        "@aimy/use-on-screen"
       ],
       "files": [
         {
@@ -1712,15 +1987,64 @@
       "name": "orb",
       "type": "registry:component",
       "title": "Orb",
-      "description": "The Silk orb: hair-fine strands of light on a turning drum (ported from the products' voice.js). phase connecting, listening (your voice level swells it), thinking, speaking (breathes), muted (drains to grey), error. Fills its box; draws one still frame under reduced motion. Used by VoiceStage and NoteTaker.",
+      "description": "The Silk orb: hair-fine strands of light on a turning drum (ported from the products' voice.js). phase connecting, listening (your voice level swells it), thinking, speaking (breathes), muted (drains to grey), error. Fills its box; draws one still frame under reduced motion. Used by VoiceStage and NoteTaker. Its frame loop stops while it is off screen or the tab is hidden.",
       "dependencies": [],
       "registryDependencies": [
         "@aimy/utils",
-        "@aimy/use-voice"
+        "@aimy/use-voice",
+        "@aimy/use-on-screen"
       ],
       "files": [
         {
           "path": "registry/aimy/ui/orb.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pet-engine",
+      "type": "registry:lib",
+      "title": "Pet engine",
+      "description": "The pets showcase engine, verbatim (aimy-pet-states, 27 Nov 2026): the state machine, every pet's drawing code, the cast, the speech bubble and movement, run once in a private scope. Loaded on demand by AimyPet.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/aimy/lib/pet-engine.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "pet",
+      "type": "registry:lib",
+      "title": "Pet types",
+      "description": "The pets typed: PET_CHARACTERS, PET_LOOKS, PET_STATES (29), PET_FOR_PRODUCT (Sales Lilac, Knowledge Wisp, Talent Indigo, QA Pixel, Voice Orb), PetEvent, PetHandle, petDrawing.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/aimy/lib/pet.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "aimy-pet",
+      "type": "registry:component",
+      "title": "AimyPet",
+      "description": "AiMY's desktop pet: one per product (Lilac, Wisp, Indigo, Pixel, Orb), three looks (pixel sprites, sticker, glossy), twenty-nine states driven by the product's events through a guarded state machine, her line and one-click choices in a speech bubble. Needs @flairstech-aimy/tokens/pet.css. The engine loads when a pet is first shown; pets draw when they scroll into view and pause off screen.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/pet",
+        "@aimy/pet-engine",
+        "@aimy/use-on-screen"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/aimy-pet.tsx",
           "type": "registry:component"
         }
       ]

@@ -668,7 +668,7 @@
     "name": "thinking",
     "title": "Thinking",
     "group": "AI: conversation",
-    "description": "AiMY at work before any words: the particle think-mark (the AiMY mark scattering and gathering, ported from the products) and a line saying what it does. Pass one label or several beats to step through; the line shimmers and swaps with transitions.dev thinking states (28). Under reduced motion the mark is drawn once, at rest. Use while a turn's status is thinking; never a spinner.",
+    "description": "AiMY at work before any words: the particle think-mark (the AiMY mark scattering and gathering, ported from the products) and a line saying what it does. Pass one label or several beats to step through; the line shimmers and swaps with transitions.dev thinking states (28). Under reduced motion the mark is drawn once, at rest. Use while a turn's status is thinking; never a spinner. The think-mark draws only while on screen in a visible tab.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/thinking/"
   },
   {
@@ -969,8 +969,15 @@
     "name": "orb",
     "title": "Orb",
     "group": "AI: voice",
-    "description": "The Silk orb: hair-fine strands of light on a turning drum (ported from the products' voice.js). phase connecting, listening (your voice level swells it), thinking, speaking (breathes), muted (drains to grey), error. Fills its box; draws one still frame under reduced motion. Used by VoiceStage and NoteTaker.",
+    "description": "The Silk orb: hair-fine strands of light on a turning drum (ported from the products' voice.js). phase connecting, listening (your voice level swells it), thinking, speaking (breathes), muted (drains to grey), error. Fills its box; draws one still frame under reduced motion. Used by VoiceStage and NoteTaker. Its frame loop stops while it is off screen or the tab is hidden.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/orb/"
+  },
+  {
+    "name": "aimy-pet",
+    "title": "Pets",
+    "group": "AI: voice",
+    "description": "AiMY's desktop pet: one per product (Lilac, Wisp, Indigo, Pixel, Orb), three looks (pixel sprites, sticker, glossy), twenty-nine states driven by the product's events through a guarded state machine, her line and one-click choices in a speech bubble. Needs @flairstech-aimy/tokens/pet.css. The engine loads when a pet is first shown; pets draw when they scroll into view and pause off screen.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/aimy-pet/"
   },
   {
     "name": "note-taker",

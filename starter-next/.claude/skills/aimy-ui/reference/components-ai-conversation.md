@@ -1,0 +1,20 @@
+<!-- Written by scripts/agent-files.mjs from agents/rules.md and registry.json. Edit those, not this. -->
+
+# AiMY UI components: AI: conversation
+
+Install any with `npx shadcn@latest add @aimy/<name>` (or `https://aimy-ui-lib.aimy.flairstech.com/r/<name>.json`), or import it from `@flairstech-aimy/ui`. Each page is also Markdown: add .md to its address.
+
+- **Composer** (`@aimy/composer`): Where a person asks AiMY, as the products' voice.js arranges it. https://aimy-ui-lib.aimy.flairstech.com/components/composer/
+- **Message** (`@aimy/message`): One conversation turn in Sales' shape: 16px text, 12px corners with the square one on the speaker's side. https://aimy-ui-lib.aimy.flairstech.com/components/message/
+- **Streaming text** (`@aimy/streaming-text`): Text that arrives over time: pass the text so far and streaming. https://aimy-ui-lib.aimy.flairstech.com/components/streaming-text/
+- **Generative UI** (`@aimy/generative-ui`): AiMY answers with interface drawn only from library parts: GenerativeUI renders a model's show_ui spec (finished or streaming, each part as soon as it is whole) with WidgetFrame, StatTiles, TrendChart, KpiWidget, RankedList, DataTable, Donut, TargetBar, DescriptionList, Notice, Tag and Button. https://aimy-ui-lib.aimy.flairstech.com/components/generative-ui/
+- **Thinking** (`@aimy/thinking`): AiMY at work before any words: the particle think-mark (the AiMY mark scattering and gathering, ported from the products) and a line saying what it does. https://aimy-ui-lib.aimy.flairstech.com/components/thinking/
+- **Response actions** (`@aimy/response-actions`): What a person can do with one answer (Knowledge's .msg-acts): Copy, Retry, the N sources it stands on, and Useful / Not useful (mutually exclusive, toggles). https://aimy-ui-lib.aimy.flairstech.com/components/response-actions/
+- **Suggestions** (`@aimy/suggestions`): One-click questions: openers centred in an empty conversation, follow-ups under an answer. https://aimy-ui-lib.aimy.flairstech.com/components/suggestions/
+- **Reasoning** (`@aimy/reasoning`): How AiMY got to an answer, folded under it: 'How this was answered' with steps that say what AiMY did and why (Knowledge's act-log; Sales' 'Why AiMY wrote it this way'). https://aimy-ui-lib.aimy.flairstech.com/components/reasoning/
+- **Canvas** (`@aimy/canvas`): The AiMY canvas, where AI lives in a product: every conversation, answer, draft, workflow confirmation and drill-through opens here, never in a Sheet or side panel unless the brief explicitly asks for one. https://aimy-ui-lib.aimy.flairstech.com/components/canvas/
+- **Peek** (`@aimy/peek`): AiMY's answer in a card that rises out of the float bar (Sales' .b-peek, Knowledge's .aimy-peek): thinks, then answers; three lines then a fade; press to open the canvas; one-click questions under it. https://aimy-ui-lib.aimy.flairstech.com/components/peek/
+- **Message queue** (`@aimy/message-queue`): What a person sends while AiMY is still working waits above the composer ("Sends after this run"), each changeable, removable with Undo, or sent now after stopping the run; useMessageQueue sends them one per run when AiMY is free. https://aimy-ui-lib.aimy.flairstech.com/components/message-queue/
+- **Answer versions** (`@aimy/answer-versions`): Every answer a question has had: "2 of 3" with the earlier and later versions beside it, so retrying or changing the question never loses an earlier answer. https://aimy-ui-lib.aimy.flairstech.com/components/answer-versions/
+- **Checkpoint** (`@aimy/checkpoint`): A point in the conversation to go back to: a hairline across the thread naming the moment, its time, and Go back to here (done at once, with Undo in a toast). https://aimy-ui-lib.aimy.flairstech.com/components/checkpoint/
+- **Context meter** (`@aimy/context-meter`): How much of the conversation AiMY can still keep in mind, said for what it means: quiet below 80%, then that AiMY may lose track of the start, with Summarise and carry on or Start a new chat with a summary; tokens behind the words. https://aimy-ui-lib.aimy.flairstech.com/components/context-meter/

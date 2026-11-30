@@ -1,0 +1,1869 @@
+/* AiMY desktop pets: every pet's drawing styles, their twenty-nine states, the three looks (pixel by
+   default, .pet-sticker, .pet-glossy) and the speech bubble. Ported verbatim from aimy-pet-states (the pets
+   showcase, 27 Nov 2026); each part keeps its source file's name below. Not in index.css: an app that shows a
+   pet imports this file too (@flairstech-aimy/tokens/pet.css), so apps without pets don't carry it. */
+
+/* ===== aimy-pet.css ===== */
+/* aimy Desktop Pet: animation for every state of the cat.
+   Parts are animated with transforms and opacity only. Every duration is divided by --spd so one
+   variable speeds up or slows down the whole character. Loop lengths divide the state's `ms`
+   in aimy-pet-core.js, so a state loops cleanly. */
+.pet { display: block; width: 100%; height: 100%; overflow: visible; --spd: 1; --exit: 200ms; --enter: 240ms; }
+.pet.paused * { animation-play-state: paused !important; }
+
+/* ---------- look ---------- */
+.pet .shadow { fill: rgba(0, 0, 0, .34); transform-origin: 120px 216px; }
+.pet .tail { fill: none; stroke: #6a3fd0; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.pet .t-puff .fat { stroke-width: 20; }
+.pet .t-puff .fur { stroke-width: 29; stroke-dasharray: 2.5 5; stroke-linecap: butt; }
+.pet .t-wrap { stroke: #7d5cf0; }
+.pet .arm .limb { fill: none; stroke-width: 13; stroke-linecap: round; }
+.pet .arm-l .limb { stroke: #3f6df0; } .pet .arm-r .limb { stroke: #6f45dc; }
+.pet .arm .sock { stroke: rgba(13, 17, 36, .28); stroke-width: 1.4; }
+.pet .scruff { fill: #6a92ff; }
+.pet .legs { fill: none; stroke: #3b55c8; stroke-width: 8; stroke-linecap: round; }
+.pet .lids rect { fill: #0d1124; }
+.pet .snot { fill: rgba(159, 212, 255, .3); stroke: #d8ecff; stroke-width: 1.5; transform-box: fill-box; transform-origin: 0% 100%; }
+.pet .ear .inner { fill: #ff8ad8; opacity: .7; }
+.pet .gloss { fill: none; stroke: rgba(255, 255, 255, .4); stroke-width: 6; stroke-linecap: round; }
+.pet .plate { fill: #0d1124; stroke: rgba(255, 255, 255, .14); stroke-width: 1.5; }
+.pet .eye { fill: #d8ecff; transform-box: fill-box; transform-origin: center; }
+.pet .eye-glow { fill: rgba(120, 170, 255, .28); transform-box: fill-box; transform-origin: center; }
+.pet .pupil { fill: #0d1124; }
+.pet .eyes-happy path, .pet .eyes-closed path, .pet .eyes-flat path { fill: none; stroke: #d8ecff; stroke-width: 4; stroke-linecap: round; }
+.pet .glasses circle { fill: rgba(159, 212, 255, .14); stroke: #d8ecff; stroke-width: 2.4; }
+.pet .glasses path { fill: none; stroke: #d8ecff; stroke-width: 2.4; stroke-linecap: round; }
+.pet .nose { fill: #ff8ad8; }
+.pet .m { fill: none; stroke: #d8ecff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; }
+.pet .m-big, .pet .m-o, .pet .m-open { fill: #d8ecff; stroke: none; }
+.pet .whisk path { fill: none; stroke: #d8ecff; stroke-width: 2.2; stroke-linecap: round; opacity: .85; }
+.pet .paw { transform-box: fill-box; transform-origin: center; transition: opacity calc(var(--exit) / var(--spd)) ease; }
+.pet .paw ellipse { stroke: rgba(13, 17, 36, .28); stroke-width: 1.4; }
+.pet .toes { fill: none; stroke: rgba(13, 17, 36, .4); stroke-width: 1.6; stroke-linecap: round; }
+.pet .lap-base { fill: #1a2040; stroke: rgba(255, 255, 255, .18); stroke-width: 1.5; stroke-linejoin: round; }
+.pet .lap-screen { fill: #c9d2ff; stroke: #ffffff; stroke-width: 1.5; }
+.pet .hand { fill: #e3e9ff; stroke: rgba(13, 17, 36, .3); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; }
+.pet .z { fill: none; stroke: #ab7ffb; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; }
+.pet .w { fill: none; stroke: #6f96ff; stroke-width: 4.2; stroke-linecap: round; opacity: 0; }
+.pet .cl { opacity: 0; }
+.pet .say path { fill: #fff; stroke: rgba(13, 17, 36, .18); stroke-width: 1; }
+.pet .sd { fill: #3369ff; transform-box: fill-box; transform-origin: center; }
+.pet .yarn .thread { fill: none; stroke: #ab7ffb; stroke-width: 2.4; stroke-linecap: round; }
+.pet .yarn-spin { transform-box: fill-box; transform-origin: center; }
+.pet .yarn-spin path { fill: none; stroke: #efe6ff; stroke-width: 1.8; stroke-linecap: round; }
+.pet .mug .glass { fill: rgba(238, 240, 255, .32); stroke: #eef0ff; stroke-width: 2; stroke-linejoin: round; }
+.pet .mug .tea { fill: #7fa4ff; }
+.pet .mug .rim { fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round; }
+.pet .puddle { fill: #5a86ff; opacity: 0; transform-origin: 44px 212px; }
+.pet .alert circle:first-child { fill: #ffb84d; } .pet .alert rect, .pet .alert .ad { fill: #2b1d00; }
+.pet .ring { fill: none; stroke: #2fd27f; stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.pet .badge { fill: #2fd27f; }
+.pet .tick { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 26; stroke-dashoffset: 0; }
+.pet .conf-in { transform-box: fill-box; transform-origin: center; opacity: 0; }
+
+/* ---------- which parts show in which state (exit = the old state's parts ease out) ---------- */
+.pet .arm, .pet .scruff, .pet .legs, .pet .lids, .pet .snot,
+.pet .eyes-open, .pet .eyes-happy, .pet .eyes-closed, .pet .eyes-flat, .pet .pupil, .pet .glasses, .pet .m, .pet .tail, .pet .t-puff,
+.pet .zs, .pet .waves-l, .pet .waves-r, .pet .code, .pet .say, .pet .laptop, .pet .yarn, .pet .spill, .pet .alert, .pet .done, .pet .confetti {
+  opacity: 0; transition: opacity calc(var(--exit) / var(--spd)) ease;
+}
+.pet .t-puff .tail { opacity: 1; }
+.pet .eyes-open { opacity: 1; }
+.pet[data-state="happy"] .eyes-open, .pet[data-state="sleeping"] .eyes-open { opacity: 0; }
+.pet[data-state="happy"] .eyes-happy { opacity: 1; }
+.pet[data-state="sleeping"] .eyes-closed { opacity: 1; }
+.pet[data-state="error"] .pupil { opacity: 1; }
+.pet[data-state="coding"] .glasses { opacity: 1; }
+/* tail */
+.pet[data-state="idle"] .t-swish, .pet[data-state="listening"] .t-swish, .pet[data-state="speaking"] .t-swish, .pet[data-state="coding"] .t-swish { opacity: 1; }
+.pet[data-state="walking"] .t-up, .pet[data-state="happy"] .t-up { opacity: 1; }
+.pet[data-state="thinking"] .t-q { opacity: 1; }
+.pet[data-state="error"] .t-puff { opacity: 1; }
+.pet[data-state="dragging"] .t-hang { opacity: 1; }
+.pet[data-state="completed"] .t-wrap, .pet[data-state="sleeping"] .t-wrap { opacity: 1; }
+/* mouth */
+.pet[data-state="idle"] .m-cat, .pet[data-state="walking"] .m-cat, .pet[data-state="listening"] .m-cat, .pet[data-state="thinking"] .m-cat,
+.pet[data-state="coding"] .m-cat, .pet[data-state="completed"] .m-cat, .pet[data-state="sleeping"] .m-cat { opacity: 1; }
+.pet[data-state="speaking"] .m-open { opacity: 1; }
+.pet[data-state="happy"] .m-big { opacity: 1; }
+.pet[data-state="error"] .m-o { opacity: 1; }
+.pet[data-state="dragging"] .m-flat { opacity: 1; }
+/* props */
+.pet[data-state="sleeping"] .zs { opacity: 1; }
+.pet[data-state="listening"] .waves-l, .pet[data-state="listening"] .waves-r { opacity: 1; }
+.pet[data-state="speaking"] .say { opacity: 1; }
+.pet[data-state="coding"] .code, .pet[data-state="coding"] .laptop { opacity: 1; }
+.pet[data-state="thinking"] .yarn { opacity: 1; }
+.pet[data-state="error"] .spill, .pet[data-state="error"] .alert { opacity: 1; }
+.pet[data-state="completed"] .done { opacity: 1; }
+.pet[data-state="happy"] .confetti { opacity: 1; }
+.pet[data-state="coding"] .paw, .pet[data-state="sleeping"] .paw, .pet[data-state="speaking"] .paw-r, .pet[data-state="completed"] .paw-r, .pet[data-state="happy"] .paw { opacity: 0; }
+.pet[data-state="speaking"] .arm-r, .pet[data-state="completed"] .arm-r, .pet[data-state="happy"] .arm { opacity: 1; }
+.pet[data-state="dragging"] .scruff, .pet[data-state="dragging"] .legs, .pet[data-state="dragging"] .lids { opacity: 1; }
+
+/* ---------- facing ---------- */
+.pet .dir { transform-origin: 120px 0; }
+.pet[data-facing="left"] .dir { transform: scaleX(-1); }
+
+/* ---------- pivots ---------- */
+.pet .all, .pet .settle, .pet .rig { transform-origin: 120px 208px; }
+.pet .tail, .pet .t-puff { transform-origin: 176px 188px; }
+.pet .t-puff .tail { transform-origin: 176px 188px; }
+.pet .t-hang { transform-origin: 170px 196px; }
+.pet .ear-l { transform-origin: 80px 92px; } .pet .ear-r { transform-origin: 160px 92px; }
+.pet .whisk-l { transform-origin: 80px 144px; } .pet .whisk-r { transform-origin: 160px 144px; }
+.pet .eyes-open, .pet .gaze { transform-origin: 120px 126px; }
+.pet .done { transform-origin: 192px 52px; } .pet .alert { transform-origin: 198px 50px; } .pet .say { transform-origin: 192px 70px; }
+.pet .mug { transform-origin: 44px 208px; }
+.pet .arm-l { transform-origin: 72px 150px; } .pet .arm-r { transform-origin: 168px 150px; }
+
+/* ---------- entering a state: a short settle (squash and stretch) ---------- */
+.pet[data-phase="enter"] .settle { animation: p-settle calc(var(--enter) / var(--spd)) ease-out; }
+@keyframes p-settle { 0% { transform: scale(1.07, .92); } 55% { transform: scale(.98, 1.03); } 100% { transform: none; } }
+
+/* ---------- parts that move in several states ---------- */
+.pet:not([data-state="happy"]):not([data-state="sleeping"]):not([data-state="completed"]) .eye,
+.pet:not([data-state="happy"]):not([data-state="sleeping"]):not([data-state="completed"]) .eye-glow { animation: p-blink calc(4.2s / var(--spd)) infinite; }
+@keyframes p-blink { 0%, 86%, 93%, 100% { transform: scaleY(1); } 89% { transform: scaleY(.08); } }
+@keyframes p-swish { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(14deg); } }
+@keyframes p-earbob { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(5deg); } }
+@keyframes p-wave-l { 0% { opacity: 0; transform: translateX(6px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateX(-6px); } }
+@keyframes p-wave-r { 0% { opacity: 0; transform: translateX(-6px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateX(6px); } }
+@keyframes p-pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+
+/* ---------- IDLE: sits, breathes, tail swishes, an ear twitches ---------- */
+.pet[data-state="idle"] .rig { animation: p-breathe calc(4.2s / var(--spd)) ease-in-out infinite; }
+@keyframes p-breathe { 0%, 50%, 100% { transform: scale(1, 1); } 25%, 75% { transform: scale(1.018, .982); } }
+.pet[data-state="idle"] .gaze { animation: p-gaze calc(4.2s / var(--spd)) ease-in-out infinite; }
+@keyframes p-gaze { 0%, 28%, 58%, 72%, 96%, 100% { transform: translateX(0); } 34%, 52% { transform: translateX(5px); } 78%, 90% { transform: translateX(-5px); } }
+.pet[data-state="idle"] .t-swish { animation: p-swish calc(2.1s / var(--spd)) ease-in-out infinite; }
+.pet[data-state="idle"] .ear-l { animation: p-twitch calc(4.2s / var(--spd)) ease-in-out infinite; }
+.pet[data-state="idle"] .ear-r { animation: p-twitch calc(4.2s / var(--spd)) ease-in-out infinite; animation-delay: calc(-1.3s / var(--spd)); }
+@keyframes p-twitch { 0%, 58%, 68%, 100% { transform: rotate(0); } 61% { transform: rotate(-10deg); } 64% { transform: rotate(4deg); } }
+
+/* ---------- WALKING: a trot, tail straight up ---------- */
+.pet[data-state="walking"] .all { animation: p-hop calc(.36s / var(--spd)) ease-in-out infinite; }
+@keyframes p-hop { 0%, 100% { transform: translateY(0) scale(1.03, .96); } 50% { transform: translateY(-11px) scale(.98, 1.03); } }
+.pet[data-state="walking"] .rig { animation: p-lean calc(.72s / var(--spd)) ease-in-out infinite; }
+@keyframes p-lean { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(8deg); } }
+.pet[data-state="walking"] .paw-l { animation: p-step calc(.72s / var(--spd)) ease-in-out infinite; }
+.pet[data-state="walking"] .paw-r { animation: p-step calc(.72s / var(--spd)) ease-in-out infinite; animation-delay: calc(-.36s / var(--spd)); }
+@keyframes p-step { 0% { transform: translate(-13px, 0) rotate(-8deg); } 25% { transform: translate(0, -15px) rotate(-18deg); } 50% { transform: translate(13px, 0) rotate(8deg); } 75% { transform: translate(0, 0); } 100% { transform: translate(-13px, 0) rotate(-8deg); } }
+.pet[data-state="walking"] .t-up { animation: p-tailbob calc(.72s / var(--spd)) ease-in-out infinite; }
+@keyframes p-tailbob { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.pet[data-state="walking"] .ear { animation: p-earbob calc(.36s / var(--spd)) ease-in-out infinite; }
+.pet[data-state="walking"] .shadow { animation: p-shadow calc(.36s / var(--spd)) ease-in-out infinite; }
+@keyframes p-shadow { 0%, 100% { transform: scale(1); } 50% { transform: scale(.86); opacity: .7; } }
+
+/* ---------- LISTENING: ears perk and turn, head tilts, whiskers lift ---------- */
+.pet[data-state="listening"] .rig { animation: p-listen calc(2s / var(--spd)) ease-in-out infinite; }
+@keyframes p-listen { 0%, 100% { transform: rotate(-5deg) translateX(3px); } 50% { transform: rotate(-7deg) translateX(4px) scale(1.01); } }
+.pet[data-state="listening"] .eyes-open { transform: scale(1.14); }
+.pet[data-state="listening"] .ear-l { transform: rotate(-6deg) scale(1.08); }
+.pet[data-state="listening"] .ear-r { animation: p-swivel calc(1s / var(--spd)) ease-in-out infinite; }
+@keyframes p-swivel { 0%, 100% { transform: rotate(4deg) scale(1.08); } 50% { transform: rotate(15deg) scale(1.12); } }
+.pet[data-state="listening"] .whisk-l { transform: rotate(12deg); } .pet[data-state="listening"] .whisk-r { transform: rotate(-12deg); }
+.pet[data-state="listening"] .t-swish { animation: p-flick calc(1s / var(--spd)) ease-in-out infinite; }
+@keyframes p-flick { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(10deg); } 90% { transform: rotate(-4deg); } }
+.pet[data-state="listening"] .waves-l .w { animation: p-wave-l calc(1s / var(--spd)) ease-out infinite; }
+.pet[data-state="listening"] .waves-r .w { animation: p-wave-r calc(1s / var(--spd)) ease-out infinite; }
+.pet[data-state="listening"] .w2 { animation-delay: calc(.3s / var(--spd)) !important; }
+
+/* ---------- THINKING: untangling a ball of yarn ---------- */
+.pet[data-state="thinking"] .yarn-roll { animation: p-roll calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes p-roll { 0%, 100% { transform: translate(-44px, 0); } 25%, 75% { transform: translate(0, -22px); } 50% { transform: translate(44px, 0); } }
+.pet[data-state="thinking"] .yarn-spin { animation: p-yarnspin calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes p-yarnspin { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(360deg); } }
+.pet[data-state="thinking"] .paw-l { animation: p-bat-l calc(2.4s / var(--spd)) ease-in-out infinite; }
+.pet[data-state="thinking"] .paw-r { animation: p-bat-r calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes p-bat-l { 0%, 100% { transform: translate(-16px, -26px) rotate(-28deg); } 12%, 88% { transform: none; } }
+@keyframes p-bat-r { 0%, 38%, 62%, 100% { transform: none; } 50% { transform: translate(16px, -26px) rotate(28deg); } }
+.pet[data-state="thinking"] .gaze { animation: p-follow calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes p-follow { 0%, 100% { transform: translate(-9px, 6px); } 25%, 75% { transform: translate(0, 2px); } 50% { transform: translate(9px, 6px); } }
+.pet[data-state="thinking"] .rig { animation: p-ponder calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes p-ponder { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.pet[data-state="thinking"] .ear-r { transform: rotate(12deg); } .pet[data-state="thinking"] .ear-l { transform: rotate(-4deg); }
+.pet[data-state="thinking"] .t-q { animation: p-qsway calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes p-qsway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+/* ---------- SPEAKING: mouth moves, a chat bubble pops, a paw gestures ---------- */
+.pet[data-state="speaking"] .m-open { animation: p-talk calc(.9s / var(--spd)) ease-in-out infinite; }
+@keyframes p-talk { 0%, 100% { transform: scale(.8, .3); } 18% { transform: scale(1.1, 1); } 40% { transform: scale(.7, .55); } 62% { transform: scale(1.05, .9); } 82% { transform: scale(.85, .4); } }
+.pet[data-state="speaking"] .rig { animation: p-nod calc(.9s / var(--spd)) ease-in-out infinite; }
+@keyframes p-nod { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px) scale(1.01, 1); } }
+.pet[data-state="speaking"] .say { animation: p-saybob calc(.9s / var(--spd)) ease-in-out infinite; }
+@keyframes p-saybob { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07) translateY(-2px); } }
+.pet[data-state="speaking"] .sd { animation: p-sd calc(.9s / var(--spd)) ease-in-out infinite; }
+.pet[data-state="speaking"] .sd2 { animation-delay: calc(.15s / var(--spd)); } .pet[data-state="speaking"] .sd3 { animation-delay: calc(.3s / var(--spd)); }
+@keyframes p-sd { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
+.pet[data-state="speaking"] .arm-r { animation: p-gesture calc(.9s / var(--spd)) ease-in-out infinite; }
+@keyframes p-gesture { 0%, 100% { transform: rotate(-98deg); } 50% { transform: rotate(-126deg); } }
+.pet[data-state="speaking"] .t-swish { animation: p-swish calc(.9s / var(--spd)) ease-in-out infinite; }
+.pet[data-state="speaking"] .ear { animation: p-earbob calc(.45s / var(--spd)) ease-in-out infinite; }
+
+/* ---------- CODING: cat on a keyboard ---------- */
+.pet[data-state="coding"] .rig { animation: p-typebob calc(.5s / var(--spd)) ease-in-out infinite; }
+@keyframes p-typebob { 0%, 100% { transform: rotate(2deg) translateY(1px); } 50% { transform: rotate(2deg) translateY(2.5px); } }
+.pet[data-state="coding"] .gaze { animation: p-scan calc(1s / var(--spd)) linear infinite; }
+@keyframes p-scan { 0%, 100% { transform: translate(-4px, 4px); } 50% { transform: translate(4px, 4px); } }
+.pet[data-state="coding"] .hand-l { animation: p-tap calc(.25s / var(--spd)) ease-in-out infinite; }
+.pet[data-state="coding"] .hand-r { animation: p-tap calc(.25s / var(--spd)) ease-in-out infinite; animation-delay: calc(-.125s / var(--spd)); }
+@keyframes p-tap { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.pet[data-state="coding"] .cl { animation: p-rise calc(1s / var(--spd)) linear infinite; }
+.pet[data-state="coding"] .cl2 { animation-delay: calc(-.33s / var(--spd)); }
+.pet[data-state="coding"] .cl3 { animation-delay: calc(-.66s / var(--spd)); }
+@keyframes p-rise { 0% { opacity: 0; transform: translateY(14px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-70px); } }
+.pet[data-state="coding"] .t-swish { animation: p-swish calc(.5s / var(--spd)) ease-in-out infinite; }
+.pet[data-state="coding"] .ear-l { transform: rotate(5deg); } .pet[data-state="coding"] .ear-r { transform: rotate(-5deg); }
+
+/* ---------- HAPPY (plays once): two hops, paws up, paw prints and fish ---------- */
+.pet[data-state="happy"] .all { animation: p-jump calc(1.8s / var(--spd)) ease-out both; }
+@keyframes p-jump { 0%, 8% { transform: translateY(0); } 24% { transform: translateY(-32px); } 40% { transform: translateY(0); } 52% { transform: translateY(-20px); } 66%, 100% { transform: translateY(0); } }
+.pet[data-state="happy"] .rig { animation: p-hsquash calc(1.8s / var(--spd)) ease-out both; }
+@keyframes p-hsquash { 0%, 10% { transform: scale(1.06, .9); } 24% { transform: scale(.95, 1.08); } 40% { transform: scale(1.07, .9); } 52% { transform: scale(.97, 1.05); } 66% { transform: scale(1.05, .93); } 80%, 100% { transform: scale(1, 1); } }
+.pet[data-state="happy"] .arm-l { animation: p-armup-l calc(1.8s / var(--spd)) ease-in-out both; }
+.pet[data-state="happy"] .arm-r { animation: p-armup-r calc(1.8s / var(--spd)) ease-in-out both; }
+@keyframes p-armup-l { 0%, 100% { transform: rotate(0); } 14%, 48%, 82% { transform: rotate(128deg); } 31%, 65% { transform: rotate(146deg); } }
+@keyframes p-armup-r { 0%, 100% { transform: rotate(0); } 14%, 48%, 82% { transform: rotate(-128deg); } 31%, 65% { transform: rotate(-146deg); } }
+.pet[data-state="happy"] .t-up { animation: p-buzz calc(.15s / var(--spd)) linear infinite; }
+@keyframes p-buzz { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.pet[data-state="happy"] .ear { animation: p-earbob calc(.3s / var(--spd)) ease-in-out infinite; }
+.pet[data-state="happy"] .shadow { animation: p-hshadow calc(1.8s / var(--spd)) ease-out both; }
+@keyframes p-hshadow { 0%, 8%, 40%, 66%, 100% { transform: scale(1); } 24% { transform: scale(.6); opacity: .5; } 52% { transform: scale(.75); opacity: .6; } }
+.pet[data-state="happy"] .conf-in { animation: p-burst calc(1.4s / var(--spd)) ease-out both; animation-delay: calc(.2s / var(--spd) + var(--dl)); }
+@keyframes p-burst { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 10%, 72% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 44px)) rotate(var(--r)) scale(2.6); } }
+
+/* ---------- COMPLETED (plays once): a raised paw, a tick, then a slow blink ---------- */
+.pet[data-state="completed"] .rig { animation: p-proud calc(1.6s / var(--spd)) ease-out both; }
+@keyframes p-proud { 0% { transform: scale(1); } 12% { transform: scale(1.05, .92); } 28% { transform: scale(.97, 1.05); } 45%, 100% { transform: scale(1.02, 1.02); } }
+.pet[data-state="completed"] .arm-r { animation: p-highfive calc(1.6s / var(--spd)) ease-in-out both; }
+@keyframes p-highfive { 0%, 100% { transform: rotate(0); } 18%, 80% { transform: rotate(-140deg); } }
+.pet[data-state="completed"] .paw-l { animation: p-knead calc(.4s / var(--spd)) ease-in-out 2; animation-delay: calc(.75s / var(--spd)); }
+@keyframes p-knead { 0%, 100% { transform: none; } 50% { transform: translateY(-6px); } }
+.pet[data-state="completed"] .done { animation: p-pop calc(.5s / var(--spd)) cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(.25s / var(--spd)); }
+.pet[data-state="completed"] .ring { animation: p-ring calc(.8s / var(--spd)) ease-out both; animation-delay: calc(.45s / var(--spd)); }
+@keyframes p-ring { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(2.3); } }
+.pet[data-state="completed"] .tick { animation: p-draw calc(.4s / var(--spd)) ease-out both; animation-delay: calc(.45s / var(--spd)); }
+@keyframes p-draw { 0% { stroke-dashoffset: 26; } 100% { stroke-dashoffset: 0; } }
+.pet[data-state="completed"] .eye, .pet[data-state="completed"] .eye-glow { animation: p-slowblink calc(1.6s / var(--spd)) ease-in-out both; }
+@keyframes p-slowblink { 0%, 48% { transform: scaleY(1); } 62%, 74% { transform: scaleY(.08); } 90%, 100% { transform: scaleY(1); } }
+.pet[data-state="completed"] .ear-l { transform: rotate(-4deg) scale(1.05); } .pet[data-state="completed"] .ear-r { transform: rotate(4deg) scale(1.05); }
+
+/* ---------- ERROR (plays once): she knocks a mug over ---------- */
+.pet[data-state="error"] .rig { animation: p-startle calc(2.4s / var(--spd)) ease-out both; }
+@keyframes p-startle { 0% { transform: none; } 7% { transform: translate(8px, -14px) scale(.95, 1.07); } 14% { transform: translate(7px, 0) scale(1.06, .94); } 19% { transform: translate(4px, 0) rotate(-2deg); } 24% { transform: translate(8px, 0) rotate(2deg); } 32%, 90% { transform: translate(5px, 0) rotate(3deg); } 100% { transform: none; } }
+.pet[data-state="error"] .paw-l { animation: p-nudge calc(2.4s / var(--spd)) ease-out both; }
+@keyframes p-nudge { 0%, 11%, 100% { transform: none; } 5% { transform: translate(-26px, -5px) rotate(-15deg); } }
+.pet[data-state="error"] .mug { animation: p-tip calc(2.4s / var(--spd)) ease-in both; }
+@keyframes p-tip { 0%, 5% { transform: rotate(0); } 20% { transform: rotate(-97deg); } 26% { transform: rotate(-86deg); } 32%, 100% { transform: rotate(-90deg); } }
+.pet[data-state="error"] .mug .tea { animation: p-drain calc(2.4s / var(--spd)) ease-in both; }
+@keyframes p-drain { 0%, 14% { opacity: 1; } 34%, 100% { opacity: 0; } }
+.pet[data-state="error"] .puddle { animation: p-puddle calc(2.4s / var(--spd)) ease-out both; }
+@keyframes p-puddle { 0%, 22% { opacity: 0; transform: scale(0); } 48%, 100% { opacity: .85; transform: scale(1); } }
+.pet[data-state="error"] .ear-l { animation: p-flat-l calc(2.4s / var(--spd)) ease-out both; }
+.pet[data-state="error"] .ear-r { animation: p-flat-r calc(2.4s / var(--spd)) ease-out both; }
+@keyframes p-flat-l { 0%, 100% { transform: rotate(0); } 8%, 90% { transform: rotate(-52deg) translateY(6px); } }
+@keyframes p-flat-r { 0%, 100% { transform: rotate(0); } 8%, 90% { transform: rotate(52deg) translateY(6px); } }
+.pet[data-state="error"] .t-puff { animation: p-buzz calc(.2s / var(--spd)) linear 6; }
+.pet[data-state="error"] .eyes-open { transform: scale(1.22); }
+.pet[data-state="error"] .gaze { animation: p-lookspill calc(2.4s / var(--spd)) ease-in-out both; }
+@keyframes p-lookspill { 0%, 30%, 100% { transform: none; } 42%, 88% { transform: translate(-10px, 7px); } }
+.pet[data-state="error"] .whisk-l { transform: rotate(-14deg); } .pet[data-state="error"] .whisk-r { transform: rotate(14deg); }
+.pet[data-state="error"] .alert { animation: p-pop calc(.5s / var(--spd)) cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(.15s / var(--spd)); }
+
+/* ---------- SLEEPING: a loaf, tail wrapped round ---------- */
+.pet[data-state="sleeping"] .rig { animation: p-loaf calc(4.8s / var(--spd)) ease-in-out infinite; }
+@keyframes p-loaf { 0%, 100% { transform: scale(1.12, .84); } 50% { transform: scale(1.145, .875); } }
+.pet[data-state="sleeping"] .ear-l { transform: rotate(-22deg); } .pet[data-state="sleeping"] .ear-r { transform: rotate(22deg); }
+.pet[data-state="sleeping"] .whisk-l { transform: rotate(-8deg); } .pet[data-state="sleeping"] .whisk-r { transform: rotate(8deg); }
+.pet[data-state="sleeping"] .shadow { transform: scale(1.12, 1); }
+.pet[data-state="sleeping"] .snot { animation: p-snot calc(4.8s / var(--spd)) ease-in-out infinite; }
+@keyframes p-snot { 0% { opacity: 0; transform: scale(.2); } 12% { opacity: 1; } 50% { opacity: 1; transform: scale(1.35); } 68% { opacity: 1; transform: scale(.9); } 86% { opacity: 1; transform: scale(1.5); } 90%, 100% { opacity: 0; transform: scale(1.9); } }
+.pet[data-state="sleeping"] .z { animation: p-z calc(4.8s / var(--spd)) ease-out infinite; }
+.pet[data-state="sleeping"] .z2 { animation-delay: calc(-3.2s / var(--spd)); }
+.pet[data-state="sleeping"] .z3 { animation-delay: calc(-1.6s / var(--spd)); }
+@keyframes p-z { 0% { opacity: 0; transform: translate(0, 6px) scale(.7); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -22px) scale(1.15); } }
+
+/* ---------- DRAGGING: long cat ---------- */
+.pet[data-state="dragging"] .all { transform-origin: 120px 70px; animation: p-held calc(1.4s / var(--spd)) ease-in-out infinite; }
+@keyframes p-held { 0%, 100% { transform: translateY(-18px) rotate(-9deg); } 50% { transform: translateY(-18px) rotate(9deg); } }
+.pet[data-state="dragging"] .rig { transform-origin: 120px 78px; animation: p-long calc(1.4s / var(--spd)) ease-in-out infinite; }
+@keyframes p-long { 0%, 100% { transform: scale(.88, 1.2); } 50% { transform: scale(.9, 1.16); } }
+.pet[data-state="dragging"] .paw-l { animation: p-dangle-l calc(1.4s / var(--spd)) ease-in-out infinite; }
+.pet[data-state="dragging"] .paw-r { animation: p-dangle-r calc(1.4s / var(--spd)) ease-in-out infinite; }
+@keyframes p-dangle-l { 0%, 100% { transform: translate(-3px, 9px) rotate(22deg); } 50% { transform: translate(3px, 9px) rotate(-14deg); } }
+@keyframes p-dangle-r { 0%, 100% { transform: translate(-3px, 9px) rotate(-14deg); } 50% { transform: translate(3px, 9px) rotate(22deg); } }
+.pet[data-state="dragging"] .t-hang { animation: p-hang calc(1.4s / var(--spd)) ease-in-out infinite; }
+@keyframes p-hang { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-10deg); } }
+.pet[data-state="dragging"] .gaze { transform: translateY(3px); }
+.pet[data-state="dragging"] .ear-l { transform: rotate(-20deg); } .pet[data-state="dragging"] .ear-r { transform: rotate(20deg); }
+.pet[data-state="dragging"] .whisk-l { transform: rotate(-12deg); } .pet[data-state="dragging"] .whisk-r { transform: rotate(12deg); }
+.pet[data-state="dragging"] .shadow { transform: scale(.5); opacity: .3; transition: transform .2s ease, opacity .2s ease; }
+
+/* ---------- reduced motion: keep every state readable, drop the movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pet:not(.motion-on) * { animation: none !important; }
+  .pet:not(.motion-on) .w, .pet:not(.motion-on) .z, .pet:not(.motion-on) .cl { opacity: 1; }
+  .pet:not(.motion-on)[data-state="error"] .mug { transform: rotate(-90deg); }
+  .pet:not(.motion-on)[data-state="error"] .puddle { opacity: .85; }
+  .pet:not(.motion-on)[data-state="sleeping"] .rig { transform: scale(1.12, .84); }
+  .pet:not(.motion-on)[data-state="dragging"] .all { transform: translateY(-16px); }
+  .pet:not(.motion-on)[data-state="dragging"] .rig { transform: scale(.88, 1.2); }
+  .pet:not(.motion-on)[data-state="happy"] .arm-l { transform: rotate(135deg); }
+  .pet:not(.motion-on)[data-state="happy"] .arm-r { transform: rotate(-135deg); }
+  .pet:not(.motion-on)[data-state="speaking"] .arm-r { transform: rotate(-110deg); }
+  .pet:not(.motion-on)[data-state="completed"] .arm-r { transform: rotate(-140deg); }
+  .pet:not(.motion-on)[data-state="sleeping"] .snot { opacity: 1; }
+}
+
+/* ===== aimy-pet-wisp.css ===== */
+/* aimy Desktop Pet: Wisp (AiMY Knowledge), animation for every state.
+   Load after aimy-pet.css: the tick badge, alert badge, Zs, confetti and a few keyframes come from there.
+   Transforms and opacity only; every duration is divided by --spd; loop lengths divide the state's ms. */
+
+/* ---------- look ---------- */
+.c-wisp .w-shadow { fill: rgba(0, 0, 0, .34); transform-origin: 120px 226px; }
+.c-wisp .w-gloss { fill: none; stroke: rgba(255, 255, 255, .6); stroke-width: 7; stroke-linecap: round; }
+.c-wisp .w-eye { transform-box: fill-box; transform-origin: center; }
+.c-wisp .w-eye ellipse { fill: #0d1124; transition: fill .2s ease; }
+.c-wisp .w-glint { fill: #fff; transition: opacity .2s ease; }
+.c-wisp .w-eyes-happy path, .c-wisp .w-eyes-closed path { fill: none; stroke: #0d1124; stroke-width: 4.5; stroke-linecap: round; }
+.c-wisp .w-cheek { fill: #ff8ad8; opacity: .4; }
+.c-wisp .wm { transform-box: fill-box; transform-origin: center; }
+.c-wisp .wm-o, .c-wisp .wm-open { fill: #0d1124; }
+.c-wisp .wm-smile, .c-wisp .wm-wavy { fill: none; stroke: #0d1124; stroke-width: 3.8; stroke-linecap: round; stroke-linejoin: round; }
+.c-wisp .w-hand { transform-box: fill-box; transform-origin: center; transition: transform calc(.22s / var(--spd)) ease, opacity calc(.22s / var(--spd)) ease; }
+.c-wisp .w-hand circle { fill: #9db4ff; stroke: rgba(13, 17, 36, .2); stroke-width: 1.2; }
+.c-wisp .w-ring { fill: none; stroke: #6f96ff; stroke-width: 4.2; stroke-linecap: round; opacity: 0; }
+.c-wisp .w-circle { fill: none; stroke: rgba(159, 240, 224, .5); stroke-width: 2; stroke-dasharray: 6 10; }
+.c-wisp .w-rune { font: 700 23px "JetBrains Mono", Consolas, monospace; fill: #9ff0e0; text-anchor: middle; dominant-baseline: central; transform-box: fill-box; transform-origin: center; }
+.c-wisp .w-rune2, .c-wisp .w-rune4, .c-wisp .w-rune6 { fill: #d9c7ff; }
+.c-wisp .w-page-l { fill: #f4f1ff; } .c-wisp .w-page-r { fill: #e6e0ff; }
+.c-wisp .w-lines { fill: none; stroke: #8b4ff4; stroke-width: 1.6; stroke-linecap: round; opacity: .7; }
+.c-wisp .w-flip { fill: #ffffff; stroke: #d9c7ff; stroke-width: 1; transform-origin: 120px 186px; }
+.c-wisp .w-spine { fill: none; stroke: #8b4ff4; stroke-width: 2.6; stroke-linecap: round; }
+.c-wisp .w-tome rect { fill: #8b4ff4; stroke: #c9b3ff; stroke-width: 1.5; }
+.c-wisp .w-tome-edge { fill: none; stroke: #c9b3ff; stroke-width: 2; }
+.c-wisp .w-ribbon { fill: #9ff0e0; }
+.c-wisp .w-scroll rect { fill: #f4f1ff; stroke: rgba(13, 17, 36, .18); stroke-width: 1; }
+.c-wisp .w-ink { fill: none; stroke: #3369ff; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 30; stroke-dashoffset: 0; }
+.c-wisp .w-lost-in { transform-box: fill-box; transform-origin: center; }
+.c-wisp .w-lost-in > path:first-child { fill: #f4f1ff; stroke: #d9c7ff; stroke-width: 1; }
+.c-wisp .w-q { fill: none; stroke: #8b4ff4; stroke-width: 2.6; stroke-linecap: round; } .c-wisp .w-qd { fill: #8b4ff4; }
+
+/* ---------- which parts show in which state ---------- */
+.c-wisp .w-trail, .c-wisp .w-rings, .c-wisp .w-runes, .c-wisp .w-book, .c-wisp .w-tome, .c-wisp .w-scroll, .c-wisp .w-lost,
+.c-wisp .w-eyes, .c-wisp .w-eyes-happy, .c-wisp .w-eyes-closed, .c-wisp .wm { opacity: 0; transition: opacity calc(var(--exit) / var(--spd)) ease; }
+.c-wisp .w-eyes { opacity: 1; }
+.c-wisp[data-state="happy"] .w-eyes, .c-wisp[data-state="completed"] .w-eyes, .c-wisp[data-state="sleeping"] .w-eyes { opacity: 0; }
+.c-wisp[data-state="happy"] .w-eyes-happy, .c-wisp[data-state="completed"] .w-eyes-happy { opacity: 1; }
+.c-wisp[data-state="sleeping"] .w-eyes-closed { opacity: 1; }
+.c-wisp[data-state="idle"] .wm-o, .c-wisp[data-state="walking"] .wm-o, .c-wisp[data-state="listening"] .wm-o, .c-wisp[data-state="thinking"] .wm-o, .c-wisp[data-state="sleeping"] .wm-o { opacity: 1; }
+.c-wisp[data-state="speaking"] .wm-open, .c-wisp[data-state="dragging"] .wm-open { opacity: 1; }
+.c-wisp[data-state="coding"] .wm-smile, .c-wisp[data-state="happy"] .wm-smile, .c-wisp[data-state="completed"] .wm-smile { opacity: 1; }
+.c-wisp[data-state="error"] .wm-wavy { opacity: 1; }
+.c-wisp[data-state="walking"] .w-trail { opacity: 1; }
+.c-wisp[data-state="listening"] .w-rings { opacity: 1; }
+.c-wisp[data-state="thinking"] .w-book { opacity: 1; }
+.c-wisp[data-state="speaking"] .w-scroll { opacity: 1; }
+.c-wisp[data-state="coding"] .w-runes { opacity: 1; }
+.c-wisp[data-state="completed"] .w-tome { opacity: 1; }
+.c-wisp[data-state="error"] .w-lost { opacity: 1; }
+
+/* ---------- pivots ---------- */
+.c-wisp .w-all { transform-origin: 120px 130px; }
+.c-wisp .w-rig { transform-origin: 120px 200px; }
+.c-wisp .w-hem { transform-origin: 120px 190px; }
+.c-wisp .w-gaze, .c-wisp .w-eyes { transform-origin: 120px 122px; }
+.c-wisp .w-aura { transform-origin: 120px 130px; }
+.c-wisp .w-book, .c-wisp .w-tome { transform-origin: 120px 186px; }
+.c-wisp .w-scroll { transform-origin: 186px 96px; }
+
+/* ---------- always: she hovers, her hem sways, she blinks ---------- */
+.c-wisp .w-float { animation: w-hover calc(2.1s / var(--spd)) ease-in-out infinite; }
+@keyframes w-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+.c-wisp .w-hem { animation: w-wob calc(2.1s / var(--spd)) ease-in-out infinite; }
+@keyframes w-wob { 0%, 100% { transform: skewX(-3deg); } 50% { transform: skewX(3deg); } }
+.c-wisp .w-eye { animation: p-blink calc(4.2s / var(--spd)) infinite; }
+.c-wisp .w-shadow { animation: w-sh calc(2.1s / var(--spd)) ease-in-out infinite; }
+@keyframes w-sh { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.8); opacity: .6; } }
+.c-wisp .w-aura { animation: w-aura calc(2.1s / var(--spd)) ease-in-out infinite; }
+@keyframes w-aura { 0%, 100% { transform: scale(.94); opacity: .8; } 50% { transform: scale(1.04); opacity: 1; } }
+
+/* ---------- IDLE ---------- */
+.c-wisp[data-state="idle"] .w-gaze { animation: p-gaze calc(4.2s / var(--spd)) ease-in-out infinite; }
+
+/* ---------- WALKING: drifts at a lean, leaving copies of herself behind ---------- */
+.c-wisp[data-state="walking"] .w-all { animation: w-bob calc(.72s / var(--spd)) ease-in-out infinite; }
+@keyframes w-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.c-wisp[data-state="walking"] .w-float { animation: none; }
+.c-wisp[data-state="walking"] .w-rig { animation: w-drift calc(.72s / var(--spd)) ease-in-out infinite; }
+@keyframes w-drift { 0%, 100% { transform: rotate(11deg) skewX(-5deg); } 50% { transform: rotate(15deg) skewX(-8deg); } }
+.c-wisp[data-state="walking"] .w-trail { animation: w-trail calc(.36s / var(--spd)) ease-in-out infinite; }
+@keyframes w-trail { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-7px); } }
+.c-wisp[data-state="walking"] .w-hem { animation-duration: calc(.36s / var(--spd)); }
+.c-wisp[data-state="walking"] .w-gaze { transform: translateX(5px); }
+.c-wisp[data-state="walking"] .w-hand-l { transform: translate(-8px, 10px); } .c-wisp[data-state="walking"] .w-hand-r { transform: translate(-20px, 12px); }
+
+/* ---------- LISTENING: a hand cupped to her ear ---------- */
+.c-wisp[data-state="listening"] .w-rig { animation: w-lean calc(2s / var(--spd)) ease-in-out infinite; }
+@keyframes w-lean { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(9deg); } }
+.c-wisp[data-state="listening"] .w-hand-r { transform: translate(-10px, -42px) scale(1.25); }
+.c-wisp[data-state="listening"] .w-eyes { transform: scale(1.16); }
+.c-wisp[data-state="listening"] .w-ring { animation: p-wave-l calc(1s / var(--spd)) ease-out infinite; }
+.c-wisp[data-state="listening"] .w-ring1 { animation-delay: calc(.3s / var(--spd)); }
+.c-wisp[data-state="listening"] .w-aura { animation-duration: calc(1s / var(--spd)); }
+
+/* ---------- THINKING: leafing through a floating book ---------- */
+.c-wisp[data-state="thinking"] .w-flip { animation: w-flip calc(.8s / var(--spd)) ease-in-out infinite; }
+@keyframes w-flip { 0%, 15% { transform: scaleX(1); } 85%, 100% { transform: scaleX(-1); } }
+.c-wisp[data-state="thinking"] .w-gaze { animation: w-read calc(2.4s / var(--spd)) linear infinite; }
+@keyframes w-read { 0% { transform: translate(-6px, 7px); } 45% { transform: translate(6px, 7px); } 50% { transform: translate(-6px, 9px); } 95% { transform: translate(6px, 9px); } 100% { transform: translate(-6px, 7px); } }
+.c-wisp[data-state="thinking"] .w-hand-l { transform: translate(27px, 30px); } .c-wisp[data-state="thinking"] .w-hand-r { transform: translate(-27px, 30px); }
+.c-wisp[data-state="thinking"] .wm-o { transform: scale(.7); }
+.c-wisp[data-state="thinking"] .w-book { animation: w-bookbob calc(1.2s / var(--spd)) ease-in-out infinite; }
+@keyframes w-bookbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+
+/* ---------- SPEAKING: a scroll beside her writes itself ---------- */
+.c-wisp[data-state="speaking"] .wm-open { animation: p-talk calc(.9s / var(--spd)) ease-in-out infinite; }
+.c-wisp[data-state="speaking"] .w-rig { animation: w-nod calc(.9s / var(--spd)) ease-in-out infinite; }
+@keyframes w-nod { 0%, 100% { transform: none; } 50% { transform: translateY(-3px) rotate(-2deg); } }
+.c-wisp[data-state="speaking"] .w-ink1 { animation: w-write1 calc(.9s / var(--spd)) linear infinite; }
+.c-wisp[data-state="speaking"] .w-ink2 { animation: w-write2 calc(.9s / var(--spd)) linear infinite; }
+.c-wisp[data-state="speaking"] .w-ink3 { animation: w-write3 calc(.9s / var(--spd)) linear infinite; }
+@keyframes w-write1 { 0% { stroke-dashoffset: 30; } 28%, 100% { stroke-dashoffset: 0; } }
+@keyframes w-write2 { 0%, 28% { stroke-dashoffset: 30; } 56%, 100% { stroke-dashoffset: 0; } }
+@keyframes w-write3 { 0%, 56% { stroke-dashoffset: 30; } 84%, 100% { stroke-dashoffset: 0; } }
+.c-wisp[data-state="speaking"] .w-hand-r { animation: w-gest calc(.9s / var(--spd)) ease-in-out infinite; transition: none; }
+@keyframes w-gest { 0%, 100% { transform: translate(2px, -14px); } 50% { transform: translate(8px, -30px); } }
+
+/* ---------- CODING: summoning code symbols ---------- */
+.c-wisp[data-state="coding"] .w-circle { animation: w-spin calc(1s / var(--spd)) linear infinite; }
+@keyframes w-spin { to { stroke-dashoffset: -32; } }
+.c-wisp[data-state="coding"] .w-rune { animation: w-rune calc(1s / var(--spd)) ease-in-out infinite; }
+.c-wisp[data-state="coding"] .w-rune2 { animation-delay: calc(-.833s / var(--spd)); } .c-wisp[data-state="coding"] .w-rune3 { animation-delay: calc(-.667s / var(--spd)); }
+.c-wisp[data-state="coding"] .w-rune4 { animation-delay: calc(-.5s / var(--spd)); } .c-wisp[data-state="coding"] .w-rune5 { animation-delay: calc(-.333s / var(--spd)); }
+.c-wisp[data-state="coding"] .w-rune6 { animation-delay: calc(-.167s / var(--spd)); }
+@keyframes w-rune { 0%, 100% { opacity: .35; transform: scale(.85); } 40% { opacity: 1; transform: scale(1.25) translateY(-3px); } }
+.c-wisp[data-state="coding"] .w-hand-l { animation: w-cast-l calc(.5s / var(--spd)) ease-in-out infinite; transition: none; }
+.c-wisp[data-state="coding"] .w-hand-r { animation: w-cast-r calc(.5s / var(--spd)) ease-in-out infinite; transition: none; }
+@keyframes w-cast-l { 0%, 100% { transform: translate(-6px, -56px); } 50% { transform: translate(-8px, -64px); } }
+@keyframes w-cast-r { 0%, 100% { transform: translate(8px, -64px); } 50% { transform: translate(6px, -56px); } }
+.c-wisp[data-state="coding"] .w-eye ellipse { fill: #9ff0e0; } .c-wisp[data-state="coding"] .w-glint { opacity: 0; }
+
+/* ---------- HAPPY (plays once): a full loop in the air ---------- */
+.c-wisp[data-state="happy"] .w-all { animation: w-loop calc(1.8s / var(--spd)) ease-in-out both; }
+@keyframes w-loop { 0%, 8% { transform: none; } 30% { transform: translateY(-30px) rotate(180deg); } 52% { transform: translateY(-34px) rotate(360deg); } 72%, 100% { transform: translateY(0) rotate(360deg); } }
+.c-wisp[data-state="happy"] .w-hem { animation-duration: calc(.3s / var(--spd)); }
+.c-wisp[data-state="happy"] .w-hand-l { transform: translate(-8px, -38px); } .c-wisp[data-state="happy"] .w-hand-r { transform: translate(8px, -38px); }
+
+/* ---------- COMPLETED (plays once): closes the book and holds it up ---------- */
+.c-wisp[data-state="completed"] .w-tome { animation: w-raise calc(1.6s / var(--spd)) ease-out both; }
+@keyframes w-raise { 0% { transform: translateY(12px) scale(.85); } 22%, 100% { transform: translateY(-14px) scale(1); } }
+.c-wisp[data-state="completed"] .w-hand-l { animation: w-hold-l calc(1.6s / var(--spd)) ease-out both; transition: none; }
+.c-wisp[data-state="completed"] .w-hand-r { animation: w-hold-r calc(1.6s / var(--spd)) ease-out both; transition: none; }
+@keyframes w-hold-l { 0% { transform: translate(42px, 40px); } 22%, 100% { transform: translate(42px, 14px); } }
+@keyframes w-hold-r { 0% { transform: translate(-42px, 40px); } 22%, 100% { transform: translate(-42px, 14px); } }
+.c-wisp[data-state="completed"] .w-rig { animation: w-proud calc(1.6s / var(--spd)) ease-out both; }
+@keyframes w-proud { 0%, 40%, 100% { transform: none; } 55% { transform: translateY(4px) scale(1.03, .97); } 70% { transform: translateY(-2px); } }
+
+/* ---------- ERROR (plays once): flickers, and a torn page falls ---------- */
+.c-wisp[data-state="error"] .w-rig { animation: w-flicker calc(2.4s / var(--spd)) linear both; }
+@keyframes w-flicker { 0% { opacity: 1; transform: none; } 6% { opacity: .3; transform: translateX(-5px); } 12% { opacity: 1; transform: translateX(5px); } 18% { opacity: .4; transform: translateX(-4px); } 24% { opacity: 1; transform: translateX(4px); } 30% { opacity: .5; transform: none; } 36%, 60% { opacity: .78; } 64% { opacity: .45; } 68%, 90% { opacity: .78; } 100% { opacity: 1; } }
+.c-wisp[data-state="error"] .w-lost-in { animation: w-fall calc(2.4s / var(--spd)) ease-in both; }
+@keyframes w-fall { 0% { opacity: 0; transform: translate(0, -24px) rotate(-12deg); } 12% { opacity: 1; } 66% { transform: translate(-6px, 142px) rotate(24deg); } 72% { transform: translate(-6px, 137px) rotate(16deg); } 78%, 100% { opacity: 1; transform: translate(-6px, 142px) rotate(20deg); } }
+.c-wisp[data-state="error"] .w-eyes { transform: scale(1.2); }
+.c-wisp[data-state="error"] .w-gaze { animation: w-lookpage calc(2.4s / var(--spd)) ease-in-out both; }
+@keyframes w-lookpage { 0%, 20%, 100% { transform: none; } 45%, 88% { transform: translate(-8px, 8px); } }
+.c-wisp[data-state="error"] .w-hand-l { transform: translate(20px, -22px); } .c-wisp[data-state="error"] .w-hand-r { transform: translate(-20px, -22px); }
+.c-wisp[data-state="error"] .w-aura { opacity: .35; animation: none; }
+
+/* ---------- SLEEPING: a dropped sheet on the floor ---------- */
+.c-wisp[data-state="sleeping"] .w-all { transform: translateY(26px); }
+.c-wisp[data-state="sleeping"] .w-float, .c-wisp[data-state="sleeping"] .w-hem { animation: none; }
+.c-wisp[data-state="sleeping"] .w-rig { animation: w-puddle calc(4.8s / var(--spd)) ease-in-out infinite; }
+@keyframes w-puddle { 0%, 100% { transform: scale(1.2, .6); } 50% { transform: scale(1.23, .65); } }
+.c-wisp[data-state="sleeping"] .wm-o { transform: scale(.6); }
+.c-wisp[data-state="sleeping"] .w-hand { opacity: 0; }
+.c-wisp[data-state="sleeping"] .w-aura { opacity: .3; animation: none; }
+.c-wisp[data-state="sleeping"] .w-shadow { animation: none; transform: scale(1.5, 1); }
+
+/* ---------- DRAGGING: stretches like taffy ---------- */
+.c-wisp[data-state="dragging"] .w-all { transform-origin: 120px 60px; animation: p-held calc(1.4s / var(--spd)) ease-in-out infinite; }
+.c-wisp[data-state="dragging"] .w-float { animation: none; }
+.c-wisp[data-state="dragging"] .w-rig { transform-origin: 120px 62px; animation: w-taffy calc(1.4s / var(--spd)) ease-in-out infinite; }
+@keyframes w-taffy { 0%, 100% { transform: scale(.84, 1.28); } 50% { transform: scale(.88, 1.22); } }
+.c-wisp[data-state="dragging"] .w-hem { animation-duration: calc(.35s / var(--spd)); }
+.c-wisp[data-state="dragging"] .w-eyes { transform: scale(1.22); }
+.c-wisp[data-state="dragging"] .w-hand-l { animation: w-flail-l calc(.7s / var(--spd)) ease-in-out infinite; transition: none; }
+.c-wisp[data-state="dragging"] .w-hand-r { animation: w-flail-r calc(.7s / var(--spd)) ease-in-out infinite; transition: none; }
+@keyframes w-flail-l { 0%, 100% { transform: translate(-8px, -44px); } 50% { transform: translate(-2px, -54px); } }
+@keyframes w-flail-r { 0%, 100% { transform: translate(2px, -54px); } 50% { transform: translate(8px, -44px); } }
+.c-wisp[data-state="dragging"] .w-shadow { animation: none; transform: scale(.5); opacity: .3; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .c-wisp:not(.motion-on) .w-ring { opacity: 1; }
+  .c-wisp:not(.motion-on)[data-state="sleeping"] .w-rig { transform: scale(1.2, .6); }
+  .c-wisp:not(.motion-on)[data-state="dragging"] .w-rig { transform: scale(.84, 1.28); }
+  .c-wisp:not(.motion-on)[data-state="completed"] .w-tome { transform: translateY(-14px); }
+  .c-wisp:not(.motion-on)[data-state="error"] .w-lost-in { transform: translate(-6px, 142px) rotate(20deg); }
+}
+
+/* ===== aimy-pet-orb.css ===== */
+/* aimy Desktop Pet: Orb (AiMY Voice), animation for every state.
+   Load after aimy-pet.css: the tick badge, alert badge, Zs, confetti and a few keyframes come from there.
+   Transforms and opacity only; every duration is divided by --spd; loop lengths divide the state's ms.
+   --orb is the time her bead takes to cross the ring once (half an orbit). */
+.c-orb { --orb: 2.1s; }
+
+/* ---------- look ---------- */
+.c-orb .o-shadow { fill: rgba(0, 0, 0, .34); transform-origin: 120px 224px; }
+.c-orb .o-gloss { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 7; stroke-linecap: round; }
+.c-orb .o-plate { fill: #0d1124; opacity: .93; }
+.c-orb .o-tint { fill: #5b6270; opacity: 0; transition: opacity calc(.25s / var(--spd)) ease; }
+.c-orb .o-eye { fill: #d8ecff; transform-box: fill-box; transform-origin: center; }
+.c-orb .o-eye-glow { fill: rgba(159, 212, 255, .28); transform-box: fill-box; transform-origin: center; }
+.c-orb .o-eyes-happy path, .c-orb .o-eyes-closed path { fill: none; stroke: #d8ecff; stroke-width: 4; stroke-linecap: round; }
+.c-orb .o-eyes-sad path { fill: none; stroke: #d8ecff; stroke-width: 3.4; stroke-linecap: round; }
+.c-orb .om { transform-box: fill-box; transform-origin: center; }
+.c-orb .om-smile, .c-orb .om-flat { fill: none; stroke: #d8ecff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.c-orb .om-o { fill: #d8ecff; }
+.c-orb .o-bar { fill: #9fd4ff; transform-box: fill-box; transform-origin: center; }
+.c-orb .o-code path { fill: none; stroke: #9ff0e0; stroke-width: 2.2; stroke-linecap: round; }
+.c-orb .o-ring { fill: none; stroke: rgba(171, 127, 251, .6); stroke-width: 2.2; stroke-dasharray: 4 6; }
+.c-orb .o-dot { fill: #d8ecff; } .c-orb .o-halo { fill: #d8ecff; opacity: .25; transform-box: fill-box; transform-origin: center; }
+.c-orb .o-wave { fill: none; stroke: #7fa4ff; stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.c-orb .o-speed path { fill: none; stroke: #7fa4ff; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 14 10; }
+
+/* ---------- which parts show in which state ---------- */
+.c-orb .o-speed, .c-orb .o-waves, .c-orb .o-code, .c-orb .o-bars, .c-orb .o-bead2, .c-orb .o-bead3,
+.c-orb .o-eyes, .c-orb .o-eyes-happy, .c-orb .o-eyes-closed, .c-orb .o-eyes-sad, .c-orb .om { opacity: 0; transition: opacity calc(var(--exit) / var(--spd)) ease; }
+.c-orb .o-eyes { opacity: 1; }
+.c-orb[data-state="happy"] .o-eyes, .c-orb[data-state="completed"] .o-eyes, .c-orb[data-state="sleeping"] .o-eyes { opacity: 0; }
+.c-orb[data-state="happy"] .o-eyes-happy, .c-orb[data-state="completed"] .o-eyes-happy { opacity: 1; }
+.c-orb[data-state="sleeping"] .o-eyes-closed { opacity: 1; }
+.c-orb[data-state="error"] .o-eyes-sad { opacity: 1; }
+.c-orb[data-state="idle"] .om-smile, .c-orb[data-state="walking"] .om-smile, .c-orb[data-state="happy"] .om-smile, .c-orb[data-state="completed"] .om-smile, .c-orb[data-state="sleeping"] .om-smile { opacity: 1; }
+.c-orb[data-state="listening"] .om-o, .c-orb[data-state="thinking"] .om-o, .c-orb[data-state="dragging"] .om-o { opacity: 1; }
+.c-orb[data-state="error"] .om-flat { opacity: 1; }
+.c-orb[data-state="speaking"] .o-bars { opacity: 1; }
+.c-orb[data-state="coding"] .o-code { opacity: 1; }
+.c-orb[data-state="walking"] .o-speed { opacity: 1; }
+.c-orb[data-state="listening"] .o-waves-in, .c-orb[data-state="speaking"] .o-waves-out, .c-orb[data-state="completed"] .o-waves-out { opacity: 1; }
+.c-orb[data-state="thinking"] .o-bead2, .c-orb[data-state="thinking"] .o-bead3 { opacity: 1; }
+
+/* ---------- pivots ---------- */
+.c-orb .o-all { transform-origin: 120px 190px; }
+.c-orb .o-rig, .c-orb .o-orbit, .c-orb .o-gaze, .c-orb .o-eyes { transform-origin: 120px 126px; }
+.c-orb .o-glow { transform-origin: 120px 214px; }
+
+/* ---------- always: she hovers, blinks, and her bead circles the ring ---------- */
+.c-orb .o-float { animation: w-hover calc(2.1s / var(--spd)) ease-in-out infinite; }
+.c-orb .o-eye, .c-orb .o-eye-glow { animation: p-blink calc(4.2s / var(--spd)) infinite; }
+.c-orb .o-shadow { animation: w-sh calc(2.1s / var(--spd)) ease-in-out infinite; }
+.c-orb .o-bx { animation: o-x calc(var(--orb) / var(--spd)) ease-in-out infinite alternate; }
+.c-orb .o-by { animation: o-y calc(var(--orb) / var(--spd)) ease-in-out infinite alternate; animation-delay: calc(var(--orb) / -2 / var(--spd)); }
+@keyframes o-x { from { transform: translateX(-84px); } to { transform: translateX(84px); } }
+@keyframes o-y { from { transform: translateY(-22px); } to { transform: translateY(22px); } }
+.c-orb .o-bead2 .o-bx { animation-delay: calc(var(--orb) * -.667 / var(--spd)); } .c-orb .o-bead2 .o-by { animation-delay: calc(var(--orb) * -1.167 / var(--spd)); }
+.c-orb .o-bead3 .o-bx { animation-delay: calc(var(--orb) * -1.333 / var(--spd)); } .c-orb .o-bead3 .o-by { animation-delay: calc(var(--orb) * -1.833 / var(--spd)); }
+
+/* ---------- IDLE ---------- */
+.c-orb[data-state="idle"] .o-rig { animation: p-breathe calc(4.2s / var(--spd)) ease-in-out infinite; }
+.c-orb[data-state="idle"] .o-gaze { animation: p-gaze calc(4.2s / var(--spd)) ease-in-out infinite; }
+
+/* ---------- WALKING: glides at a tilt ---------- */
+.c-orb[data-state="walking"] { --orb: .36s; }
+.c-orb[data-state="walking"] .o-float { animation: none; }
+.c-orb[data-state="walking"] .o-all { animation: w-bob calc(.36s / var(--spd)) ease-in-out infinite; }
+.c-orb[data-state="walking"] .o-rig { animation: o-glide calc(.36s / var(--spd)) ease-in-out infinite; }
+@keyframes o-glide { 0%, 100% { transform: rotate(9deg) scale(1.04, .96); } 50% { transform: rotate(11deg) scale(.98, 1.02); } }
+.c-orb[data-state="walking"] .o-orbit { transform: rotate(-16deg); }
+.c-orb[data-state="walking"] .o-speed path { animation: o-speed calc(.36s / var(--spd)) linear infinite; }
+@keyframes o-speed { to { stroke-dashoffset: 24; } }
+.c-orb[data-state="walking"] .o-gaze { transform: translateX(5px); }
+
+/* ---------- LISTENING: sound travels in to her ---------- */
+.c-orb[data-state="listening"] .o-waves-in .o-wave { animation: o-in calc(1s / var(--spd)) linear infinite; }
+.c-orb[data-state="listening"] .o-wave2, .c-orb[data-state="speaking"] .o-wave2 { animation-delay: calc(-.333s / var(--spd)) !important; }
+.c-orb[data-state="listening"] .o-wave3, .c-orb[data-state="speaking"] .o-wave3 { animation-delay: calc(-.667s / var(--spd)) !important; }
+@keyframes o-in { 0% { transform: scale(1.38); opacity: 0; } 35% { opacity: .85; } 100% { transform: scale(.88); opacity: 0; } }
+.c-orb[data-state="listening"] .o-eyes { transform: scale(1.16); }
+.c-orb[data-state="listening"] .o-rig { animation: o-attend calc(2s / var(--spd)) ease-in-out infinite; }
+@keyframes o-attend { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-6deg) scale(1.02); } }
+.c-orb[data-state="listening"] .o-bx, .c-orb[data-state="listening"] .o-by { animation: none; }
+.c-orb[data-state="listening"] .o-bead1 { transform: translateY(22px); }
+.c-orb[data-state="listening"] .o-halo { animation: o-mic calc(1s / var(--spd)) ease-in-out infinite; }
+@keyframes o-mic { 0%, 100% { transform: scale(1); opacity: .25; } 50% { transform: scale(1.7); opacity: .55; } }
+
+/* ---------- THINKING: three beads race round her like an atom ---------- */
+.c-orb[data-state="thinking"] { --orb: .6s; }
+.c-orb[data-state="thinking"] .o-ring { animation: o-ringspin calc(.6s / var(--spd)) linear infinite; }
+@keyframes o-ringspin { to { stroke-dashoffset: -20; } }
+.c-orb[data-state="thinking"] .o-gaze { transform: translate(3px, -7px); transition: transform .25s ease; }
+.c-orb[data-state="thinking"] .om-o { transform: scale(.75); }
+.c-orb[data-state="thinking"] .o-rig { animation: o-ponder calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes o-ponder { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.c-orb[data-state="thinking"] .o-orbit { animation: o-wobble calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes o-wobble { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+
+/* ---------- SPEAKING: her mouth is a voice waveform ---------- */
+.c-orb[data-state="speaking"] { --orb: .9s; }
+.c-orb[data-state="speaking"] .o-bar { animation: o-eq calc(.45s / var(--spd)) ease-in-out infinite alternate; }
+.c-orb[data-state="speaking"] .o-bar2 { animation-delay: calc(-.12s / var(--spd)); } .c-orb[data-state="speaking"] .o-bar3 { animation-delay: calc(-.3s / var(--spd)); }
+.c-orb[data-state="speaking"] .o-bar4 { animation-delay: calc(-.2s / var(--spd)); } .c-orb[data-state="speaking"] .o-bar5 { animation-delay: calc(-.38s / var(--spd)); }
+@keyframes o-eq { from { transform: scaleY(.3); } to { transform: scaleY(1.6); } }
+.c-orb[data-state="speaking"] .o-waves-out .o-wave { animation: o-out calc(.9s / var(--spd)) linear infinite; }
+@keyframes o-out { 0% { transform: scale(.88); opacity: 0; } 30% { opacity: .8; } 100% { transform: scale(1.38); opacity: 0; } }
+.c-orb[data-state="speaking"] .o-rig { animation: p-nod calc(.9s / var(--spd)) ease-in-out infinite; }
+
+/* ---------- CODING: code scrolls across her visor, the bead is the cursor ---------- */
+.c-orb[data-state="coding"] .o-code { animation: o-scroll calc(1s / var(--spd)) linear infinite; }
+@keyframes o-scroll { to { transform: translateY(-12px); } }
+.c-orb[data-state="coding"] .o-eyes { transform: translateY(-9px) scale(1, .55); }
+.c-orb[data-state="coding"] .o-by { animation: none; transform: translateY(21px); }
+.c-orb[data-state="coding"] .o-bx { animation: o-type calc(1s / var(--spd)) steps(6, jump-none) infinite; }
+@keyframes o-type { from { transform: translateX(-42px); } to { transform: translateX(42px); } }
+.c-orb[data-state="coding"] .o-dot { animation: o-cursor calc(.5s / var(--spd)) steps(1) infinite; }
+@keyframes o-cursor { 50% { opacity: .35; } }
+.c-orb[data-state="coding"] .o-rig { animation: p-typebob calc(.5s / var(--spd)) ease-in-out infinite; }
+
+/* ---------- HAPPY (plays once): two bounces, music notes ---------- */
+.c-orb[data-state="happy"] { --orb: .3s; }
+.c-orb[data-state="happy"] .o-float { animation: none; }
+.c-orb[data-state="happy"] .o-all { animation: p-jump calc(1.8s / var(--spd)) ease-out both; }
+.c-orb[data-state="happy"] .o-rig { animation: p-hsquash calc(1.8s / var(--spd)) ease-out both; }
+.c-orb[data-state="happy"] .o-orbit { animation: o-flare calc(1.8s / var(--spd)) ease-in-out both; }
+@keyframes o-flare { 0%, 100% { transform: none; } 24% { transform: scale(1.25) rotate(-16deg); } 52% { transform: scale(1.15) rotate(16deg); } 76% { transform: scale(1.05) rotate(-6deg); } }
+.c-orb[data-state="happy"] .o-shadow { animation: p-hshadow calc(1.8s / var(--spd)) ease-out both; }
+
+/* ---------- COMPLETED (plays once): a tick and a ring of light, like a bell ---------- */
+.c-orb[data-state="completed"] { --orb: .8s; }
+.c-orb[data-state="completed"] .o-rig { animation: p-proud calc(1.6s / var(--spd)) ease-out both; }
+.c-orb[data-state="completed"] .o-waves-out .o-wave1 { animation: o-out calc(.9s / var(--spd)) ease-out both; animation-delay: calc(.3s / var(--spd)); }
+.c-orb[data-state="completed"] .o-waves-out .o-wave2 { animation: o-out calc(.9s / var(--spd)) ease-out both; animation-delay: calc(.55s / var(--spd)); }
+
+/* ---------- ERROR (plays once): the signal is lost ---------- */
+.c-orb[data-state="error"] .o-all { animation: o-jit calc(.24s / var(--spd)) steps(2, jump-none) 4; }
+@keyframes o-jit { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+.c-orb[data-state="error"] .o-tint { opacity: .62; }
+.c-orb[data-state="error"] .o-eyes { transform: scale(.9); }
+.c-orb[data-state="error"] .o-ring { stroke-dasharray: 10 16; animation: o-break calc(.4s / var(--spd)) steps(1) 6; }
+@keyframes o-break { 0%, 100% { opacity: 1; } 30% { opacity: .15; } 60% { opacity: .7; } }
+.c-orb[data-state="error"] .o-bx, .c-orb[data-state="error"] .o-by { animation: none; }
+.c-orb[data-state="error"] .o-bead1 { animation: o-fall calc(2.4s / var(--spd)) ease-in both; }
+@keyframes o-fall { 0%, 10% { transform: translate(62px, 14px); } 30% { transform: translate(74px, 92px); } 40% { transform: translate(80px, 68px); } 50% { transform: translate(86px, 92px); } 58% { transform: translate(90px, 82px); } 66%, 100% { transform: translate(94px, 92px); } }
+.c-orb[data-state="error"] .o-glow { opacity: .3; }
+.c-orb[data-state="error"] .o-gaze { animation: o-lookbead calc(2.4s / var(--spd)) ease-in-out both; }
+@keyframes o-lookbead { 0%, 25%, 100% { transform: none; } 45%, 88% { transform: translate(7px, 6px); } }
+
+/* ---------- SLEEPING: settled on the floor, ring lying flat ---------- */
+.c-orb[data-state="sleeping"] .o-all { transform: translateY(26px); }
+.c-orb[data-state="sleeping"] .o-float { animation: none; }
+.c-orb[data-state="sleeping"] .o-rig { transform-origin: 120px 190px; animation: o-doze calc(4.8s / var(--spd)) ease-in-out infinite; }
+@keyframes o-doze { 0%, 100% { transform: scale(1.05, .94); } 50% { transform: scale(1.07, .97); } }
+.c-orb[data-state="sleeping"] .o-tint { fill: #0d1124; opacity: .32; }
+.c-orb[data-state="sleeping"] .o-orbit { transform: translateY(46px) scale(.96, .5); }
+.c-orb[data-state="sleeping"] .o-ring { stroke-dasharray: none; }
+.c-orb[data-state="sleeping"] .o-bx { animation: none; transform: translateX(70px); } .c-orb[data-state="sleeping"] .o-by { animation: none; transform: translateY(8px); }
+.c-orb[data-state="sleeping"] .o-glow { opacity: .35; }
+.c-orb[data-state="sleeping"] .o-shadow { animation: none; transform: scale(1.3, 1); }
+
+/* ---------- DRAGGING: a teardrop, bead swinging like a pendulum ---------- */
+.c-orb[data-state="dragging"] { --orb: .7s; }
+.c-orb[data-state="dragging"] .o-all { transform-origin: 120px 60px; animation: p-held calc(1.4s / var(--spd)) ease-in-out infinite; }
+.c-orb[data-state="dragging"] .o-float { animation: none; }
+.c-orb[data-state="dragging"] .o-rig { transform-origin: 120px 62px; animation: o-drop calc(1.4s / var(--spd)) ease-in-out infinite; }
+@keyframes o-drop { 0%, 100% { transform: scale(.88, 1.2); } 50% { transform: scale(.92, 1.14); } }
+.c-orb[data-state="dragging"] .o-orbit { animation: o-lag calc(1.4s / var(--spd)) ease-in-out infinite; }
+@keyframes o-lag { 0%, 100% { transform: translateY(14px) rotate(20deg); } 50% { transform: translateY(14px) rotate(-20deg); } }
+.c-orb[data-state="dragging"] .o-by { animation: none; transform: translateY(40px); }
+.c-orb[data-state="dragging"] .o-bx { animation: o-pend calc(.7s / var(--spd)) ease-in-out infinite alternate; }
+@keyframes o-pend { from { transform: translateX(-46px); } to { transform: translateX(46px); } }
+.c-orb[data-state="dragging"] .o-eyes { transform: scale(1.2); }
+.c-orb[data-state="dragging"] .o-shadow { animation: none; transform: scale(.5); opacity: .3; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .c-orb:not(.motion-on) .o-wave { opacity: .6; }
+  .c-orb:not(.motion-on)[data-state="sleeping"] .o-rig { transform: scale(1.05, .94); }
+  .c-orb:not(.motion-on)[data-state="dragging"] .o-rig { transform: scale(.88, 1.2); }
+  .c-orb:not(.motion-on)[data-state="error"] .o-bead1 { transform: translate(94px, 92px); }
+}
+
+/* ===== aimy-pet-pixel.css ===== */
+/* aimy Desktop Pet: Pixel, animation for every state.
+   Load after aimy-pet.css (the confetti burst comes from there).
+   She is a game sprite, so nothing glides: every animation uses step-end and jumps from one frame to the next.
+   Transforms and opacity only; every duration is divided by --spd; loop lengths divide the state's ms. */
+
+/* ---------- look ---------- */
+.c-pixel .x-shadow { fill: rgba(0, 0, 0, .32); transform-origin: 120px 216px; }
+.c-pixel .x-bulb { fill: #8b4ff4; }
+/* the family's bands, made bold with AiMY blue (#3369ff): light blue at the top, AiMY blue, then into the brand purple */
+.c-pixel:not(.pxs) .x-arm rect { fill: #2f58d6; }
+.c-pixel:not(.pxs) .x-foot rect { fill: #6a3fd0; }
+.c-pixel:not(.pxs) .x-stem { fill: #6a3fd0; }
+.c-pixel .x-eye, .c-pixel .x-eyes-happy rect, .c-pixel .x-eyes-closed rect, .c-pixel .xm rect, .c-pixel rect.xm, .c-pixel .x-seg, .c-pixel .x-code rect { fill: #9ff0e0; }
+.c-pixel .x-eyes-x rect { fill: #ff8a9a; }
+.c-pixel .x-eye { transform-box: fill-box; transform-origin: center; }
+.c-pixel rect.xm { transform-box: fill-box; transform-origin: center; }
+.c-pixel .x-sig rect { fill: #9ff0e0; }
+.c-pixel .x-d { fill: #3369ff; }
+.c-pixel .x-z rect { fill: #ab7ffb; }
+.c-pixel .x-flash, .c-pixel .x-dim { opacity: 0; }
+
+/* ---------- which parts show in which state (a sprite swaps parts at once, with no fade) ---------- */
+.c-pixel .x-bits, .c-pixel .x-sig, .c-pixel .x-say, .c-pixel .x-code, .c-pixel .x-load, .c-pixel .x-glitch, .c-pixel .x-zs, .c-pixel .x-alert, .c-pixel .x-done,
+.c-pixel .x-eyes-happy, .c-pixel .x-eyes-closed, .c-pixel .x-eyes-x, .c-pixel .xm { opacity: 0; }
+.c-pixel[data-state="happy"] .x-eyes, .c-pixel[data-state="completed"] .x-eyes, .c-pixel[data-state="sleeping"] .x-eyes, .c-pixel[data-state="error"] .x-eyes { opacity: 0; }
+.c-pixel[data-state="happy"] .x-eyes-happy, .c-pixel[data-state="completed"] .x-eyes-happy { opacity: 1; }
+.c-pixel[data-state="sleeping"] .x-eyes-closed { opacity: 1; }
+.c-pixel[data-state="error"] .x-eyes-x { opacity: 1; }
+.c-pixel[data-state="idle"] .xm-smile, .c-pixel[data-state="walking"] .xm-smile, .c-pixel[data-state="listening"] .xm-smile, .c-pixel[data-state="happy"] .xm-smile, .c-pixel[data-state="completed"] .xm-smile { opacity: 1; }
+.c-pixel[data-state="speaking"] .xm-open { opacity: 1; }
+.c-pixel[data-state="dragging"] .xm-o { opacity: 1; }
+.c-pixel[data-state="error"] .xm-frown { opacity: 1; }
+.c-pixel[data-state="sleeping"] .xm-flat { opacity: 1; }
+.c-pixel[data-state="listening"] .x-sig { opacity: 1; }
+.c-pixel[data-state="thinking"] .x-load { opacity: 1; }
+.c-pixel[data-state="speaking"] .x-say { opacity: 1; }
+.c-pixel[data-state="coding"] .x-code, .c-pixel[data-state="coding"] .x-bits { opacity: 1; }
+.c-pixel[data-state="sleeping"] .x-zs { opacity: 1; }
+.c-pixel[data-state="error"] .x-alert { opacity: 1; }
+.c-pixel[data-state="completed"] .x-done { opacity: 1; }
+
+/* ---------- pivots ---------- */
+.c-pixel .x-all { transform-origin: 120px 200px; }
+.c-pixel .x-ant { transform-origin: 120px 90px; }
+.c-pixel .x-stem { transform-origin: 120px 76px; }
+.c-pixel .x-gaze, .c-pixel .x-eyes { transform-origin: 120px 127px; }
+.c-pixel .x-done, .c-pixel .x-alert { transform-origin: 199px 51px; }
+
+/* a sprite does not squash: no settle on entering a state */
+.c-pixel[data-phase="enter"] .settle { animation: none; }
+
+/* ---------- always: a two-frame bob, a stepped blink, a ticking antenna light ---------- */
+.c-pixel .x-all { animation: x-bob calc(1.05s / var(--spd)) step-end infinite; }
+@keyframes x-bob { 0% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.c-pixel .x-eye { animation: x-blink calc(4.2s / var(--spd)) step-end infinite; }
+@keyframes x-blink { 0% { transform: scaleY(1); } 90% { transform: scaleY(.15); } 95% { transform: scaleY(1); } }
+.c-pixel .x-bulb { animation: x-led calc(2.1s / var(--spd)) step-end infinite; }
+@keyframes x-led { 0% { fill: #8b4ff4; } 50% { fill: #b89bff; } }
+
+/* ---------- IDLE ---------- */
+.c-pixel[data-state="idle"] .x-gaze { animation: x-look calc(4.2s / var(--spd)) step-end infinite; }
+@keyframes x-look { 0%, 46%, 82% { transform: translateX(0); } 30% { transform: translateX(4px); } 66% { transform: translateX(-4px); } }
+
+/* ---------- WALKING: a two-frame walk ---------- */
+.c-pixel[data-state="walking"] .x-all { animation-duration: calc(.36s / var(--spd)); }
+.c-pixel[data-state="walking"] .x-foot-l, .c-pixel[data-state="walking"] .x-arm-r { animation: x-stepa calc(.72s / var(--spd)) step-end infinite; }
+.c-pixel[data-state="walking"] .x-foot-r, .c-pixel[data-state="walking"] .x-arm-l { animation: x-stepb calc(.72s / var(--spd)) step-end infinite; }
+@keyframes x-stepa { 0% { transform: translate(8px, -10px); } 50% { transform: translate(-6px, 0); } }
+@keyframes x-stepb { 0% { transform: translate(-6px, 0); } 50% { transform: translate(8px, -10px); } }
+
+/* ---------- LISTENING: signal bars climb beside her antenna ---------- */
+.c-pixel[data-state="listening"] .x-all { animation-duration: calc(1s / var(--spd)); }
+.c-pixel[data-state="listening"] .x-s2 { animation: x-on33 calc(1s / var(--spd)) step-end infinite; }
+.c-pixel[data-state="listening"] .x-s3 { animation: x-on66 calc(1s / var(--spd)) step-end infinite; }
+@keyframes x-on33 { 0% { opacity: 0; } 33% { opacity: 1; } }
+@keyframes x-on66 { 0% { opacity: 0; } 66% { opacity: 1; } }
+.c-pixel[data-state="listening"] .x-arm-r { transform: translateY(-24px); }
+.c-pixel[data-state="listening"] .x-eyes { transform: scale(1.2); }
+.c-pixel[data-state="listening"] .x-ant { animation: x-anttilt calc(1s / var(--spd)) step-end infinite; }
+@keyframes x-anttilt { 0% { transform: rotate(0); } 50% { transform: rotate(9deg); } }
+
+/* ---------- THINKING: a loading bar fills across her screen ---------- */
+.c-pixel[data-state="thinking"] .x-all { animation-duration: calc(1.2s / var(--spd)); }
+.c-pixel[data-state="thinking"] .x-gaze { transform: translateY(-6px); }
+.c-pixel[data-state="thinking"] .x-seg1 { animation: x-seg1 calc(2.4s / var(--spd)) step-end infinite; }
+.c-pixel[data-state="thinking"] .x-seg2 { animation: x-seg2 calc(2.4s / var(--spd)) step-end infinite; }
+.c-pixel[data-state="thinking"] .x-seg3 { animation: x-seg3 calc(2.4s / var(--spd)) step-end infinite; }
+.c-pixel[data-state="thinking"] .x-seg4 { animation: x-seg4 calc(2.4s / var(--spd)) step-end infinite; }
+.c-pixel[data-state="thinking"] .x-seg5 { animation: x-seg5 calc(2.4s / var(--spd)) step-end infinite; }
+@keyframes x-seg1 { 0% { opacity: .2; } 8% { opacity: 1; } } @keyframes x-seg2 { 0% { opacity: .2; } 26% { opacity: 1; } }
+@keyframes x-seg3 { 0% { opacity: .2; } 44% { opacity: 1; } } @keyframes x-seg4 { 0% { opacity: .2; } 62% { opacity: 1; } }
+@keyframes x-seg5 { 0% { opacity: .2; } 80% { opacity: 1; } }
+.c-pixel[data-state="thinking"] .x-bulb { animation-duration: calc(.6s / var(--spd)); }
+
+/* ---------- SPEAKING: her mouth opens in frames, a bubble fills with dots ---------- */
+.c-pixel[data-state="speaking"] .x-all { animation-duration: calc(.9s / var(--spd)); }
+.c-pixel[data-state="speaking"] .xm-open { animation: x-talk calc(.9s / var(--spd)) step-end infinite; }
+@keyframes x-talk { 0% { transform: scaleY(.4); } 22% { transform: scaleY(1); } 44% { transform: scaleY(.6); } 66% { transform: scaleY(1.3); } 88% { transform: scaleY(.4); } }
+.c-pixel[data-state="speaking"] .x-d2 { animation: x-on33 calc(.9s / var(--spd)) step-end infinite; }
+.c-pixel[data-state="speaking"] .x-d3 { animation: x-on66 calc(.9s / var(--spd)) step-end infinite; }
+.c-pixel[data-state="speaking"] .x-arm-r { animation: x-gest calc(.9s / var(--spd)) step-end infinite; }
+@keyframes x-gest { 0% { transform: translateY(-8px); } 50% { transform: translateY(-20px); } }
+
+/* ---------- CODING: code scrolls up her screen, bits rise beside her ---------- */
+.c-pixel[data-state="coding"] .x-all { animation: x-bob2 calc(.5s / var(--spd)) step-end infinite; }
+@keyframes x-bob2 { 0% { transform: translateY(0); } 50% { transform: translateY(2px); } }
+.c-pixel[data-state="coding"] .x-code { animation: x-scroll calc(1s / var(--spd)) steps(4) infinite; }
+@keyframes x-scroll { to { transform: translateY(-12px); } }
+.c-pixel[data-state="coding"] .x-eyes { transform: translateY(-9px) scale(1, .4); }
+.c-pixel[data-state="coding"] .x-arm-l { animation: x-tapa calc(.5s / var(--spd)) step-end infinite; }
+.c-pixel[data-state="coding"] .x-arm-r { animation: x-tapb calc(.5s / var(--spd)) step-end infinite; }
+@keyframes x-tapa { 0% { transform: translateY(-8px); } 50% { transform: translateY(4px); } }
+@keyframes x-tapb { 0% { transform: translateY(4px); } 50% { transform: translateY(-8px); } }
+.c-pixel[data-state="coding"] .x-bit { animation: x-bit calc(1s / var(--spd)) steps(6) infinite; }
+.c-pixel[data-state="coding"] .x-bit2 { animation-delay: calc(-.33s / var(--spd)); } .c-pixel[data-state="coding"] .x-bit3 { animation-delay: calc(-.66s / var(--spd)); }
+@keyframes x-bit { 0% { opacity: 1; transform: translateY(12px); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-72px); } }
+.c-pixel[data-state="coding"] .x-bulb { animation: x-ledc calc(.25s / var(--spd)) step-end infinite; }
+@keyframes x-ledc { 0% { fill: #9ff0e0; } 50% { fill: #8b4ff4; } }
+
+/* ---------- HAPPY (plays once): an 8-bit jump ---------- */
+.c-pixel[data-state="happy"] .x-all { animation: x-jump calc(1.8s / var(--spd)) step-end both; }
+@keyframes x-jump { 0% { transform: translateY(0); } 8% { transform: translateY(-12px); } 16% { transform: translateY(-26px); } 26% { transform: translateY(-32px); } 34% { transform: translateY(-16px); } 42% { transform: translateY(0); } 50% { transform: translateY(-12px); } 58% { transform: translateY(-20px); } 66% { transform: translateY(-8px); } 74%, 100% { transform: translateY(0); } }
+.c-pixel[data-state="happy"] .x-arm { animation: x-armsup calc(1.8s / var(--spd)) step-end both; }
+@keyframes x-armsup { 0% { transform: translateY(0); } 8% { transform: translateY(-34px); } 78%, 100% { transform: translateY(0); } }
+.c-pixel[data-state="happy"] .x-bulb { animation: x-rainbow calc(.3s / var(--spd)) step-end infinite; }
+@keyframes x-rainbow { 0% { fill: #9ff0e0; } 33% { fill: #ff8ad8; } 66% { fill: #b89bff; } }
+.c-pixel[data-state="happy"] .conf-in { animation-timing-function: steps(9); }
+.c-pixel[data-state="happy"] .x-shadow { animation: x-shjump calc(1.8s / var(--spd)) step-end both; }
+@keyframes x-shjump { 0%, 42%, 74% { transform: scaleX(1); } 8%, 50% { transform: scaleX(.8); } 16%, 58% { transform: scaleX(.6); } 34%, 66% { transform: scaleX(.8); } }
+
+/* ---------- COMPLETED (plays once): a tick builds itself block by block ---------- */
+.c-pixel[data-state="completed"] .x-all { animation: x-nod calc(1.6s / var(--spd)) step-end both; }
+@keyframes x-nod { 0%, 28%, 100% { transform: translateY(0); } 8% { transform: translateY(4px); } 16% { transform: translateY(-8px); } }
+.c-pixel[data-state="completed"] .x-done { animation: x-pop calc(1.6s / var(--spd)) step-end both; }
+@keyframes x-pop { 0% { transform: scale(0); } 10% { transform: scale(.6); } 16% { transform: scale(1.15); } 22%, 100% { transform: scale(1); } }
+.c-pixel[data-state="completed"] .x-t { animation: x-appear calc(.02s / var(--spd)) step-end both; }
+.c-pixel[data-state="completed"] .x-t1 { animation-delay: calc(.42s / var(--spd)); } .c-pixel[data-state="completed"] .x-t2 { animation-delay: calc(.54s / var(--spd)); }
+.c-pixel[data-state="completed"] .x-t3 { animation-delay: calc(.66s / var(--spd)); } .c-pixel[data-state="completed"] .x-t4 { animation-delay: calc(.78s / var(--spd)); }
+.c-pixel[data-state="completed"] .x-t5 { animation-delay: calc(.9s / var(--spd)); }
+@keyframes x-appear { 0% { opacity: 0; } 100% { opacity: 1; } }
+.c-pixel[data-state="completed"] .x-arm-r { animation: x-thumb calc(1.6s / var(--spd)) step-end both; }
+@keyframes x-thumb { 0%, 86%, 100% { transform: translateY(0); } 16% { transform: translateY(-28px); } }
+
+/* ---------- ERROR (plays once): she glitches ---------- */
+.c-pixel[data-state="error"] .x-all { animation: none; }
+.c-pixel[data-state="error"] .x-rig { animation: x-glitchmove calc(2.4s / var(--spd)) step-end both; }
+@keyframes x-glitchmove { 0%, 20%, 62%, 100% { transform: translateX(0); } 4% { transform: translateX(-8px); } 8% { transform: translateX(8px); } 12% { transform: translateX(-5px); } 16% { transform: translateX(5px); } 58% { transform: translateX(-4px); } }
+.c-pixel[data-state="error"] .x-glitch { animation: x-glitchon calc(2.4s / var(--spd)) step-end both; }
+@keyframes x-glitchon { 0%, 8%, 20%, 62%, 100% { opacity: 0; } 4%, 12%, 58% { opacity: 1; } }
+.c-pixel[data-state="error"] .x-flash { animation: x-flash calc(2.4s / var(--spd)) step-end both; }
+@keyframes x-flash { 0%, 8%, 16%, 100% { opacity: 0; } 4% { opacity: .55; } 12% { opacity: .4; } }
+.c-pixel[data-state="error"] .x-alert { animation: x-pop calc(1.6s / var(--spd)) step-end both; animation-delay: calc(.2s / var(--spd)); }
+.c-pixel[data-state="error"] .x-bulb { animation: x-ledr calc(.3s / var(--spd)) step-end infinite; }
+@keyframes x-ledr { 0% { fill: #ff5a6e; } 50% { fill: #7a2030; } }
+.c-pixel[data-state="error"] .x-arm { transform: translateY(8px); }
+
+/* ---------- SLEEPING: squats down, screen dimmed, blocky Zs ---------- */
+.c-pixel[data-state="sleeping"] .x-all { animation: none; }
+.c-pixel[data-state="sleeping"] .x-rig { animation: x-doze calc(2.4s / var(--spd)) step-end infinite; }
+@keyframes x-doze { 0% { transform: translateY(12px); } 50% { transform: translateY(14px); } }
+.c-pixel[data-state="sleeping"] .x-dim { opacity: .3; }
+.c-pixel[data-state="sleeping"] .x-ant { transform: rotate(24deg); }
+.c-pixel[data-state="sleeping"] .x-bulb { animation: none; fill: #4b3a8a; }
+.c-pixel[data-state="sleeping"] .x-arm { transform: translateY(4px); }
+.c-pixel[data-state="sleeping"] .x-z { animation: x-z calc(4.8s / var(--spd)) steps(8) infinite; }
+.c-pixel[data-state="sleeping"] .x-z2 { animation-delay: calc(-3.2s / var(--spd)); } .c-pixel[data-state="sleeping"] .x-z3 { animation-delay: calc(-1.6s / var(--spd)); }
+@keyframes x-z { 0% { opacity: 0; transform: translate(0, 8px); } 25% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(8px, -24px); } }
+
+/* ---------- DRAGGING: held by her antenna ---------- */
+.c-pixel[data-state="dragging"] .x-all { transform-origin: 120px 56px; animation: x-swing calc(1.4s / var(--spd)) step-end infinite; }
+@keyframes x-swing { 0% { transform: translateY(-16px) rotate(-8deg); } 25%, 75% { transform: translateY(-16px) rotate(0); } 50% { transform: translateY(-16px) rotate(8deg); } }
+.c-pixel[data-state="dragging"] .x-stem { transform: scaleY(1.75); }
+.c-pixel[data-state="dragging"] .x-up { transform: translateY(10px); }
+.c-pixel[data-state="dragging"] .x-foot-l { animation: x-danglea calc(.7s / var(--spd)) step-end infinite; }
+.c-pixel[data-state="dragging"] .x-foot-r { animation: x-dangleb calc(.7s / var(--spd)) step-end infinite; }
+@keyframes x-danglea { 0% { transform: translateY(10px); } 50% { transform: translateY(18px); } }
+@keyframes x-dangleb { 0% { transform: translateY(18px); } 50% { transform: translateY(10px); } }
+.c-pixel[data-state="dragging"] .x-arm-l { animation: x-flaila calc(.7s / var(--spd)) step-end infinite; }
+.c-pixel[data-state="dragging"] .x-arm-r { animation: x-flailb calc(.7s / var(--spd)) step-end infinite; }
+@keyframes x-flaila { 0% { transform: translateY(-22px); } 50% { transform: translateY(-10px); } }
+@keyframes x-flailb { 0% { transform: translateY(-10px); } 50% { transform: translateY(-22px); } }
+.c-pixel[data-state="dragging"] .x-eyes { transform: scale(1.25); }
+.c-pixel[data-state="dragging"] .x-shadow { transform: scaleX(.55); opacity: .5; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .c-pixel:not(.motion-on)[data-state="sleeping"] .x-rig { transform: translateY(12px); }
+  .c-pixel:not(.motion-on)[data-state="dragging"] .x-all { transform: translateY(-16px); }
+  .c-pixel:not(.motion-on)[data-state="happy"] .x-arm { transform: translateY(-34px); }
+}
+
+/* ===== aimy-pet-family.css ===== */
+/* aimy Desktop Pets: shared touches across the four pets.
+   Two attempts to make the four match were rejected on 24 Nov 2026: turning Wisp, Orb and Pixel black like the witch cat,
+   and giving them the witch cat's blue rim and blue/purple eyes. Each pet keeps her own colours.
+   What stays: confetti in AiMY's blues and purples only, never white, so it never piles on a pet's head like a wig.
+   Style directions under consideration are on showcase/style-options.html. Load this file last. */
+.pet.c-wisp .conf:nth-child(odd) .conf-in > *, .pet.c-orb .conf:nth-child(odd) .conf-in > *, .pet.c-pixel .conf:nth-child(odd) .conf-in > * { fill: #7fa4ff; }
+.pet.c-wisp .conf:nth-child(even) .conf-in > *, .pet.c-orb .conf:nth-child(even) .conf-in > *, .pet.c-pixel .conf:nth-child(even) .conf-in > * { fill: #b89bff; }
+
+/* ===== aimy-pet-sprites.css ===== */
+/* aimy Desktop Pets: Lilac, Indigo, Wisp (and the saved Orb and witch cat) as pixel sprites (aimy-pet-sprites.js).
+   Load after aimy-pet.css and aimy-pet-pixel.css: Pixel's file gives them their twenty-nine stepped states,
+   and this file gives each sprite her own colours and keeps every move on the pixel grid (no rotations). */
+
+/* ---------- colours (Pixel's file paints her features teal; these sprites keep their own) ---------- */
+.pxs .x-sig rect { fill: #7fa4ff; }
+.pxs .x-seg { fill: #b89bff; }
+.pxs .x-code rect { fill: #8aa7ff; }
+.pxs .x-z rect { fill: #8fb0ff; }
+.pxs-paws .x-eyes-happy rect, .pxs-paws .x-eyes-closed rect, .pxs-paws .xm-smile rect, .pxs-paws .xm-frown rect, .pxs-paws rect.xm-flat { fill: #8aa7ff; }
+.pxs-paws rect.xm-open, .pxs-paws rect.xm-o { fill: #ff8ad8; }
+/* Lilac's and Indigo's faces are light: their smiles, frowns and closed eyes are navy so they read */
+:is(.pxs-lilac, .pxs-indigo) :is(.x-eyes-happy rect, .x-eyes-closed rect, .xm-smile rect, .xm-frown rect, rect.xm-flat) { fill: #1b2245; }
+.pxs-wisp .x-eyes-happy rect, .pxs-wisp .x-eyes-closed rect, .pxs-wisp .xm rect, .pxs-wisp rect.xm { fill: #0d1124; }
+.pxs-orb .x-eyes-happy rect, .pxs-orb .x-eyes-closed rect, .pxs-orb .xm rect, .pxs-orb rect.xm { fill: #d8ecff; }
+.pxs .x-eyes-x rect { fill: #ff8a9a; }
+
+/* ---------- stay on the grid: replace Pixel's rotations with whole-block moves ---------- */
+.pxs .x-ant { transform-origin: 120px 72px; }
+.pxs[data-state="listening"] .x-ant { animation: pxs-tip calc(1s / var(--spd)) step-end infinite; }
+@keyframes pxs-tip { 0% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+.pxs[data-state="sleeping"] .x-ant { transform: translate(8px, 8px); }
+.pxs[data-state="dragging"] .x-all { animation: pxs-swing calc(1.4s / var(--spd)) step-end infinite; }
+@keyframes pxs-swing { 0% { transform: translate(-8px, -16px); } 25%, 75% { transform: translate(0, -16px); } 50% { transform: translate(8px, -16px); } }
+
+/* ---------- the pets with paws (Lilac, Indigo, the witch cat, the ten cats): the right paw is the one that reaches up; the left stays at her chin ---------- */
+.pxs-paws[data-state="listening"] .x-arm-r { transform: translate(24px, -72px); }
+.pxs-paws[data-state="speaking"] .x-arm-r { animation: pxs-wave calc(.9s / var(--spd)) step-end infinite; }
+@keyframes pxs-wave { 0% { transform: translate(24px, -8px); } 50% { transform: translate(24px, -24px); } }
+.pxs-paws[data-state="happy"] .x-arm-l { animation: pxs-up-l calc(1.8s / var(--spd)) step-end both; }
+.pxs-paws[data-state="happy"] .x-arm-r { animation: pxs-up-r calc(1.8s / var(--spd)) step-end both; }
+@keyframes pxs-up-l { 0% { transform: none; } 8% { transform: translate(-40px, -48px); } 78%, 100% { transform: none; } }
+@keyframes pxs-up-r { 0% { transform: none; } 8% { transform: translate(40px, -48px); } 78%, 100% { transform: none; } }
+.pxs-paws[data-state="completed"] .x-arm-r { animation: pxs-tiphat calc(1.6s / var(--spd)) step-end both; }
+@keyframes pxs-tiphat { 0%, 86%, 100% { transform: none; } 16% { transform: translate(32px, -104px); } }
+.pxs-paws[data-state="completed"] .x-ant { animation: pxs-hat calc(1.6s / var(--spd)) step-end both; }
+@keyframes pxs-hat { 0%, 86%, 100% { transform: none; } 16% { transform: translate(8px, -8px); } }
+.pxs-paws[data-state="error"] .x-arm-l { transform: translate(0, -16px); } .pxs-paws[data-state="error"] .x-arm-r { transform: translate(0, -16px); }
+.pxs-paws[data-state="error"] .x-ant { transform: translate(16px, 8px); }
+
+/* ---------- Wisp: she hovers, and her hem flutters in two frames ---------- */
+.pxs-wisp .x-all { animation: pxs-hover calc(2.1s / var(--spd)) step-end infinite; }
+@keyframes pxs-hover { 0% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.pxs-wisp .x-shadow { animation: pxs-shadow calc(2.1s / var(--spd)) step-end infinite; }
+@keyframes pxs-shadow { 0% { transform: scaleX(1); } 50% { transform: scaleX(.75); } }
+.pxs-wisp[data-state="sleeping"] .x-all, .pxs-orb[data-state="sleeping"] .x-all { animation: none; transform: translateY(16px); }
+
+/* ---------- Orb: she hovers, and her bead circles her in four steps ---------- */
+.pxs-orb .x-all { animation: pxs-hover calc(2.1s / var(--spd)) step-end infinite; }
+.pxs-orb .x-shadow { animation: pxs-shadow calc(2.1s / var(--spd)) step-end infinite; }
+.pxs-orb .pxs-bead { animation: pxs-orbit calc(2.4s / var(--spd)) step-end infinite; }
+@keyframes pxs-orbit { 0% { transform: translate(0, 0); opacity: 1; } 25% { transform: translate(-104px, 48px); opacity: 1; } 50% { transform: translate(-208px, 0); opacity: 1; } 75% { transform: translate(-104px, -80px); opacity: 0; } }
+.pxs-orb[data-state="thinking"] .pxs-bead { animation-duration: calc(.6s / var(--spd)); }
+.pxs-orb[data-state="error"] .pxs-bead { animation: none; transform: translate(-16px, 72px); }
+.pxs-orb[data-state="sleeping"] .pxs-bead { animation: none; transform: translate(-8px, 64px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pxs:not(.motion-on) * { animation: none !important; }
+}
+
+/* ===== aimy-pet-pixel-extras.css ===== */
+/* aimy Desktop Pets: the eight states added on 24 Nov 2026, for every pixel pet (Pixel, and the sprites of Lilac, Wisp and Orb).
+   Load after aimy-pet-pixel.css. Everything steps from frame to frame (step-end) and moves in whole blocks. */
+
+/* ---------- props are hidden until their state ---------- */
+.c-pixel .x-hi, .c-pixel .x-bye, .c-pixel .x-need, .c-pixel .x-wait, .c-pixel .x-glass, .c-pixel .x-hearts, .c-pixel .x-off, .c-pixel .x-dust { opacity: 0; }
+.c-pixel[data-state="greeting"] .x-hi, .c-pixel[data-state="goodbye"] .x-bye, .c-pixel[data-state="needsYou"] .x-need, .c-pixel[data-state="waiting"] .x-wait,
+.c-pixel[data-state="reviewing"] .x-glass, .c-pixel[data-state="petted"] .x-hearts, .c-pixel[data-state="offline"] .x-off { opacity: 1; }
+.c-pixel .x-hi, .c-pixel .x-bye, .c-pixel .x-need, .c-pixel .x-wait, .c-pixel .x-heart { transform-box: fill-box; transform-origin: center; }
+
+/* ---------- faces ---------- */
+.c-pixel[data-state="greeting"] .xm-smile, .c-pixel[data-state="goodbye"] .xm-smile, .c-pixel[data-state="petted"] .xm-smile { opacity: 1; }
+.c-pixel[data-state="needsYou"] .xm-o, .c-pixel[data-state="landing"] .xm-o { opacity: 1; }
+.c-pixel[data-state="waiting"] .xm-flat, .c-pixel[data-state="reviewing"] .xm-flat, .c-pixel[data-state="offline"] .xm-flat { opacity: 1; }
+.c-pixel[data-state="petted"] .x-eyes, .c-pixel[data-state="offline"] .x-eyes { opacity: 0; }
+.c-pixel[data-state="petted"] .x-eyes-happy { opacity: 1; }
+.c-pixel[data-state="offline"] .x-eyes-closed { opacity: 1; }
+
+@keyframes xe-pop { 0% { transform: scale(0); } 12% { transform: scale(.6); } 24% { transform: scale(1.15); } 36%, 100% { transform: scale(1); } }
+@keyframes xe-wave { 0% { transform: translateY(-28px); } 25% { transform: translateY(-14px); } 50% { transform: translateY(-28px); } 75% { transform: translateY(-14px); } }
+@keyframes xe-hop { 0% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* ---------- GREETING: a wave and a hello bubble ---------- */
+.c-pixel[data-state="greeting"] .x-hi { animation: xe-pop calc(1.6s / var(--spd)) step-end both; }
+.c-pixel[data-state="greeting"] .x-arm-r { animation: xe-wave calc(.8s / var(--spd)) step-end 2; }
+.c-pixel[data-state="greeting"] .x-all { animation: xe-hop calc(.4s / var(--spd)) step-end 4; }
+
+/* ---------- GOODBYE: a wave, then she blinks out ---------- */
+.c-pixel[data-state="goodbye"] .x-bye { animation: xe-pop calc(1.8s / var(--spd)) step-end both; }
+.c-pixel[data-state="goodbye"] .x-arm-r { animation: xe-wave calc(.8s / var(--spd)) step-end 2; }
+.c-pixel[data-state="goodbye"] .x-all { animation: xe-out calc(1.8s / var(--spd)) step-end both; }
+@keyframes xe-out { 0% { opacity: 1; } 56% { opacity: 0; } 62% { opacity: 1; } 68% { opacity: 0; } 74% { opacity: 1; } 80%, 100% { opacity: 0; } }
+
+/* ---------- NEEDS YOU: bounces and waves, an exclamation bubble ---------- */
+.c-pixel[data-state="needsYou"] .x-need { animation: xe-nudge calc(.6s / var(--spd)) step-end infinite; }
+@keyframes xe-nudge { 0% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.c-pixel[data-state="needsYou"] .x-all { animation: xe-hop calc(.6s / var(--spd)) step-end infinite; }
+.c-pixel[data-state="needsYou"] .x-arm-r { animation: xe-wave calc(1.2s / var(--spd)) step-end infinite; }
+.c-pixel[data-state="needsYou"] .x-eyes { transform: scale(1.2); }
+
+/* ---------- WAITING: an hourglass turns over, she glances round and taps ---------- */
+.c-pixel[data-state="waiting"] .x-wait { animation: xe-flip calc(2.4s / var(--spd)) step-end infinite; }
+@keyframes xe-flip { 0% { transform: rotate(0); } 50% { transform: rotate(180deg); } }
+.c-pixel[data-state="waiting"] .x-gaze { animation: xe-glance calc(2.4s / var(--spd)) step-end infinite; }
+@keyframes xe-glance { 0% { transform: translateX(0); } 25% { transform: translate(4px, -4px); } 50% { transform: translateX(0); } 75% { transform: translate(-4px, -4px); } }
+.c-pixel[data-state="waiting"] .x-foot-r, .c-pixel[data-state="waiting"] .x-arm-l { animation: xe-tap calc(.6s / var(--spd)) step-end infinite; }
+@keyframes xe-tap { 0% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* ---------- REVIEWING: a magnifying glass moves across, her eyes follow ---------- */
+.c-pixel[data-state="reviewing"] .x-glass { animation: xe-scan calc(2.4s / var(--spd)) step-end infinite; }
+@keyframes xe-scan { 0% { transform: translate(-80px, 0); } 25% { transform: translate(-56px, 4px); } 50% { transform: translate(-32px, 0); } 75% { transform: translate(-56px, 4px); } }
+.c-pixel[data-state="reviewing"] .x-gaze { animation: xe-follow calc(2.4s / var(--spd)) step-end infinite; }
+@keyframes xe-follow { 0% { transform: translateX(-4px); } 25% { transform: translateX(0); } 50% { transform: translateX(4px); } 75% { transform: translateX(0); } }
+.c-pixel[data-state="reviewing"] .x-arm-r { transform: translateY(-16px); }
+
+/* ---------- PETTED: happy eyes, hearts rising ---------- */
+.c-pixel[data-state="petted"] .x-heart { animation: xe-heart calc(1.2s / var(--spd)) step-end both; }
+.c-pixel[data-state="petted"] .x-heart2 { animation-delay: calc(.2s / var(--spd)); } .c-pixel[data-state="petted"] .x-heart3 { animation-delay: calc(.4s / var(--spd)); }
+@keyframes xe-heart { 0% { opacity: 0; transform: translateY(8px); } 15% { opacity: 1; transform: translateY(0); } 45% { transform: translateY(-8px); } 75% { opacity: 1; transform: translateY(-16px); } 90%, 100% { opacity: 0; transform: translateY(-20px); } }
+.c-pixel[data-state="petted"] .x-all { animation: xe-snug calc(1.6s / var(--spd)) step-end both; }
+@keyframes xe-snug { 0%, 80%, 100% { transform: translateY(0); } 15% { transform: translateY(4px); } 30% { transform: translateY(0); } 45% { transform: translateY(4px); } }
+
+/* ---------- LANDING: the last drop, a bump, a puff of dust ---------- */
+.c-pixel[data-state="landing"] .x-all { animation: xe-land calc(.6s / var(--spd)) step-end both; }
+@keyframes xe-land { 0% { transform: translateY(-24px); } 25% { transform: translateY(-8px); } 50% { transform: translateY(4px); } 75%, 100% { transform: translateY(0); } }
+.c-pixel[data-state="landing"] .x-dust { animation: xe-dust calc(.6s / var(--spd)) step-end both; }
+@keyframes xe-dust { 0%, 45% { opacity: 0; } 50%, 85% { opacity: 1; } 100% { opacity: 0; } }
+.c-pixel[data-state="landing"] .x-eyes { transform: scale(1.2); }
+
+/* ---------- OFFLINE: dimmed, eyes shut, a no-signal sign blinking ---------- */
+.c-pixel[data-state="offline"] .x-dim { opacity: .42; }
+.c-pixel[data-state="offline"] .x-off { animation: xe-blink calc(1.2s / var(--spd)) step-end infinite; }
+@keyframes xe-blink { 0% { opacity: 1; } 50% { opacity: .3; } }
+.c-pixel[data-state="offline"] .x-bulb { animation: none; fill: #5b6270; }
+.c-pixel[data-state="offline"] .x-all { animation: none; }
+.c-pixel[data-state="offline"] .x-arm { transform: translateY(6px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .c-pixel:not(.motion-on)[data-state="reviewing"] .x-glass { transform: translate(-56px, 4px); }
+  .c-pixel:not(.motion-on)[data-state="petted"] .x-heart { opacity: 1; }
+  .c-pixel:not(.motion-on)[data-state="landing"] .x-dust { opacity: 1; }
+}
+
+/* ===== aimy-pet-lilac.css ===== */
+/* aimy Desktop Pet: Lilac, the cat (AiMY Sales), drawn smooth for the sticker style. Animation for every state.
+   Load after aimy-pet.css: the chat bubble, sound rings, tick badge, alert badge, Zs, confetti and a few keyframes come from there.
+   The eight newer states (greeting to offline) come from aimy-pet-smooth-extras.css.
+   She has no body, so her face, ears and two paws do the acting: at her ear, over the pot, beside her, on the wand, saluting, on her cheek.
+   Transforms and opacity only; every duration is divided by --spd; loop lengths divide the state's ms. */
+
+/* ---------- look ---------- */
+.c-lilac .l-shadow { fill: rgba(0, 0, 0, .34); transform-origin: 120px 226px; }
+/* --l-body lets a style option recolour her (see showcase/style-options.html); the default is black ink */
+.c-lilac .l-gloss { display: none; fill: none; stroke: rgba(255, 255, 255, .45); stroke-width: 6; stroke-linecap: round; }
+.c-lilac .l-fur { fill: var(--l-body, #0b0d18); stroke: #6f96ff; stroke-width: 3.2; stroke-linejoin: round; }
+.c-lilac .l-inner { fill: #8b4ff4; opacity: .8; }
+.c-lilac .l-eye { transform-box: fill-box; transform-origin: center; }
+.c-lilac .l-pupil { fill: #0b0d18; transform-box: fill-box; transform-origin: center; transition: transform calc(.15s / var(--spd)) ease; }
+.c-lilac .l-glint { fill: #fff; }
+.c-lilac .l-eyes-happy path, .c-lilac .l-eyes-closed path { fill: none; stroke-width: 4.5; stroke-linecap: round; }
+.c-lilac .l-nose { fill: #ff8ad8; }
+.c-lilac .lm { transform-box: fill-box; transform-origin: center; }
+.c-lilac .lm-cat, .c-lilac .lm-wavy { fill: none; stroke: #8aa7ff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.c-lilac .lm-open, .c-lilac .lm-o { fill: #ff8ad8; }
+.c-lilac .lm-big { fill: #ff8ad8; stroke: #8aa7ff; stroke-width: 2; stroke-linejoin: round; }
+.c-lilac .l-whisk path, .c-lilac .l-zig path { fill: none; stroke: #8aa7ff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.c-lilac .l-pad { fill: #0b0d18; stroke: #6f96ff; stroke-width: 2.8; }
+.c-lilac .l-beans { fill: #ff8ad8; }
+.c-lilac .l-spoon { fill: none; stroke: #d8ecff; stroke-width: 4.5; stroke-linecap: round; }
+.c-lilac .l-wand path { fill: none; stroke: #d8ecff; stroke-width: 4.5; stroke-linecap: round; }
+.c-lilac .l-tip { fill: #9ff0e0; transform-box: fill-box; transform-origin: center; }
+.c-lilac .l-rune { font: 700 25px "JetBrains Mono", Consolas, monospace; fill: #7fa4ff; text-anchor: middle; dominant-baseline: central; transform-box: fill-box; transform-origin: center; }
+.c-lilac .l-rune2 { fill: #b89bff; }
+.c-lilac .l-pot, .c-lilac .l-lug { fill: #1b2245; stroke: #6f96ff; stroke-width: 2.8; stroke-linejoin: round; }
+.c-lilac .l-brew { stroke: #e9f2ff; stroke-width: 1.6; }
+.c-lilac .l-bub { fill: #b89bff; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.c-lilac .l-bub2 { fill: #8fb0ff; }
+.c-lilac .l-puff { fill: #a98bff; opacity: 0; transform-box: fill-box; transform-origin: center; }
+/* her effects in AiMY's own colours, bright enough to show on a dark desktop */
+.c-lilac .w { stroke: #7fa4ff; stroke-width: 5; }
+.c-lilac .z { stroke: #8fb0ff; }
+
+/* ---------- which parts show in which state ---------- */
+.c-lilac .l-eyes, .c-lilac .l-eyes-happy, .c-lilac .l-eyes-closed, .c-lilac .lm, .c-lilac .l-whisk, .c-lilac .l-zig,
+.c-lilac .l-spoon, .c-lilac .l-wand, .c-lilac .l-runes, .c-lilac .l-cauldron, .c-lilac .l-smoke { opacity: 0; transition: opacity calc(var(--exit) / var(--spd)) ease; }
+.c-lilac .l-eyes, .c-lilac .l-whisk { opacity: 1; }
+.c-lilac[data-state="happy"] .l-eyes, .c-lilac[data-state="completed"] .l-eyes, .c-lilac[data-state="sleeping"] .l-eyes { opacity: 0; }
+.c-lilac[data-state="happy"] .l-eyes-happy, .c-lilac[data-state="completed"] .l-eyes-happy { opacity: 1; }
+.c-lilac[data-state="sleeping"] .l-eyes-closed { opacity: 1; }
+.c-lilac[data-state="idle"] .lm-cat, .c-lilac[data-state="walking"] .lm-cat, .c-lilac[data-state="listening"] .lm-cat, .c-lilac[data-state="thinking"] .lm-cat,
+.c-lilac[data-state="coding"] .lm-cat, .c-lilac[data-state="completed"] .lm-cat, .c-lilac[data-state="sleeping"] .lm-cat { opacity: 1; }
+.c-lilac[data-state="speaking"] .lm-open { opacity: 1; }
+.c-lilac[data-state="dragging"] .lm-o { opacity: 1; }
+.c-lilac[data-state="happy"] .lm-big { opacity: 1; }
+.c-lilac[data-state="error"] .lm-wavy { opacity: 1; }
+.c-lilac[data-state="error"] .l-whisk { opacity: 0; } .c-lilac[data-state="error"] .l-zig { opacity: 1; }
+.c-lilac[data-state="thinking"] .l-cauldron, .c-lilac[data-state="thinking"] .l-spoon { opacity: 1; }
+.c-lilac[data-state="coding"] .l-wand, .c-lilac[data-state="coding"] .l-runes { opacity: 1; }
+.c-lilac[data-state="error"] .l-smoke { opacity: 1; }
+
+/* ---------- pivots ---------- */
+.c-lilac .l-all { transform-origin: 120px 200px; }
+.c-lilac .l-rig { transform-origin: 120px 192px; }
+.c-lilac .l-ear-l { transform-origin: 84px 108px; } .c-lilac .l-ear-r { transform-origin: 156px 108px; }
+.c-lilac .l-gaze, .c-lilac .l-eyes { transform-origin: 120px 140px; }
+.c-lilac .l-paw-l { transform-origin: 84px 190px; } .c-lilac .l-paw-r { transform-origin: 156px 190px; }
+.c-lilac .l-paw { transition: transform calc(.22s / var(--spd)) ease, opacity calc(.22s / var(--spd)) ease; }
+.c-lilac .l-whisk-l { transform-origin: 82px 161px; } .c-lilac .l-whisk-r { transform-origin: 158px 161px; }
+
+/* ---------- always: she hovers and blinks ---------- */
+.c-lilac .l-float { animation: l-hover calc(2.1s / var(--spd)) ease-in-out infinite; }
+@keyframes l-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.c-lilac .l-eye { animation: p-blink calc(4.2s / var(--spd)) infinite; }
+.c-lilac .l-shadow { animation: l-sh calc(2.1s / var(--spd)) ease-in-out infinite; }
+@keyframes l-sh { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.84); opacity: .65; } }
+@keyframes l-pawbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* ---------- IDLE ---------- */
+.c-lilac[data-state="idle"] .l-gaze { animation: p-gaze calc(4.2s / var(--spd)) ease-in-out infinite; }
+.c-lilac[data-state="idle"] .l-ear-l { animation: p-twitch calc(4.2s / var(--spd)) ease-in-out infinite; }
+.c-lilac[data-state="idle"] .l-ear-r { animation: p-twitch calc(4.2s / var(--spd)) ease-in-out infinite; animation-delay: calc(-1.3s / var(--spd)); }
+.c-lilac[data-state="idle"] .l-paw-l { animation: l-pawbob calc(2.1s / var(--spd)) ease-in-out infinite; animation-delay: calc(-.5s / var(--spd)); transition: none; }
+.c-lilac[data-state="idle"] .l-paw-r { animation: l-pawbob calc(2.1s / var(--spd)) ease-in-out infinite; animation-delay: calc(-1.55s / var(--spd)); transition: none; }
+
+/* ---------- WALKING: glides forward, paws paddling ---------- */
+.c-lilac[data-state="walking"] .l-float { animation: none; }
+.c-lilac[data-state="walking"] .l-all { animation: l-glide calc(.36s / var(--spd)) ease-in-out infinite; }
+@keyframes l-glide { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.c-lilac[data-state="walking"] .l-rig { animation: l-lean calc(.72s / var(--spd)) ease-in-out infinite; }
+@keyframes l-lean { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(11deg); } }
+.c-lilac[data-state="walking"] .l-paw-l { animation: l-paddle calc(.72s / var(--spd)) ease-in-out infinite; transition: none; }
+.c-lilac[data-state="walking"] .l-paw-r { animation: l-paddle calc(.72s / var(--spd)) ease-in-out infinite; animation-delay: calc(-.36s / var(--spd)); transition: none; }
+@keyframes l-paddle { 0%, 100% { transform: translate(-12px, 4px); } 25% { transform: translate(0, -12px) rotate(-16deg); } 50% { transform: translate(14px, 4px); } 75% { transform: translate(0, 10px); } }
+.c-lilac[data-state="walking"] .l-gaze { transform: translateX(5px); }
+
+/* ---------- LISTENING: a paw cupped to her ear ---------- */
+.c-lilac[data-state="listening"] .l-rig { animation: l-listen calc(2s / var(--spd)) ease-in-out infinite; }
+@keyframes l-listen { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(8deg); } }
+.c-lilac[data-state="listening"] .l-ear-r { animation: p-swivel calc(1s / var(--spd)) ease-in-out infinite; }
+.c-lilac[data-state="listening"] .l-ear-l { transform: rotate(-6deg) scale(1.08); }
+.c-lilac[data-state="listening"] .l-eyes { transform: scale(1.14); }
+.c-lilac[data-state="listening"] .l-paw-r { transform: translate(32px, -82px) rotate(-32deg); }
+.c-lilac[data-state="listening"] .waves-r .w { animation: p-wave-l calc(1s / var(--spd)) ease-out infinite; }
+.c-lilac[data-state="listening"] .waves-r .w1 { animation-delay: calc(.3s / var(--spd)); }
+.c-lilac[data-state="listening"] .waves-r .w2 { animation-delay: 0s !important; }
+
+/* ---------- THINKING: stirring a cauldron beside her ---------- */
+.c-lilac[data-state="thinking"] .l-bub { animation: l-bub calc(1.2s / var(--spd)) ease-out infinite; }
+.c-lilac[data-state="thinking"] .l-bub2 { animation-delay: calc(-.4s / var(--spd)); } .c-lilac[data-state="thinking"] .l-bub3 { animation-delay: calc(-.8s / var(--spd)); }
+@keyframes l-bub { 0% { opacity: 0; transform: translateY(2px) scale(.5); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -44px) scale(1.3); } }
+.c-lilac[data-state="thinking"] .l-paw-r { animation: l-stir calc(1.2s / var(--spd)) linear infinite; transition: none; }
+@keyframes l-stir { 0%, 100% { transform: translate(31px, -12px); } 25% { transform: translate(24px, -18px); } 50% { transform: translate(17px, -12px); } 75% { transform: translate(24px, -6px); } }
+.c-lilac[data-state="thinking"] .l-gaze { animation: l-watch calc(1.2s / var(--spd)) ease-in-out infinite; }
+@keyframes l-watch { 0%, 100% { transform: translate(8px, 7px); } 50% { transform: translate(4px, 8px); } }
+.c-lilac[data-state="thinking"] .l-rig { animation: l-ponder calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes l-ponder { 0%, 100% { transform: translateX(-10px) rotate(3deg); } 50% { transform: translateX(-10px) rotate(6deg); } }
+.c-lilac[data-state="thinking"] .l-paw-l { transform: translateX(-10px); }
+.c-lilac[data-state="thinking"] .l-ear-r { transform: rotate(10deg); }
+
+/* ---------- SPEAKING: a chat bubble beside her, an open paw ---------- */
+.c-lilac[data-state="speaking"] .lm-open { animation: p-talk calc(.9s / var(--spd)) ease-in-out infinite; }
+.c-lilac[data-state="speaking"] .l-rig { animation: p-nod calc(.9s / var(--spd)) ease-in-out infinite; }
+.c-lilac[data-state="speaking"] .l-paw-r { animation: l-gest calc(.9s / var(--spd)) ease-in-out infinite; transition: none; }
+@keyframes l-gest { 0%, 100% { transform: translate(26px, -8px) rotate(-16deg); } 50% { transform: translate(32px, -20px) rotate(14deg); } }
+.c-lilac[data-state="speaking"] .l-paw-l { animation: l-pawbob calc(.9s / var(--spd)) ease-in-out infinite; transition: none; }
+.c-lilac[data-state="speaking"] .l-ear { animation: p-earbob calc(.45s / var(--spd)) ease-in-out infinite; }
+
+/* ---------- CODING: a wand that writes code ---------- */
+.c-lilac[data-state="coding"] .l-paw-r { animation: l-cast calc(.5s / var(--spd)) ease-in-out infinite; transition: none; }
+@keyframes l-cast { 0%, 100% { transform: translate(22px, -8px) rotate(-16deg); } 50% { transform: translate(22px, -8px) rotate(12deg); } }
+.c-lilac[data-state="coding"] .l-tip { animation: l-tip calc(.5s / var(--spd)) ease-in-out infinite; }
+@keyframes l-tip { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.7); } }
+.c-lilac[data-state="coding"] .l-rune { animation: l-rune calc(1s / var(--spd)) ease-in-out infinite; }
+.c-lilac[data-state="coding"] .l-rune2 { animation-delay: calc(-.667s / var(--spd)); } .c-lilac[data-state="coding"] .l-rune3 { animation-delay: calc(-.333s / var(--spd)); }
+@keyframes l-rune { 0%, 100% { opacity: .35; transform: scale(.8); } 40% { opacity: 1; transform: scale(1.3) translateY(-4px); } }
+.c-lilac[data-state="coding"] .l-paw-l { animation: l-pawbob calc(.5s / var(--spd)) ease-in-out infinite; transition: none; }
+.c-lilac[data-state="coding"] .l-gaze { transform: translate(7px, 1px); }
+.c-lilac[data-state="coding"] .l-rig { animation: l-focus calc(1s / var(--spd)) ease-in-out infinite; }
+@keyframes l-focus { 0%, 100% { transform: translateX(-8px) rotate(3deg); } 50% { transform: translateX(-8px) rotate(4.5deg) translateY(-1px); } }
+.c-lilac[data-state="coding"] .l-paw-l { transform: translateX(-8px); }
+
+/* ---------- HAPPY (plays once): a jump with both paws up ---------- */
+.c-lilac[data-state="happy"] .l-float { animation: none; }
+.c-lilac[data-state="happy"] .l-all { animation: p-jump calc(1.8s / var(--spd)) ease-out both; }
+.c-lilac[data-state="happy"] .l-rig { animation: p-hsquash calc(1.8s / var(--spd)) ease-out both; }
+.c-lilac[data-state="happy"] .l-paw-l { animation: l-up-l calc(1.8s / var(--spd)) ease-in-out both; transition: none; }
+.c-lilac[data-state="happy"] .l-paw-r { animation: l-up-r calc(1.8s / var(--spd)) ease-in-out both; transition: none; }
+@keyframes l-up-l { 0%, 100% { transform: none; } 14%, 48%, 82% { transform: translate(-46px, -44px) rotate(-24deg); } 31%, 65% { transform: translate(-50px, -60px) rotate(-40deg); } }
+@keyframes l-up-r { 0%, 100% { transform: none; } 14%, 48%, 82% { transform: translate(46px, -44px) rotate(24deg); } 31%, 65% { transform: translate(50px, -60px) rotate(40deg); } }
+.c-lilac[data-state="happy"] .l-ear { animation: p-earbob calc(.3s / var(--spd)) ease-in-out infinite; }
+.c-lilac[data-state="happy"] .l-shadow { animation: p-hshadow calc(1.8s / var(--spd)) ease-out both; }
+
+/* ---------- COMPLETED (plays once): a little salute by her ear ---------- */
+.c-lilac[data-state="completed"] .l-paw-r { animation: l-reach calc(1.6s / var(--spd)) ease-in-out both; transition: none; }
+@keyframes l-reach { 0%, 100% { transform: none; } 14% { transform: translate(18px, -94px) rotate(20deg); } 28%, 72% { transform: translate(14px, -120px) rotate(24deg); } }
+.c-lilac[data-state="completed"] .l-rig { animation: l-bow calc(1.6s / var(--spd)) ease-in-out both; }
+@keyframes l-bow { 0%, 22%, 80%, 100% { transform: none; } 42%, 62% { transform: rotate(5deg) translateY(6px); } }
+
+/* ---------- ERROR (plays once): the spell backfires ---------- */
+.c-lilac[data-state="error"] .l-rig { animation: p-startle calc(2.4s / var(--spd)) ease-out both; }
+.c-lilac[data-state="error"] .l-puff { animation: l-puff calc(1.2s / var(--spd)) ease-out 2; }
+.c-lilac[data-state="error"] .l-puff2 { animation-delay: calc(.12s / var(--spd)); } .c-lilac[data-state="error"] .l-puff3 { animation-delay: calc(.24s / var(--spd)); }
+@keyframes l-puff { 0% { opacity: 0; transform: scale(.3); } 15% { opacity: .75; } 100% { opacity: 0; transform: scale(1.7) translateY(-12px); } }
+.c-lilac[data-state="error"] .l-ear-l { animation: p-flat-l calc(2.4s / var(--spd)) ease-out both; }
+.c-lilac[data-state="error"] .l-ear-r { animation: p-flat-r calc(2.4s / var(--spd)) ease-out both; }
+.c-lilac[data-state="error"] .l-eyes { transform: scale(1.18); }
+.c-lilac[data-state="error"] .l-pupil { transform: scale(.6, .55); }
+.c-lilac[data-state="error"] .l-paw-l { transform: translate(4px, -26px) rotate(14deg); } .c-lilac[data-state="error"] .l-paw-r { transform: translate(-4px, -26px) rotate(-14deg); }
+
+/* ---------- SLEEPING: eyes shut, paws tucked in ---------- */
+.c-lilac[data-state="sleeping"] .l-float { animation: none; }
+.c-lilac[data-state="sleeping"] .l-all { transform: translateY(10px); }
+.c-lilac[data-state="sleeping"] .l-rig { animation: l-doze calc(4.8s / var(--spd)) ease-in-out infinite; }
+@keyframes l-doze { 0%, 100% { transform: scale(1.03, .97); } 50% { transform: scale(1.05, .99); } }
+.c-lilac[data-state="sleeping"] .l-ear-l { transform: rotate(-8deg) scale(.92); } .c-lilac[data-state="sleeping"] .l-ear-r { transform: rotate(8deg) scale(.92); }
+.c-lilac[data-state="sleeping"] .l-whisk-l { transform: rotate(-8deg); } .c-lilac[data-state="sleeping"] .l-whisk-r { transform: rotate(8deg); }
+.c-lilac[data-state="sleeping"] .l-paw-l { transform: translate(17px, 0); } .c-lilac[data-state="sleeping"] .l-paw-r { transform: translate(-17px, 0); }
+.c-lilac[data-state="sleeping"] .l-shadow { animation: none; transform: scale(1.25, 1); }
+
+/* ---------- DRAGGING: lifted by the scruff, paws dangling ---------- */
+.c-lilac[data-state="dragging"] .l-float { animation: none; }
+.c-lilac[data-state="dragging"] .l-all { transform-origin: 120px 0; animation: l-held calc(1.4s / var(--spd)) ease-in-out infinite; }
+@keyframes l-held { 0%, 100% { transform: translateY(16px) rotate(-10deg); } 50% { transform: translateY(16px) rotate(10deg); } }
+.c-lilac[data-state="dragging"] .l-eyes { transform: scale(1.16); }
+.c-lilac[data-state="dragging"] .l-ear-l { transform: rotate(-16deg); } .c-lilac[data-state="dragging"] .l-ear-r { transform: rotate(16deg); }
+.c-lilac[data-state="dragging"] .l-whisk-l { transform: rotate(-12deg); } .c-lilac[data-state="dragging"] .l-whisk-r { transform: rotate(12deg); }
+.c-lilac[data-state="dragging"] .l-paw-l { animation: l-dangle-l calc(1.4s / var(--spd)) ease-in-out infinite; transition: none; }
+.c-lilac[data-state="dragging"] .l-paw-r { animation: l-dangle-r calc(1.4s / var(--spd)) ease-in-out infinite; transition: none; }
+@keyframes l-dangle-l { 0%, 100% { transform: translate(-6px, 15px) rotate(20deg); } 50% { transform: translate(6px, 15px) rotate(-14deg); } }
+@keyframes l-dangle-r { 0%, 100% { transform: translate(-6px, 15px) rotate(-14deg); } 50% { transform: translate(6px, 15px) rotate(20deg); } }
+.c-lilac[data-state="dragging"] .l-shadow { animation: none; transform: scale(.5); opacity: .3; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .c-lilac:not(.motion-on) .l-bub { opacity: 1; }
+  .c-lilac:not(.motion-on)[data-state="happy"] .l-paw-l { transform: translate(-46px, -44px) rotate(-24deg); }
+  .c-lilac:not(.motion-on)[data-state="happy"] .l-paw-r { transform: translate(46px, -44px) rotate(24deg); }
+  .c-lilac:not(.motion-on)[data-state="completed"] .l-paw-r { transform: translate(14px, -120px) rotate(24deg); }
+  .c-lilac:not(.motion-on)[data-state="coding"] .l-paw-r { transform: translate(22px, -8px); }
+  .c-lilac:not(.motion-on)[data-state="thinking"] .l-paw-r { transform: translate(24px, -12px); }
+  .c-lilac:not(.motion-on)[data-state="speaking"] .l-paw-r { transform: translate(26px, -8px); }
+}
+
+/* ---------- Lilac's own colours, in the family's periwinkle (between Wisp's periwinkle and the purple): a tabby with a cream muzzle, dark shining eyes and navy lines ---------- */
+.c-lilac .l-fur { fill: var(--l-body, #7d84f0); stroke: #1b2245; }
+.c-lilac .l-sil { display: none; }
+.c-lilac .l-inner { fill: #ff8ad8; opacity: 1; }
+.c-lilac .l-stripe { fill: #5f6ae0; }
+.c-lilac .l-stripe-mid { fill: #4a4cc0; }
+.c-lilac .l-muzzle { fill: #eef2ff; }
+.c-lilac .l-eye-ball { fill: #1b2245; }
+.c-lilac .l-pupil { fill: #0d1124; }
+.c-lilac .l-glint { fill: #fff; }
+.c-lilac .l-glint-small { fill: #fff; opacity: .85; }
+.c-lilac .l-eyes-happy path, .c-lilac .l-eyes-closed path { stroke: #1b2245; }
+.c-lilac .lm-cat, .c-lilac .lm-wavy { stroke: #1b2245; }
+.c-lilac .lm-big { stroke: #1b2245; }
+.c-lilac .l-whisk path, .c-lilac .l-zig path { stroke: #1b2245; opacity: 1; }
+.c-lilac .l-pad { fill: #7d84f0; stroke: #1b2245; }
+
+/* ---------- COMPLETED: no hat to tip, so her right paw salutes by her ear ---------- */
+.c-lilac[data-state="completed"] .l-paw-r { animation: l-salute calc(1.6s / var(--spd)) ease-in-out both; transition: none; }
+@keyframes l-salute { 0%, 12%, 100% { transform: none; } 28%, 72% { transform: translate(8px, -70px) rotate(-22deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .c-lilac:not(.motion-on)[data-state="completed"] .l-paw-r { transform: translate(8px, -70px) rotate(-22deg); }
+}
+
+/* ===== aimy-pet-indigo.css ===== */
+/* aimy Desktop Pet: Indigo, the dog, Lilac's brother (AiMY Talent), drawn smooth for the sticker style. Animation for every state.
+   The same acting as his sister (aimy-pet-lilac.css), on his own d- parts. Load after aimy-pet.css.
+   The eight newer states (greeting to offline) come from aimy-pet-smooth-extras.css.
+   Transforms and opacity only; every duration is divided by --spd; loop lengths divide the state's ms. */
+
+/* ---------- look ---------- */
+.c-indigo .d-shadow { fill: rgba(0, 0, 0, .34); transform-origin: 120px 226px; }
+/* --d-body lets a style option recolour her (see showcase/style-options.html); the default is black ink */
+.c-indigo .d-gloss { display: none; fill: none; stroke: rgba(255, 255, 255, .45); stroke-width: 6; stroke-linecap: round; }
+.c-indigo .d-fur { fill: var(--d-body, #0b0d18); stroke: #6f96ff; stroke-width: 3.2; stroke-linejoin: round; }
+.c-indigo .d-inner { fill: #8b4ff4; opacity: .8; }
+.c-indigo .d-eye { transform-box: fill-box; transform-origin: center; }
+.c-indigo .d-pupil { fill: #0b0d18; transform-box: fill-box; transform-origin: center; transition: transform calc(.15s / var(--spd)) ease; }
+.c-indigo .d-glint { fill: #fff; }
+.c-indigo .d-eyes-happy path, .c-indigo .d-eyes-closed path { fill: none; stroke-width: 4.5; stroke-linecap: round; }
+.c-indigo .d-nose { fill: #ff8ad8; }
+.c-indigo .dm { transform-box: fill-box; transform-origin: center; }
+.c-indigo .dm-cat, .c-indigo .dm-wavy { fill: none; stroke: #8aa7ff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.c-indigo .dm-open, .c-indigo .dm-o { fill: #ff8ad8; }
+.c-indigo .dm-big { fill: #ff8ad8; stroke: #8aa7ff; stroke-width: 2; stroke-linejoin: round; }
+.c-indigo .d-whisk path, .c-indigo .d-zig path { fill: none; stroke: #8aa7ff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.c-indigo .d-pad { fill: #0b0d18; stroke: #6f96ff; stroke-width: 2.8; }
+.c-indigo .d-beans { fill: #ff8ad8; }
+.c-indigo .d-spoon { fill: none; stroke: #d8ecff; stroke-width: 4.5; stroke-linecap: round; }
+.c-indigo .d-wand path { fill: none; stroke: #d8ecff; stroke-width: 4.5; stroke-linecap: round; }
+.c-indigo .d-tip { fill: #9ff0e0; transform-box: fill-box; transform-origin: center; }
+.c-indigo .d-rune { font: 700 25px "JetBrains Mono", Consolas, monospace; fill: #7fa4ff; text-anchor: middle; dominant-baseline: central; transform-box: fill-box; transform-origin: center; }
+.c-indigo .d-rune2 { fill: #b89bff; }
+.c-indigo .d-pot, .c-indigo .d-lug { fill: #1b2245; stroke: #6f96ff; stroke-width: 2.8; stroke-linejoin: round; }
+.c-indigo .d-brew { stroke: #e9f2ff; stroke-width: 1.6; }
+.c-indigo .d-bub { fill: #b89bff; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.c-indigo .d-bub2 { fill: #8fb0ff; }
+.c-indigo .d-puff { fill: #a98bff; opacity: 0; transform-box: fill-box; transform-origin: center; }
+/* her effects in AiMY's own colours, bright enough to show on a dark desktop */
+.c-indigo .w { stroke: #7fa4ff; stroke-width: 5; }
+.c-indigo .z { stroke: #8fb0ff; }
+
+/* ---------- which parts show in which state ---------- */
+.c-indigo .d-eyes, .c-indigo .d-eyes-happy, .c-indigo .d-eyes-closed, .c-indigo .dm, .c-indigo .d-whisk, .c-indigo .d-zig,
+.c-indigo .d-spoon, .c-indigo .d-wand, .c-indigo .d-runes, .c-indigo .d-cauldron, .c-indigo .d-smoke { opacity: 0; transition: opacity calc(var(--exit) / var(--spd)) ease; }
+.c-indigo .d-eyes, .c-indigo .d-whisk { opacity: 1; }
+.c-indigo[data-state="happy"] .d-eyes, .c-indigo[data-state="completed"] .d-eyes, .c-indigo[data-state="sleeping"] .d-eyes { opacity: 0; }
+.c-indigo[data-state="happy"] .d-eyes-happy, .c-indigo[data-state="completed"] .d-eyes-happy { opacity: 1; }
+.c-indigo[data-state="sleeping"] .d-eyes-closed { opacity: 1; }
+.c-indigo[data-state="idle"] .dm-cat, .c-indigo[data-state="walking"] .dm-cat, .c-indigo[data-state="listening"] .dm-cat, .c-indigo[data-state="thinking"] .dm-cat,
+.c-indigo[data-state="coding"] .dm-cat, .c-indigo[data-state="completed"] .dm-cat, .c-indigo[data-state="sleeping"] .dm-cat { opacity: 1; }
+.c-indigo[data-state="speaking"] .dm-open { opacity: 1; }
+.c-indigo[data-state="dragging"] .dm-o { opacity: 1; }
+.c-indigo[data-state="happy"] .dm-big { opacity: 1; }
+.c-indigo[data-state="error"] .dm-wavy { opacity: 1; }
+.c-indigo[data-state="error"] .d-whisk { opacity: 0; } .c-indigo[data-state="error"] .d-zig { opacity: 1; }
+.c-indigo[data-state="thinking"] .d-cauldron, .c-indigo[data-state="thinking"] .d-spoon { opacity: 1; }
+.c-indigo[data-state="coding"] .d-wand, .c-indigo[data-state="coding"] .d-runes { opacity: 1; }
+.c-indigo[data-state="error"] .d-smoke { opacity: 1; }
+
+/* ---------- pivots ---------- */
+.c-indigo .d-all { transform-origin: 120px 200px; }
+.c-indigo .d-rig { transform-origin: 120px 192px; }
+.c-indigo .d-ear-l { transform-origin: 84px 108px; } .c-indigo .d-ear-r { transform-origin: 156px 108px; }
+.c-indigo .d-gaze, .c-indigo .d-eyes { transform-origin: 120px 140px; }
+.c-indigo .d-paw-l { transform-origin: 84px 190px; } .c-indigo .d-paw-r { transform-origin: 156px 190px; }
+.c-indigo .d-paw { transition: transform calc(.22s / var(--spd)) ease, opacity calc(.22s / var(--spd)) ease; }
+.c-indigo .d-whisk-l { transform-origin: 82px 161px; } .c-indigo .d-whisk-r { transform-origin: 158px 161px; }
+
+/* ---------- always: she hovers and blinks ---------- */
+.c-indigo .d-float { animation: d-hover calc(2.1s / var(--spd)) ease-in-out infinite; }
+@keyframes d-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.c-indigo .d-eye { animation: p-blink calc(4.2s / var(--spd)) infinite; }
+.c-indigo .d-shadow { animation: d-sh calc(2.1s / var(--spd)) ease-in-out infinite; }
+@keyframes d-sh { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.84); opacity: .65; } }
+@keyframes d-pawbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* ---------- IDLE ---------- */
+.c-indigo[data-state="idle"] .d-gaze { animation: p-gaze calc(4.2s / var(--spd)) ease-in-out infinite; }
+.c-indigo[data-state="idle"] .d-ear-l { animation: p-twitch calc(4.2s / var(--spd)) ease-in-out infinite; }
+.c-indigo[data-state="idle"] .d-ear-r { animation: p-twitch calc(4.2s / var(--spd)) ease-in-out infinite; animation-delay: calc(-1.3s / var(--spd)); }
+.c-indigo[data-state="idle"] .d-paw-l { animation: d-pawbob calc(2.1s / var(--spd)) ease-in-out infinite; animation-delay: calc(-.5s / var(--spd)); transition: none; }
+.c-indigo[data-state="idle"] .d-paw-r { animation: d-pawbob calc(2.1s / var(--spd)) ease-in-out infinite; animation-delay: calc(-1.55s / var(--spd)); transition: none; }
+
+/* ---------- WALKING: glides forward, paws paddling ---------- */
+.c-indigo[data-state="walking"] .d-float { animation: none; }
+.c-indigo[data-state="walking"] .d-all { animation: d-glide calc(.36s / var(--spd)) ease-in-out infinite; }
+@keyframes d-glide { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.c-indigo[data-state="walking"] .d-rig { animation: d-lean calc(.72s / var(--spd)) ease-in-out infinite; }
+@keyframes d-lean { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(11deg); } }
+.c-indigo[data-state="walking"] .d-paw-l { animation: d-paddle calc(.72s / var(--spd)) ease-in-out infinite; transition: none; }
+.c-indigo[data-state="walking"] .d-paw-r { animation: d-paddle calc(.72s / var(--spd)) ease-in-out infinite; animation-delay: calc(-.36s / var(--spd)); transition: none; }
+@keyframes d-paddle { 0%, 100% { transform: translate(-12px, 4px); } 25% { transform: translate(0, -12px) rotate(-16deg); } 50% { transform: translate(14px, 4px); } 75% { transform: translate(0, 10px); } }
+.c-indigo[data-state="walking"] .d-gaze { transform: translateX(5px); }
+
+/* ---------- LISTENING: a paw cupped to her ear ---------- */
+.c-indigo[data-state="listening"] .d-rig { animation: d-listen calc(2s / var(--spd)) ease-in-out infinite; }
+@keyframes d-listen { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(8deg); } }
+.c-indigo[data-state="listening"] .d-ear-r { animation: p-swivel calc(1s / var(--spd)) ease-in-out infinite; }
+.c-indigo[data-state="listening"] .d-ear-l { transform: rotate(-6deg) scale(1.08); }
+.c-indigo[data-state="listening"] .d-eyes { transform: scale(1.14); }
+.c-indigo[data-state="listening"] .d-paw-r { transform: translate(32px, -82px) rotate(-32deg); }
+.c-indigo[data-state="listening"] .waves-r .w { animation: p-wave-l calc(1s / var(--spd)) ease-out infinite; }
+.c-indigo[data-state="listening"] .waves-r .w1 { animation-delay: calc(.3s / var(--spd)); }
+.c-indigo[data-state="listening"] .waves-r .w2 { animation-delay: 0s !important; }
+
+/* ---------- THINKING: stirring a cauldron beside her ---------- */
+.c-indigo[data-state="thinking"] .d-bub { animation: d-bub calc(1.2s / var(--spd)) ease-out infinite; }
+.c-indigo[data-state="thinking"] .d-bub2 { animation-delay: calc(-.4s / var(--spd)); } .c-indigo[data-state="thinking"] .d-bub3 { animation-delay: calc(-.8s / var(--spd)); }
+@keyframes d-bub { 0% { opacity: 0; transform: translateY(2px) scale(.5); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -44px) scale(1.3); } }
+.c-indigo[data-state="thinking"] .d-paw-r { animation: d-stir calc(1.2s / var(--spd)) linear infinite; transition: none; }
+@keyframes d-stir { 0%, 100% { transform: translate(31px, -12px); } 25% { transform: translate(24px, -18px); } 50% { transform: translate(17px, -12px); } 75% { transform: translate(24px, -6px); } }
+.c-indigo[data-state="thinking"] .d-gaze { animation: d-watch calc(1.2s / var(--spd)) ease-in-out infinite; }
+@keyframes d-watch { 0%, 100% { transform: translate(8px, 7px); } 50% { transform: translate(4px, 8px); } }
+.c-indigo[data-state="thinking"] .d-rig { animation: d-ponder calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes d-ponder { 0%, 100% { transform: translateX(-10px) rotate(3deg); } 50% { transform: translateX(-10px) rotate(6deg); } }
+.c-indigo[data-state="thinking"] .d-paw-l { transform: translateX(-10px); }
+.c-indigo[data-state="thinking"] .d-ear-r { transform: rotate(10deg); }
+
+/* ---------- SPEAKING: a chat bubble beside her, an open paw ---------- */
+.c-indigo[data-state="speaking"] .dm-open { animation: p-talk calc(.9s / var(--spd)) ease-in-out infinite; }
+.c-indigo[data-state="speaking"] .d-rig { animation: p-nod calc(.9s / var(--spd)) ease-in-out infinite; }
+.c-indigo[data-state="speaking"] .d-paw-r { animation: d-gest calc(.9s / var(--spd)) ease-in-out infinite; transition: none; }
+@keyframes d-gest { 0%, 100% { transform: translate(26px, -8px) rotate(-16deg); } 50% { transform: translate(32px, -20px) rotate(14deg); } }
+.c-indigo[data-state="speaking"] .d-paw-l { animation: d-pawbob calc(.9s / var(--spd)) ease-in-out infinite; transition: none; }
+.c-indigo[data-state="speaking"] .d-ear { animation: p-earbob calc(.45s / var(--spd)) ease-in-out infinite; }
+
+/* ---------- CODING: a wand that writes code ---------- */
+.c-indigo[data-state="coding"] .d-paw-r { animation: d-cast calc(.5s / var(--spd)) ease-in-out infinite; transition: none; }
+@keyframes d-cast { 0%, 100% { transform: translate(22px, -8px) rotate(-16deg); } 50% { transform: translate(22px, -8px) rotate(12deg); } }
+.c-indigo[data-state="coding"] .d-tip { animation: d-tip calc(.5s / var(--spd)) ease-in-out infinite; }
+@keyframes d-tip { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.7); } }
+.c-indigo[data-state="coding"] .d-rune { animation: d-rune calc(1s / var(--spd)) ease-in-out infinite; }
+.c-indigo[data-state="coding"] .d-rune2 { animation-delay: calc(-.667s / var(--spd)); } .c-indigo[data-state="coding"] .d-rune3 { animation-delay: calc(-.333s / var(--spd)); }
+@keyframes d-rune { 0%, 100% { opacity: .35; transform: scale(.8); } 40% { opacity: 1; transform: scale(1.3) translateY(-4px); } }
+.c-indigo[data-state="coding"] .d-paw-l { animation: d-pawbob calc(.5s / var(--spd)) ease-in-out infinite; transition: none; }
+.c-indigo[data-state="coding"] .d-gaze { transform: translate(7px, 1px); }
+.c-indigo[data-state="coding"] .d-rig { animation: d-focus calc(1s / var(--spd)) ease-in-out infinite; }
+@keyframes d-focus { 0%, 100% { transform: translateX(-8px) rotate(3deg); } 50% { transform: translateX(-8px) rotate(4.5deg) translateY(-1px); } }
+.c-indigo[data-state="coding"] .d-paw-l { transform: translateX(-8px); }
+
+/* ---------- HAPPY (plays once): a jump with both paws up ---------- */
+.c-indigo[data-state="happy"] .d-float { animation: none; }
+.c-indigo[data-state="happy"] .d-all { animation: p-jump calc(1.8s / var(--spd)) ease-out both; }
+.c-indigo[data-state="happy"] .d-rig { animation: p-hsquash calc(1.8s / var(--spd)) ease-out both; }
+.c-indigo[data-state="happy"] .d-paw-l { animation: d-up-l calc(1.8s / var(--spd)) ease-in-out both; transition: none; }
+.c-indigo[data-state="happy"] .d-paw-r { animation: d-up-r calc(1.8s / var(--spd)) ease-in-out both; transition: none; }
+@keyframes d-up-l { 0%, 100% { transform: none; } 14%, 48%, 82% { transform: translate(-46px, -44px) rotate(-24deg); } 31%, 65% { transform: translate(-50px, -60px) rotate(-40deg); } }
+@keyframes d-up-r { 0%, 100% { transform: none; } 14%, 48%, 82% { transform: translate(46px, -44px) rotate(24deg); } 31%, 65% { transform: translate(50px, -60px) rotate(40deg); } }
+.c-indigo[data-state="happy"] .d-ear { animation: p-earbob calc(.3s / var(--spd)) ease-in-out infinite; }
+.c-indigo[data-state="happy"] .d-shadow { animation: p-hshadow calc(1.8s / var(--spd)) ease-out both; }
+
+/* ---------- COMPLETED (plays once): a little salute by her ear ---------- */
+.c-indigo[data-state="completed"] .d-paw-r { animation: d-reach calc(1.6s / var(--spd)) ease-in-out both; transition: none; }
+@keyframes d-reach { 0%, 100% { transform: none; } 14% { transform: translate(18px, -94px) rotate(20deg); } 28%, 72% { transform: translate(14px, -120px) rotate(24deg); } }
+.c-indigo[data-state="completed"] .d-rig { animation: d-bow calc(1.6s / var(--spd)) ease-in-out both; }
+@keyframes d-bow { 0%, 22%, 80%, 100% { transform: none; } 42%, 62% { transform: rotate(5deg) translateY(6px); } }
+
+/* ---------- ERROR (plays once): the spell backfires ---------- */
+.c-indigo[data-state="error"] .d-rig { animation: p-startle calc(2.4s / var(--spd)) ease-out both; }
+.c-indigo[data-state="error"] .d-puff { animation: d-puff calc(1.2s / var(--spd)) ease-out 2; }
+.c-indigo[data-state="error"] .d-puff2 { animation-delay: calc(.12s / var(--spd)); } .c-indigo[data-state="error"] .d-puff3 { animation-delay: calc(.24s / var(--spd)); }
+@keyframes d-puff { 0% { opacity: 0; transform: scale(.3); } 15% { opacity: .75; } 100% { opacity: 0; transform: scale(1.7) translateY(-12px); } }
+.c-indigo[data-state="error"] .d-ear-l { animation: p-flat-l calc(2.4s / var(--spd)) ease-out both; }
+.c-indigo[data-state="error"] .d-ear-r { animation: p-flat-r calc(2.4s / var(--spd)) ease-out both; }
+.c-indigo[data-state="error"] .d-eyes { transform: scale(1.18); }
+.c-indigo[data-state="error"] .d-pupil { transform: scale(.6, .55); }
+.c-indigo[data-state="error"] .d-paw-l { transform: translate(4px, -26px) rotate(14deg); } .c-indigo[data-state="error"] .d-paw-r { transform: translate(-4px, -26px) rotate(-14deg); }
+
+/* ---------- SLEEPING: eyes shut, paws tucked in ---------- */
+.c-indigo[data-state="sleeping"] .d-float { animation: none; }
+.c-indigo[data-state="sleeping"] .d-all { transform: translateY(10px); }
+.c-indigo[data-state="sleeping"] .d-rig { animation: d-doze calc(4.8s / var(--spd)) ease-in-out infinite; }
+@keyframes d-doze { 0%, 100% { transform: scale(1.03, .97); } 50% { transform: scale(1.05, .99); } }
+.c-indigo[data-state="sleeping"] .d-ear-l { transform: rotate(-8deg) scale(.92); } .c-indigo[data-state="sleeping"] .d-ear-r { transform: rotate(8deg) scale(.92); }
+.c-indigo[data-state="sleeping"] .d-whisk-l { transform: rotate(-8deg); } .c-indigo[data-state="sleeping"] .d-whisk-r { transform: rotate(8deg); }
+.c-indigo[data-state="sleeping"] .d-paw-l { transform: translate(17px, 0); } .c-indigo[data-state="sleeping"] .d-paw-r { transform: translate(-17px, 0); }
+.c-indigo[data-state="sleeping"] .d-shadow { animation: none; transform: scale(1.25, 1); }
+
+/* ---------- DRAGGING: lifted by the scruff, paws dangling ---------- */
+.c-indigo[data-state="dragging"] .d-float { animation: none; }
+.c-indigo[data-state="dragging"] .d-all { transform-origin: 120px 0; animation: d-held calc(1.4s / var(--spd)) ease-in-out infinite; }
+@keyframes d-held { 0%, 100% { transform: translateY(16px) rotate(-10deg); } 50% { transform: translateY(16px) rotate(10deg); } }
+.c-indigo[data-state="dragging"] .d-eyes { transform: scale(1.16); }
+.c-indigo[data-state="dragging"] .d-ear-l { transform: rotate(-16deg); } .c-indigo[data-state="dragging"] .d-ear-r { transform: rotate(16deg); }
+.c-indigo[data-state="dragging"] .d-whisk-l { transform: rotate(-12deg); } .c-indigo[data-state="dragging"] .d-whisk-r { transform: rotate(12deg); }
+.c-indigo[data-state="dragging"] .d-paw-l { animation: d-dangle-l calc(1.4s / var(--spd)) ease-in-out infinite; transition: none; }
+.c-indigo[data-state="dragging"] .d-paw-r { animation: d-dangle-r calc(1.4s / var(--spd)) ease-in-out infinite; transition: none; }
+@keyframes d-dangle-l { 0%, 100% { transform: translate(-6px, 15px) rotate(20deg); } 50% { transform: translate(6px, 15px) rotate(-14deg); } }
+@keyframes d-dangle-r { 0%, 100% { transform: translate(-6px, 15px) rotate(-14deg); } 50% { transform: translate(6px, 15px) rotate(20deg); } }
+.c-indigo[data-state="dragging"] .d-shadow { animation: none; transform: scale(.5); opacity: .3; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .c-indigo:not(.motion-on) .d-bub { opacity: 1; }
+  .c-indigo:not(.motion-on)[data-state="happy"] .d-paw-l { transform: translate(-46px, -44px) rotate(-24deg); }
+  .c-indigo:not(.motion-on)[data-state="happy"] .d-paw-r { transform: translate(46px, -44px) rotate(24deg); }
+  .c-indigo:not(.motion-on)[data-state="completed"] .d-paw-r { transform: translate(14px, -120px) rotate(24deg); }
+  .c-indigo:not(.motion-on)[data-state="coding"] .d-paw-r { transform: translate(22px, -8px); }
+  .c-indigo:not(.motion-on)[data-state="thinking"] .d-paw-r { transform: translate(24px, -12px); }
+  .c-indigo:not(.motion-on)[data-state="speaking"] .d-paw-r { transform: translate(26px, -8px); }
+}
+
+/* ---------- COMPLETED: his right paw salutes by his ear ---------- */
+.c-indigo[data-state="completed"] .d-paw-r { animation: d-salute calc(1.6s / var(--spd)) ease-in-out both; transition: none; }
+@keyframes d-salute { 0%, 12%, 100% { transform: none; } 28%, 72% { transform: translate(8px, -70px) rotate(-22deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .c-indigo:not(.motion-on)[data-state="completed"] .d-paw-r { transform: translate(8px, -70px) rotate(-22deg); }
+}
+
+/* ---------- Indigo's own colours: AiMY blue, deeper blue ears and eye patch, a cream muzzle, a navy nose and lines ---------- */
+.c-indigo .d-fur { fill: var(--d-body, #5a86ff); stroke: #1b2245; }
+.c-indigo .d-earfur { fill: #3550c4; }
+.c-indigo .d-sil { display: none; }
+.c-indigo .d-patch { fill: #4467e0; }
+.c-indigo .d-muzzle { fill: #eef2ff; }
+.c-indigo .d-eye-ball { fill: #1b2245; }
+.c-indigo .d-pupil { fill: #0d1124; }
+.c-indigo .d-glint { fill: #fff; }
+.c-indigo .d-glint-small { fill: #fff; opacity: .85; }
+.c-indigo .d-nose { fill: #1b2245; }
+.c-indigo .d-nose-shine { fill: #fff; opacity: .7; }
+.c-indigo .d-eyes-happy path, .c-indigo .d-eyes-closed path { stroke: #e9f2ff; }
+.c-indigo .dm-cat, .c-indigo .dm-wavy { stroke: #1b2245; }
+.c-indigo .dm-big { stroke: #1b2245; }
+.c-indigo .d-whisk circle { fill: #1b2245; } .c-indigo .d-whisk path { stroke: none; }
+.c-indigo .d-zig path { stroke: #e9f2ff; opacity: 1; }
+.c-indigo .d-pad { fill: #5a86ff; stroke: #1b2245; }
+.c-indigo .d-ear-l { transform-origin: 82px 96px; } .c-indigo .d-ear-r { transform-origin: 158px 96px; }
+
+/* ===== aimy-pet-smooth-extras.css ===== */
+/* aimy Desktop Pets: the eight newer states for the smooth pets (Lilac, Indigo, Wisp, Orb). Props from aimy-pet-smooth-extras.js.
+   Load after each pet's own CSS. Transforms, opacity and filter only; every duration is divided by --spd. */
+
+/* ---------- look ---------- */
+.s-prop { opacity: 0; transition: opacity calc(var(--exit, 200ms) / var(--spd, 1)) ease; pointer-events: none; }
+.s-pop { transform-box: fill-box; transform-origin: 20% 100%; }
+.s-bub { fill: #8b4ff4; stroke: #fff; stroke-width: 2.5; }
+.s-need .s-bub { fill: #3369ff; }
+.s-txt { font-family: "Poppins", "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: #fff; text-anchor: middle; dominant-baseline: central; }
+.pet[data-facing="left"] .s-txt { transform-box: fill-box; transform-origin: center; transform: scaleX(-1); }   /* words never read backwards */
+.s-hourglass { transform-box: fill-box; transform-origin: center; }
+.s-frame { fill: none; stroke: #b89bff; stroke-width: 5; stroke-linecap: round; }
+.s-glass { fill: rgba(216, 236, 255, .16); stroke: #d8ecff; stroke-width: 3; stroke-linejoin: round; }
+.s-sand { fill: #ffd76b; }
+.s-lens-glass { fill: rgba(216, 236, 255, .22); stroke: #d8ecff; stroke-width: 4.5; }
+.s-lens-handle { fill: none; stroke: #8b4ff4; stroke-width: 7; stroke-linecap: round; }
+.s-heart { fill: #ff8ad8; }
+.s-heart path { transform-box: fill-box; transform-origin: center; }
+.s-arc { fill: none; stroke: #8aa7ff; stroke-width: 4.5; stroke-linecap: round; }
+.s-arc-dot { fill: #8aa7ff; }
+.s-slash { stroke: #ff8a9a; stroke-width: 5; stroke-linecap: round; }
+.s-puff { fill: #b4bdd8; opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+/* ---------- which prop shows in which state ---------- */
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="greeting"] .s-hi,
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="goodbye"] .s-bye,
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="needsYou"] .s-need,
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="waiting"] .s-wait,
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="reviewing"] .s-look,
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="petted"] .s-hearts,
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="offline"] .s-off,
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="landing"] .s-dust { opacity: 1; }
+
+/* her face: happy eyes when petted, closed eyes when offline, and a mouth for each state */
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="petted"] :is(.w-eyes, .o-eyes, .l-eyes, .d-eyes),
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="offline"] :is(.w-eyes, .o-eyes, .l-eyes, .d-eyes) { opacity: 0; }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="petted"] :is(.w-eyes-happy, .o-eyes-happy, .l-eyes-happy, .d-eyes-happy) { opacity: 1; }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="offline"] :is(.w-eyes-closed, .o-eyes-closed, .l-eyes-closed, .d-eyes-closed) { opacity: 1; }
+:is(.c-wisp, .c-orb)[data-state="greeting"] :is(.wm-smile, .om-smile), :is(.c-wisp, .c-orb)[data-state="goodbye"] :is(.wm-smile, .om-smile),
+:is(.c-wisp, .c-orb)[data-state="petted"] :is(.wm-smile, .om-smile), :is(.c-wisp, .c-orb)[data-state="reviewing"] :is(.wm-smile, .om-smile),
+:is(.c-wisp, .c-orb)[data-state="needsYou"] :is(.wm-o, .om-o), :is(.c-wisp, .c-orb)[data-state="landing"] :is(.wm-o, .om-o),
+.c-wisp[data-state="waiting"] .wm-o, .c-orb[data-state="waiting"] .om-flat, .c-orb[data-state="offline"] .om-flat { opacity: 1; }
+:is(.c-lilac, .c-indigo):is([data-state="greeting"], [data-state="goodbye"], [data-state="waiting"], [data-state="reviewing"], [data-state="petted"], [data-state="offline"]) :is(.lm-cat, .dm-cat) { opacity: 1; }
+:is(.c-lilac, .c-indigo):is([data-state="needsYou"], [data-state="landing"]) :is(.lm-o, .dm-o) { opacity: 1; }
+
+/* ---------- GREETING (once): a hop and a wave, a Hi bubble ---------- */
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="greeting"] :is(.w-all, .o-all, .l-all, .d-all) { animation: s-hop calc(1.6s / var(--spd)) ease-out both; }
+@keyframes s-hop { 0%, 60%, 100% { transform: none; } 15% { transform: translateY(-14px); } 30% { transform: none; } 45% { transform: translateY(-6px); } }
+.c-wisp .w-hand-r { --wx: 4px; --wy: -30px; } .c-lilac .l-paw-r, .c-indigo .d-paw-r { --wx: 34px; --wy: -50px; }   /* beside her face, clear of her eyes */
+:is(.c-wisp, .c-lilac, .c-indigo):is([data-state="greeting"], [data-state="goodbye"]) :is(.w-hand-r, .l-paw-r, .d-paw-r) { animation: s-wave calc(1.6s / var(--spd)) ease-in-out both; transition: none; }
+:is(.c-wisp, .c-lilac, .c-indigo)[data-state="needsYou"] :is(.w-hand-r, .l-paw-r, .d-paw-r) { animation: s-wave calc(1.2s / var(--spd)) ease-in-out infinite; transition: none; }
+@keyframes s-wave { 0%, 100% { transform: none; } 15%, 45%, 75% { transform: translate(var(--wx), var(--wy)) rotate(-16deg); } 30%, 60% { transform: translate(var(--wx), var(--wy)) rotate(14deg); } }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo):is([data-state="greeting"], [data-state="goodbye"]) .s-pop { animation: s-pop calc(1.6s / var(--spd)) ease-out both; }
+@keyframes s-pop { 0% { transform: scale(.2); } 14% { transform: scale(1.12); } 22%, 100% { transform: scale(1); } }
+
+/* ---------- GOODBYE (once): a wave, then she fades out ---------- */
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="goodbye"] :is(.w-all, .o-all, .l-all, .d-all) { animation: s-out calc(1.8s / var(--spd)) ease-in both; }
+@keyframes s-out { 0%, 62% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.86); } }
+
+/* ---------- NEEDS YOU (loop): a bounce, a wave and a ! bubble ---------- */
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="needsYou"] :is(.w-all, .o-all, .l-all, .d-all) { animation: s-bounce calc(1.2s / var(--spd)) ease-in-out infinite; }
+@keyframes s-bounce { 0%, 50%, 100% { transform: none; } 25% { transform: translateY(-10px); } 70% { transform: translateY(-4px); } }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="needsYou"] .s-pop { animation: s-nudge calc(1.2s / var(--spd)) ease-in-out infinite; }
+@keyframes s-nudge { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.1); } }
+
+/* ---------- WAITING (loop): an hourglass turns over, she glances round, a paw taps ---------- */
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="waiting"] .s-hourglass { animation: s-flip calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes s-flip { 0%, 35% { transform: rotate(0); } 50%, 85% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="waiting"] :is(.w-gaze, .o-gaze, .l-gaze, .d-gaze) { animation: s-glance calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes s-glance { 0%, 25%, 100% { transform: none; } 35%, 55% { transform: translateX(-5px); } 65%, 90% { transform: translateX(5px); } }
+:is(.c-lilac, .c-indigo)[data-state="waiting"] :is(.l-paw-l, .d-paw-l) { animation: s-tap calc(.6s / var(--spd)) ease-in-out infinite; transition: none; }
+@keyframes s-tap { 0%, 100% { transform: none; } 50% { transform: translateY(-6px); } }
+
+/* ---------- REVIEWING (loop): a magnifying glass passes over her eyes, her eyes following it ---------- */
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="reviewing"] .s-lens { animation: s-scan calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes s-scan { 0%, 100% { transform: translate(-4px, 0); } 50% { transform: translate(50px, 2px); } }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="reviewing"] :is(.w-gaze, .o-gaze, .l-gaze, .d-gaze) { animation: s-follow calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes s-follow { 0%, 100% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
+
+/* ---------- PETTED (once): happy eyes, a little lean, hearts rising ---------- */
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="petted"] :is(.w-all, .o-all, .l-all, .d-all) { animation: s-lean calc(1.6s / var(--spd)) ease-in-out both; }
+@keyframes s-lean { 0%, 100% { transform: none; } 30% { transform: rotate(-5deg); } 60% { transform: rotate(4deg); } }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="petted"] .s-heart path { animation: s-rise calc(1.6s / var(--spd)) ease-out both; }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="petted"] .s-heart2 path { animation-delay: calc(.2s / var(--spd)); }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="petted"] .s-heart3 path { animation-delay: calc(.4s / var(--spd)); }
+@keyframes s-rise { 0% { opacity: 0; transform: translateY(10px) scale(.4); } 25% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px) scale(.9); } }
+
+/* ---------- LANDING (once): she drops the last bit, squashes, and dust puffs out ---------- */
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="landing"] :is(.w-all, .o-all, .l-all, .d-all) { transform-origin: 120px 218px; animation: s-land calc(.6s / var(--spd)) ease-out both; }
+@keyframes s-land { 0% { transform: translateY(-22px); } 50% { transform: scale(1.06, .9); } 78% { transform: scale(.98, 1.03); } 100% { transform: none; } }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="landing"] .s-puff { animation: s-dust calc(.6s / var(--spd)) ease-out both; }
+@keyframes s-dust { 0%, 40% { opacity: 0; transform: scale(.4); } 62% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
+
+/* ---------- OFFLINE (loop): she dims and shuts her eyes, a no-signal sign blinks ---------- */
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="offline"] :is(.w-all, .o-all, .l-all, .d-all) { opacity: .62; filter: saturate(.4); }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="offline"] .s-off { animation: s-blink calc(2.4s / var(--spd)) steps(1, end) infinite; }
+@keyframes s-blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: .35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.c-wisp, .c-orb, .c-lilac, .c-indigo):not(.motion-on) :is(.s-prop, .s-prop *, .w-all, .o-all, .l-all, .w-gaze, .o-gaze, .l-gaze, .w-hand-r, .l-paw-r, .l-paw-l, .d-paw-l) { animation: none !important; }
+  :is(.c-wisp, .c-orb, .c-lilac, .c-indigo):not(.motion-on)[data-state="landing"] .s-puff, :is(.c-wisp, .c-orb, .c-lilac, .c-indigo):not(.motion-on)[data-state="petted"] .s-heart path { opacity: 1; }
+}
+
+/* ===== aimy-pet-tools.css ===== */
+/* aimy Desktop Pets: the tools in their states (aimy-pet-tools.js): the headset In a meeting and while Recording, the Record? bubble,
+   the REC sign, the notepad and pen, the laptop while Coding, and the props of the recording's journey. Pixel pets move in steps; smooth pets ease.
+   Load after every pet's own CSS. Transforms and opacity only; every duration is divided by --spd. */
+
+/* ---------- hidden until their state ---------- */
+.pet-hs, .pet-tool { opacity: 0; pointer-events: none; }
+.pet:not(.c-pixel) :is(.pet-hs, .pet-tool) { transition: opacity calc(var(--exit, 200ms) / var(--spd, 1)) ease; }
+.pet:is([data-state="meeting"], [data-state="recording"]) .pet-hs,
+.pet[data-state="meeting"] .pet-ask, .pet[data-state="recording"] .pet-rec,
+.pet[data-state="recording"] .pet-note, .pet[data-state="coding"] .pet-laptop { opacity: 1; }
+
+/* the laptop takes the place of the floating code and the wand */
+.pxs[data-state="coding"] .x-code { opacity: 0; }
+:is(.c-lilac, .c-indigo, .c-midnight)[data-state="coding"] :is(.l-wand, .l-runes, .d-wand, .d-runes, .m-wand, .m-runes) { opacity: 0; }
+
+/* ---------- look (smooth) ---------- */
+.pet-bub { fill: #ffffff; stroke: #1b2245; stroke-width: 2; }
+.pet-txt { font-family: "Poppins", "Segoe UI", system-ui, sans-serif; font-weight: 700; font-size: 14px; fill: #1b2245; dominant-baseline: central; }
+.pet-txt-rec { fill: #ffffff; font-size: 13px; }
+.pet[data-facing="left"] .pet-txt { transform-box: fill-box; transform-origin: center; transform: scaleX(-1); }   /* words never read backwards */
+.pet-pop, .pet-w, .pet-dot { transform-box: fill-box; }
+.pet-pop { transform-origin: 10% 100%; }
+.pet-w { transform-origin: left center; }
+.pet-dot { transform-origin: center; }
+
+/* ---------- her face: a smile In a meeting and while Recording; eyes on the notes while Recording ---------- */
+.c-pixel:is([data-state="meeting"], [data-state="recording"]) .xm-smile { opacity: 1; }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo):is([data-state="meeting"], [data-state="recording"]) :is(.wm-smile, .om-smile, .lm-cat, .dm-cat) { opacity: 1; }
+.c-pixel[data-state="recording"] .x-gaze { transform: translateX(8px); }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="recording"] :is(.w-gaze, .o-gaze, .l-gaze, .d-gaze) { transform: translate(5px, 3px); }
+
+/* ---------- IN A MEETING (loop): the headset on, a Record? bubble, eyes glancing ---------- */
+.pet:not(.c-pixel)[data-state="meeting"] .pet-pop { animation: t-pop calc(.6s / var(--spd)) ease-out both; }
+@keyframes t-pop { 0% { transform: scale(.2); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
+.c-pixel[data-state="meeting"] .pet-ask { animation: t-nudge-px calc(1.2s / var(--spd)) step-end infinite; }
+@keyframes t-nudge-px { 0% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.c-pixel[data-state="meeting"] .x-gaze { animation: t-glance-px calc(2.4s / var(--spd)) step-end infinite; }
+@keyframes t-glance-px { 0%, 66% { transform: none; } 33% { transform: translateX(-8px); } 50% { transform: translateX(8px); } }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="meeting"] :is(.w-gaze, .o-gaze, .l-gaze, .d-gaze) { animation: t-glance calc(2.4s / var(--spd)) ease-in-out infinite; }
+@keyframes t-glance { 0%, 25%, 100% { transform: none; } 40%, 55% { transform: translateX(-5px); } 70%, 90% { transform: translateX(5px); } }
+
+/* ---------- RECORDING (loop): the REC dot blinks, the pen writes, lines appear on the page ---------- */
+.pet[data-state="recording"] .pet-dot { animation: t-blink calc(1.2s / var(--spd)) steps(1, end) infinite; }
+@keyframes t-blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: .2; } }
+.pet:not(.c-pixel)[data-state="recording"] .pet-pen { animation: t-write calc(.6s / var(--spd)) ease-in-out infinite; }
+@keyframes t-write { 0%, 100% { transform: translate(-10px, 0); } 50% { transform: translate(2px, 2px); } }
+.c-pixel[data-state="recording"] .pet-pen { animation: t-write-px calc(.6s / var(--spd)) step-end infinite; }
+@keyframes t-write-px { 0% { transform: translate(-12px, 0); } 50% { transform: translate(0, 4px); } }
+.pet[data-state="recording"] .pet-w { animation: t-line calc(2.4s / var(--spd)) ease-out infinite; }
+.c-pixel[data-state="recording"] .pet-w { animation-timing-function: steps(4, end); }
+.pet[data-state="recording"] .pet-w2 { animation-delay: calc(.3s / var(--spd)); } .pet[data-state="recording"] .pet-w3 { animation-delay: calc(.6s / var(--spd)); }
+.pet[data-state="recording"] .pet-w4 { animation-delay: calc(.9s / var(--spd)); }
+@keyframes t-line { 0% { transform: scaleX(0); } 35%, 100% { transform: scaleX(1); } }
+/* a paw near the notepad, holding her place */
+.c-lilac[data-state="recording"] .l-paw-r, .c-indigo[data-state="recording"] .d-paw-r { transform: translate(22px, -10px); }
+.pxs-paws[data-state="recording"] .x-arm-r { transform: translate(16px, -8px); }
+
+/* ---------- CODING: lines of code light up on the laptop ---------- */
+.pet[data-state="coding"] .pet-l { animation: t-type calc(1s / var(--spd)) steps(1, end) infinite; }
+.pet[data-state="coding"] .pet-l2 { animation-delay: calc(-.25s / var(--spd)); } .pet[data-state="coding"] .pet-l3 { animation-delay: calc(-.5s / var(--spd)); }
+.pet[data-state="coding"] .pet-l4 { animation-delay: calc(-.75s / var(--spd)); }
+@keyframes t-type { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .3; } }
+
+/* ---------- THE RECORDING'S JOURNEY: saved, uploading, transcribing, processing, indexing ---------- */
+.pet[data-state="saved"] .pet-disk, .pet[data-state="uploading"] .pet-cloud, .pet[data-state="transcribing"] .pet-wave,
+.pet[data-state="processing"] .pet-gears, .pet[data-state="indexing"] .pet-archive { opacity: 1; }
+.c-pixel:is([data-state="saved"], [data-state="uploading"], [data-state="transcribing"], [data-state="processing"], [data-state="indexing"]) .xm-smile { opacity: 1; }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo):is([data-state="saved"], [data-state="uploading"], [data-state="transcribing"], [data-state="processing"], [data-state="indexing"]) :is(.wm-smile, .om-smile, .lm-cat, .dm-cat) { opacity: 1; }
+/* her eyes on the work beside her */
+.c-pixel:is([data-state="uploading"], [data-state="transcribing"], [data-state="processing"], [data-state="indexing"]) .x-gaze { transform: translateX(8px); }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo):is([data-state="uploading"], [data-state="transcribing"], [data-state="processing"], [data-state="indexing"]) :is(.w-gaze, .o-gaze, .l-gaze, .d-gaze) { transform: translate(5px, -2px); }
+
+/* SAVED (once): the disk pops up, then the tick */
+.pet-tick, .pet-arrow, .pet-bar, .pet-tx, .pet-page, .pet-gear { transform-box: fill-box; }
+.pet-tick { transform-origin: center; } .pet-bar { transform-origin: center; } .pet-tx { transform-origin: left center; } .pet-gear { transform-origin: center; }
+.pet:not(.c-pixel)[data-state="saved"] .pet-pop { transform-origin: center; animation: t-pop calc(.6s / var(--spd)) ease-out both; }
+.pet[data-state="saved"] .pet-tick { animation: t-tick calc(1.6s / var(--spd)) ease-out both; }
+.c-pixel[data-state="saved"] .pet-tick { animation-timing-function: steps(3, end); }
+@keyframes t-tick { 0%, 30% { opacity: 0; transform: scale(.3); } 45% { opacity: 1; transform: scale(1.15); } 55%, 100% { opacity: 1; transform: scale(1); } }
+
+/* UPLOADING (loop): the arrow carries it up into the cloud */
+.pet:not(.c-pixel)[data-state="uploading"] .pet-arrow { animation: t-up calc(1.2s / var(--spd)) ease-in infinite; }
+@keyframes t-up { 0% { opacity: 0; transform: translateY(14px); } 25% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+.c-pixel[data-state="uploading"] .pet-arrow { animation: t-up-px calc(1.2s / var(--spd)) step-end infinite; }
+@keyframes t-up-px { 0% { transform: translateY(12px); } 33% { transform: translateY(4px); } 66% { transform: translateY(-4px); opacity: 1; } 90% { opacity: 0; } }
+
+/* TRANSCRIBING (loop): the sound waves move, the lines of text write themselves */
+.pet[data-state="transcribing"] .pet-bar { animation: t-bar calc(.6s / var(--spd)) ease-in-out infinite; }
+.pet[data-state="transcribing"] .pet-bar2 { animation-delay: calc(-.12s / var(--spd)); } .pet[data-state="transcribing"] .pet-bar3 { animation-delay: calc(-.24s / var(--spd)); }
+.pet[data-state="transcribing"] .pet-bar4 { animation-delay: calc(-.36s / var(--spd)); } .pet[data-state="transcribing"] .pet-bar5 { animation-delay: calc(-.48s / var(--spd)); }
+.c-pixel[data-state="transcribing"] .pet-bar { animation-timing-function: steps(2, end); }
+@keyframes t-bar { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(1); } }
+.pet[data-state="transcribing"] .pet-tx { animation: t-line calc(2.4s / var(--spd)) ease-out infinite; }
+.c-pixel[data-state="transcribing"] .pet-tx { animation-timing-function: steps(3, end); }
+.pet[data-state="transcribing"] .pet-tx2 { animation-delay: calc(.4s / var(--spd)); } .pet[data-state="transcribing"] .pet-tx3 { animation-delay: calc(.8s / var(--spd)); }
+
+/* PROCESSING (loop): the gears turn the other way to each other (pixel gears swap frames) */
+.pet:not(.c-pixel)[data-state="processing"] .pet-gear-a { animation: t-spin calc(2.4s / var(--spd)) linear infinite; }
+.pet:not(.c-pixel)[data-state="processing"] .pet-gear-b { animation: t-spin calc(1.6s / var(--spd)) linear infinite reverse; }
+@keyframes t-spin { to { transform: rotate(360deg); } }
+.c-pixel .pet-gear-b { opacity: 0; }
+.c-pixel[data-state="processing"] .pet-gear-a { animation: t-frame-a calc(.6s / var(--spd)) step-end infinite; }
+.c-pixel[data-state="processing"] .pet-gear-b { animation: t-frame-b calc(.6s / var(--spd)) step-end infinite; }
+@keyframes t-frame-a { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes t-frame-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+
+/* INDEXING (loop): a page slides down into the archive box */
+.pet:not(.c-pixel)[data-state="indexing"] .pet-page { animation: t-file calc(1.2s / var(--spd)) ease-in infinite; }
+@keyframes t-file { 0% { opacity: 0; transform: translateY(-10px); } 20% { opacity: 1; } 70% { opacity: 1; transform: translateY(22px); } 100% { opacity: 0; transform: translateY(26px); } }
+.c-pixel[data-state="indexing"] .pet-page { animation: t-file-px calc(1.2s / var(--spd)) step-end infinite; }
+@keyframes t-file-px { 0% { transform: translateY(-8px); } 33% { transform: translateY(4px); } 66% { transform: translateY(16px); opacity: 1; } 90% { opacity: 0; } }
+
+/* ---------- ASKING and SHARING (interruptions): a link bubble, then the link on a card held out to you ---------- */
+.pet[data-state="asking"] .pet-linkask, .pet[data-state="sharing"] .pet-linkcard { opacity: 1; }
+.pet:not(.c-pixel):is([data-state="asking"], [data-state="sharing"]) .pet-pop { animation: t-pop calc(.6s / var(--spd)) ease-out both; }
+.c-pixel[data-state="asking"] .pet-linkask { animation: t-nudge-px calc(1.2s / var(--spd)) step-end infinite; }
+.c-pixel:is([data-state="asking"], [data-state="sharing"]) .xm-smile { opacity: 1; }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo):is([data-state="asking"], [data-state="sharing"]) :is(.wm-smile, .om-smile, .lm-cat, .dm-cat) { opacity: 1; }
+:is(.c-lilac, .c-indigo)[data-state="sharing"] :is(.l-paw-r, .d-paw-r) { transform: translate(24px, -28px) rotate(-12deg); }
+.c-wisp[data-state="sharing"] .w-hand-r { transform: translate(-4px, -16px); }
+.pxs-paws[data-state="sharing"] .x-arm-r { transform: translate(16px, -16px); }
+.c-pixel:not(.pxs)[data-state="sharing"] .x-arm-r { transform: translateY(-16px); }
+
+/* ---------- CONSENT: two people on a card, and a box that ticks itself when you confirm; the headset stays on ---------- */
+.pet[data-state="consent"] .pet-consent, .pet[data-state="consent"] .pet-hs { opacity: 1; }
+.pet-tickbox { opacity: 0; }
+.pet[data-state="consent"] .pet-tickbox { animation: t-tickbox calc(2.4s / var(--spd)) steps(1, end) infinite; }
+@keyframes t-tickbox { 0%, 55% { opacity: 0; } 56%, 100% { opacity: 1; } }
+.c-pixel[data-state="consent"] .xm-smile { opacity: 1; }
+:is(.c-wisp, .c-orb, .c-lilac, .c-indigo)[data-state="consent"] :is(.wm-smile, .om-smile, .lm-cat, .dm-cat) { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pet:not(.motion-on) :is(.pet-hs, .pet-tool, .pet-tool *) { animation: none !important; }
+  .pet:not(.motion-on)[data-state="recording"] .pet-w { transform: none; }
+}
+
+/* ===== aimy-pet-sticker.css ===== */
+/* aimy Desktop Pets: the sticker style. The smooth drawings (Lilac, Indigo, Wisp, Orb) and Pixel, in flat colour with no shine
+   and a thick white edge round each pet, like stickers on your desktop. Shadows and glows are dropped.
+   Turn it on with the class pet-sticker on the pet's box or any parent, and mount the smooth characters:
+   'lilac', 'indigo', 'wisp' and 'pixel' (the pixel style uses 'lilac-px', 'indigo-px', 'wisp-px' and 'pixel').
+   Load after every pet's own CSS. */
+.pet-sticker :is(.w-gloss, .o-gloss, .l-gloss, .d-gloss) { display: none; }
+
+/* Wisp: a flat periwinkle ghost with a white edge round her body and hands */
+.pet-sticker .c-wisp .w-body { fill: #6f8cf5; stroke: #fff; stroke-width: 6; paint-order: stroke; }
+.pet-sticker .c-wisp .w-hand circle { fill: #8fa6ff; stroke: #fff; stroke-width: 4.5; paint-order: stroke; }
+.pet-sticker .c-wisp .w-aura { display: none; }
+
+/* Orb: a flat blue sphere with a white edge */
+.pet-sticker .c-orb .o-body { fill: #3f6ef5; stroke: #fff; stroke-width: 6; paint-order: stroke; }
+.pet-sticker .c-orb .o-glow { display: none; }
+
+/* Pixel: her blue blocks get the white edge, the two-tone shading goes flat */
+.pet-sticker .c-pixel:not(.pxs) rect[fill="#3369ff"], .pet-sticker .c-pixel:not(.pxs) .x-arm rect, .pet-sticker .c-pixel:not(.pxs) .x-foot rect, .pet-sticker .c-pixel:not(.pxs) .x-stem { stroke: #fff; stroke-width: 5; paint-order: stroke; }
+.pet-sticker .c-pixel:not(.pxs) rect[fill="#5a86ff"], .pet-sticker .c-pixel:not(.pxs) rect[fill="#2748b8"] { fill: #3369ff; }
+.pet-sticker .c-pixel:not(.pxs) .x-bands { display: none; }   /* the banded colours are the pixel style's */
+.pet-sticker .c-pixel:not(.pxs) .x-arm rect { fill: #2f58d6; }
+.pet-sticker .c-pixel:not(.pxs) .x-foot-l rect { fill: #3369ff; } .pet-sticker .c-pixel:not(.pxs) .x-foot-r rect { fill: #4a2fae; }
+.pet-sticker .c-pixel:not(.pxs) .x-stem { fill: #6a3fd0; }
+
+/* Lilac: one white edge round her whole head and ears, as thin as the others' (3 units outside her shape) (her l-sil silhouette sits under her fur), and round each paw */
+.pet-sticker .c-lilac .l-sil { display: inline; fill: #fff; stroke: #fff; stroke-width: 6; stroke-linejoin: round; }
+.pet-sticker .c-lilac .l-fur { stroke: none; }
+.pet-sticker .c-lilac .l-pad { stroke: #fff; stroke-width: 6; paint-order: stroke; }
+.pet-sticker .c-lilac .l-pot, .pet-sticker .c-lilac .l-lug { stroke: #fff; stroke-width: 5; paint-order: stroke; }
+
+/* Indigo: the same as his sister, one white edge round his head and floppy ears, and round each paw */
+.pet-sticker .c-indigo .d-sil { display: inline; fill: #fff; stroke: #fff; stroke-width: 6; stroke-linejoin: round; }
+.pet-sticker .c-indigo .d-fur { stroke: none; }
+.pet-sticker .c-indigo .d-earfur { stroke: #1b2245; stroke-width: 2.5; }
+.pet-sticker .c-indigo .d-pad { stroke: #fff; stroke-width: 6; paint-order: stroke; }
+.pet-sticker .c-indigo .d-pot, .pet-sticker .c-indigo .d-lug { stroke: #fff; stroke-width: 5; paint-order: stroke; }
+
+/* ===== aimy-pet-glossy.css ===== */
+/* aimy Desktop Pets: the glossy style. The smooth drawings as they were first made: a gradient body, a white shine on the upper left,
+   a soft glow behind, and no outline. Wisp, Orb and Pixel already look like this; this file gives Lilac and Indigo the same look.
+   Turn it on with the class pet-glossy on the pet's box or any parent, and mount the smooth characters ('lilac', 'indigo', 'wisp', 'orb', 'pixel').
+   Load after every pet's own CSS. */
+
+/* the glow behind Lilac and Indigo, as Wisp's aura and Orb's glow */
+.c-lilac .l-aura, .c-indigo .d-aura { display: none; }
+.pet-glossy :is(.c-lilac .l-aura, .c-indigo .d-aura) { display: inline; transform-origin: 120px 140px; animation: g-aura calc(2.1s / var(--spd)) ease-in-out infinite; }
+@keyframes g-aura { 0%, 100% { transform: scale(.94); opacity: .8; } 50% { transform: scale(1.04); opacity: 1; } }
+.pet-glossy :is(.c-lilac, .c-indigo)[data-state="sleeping"] :is(.l-aura, .d-aura) { opacity: .3; animation: none; }
+
+/* Lilac: periwinkle into purple, the shine on her upper left, no outline */
+.pet-glossy .c-lilac .l-fur { fill: var(--l-glossy, #7d84f0); stroke: none; }
+.pet-glossy .c-lilac .l-gloss { display: inline; fill: none; stroke: rgba(255, 255, 255, .6); stroke-width: 7; stroke-linecap: round; }
+.pet-glossy .c-lilac .l-stripe { fill: rgba(70, 64, 200, .55); } .pet-glossy .c-lilac .l-stripe-mid { fill: rgba(58, 40, 170, .7); }
+.pet-glossy .c-lilac .l-pad { fill: #a3aeff; stroke: rgba(13, 17, 36, .2); stroke-width: 1.2; }
+
+/* Indigo: Orb's blues into purple, deeper ears, the shine on his upper left, no outline */
+.pet-glossy .c-indigo .d-fur { fill: var(--d-glossy, #5a86ff); stroke: none; }
+.pet-glossy .c-indigo .d-earfur { fill: var(--d-glossy-ear, #3550c4); stroke: none; }
+.pet-glossy .c-indigo .d-gloss { display: inline; fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 7; stroke-linecap: round; }
+.pet-glossy .c-indigo .d-patch { fill: rgba(30, 50, 180, .45); }
+.pet-glossy .c-indigo .d-pad { fill: #8fb0ff; stroke: rgba(13, 17, 36, .2); stroke-width: 1.2; }
+
+/* Pixel keeps her first colours here: AiMY blue with the light top and dark bottom, as the glossy style was first drawn */
+.pet-glossy .c-pixel:not(.pxs) .x-bands { display: none; }
+.pet-glossy .c-pixel:not(.pxs) .x-arm rect { fill: #2f58d6; }
+.pet-glossy .c-pixel:not(.pxs) .x-foot-l rect { fill: #2748b8; } .pet-glossy .c-pixel:not(.pxs) .x-foot-r rect { fill: #4a2fae; }
+.pet-glossy .c-pixel:not(.pxs) .x-stem { fill: #6a3fd0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-glossy :is(.c-lilac, .c-indigo):not(.motion-on) :is(.l-aura, .d-aura) { animation: none; }
+}
+
+/* ===== aimy-pet-speech.css ===== */
+/* aimy Desktop Pets: her speech bubble (aimy-pet-speech.js), a game character's dialogue in AiMY's colours:
+   dark navy glass, a white border with a thin navy ring outside it, her name on a purple tab, a corner x to dismiss,
+   a tail pointing to her from whichever corner she is at (data-anchor), and her choices in their own box: rectangular
+   buttons, a gold cursor and AiMY blue on the chosen one. Same in all three styles.
+   Transforms and opacity only; reduced motion shows it at once. */
+.sp { position: absolute; top: 22px; left: calc(50% - 44px); right: 14px; max-width: 310px; z-index: 3; display: flex; flex-direction: column; font-family: "Poppins", "Segoe UI", system-ui, sans-serif; }
+.sp[hidden] { display: none; }
+.sp-inline { position: relative; top: auto; left: auto; right: auto; width: 100%; max-width: 230px; }
+.sp.sp-in .sp-box { animation: sp-in .2s cubic-bezier(.2, .8, .2, 1) both; transform-origin: 12px 100%; }
+@keyframes sp-in { from { opacity: 0; transform: scale(.9) translateY(4px); } }
+
+.sp-box { position: relative; background: #121733; color: #f2f5f8; border: 3px solid #ffffff; border-radius: 8px; box-shadow: 0 0 0 2px #0d1124, 0 12px 28px rgba(0, 0, 0, .45); padding: 16px 30px 12px 14px; }
+.sp-name { position: absolute; top: -13px; left: 12px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #ffffff; background: #8b4ff4; border: 2px solid #ffffff; border-radius: 5px; padding: 1px 8px; line-height: 1.4; }
+.sp-name:empty { display: none; }
+/* the corner x: dismiss without a Close row */
+.sp-x { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #9fb0d6; font: 400 16px/1 "Poppins", "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.sp-x:hover, .sp-x:focus-visible { color: #ffffff; background: rgba(127, 164, 255, .2); outline: none; }
+.sp-text { font-size: 14.5px; line-height: 1.45; min-height: 21px; margin: 0; }
+.sp-more:empty { display: none; }
+.sp-more { margin-top: 6px; }
+/* a compact subtitle, such as the recording's title under "Ready in the archive." */
+.sp-sub { display: block; font-size: 12px; color: #b8c6e6; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-link { display: flex; gap: 8px; align-items: center; background: rgba(127, 164, 255, .14); border: 2px solid rgba(255, 255, 255, .35); border-radius: 6px; padding: 6px 6px 6px 10px; }
+.sp-link code { font: 12.5px "JetBrains Mono", Consolas, monospace; color: #cfe0ff; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sp-link button { font: 600 12.5px "Poppins", "Segoe UI", system-ui, sans-serif; color: #f2f5f8; background: #1b2245; border: 2px solid #ffffff; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+.sp-more small:not(.sp-sub) { display: block; font-size: 12px; color: #c9d2e3; margin-top: 6px; }
+
+/* ---------- the tail: a navy wedge with a white edge, pointing to her ---------- */
+.sp-box::before, .sp-box::after { content: ""; position: absolute; width: 0; height: 0; border-style: solid; }
+/* bottom-left (the default, the showcase): she is below and to the left */
+.sp-box::before { bottom: -16px; left: 14px; border-width: 16px 14px 0 0; border-color: #ffffff transparent transparent transparent; }
+.sp-box::after { bottom: -10px; left: 17px; border-width: 10px 8px 0 0; border-color: #121733 transparent transparent transparent; }
+/* bottom-right (the desktop, Wisp in the bottom-right corner): she is below and to the right; the choices sit on the left */
+.sp[data-anchor="bottom-right"] .sp-box::before, .sp-tail-end .sp-box::before { left: auto; right: 14px; border-width: 16px 0 0 14px; border-color: #ffffff transparent transparent transparent; }
+.sp[data-anchor="bottom-right"] .sp-box::after, .sp-tail-end .sp-box::after { left: auto; right: 17px; border-width: 10px 0 0 8px; border-color: #121733 transparent transparent transparent; }
+.sp[data-anchor="bottom-right"] .sp-name, .sp-tail-end .sp-name { left: auto; right: 34px; }
+/* top-left and top-right (she was dragged to the top of the screen, the bubble opens below her): the tail points up */
+.sp[data-anchor^="top"] .sp-box::before { bottom: auto; top: -16px; border-width: 0 14px 16px 0; border-color: transparent transparent #ffffff transparent; }
+.sp[data-anchor^="top"] .sp-box::after { bottom: auto; top: -10px; border-width: 0 8px 10px 0; border-color: transparent transparent #121733 transparent; }
+.sp[data-anchor="top-right"] .sp-box::before { left: auto; right: 14px; border-width: 0 0 16px 14px; }
+.sp[data-anchor="top-right"] .sp-box::after { left: auto; right: 17px; border-width: 0 0 10px 8px; }
+.sp[data-anchor^="top"] .sp-name { top: auto; bottom: -13px; }
+.sp[data-anchor^="top"] { margin-top: 14px; }
+
+/* ---------- her choices: their own box under the bubble, as a game menu ---------- */
+.sp-choices { display: flex; flex-direction: column; gap: 4px; width: max-content; min-width: 150px; max-width: 100%; margin: 18px 0 0 auto; background: #121733; border: 3px solid #ffffff; border-radius: 8px; box-shadow: 0 0 0 2px #0d1124, 0 10px 24px rgba(0, 0, 0, .4); padding: 6px; }
+.sp-choices[hidden] { display: none; }
+.sp.sp-in .sp-choices { animation: sp-in .16s cubic-bezier(.2, .8, .2, 1) both; }
+.sp[data-anchor="bottom-right"] .sp-choices, .sp-tail-end .sp-choices { margin: 18px auto 0 0; }
+.sp[data-anchor^="top"] .sp-choices { margin-top: 10px; }
+.sp[data-anchor="top-right"] .sp-choices { margin-left: 0; margin-right: auto; }
+.sp-choices button { position: relative; text-align: left; font: 600 14px "Poppins", "Segoe UI", system-ui, sans-serif; color: #f2f5f8; background: transparent; border: 2px solid transparent; border-radius: 4px; padding: 6px 12px 6px 26px; cursor: pointer; }
+.sp-choices button::before { content: ""; position: absolute; left: 9px; top: 50%; margin-top: -6px; border-style: solid; border-width: 6px 0 6px 8px; border-color: transparent transparent transparent #ffd76b; opacity: 0; }
+.sp-choices button.sp-on { background: #3369ff; border-color: #ffffff; }
+.sp-choices button.sp-on::before { opacity: 1; }
+.sp-choices button:focus-visible { outline: 2px solid #ffd76b; outline-offset: 2px; }
+
+/* ---------- optional: a quick-note box in the same style (desktop note-taking matches her dialogue) ---------- */
+.sp-composer { position: relative; background: #121733; color: #f2f5f8; border: 3px solid #ffffff; border-radius: 8px; box-shadow: 0 0 0 2px #0d1124, 0 12px 28px rgba(0, 0, 0, .45); padding: 16px 12px 10px; font-family: "Poppins", "Segoe UI", system-ui, sans-serif; }
+.sp-composer textarea { width: 100%; min-height: 72px; resize: vertical; font: 14px/1.45 "Poppins", "Segoe UI", system-ui, sans-serif; color: #f2f5f8; background: #0d1124; border: 2px solid rgba(255, 255, 255, .35); border-radius: 6px; padding: 8px 10px; }
+.sp-composer textarea:focus-visible { outline: 2px solid #ffd76b; outline-offset: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sp.sp-in .sp-box, .sp.sp-in .sp-choices { animation: none; }
+}

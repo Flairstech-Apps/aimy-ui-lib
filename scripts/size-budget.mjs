@@ -29,12 +29,29 @@ for (const f of readdirSync(path.join(ROOT, "public/r"))) {
   rows.push([name, size])
   if (size > limit) over.push(`${name}: ${kb(size)} gzipped, over its ${kb(limit)} budget`)
 }
-const css = readdirSync(path.join(ROOT, "package/tokens"))
-  .filter((f) => f.endsWith(".css"))
-  .map((f) => readFileSync(path.join(ROOT, "package/tokens", f), "utf8"))
-  .join("\n")
-const tokens = gz(css)
-if (tokens > budget.tokens * 1024) over.push(`tokens CSS: ${kb(tokens)} gzipped, over its ${kb(budget.tokens * 1024)} budget`)
+// What every app takes in: index.css and the files it imports. The opt-in sheets (pet.css, tailwind.css …)
+// each have their own limit, since only the apps that use them load them.
+const TOK = path.join(ROOT, "package/tokens")
+const imported = [...readFileSync(path.join(TOK, "index.css"), "utf8").matchAll(/@import\s+"\.\/([^"]+\.css)"/g)].map((m) => m[1])
+const core = ["index.css", ...imported]
+const tokens = gz(core.map((f) => readFileSync(path.join(TOK, f), "utf8")).join("\n"))
+if (tokens > budget.tokens * 1024) over.push(`tokens CSS (index.css and its imports): ${kb(tokens)} gzipped, over its ${kb(budget.tokens * 1024)} budget`)
+for (const f of readdirSync(TOK).filter((x) => x.endsWith(".css") && !core.includes(x))) {
+  const size = gz(readFileSync(path.join(TOK, f), "utf8"))
+  const limit = (budget.sheets?.[f] ?? budget.sheet ?? 12) * 1024
+  if (size > limit) over.push(`${f}: ${kb(size)} gzipped, over its ${kb(limit)} budget`)
+}
+// What agents read: the always-on files stay small; detail lives in the reference files, read on demand.
+for (const [file, limitKb] of Object.entries(budget.agents ?? {})) {
+  const full = path.join(ROOT, file)
+  const size = readFileSync(full, "utf8").length
+  if (size > limitKb * 1024) over.push(`${file}: ${kb(size)}, over its ${limitKb} KB budget (agents read it every session; move detail into a reference file)`)
+}
+const refDir = path.join(ROOT, "public/agents/reference")
+for (const f of readdirSync(refDir)) {
+  const size = readFileSync(path.join(refDir, f), "utf8").length
+  if (size > (budget.reference ?? 14) * 1024) over.push(`agents/reference/${f}: ${kb(size)}, over the ${budget.reference ?? 14} KB a reference file may be; split it`)
+}
 if (total > budget.registry * 1024) over.push(`the whole registry: ${kb(total)} gzipped, over its ${kb(budget.registry * 1024)} budget`)
 
 if (over.length) {

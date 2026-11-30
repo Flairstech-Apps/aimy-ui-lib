@@ -21,6 +21,9 @@ const EXEMPT = {
   "registry/aimy/ui/orb.tsx": {
     "raw-colour": "The Silk orb is a canvas drawing in the products' own strand colours (voice.js makeSilk), not UI colour.",
   },
+  "registry/aimy/lib/pet-engine.ts": {
+    "raw-colour": "The pets' drawings, verbatim from the pets showcase: each pet's own fur, glass and sprite palette is part of the character, not UI colour.",
+  },
   "registry/aimy/ui/thinking.tsx": {
     "raw-colour": "The think-mark paints each particle in the logo's own gradient colour (read from MARK_GRADIENT), as the products do.",
   },

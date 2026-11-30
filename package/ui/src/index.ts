@@ -361,3 +361,19 @@ export { AIMY_UI, AIMY_UI_RENDER, GenerativeUI } from "../../../registry/aimy/ui
 export { checkUi, parsePartialJson, showUiTool, uiPrompt, type UiCatalog, type UiField, type UiNode, type UiPart } from "../../../registry/aimy/lib/generative-ui"
 export { CommandBar } from "../../../registry/aimy/ui/command-bar"
 export { ActionButton, SaveStatus, useUndoable } from "../../../registry/aimy/ui/feedback"
+export { AimyPet } from "../../../registry/aimy/ui/aimy-pet"
+export {
+  PET_CHARACTERS,
+  PET_LOOKS,
+  PET_STATES,
+  PET_FOR_PRODUCT,
+  petDrawing,
+  type PetCharacter,
+  type PetLook,
+  type PetState,
+  type PetEvent,
+  type PetHandle,
+  type PetInfo,
+  type PetStateInfo,
+} from "../../../registry/aimy/lib/pet"
+export { useOnScreen } from "../../../registry/aimy/lib/use-on-screen"

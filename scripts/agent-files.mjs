@@ -94,22 +94,113 @@ const SKILLS = readdirSync(path.join(ROOT, "agents/skills"))
     const note = `<!-- Written by scripts/agent-files.mjs from agents/skills/${f}. Edit that, not this. -->`
     const text = `${m[1]}\n${note}\n${m[2]}`
       .replaceAll("{{SITE}}", SITE)
-      .replaceAll("{{INDEX}}", index.join("\n").trim())
+      .replaceAll("{{INDEX}}", "{{COMPONENTS}}")
     return { name, text }
   })
 
+// Token efficiency (Anthropic's context engineering and skill guidance; Vercel UI SDK's docs): an agent
+// always reads a short core, and reads a topic or a component family only when its task touches it.
+// - core: what AiMY UI is, taking the latest, installing, the tools, and the rules every screen follows
+// - topics: each "Label:" block after the core rules in agents/rules.md (moving between pages, phones,
+//   an agent at work, presentations ...), one file each
+// - components: the index, one file per docs family
+// The same files are installed with the skill (reference/, one level deep), served on the site
+// (/agents/reference/), shipped in the npm package (agents/) and returned by the MCP server's get_rules.
 const rules = read("agents/rules.md").trim()
 const header = `<!-- Written by scripts/agent-files.mjs from agents/rules.md and registry.json. Edit those, not this. -->`
+const slug = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+
+const coreLines = []
+const topics = []
+{
+  let inRules = false
+  let cur = null
+  for (const line of rules.split("\n")) {
+    if (line.startsWith("## ")) {
+      inRules = line === "## The rules every screen follows"
+      cur = null
+    }
+    const head = inRules && /^[A-Z].*:$/.test(line)
+    if (head && !/^(Doctrine|Accessibility|Writing|Never)\b/.test(line)) {
+      const title = line.replace(/:$/, "").replace(/\s*\(.*\)$/, "")
+      cur = { title, slug: slug(title), lines: [line] }
+      topics.push(cur)
+      continue
+    }
+    if (head) cur = null
+    ;(cur ? cur.lines : coreLines).push(line)
+  }
+}
+const TOPIC_SAYS = {
+  "moving-between-pages": "which side navigation for a few pages or many, right to left, the products' background",
+  phones: "safe areas, and bars fixed to a phone's edges",
+  conversations: "AiMY's turns and the person's in a thread",
+  "an-agent-at-work": "AiMY running tools: plan, steps, reasoning, asking before acting, steering, staged changes, history, A2UI and AG-UI",
+  "results-inside-a-chat-reply": "results AiMY draws in a reply, in WidgetFrame",
+  "errors-and-recovery": "a failed request: classify it once, show the matching recovery",
+  presentations: "decks: which template, how to write them",
+  behaviours: "building a part the library doesn't have, from the behaviours",
+}
+const firstSentence2 = (t) => (t.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? t).trim()
+
+// The component index by family.
+const families = []
+for (const g of groups) {
+  if (g.label === "Start here" || g.label === "Foundations") continue
+  const lines = g.items.map((it) => {
+    const name = it.href.replace(/^\/components\//, "").replace(/\/$/, "")
+    const item = byName.get(name)
+    return `- **${it.label}**${item ? ` (\`@aimy/${name}\`)` : ""}:${item ? ` ${firstSentence(item.description)}` : ""} ${SITE}${it.href}`.replace(/: {2}/, ": ")
+  })
+  families.push({ title: g.label, slug: slug(g.label), count: g.items.length, lines })
+}
+if (others.length)
+  families.push({
+    title: "Also in the registry",
+    slug: "also-in-the-registry",
+    count: others.length,
+    lines: others.map((i) => `- **${i.title}** (\`@aimy/${i.name}\`): ${firstSentence(i.description)}`),
+  })
+
+const refFiles = {}
+for (const t of topics) refFiles[`rules-${t.slug}.md`] = `${header}\n\n# AiMY UI rules: ${t.title}\n\n${t.lines.join("\n").trim()}\n`
+for (const f of families)
+  refFiles[`components-${f.slug}.md`] = `${header}\n\n# AiMY UI components: ${f.title}\n\nInstall any with \`npx shadcn@latest add @aimy/<name>\` (or \`${SITE}/r/<name>.json\`), or import it from \`@flairstech-aimy/ui\`. Each page is also Markdown: add .md to its address.\n\n${f.lines.join("\n")}\n`
+
+/** The router: where each topic and family lives, from a given folder. */
+const router = (dir, note) => `## Read only what the task needs
+
+These rules are the core. Before working on anything below, read its file; each is short, and the rest stays out of your context.${note ? ` ${note}` : ""}
+
+Topics:
+${topics.map((t) => `- ${t.title}: ${TOPIC_SAYS[t.slug] ?? firstSentence2(t.lines[1]?.replace(/^- /, "") ?? "")} → \`${dir}rules-${t.slug}.md\``).join("\n")}
+
+Which component (one file per family; with the AiMY UI MCP server, \`search_components\` finds a part by what the screen needs):
+${families.map((f) => `- ${f.title} (${f.count}) → \`${dir}components-${f.slug}.md\``).join("\n")}
+`
+const core = coreLines.join("\n").trim()
+const LOCAL = ".agents/skills/aimy-ui/reference/"
 const agents = `${header}
 
 # AiMY UI: rules for agents
 
-${rules}
+${core}
 
-## Which component
+${router(LOCAL, `If the folder isn't in the project, the same files are at ${SITE}/agents/reference/.`)}`
+const webAgents = `${header}
 
-${index.join("\n").trim()}
-`
+# AiMY UI: rules for agents
+
+${core}
+
+${router(`${SITE}/agents/reference/`)}`
+const packageAgents = `${header}
+
+# AiMY UI: rules for agents
+
+${core}
+
+${router("node_modules/@flairstech-aimy/ui/agents/reference/", "These files match the installed version of the package.")}`
 const skill = `---
 name: aimy-ui
 description: Build AiMY product screens from the AiMY UI library, following AiMY's doctrine, accessibility and writing rules. Use when building or changing any UI in an AiMY product (Sales, Knowledge, QA, Talent or a new one), choosing a component, or writing UI copy.
@@ -117,14 +208,15 @@ description: Build AiMY product screens from the AiMY UI library, following AiMY
 
 ${header}
 
-${rules}
+${core}
 
-## Which component
+${router("reference/")}`
+// What the task skills carry instead of the whole index: the families and where they are.
+const componentsRouter = `Find the part in its family's file, read only the one you need (\`../aimy-ui/reference/components-<family>.md\`, beside this skill), or search with the MCP server's \`search_components\`:
 
-${index.join("\n").trim()}
-`
+${families.map((f) => `- ${f.title} (${f.count}): \`components-${f.slug}.md\``).join("\n")}`
+
 // One index per docs section, linking each page's Markdown (written by scripts/page-md.mjs after the build).
-const slug = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
 const sections = {}
 for (const g of groups) {
   const lines = g.items.map((it) => {
@@ -146,8 +238,6 @@ Install by address, with no setup: \`npx shadcn@latest add ${SITE}/r/<name>.json
 ## Sections
 
 ${llmsSections}
-
-${index.join("\n").replace(/^### /gm, "## ").trim()}
 `
 
 
@@ -159,7 +249,12 @@ const out = {
   "starter-next/AGENTS.md": agents,
   "starter-next/.claude/skills/aimy-ui/SKILL.md": skill,
   "public/llms.txt": llms,
-  "public/AGENTS.md": agents,
+  "public/AGENTS.md": webAgents,
+  "package/ui/agents/AGENTS.md": packageAgents,
+}
+for (const [f, text] of Object.entries(refFiles)) {
+  out[`public/agents/reference/${f}`] = text
+  out[`package/ui/agents/reference/${f}`] = text
 }
 out["public/agents/components.json"] = JSON.stringify(components, null, 2) + "\n"
 // The visual audit as one script any browser can run: an agent's browser tool fetches it, evaluates it,
@@ -194,10 +289,9 @@ description: AiMY UI's rules for every screen in an AiMY product.
 
 ${header}
 
-${rules}
+${core}
 
-The component index and the docs for each part are in AGENTS.md at the project root and at ${SITE}/llms.txt.
-`
+${router(LOCAL, `If the folder isn't in the project, the same files are at ${SITE}/agents/reference/.`)}`
 const SKILL_DIRS = [".claude/skills", ".agents/skills"]
 const STARTERS = ["starter", "starter-next"]
 for (const s of STARTERS) {
@@ -205,11 +299,17 @@ for (const s of STARTERS) {
   out[`${s}/.github/instructions/aimy-ui.instructions.md`] = copilot
   for (const d of SKILL_DIRS) {
     out[`${s}/${d}/aimy-ui/SKILL.md`] = skill
-    for (const k of SKILLS) out[`${s}/${d}/${k.name}/SKILL.md`] = k.text
+    for (const [f, text] of Object.entries(refFiles)) out[`${s}/${d}/aimy-ui/reference/${f}`] = text
+    for (const k of SKILLS) out[`${s}/${d}/${k.name}/SKILL.md`] = k.text.replaceAll("{{COMPONENTS}}", componentsRouter)
   }
 }
 out["public/skills/aimy-ui/SKILL.md"] = skill
-for (const k of SKILLS) out[`public/skills/${k.name}/SKILL.md`] = k.text
+for (const [f, text] of Object.entries(refFiles)) out[`public/skills/aimy-ui/reference/${f}`] = text
+for (const k of SKILLS)
+  out[`public/skills/${k.name}/SKILL.md`] = k.text.replaceAll(
+    "{{COMPONENTS}}",
+    componentsRouter.replace("../aimy-ui/reference/components-<family>.md`, beside this skill", `${SITE}/agents/reference/components-<family>.md\``)
+  )
 
 // The init item installs all of it, so it is listed here and written into registry.json.
 {
@@ -222,9 +322,12 @@ for (const k of SKILLS) out[`public/skills/${k.name}/SKILL.md`] = k.text
       target: "~/.github/instructions/aimy-ui.instructions.md",
     },
   ]
-  for (const d of SKILL_DIRS)
+  for (const d of SKILL_DIRS) {
     for (const n of ["aimy-ui", ...SKILLS.map((k) => k.name)])
       files.push({ path: `starter/${d}/${n}/SKILL.md`, type: "registry:file", target: `~/${d}/${n}/SKILL.md` })
+    for (const f of Object.keys(refFiles))
+      files.push({ path: `starter/${d}/aimy-ui/reference/${f}`, type: "registry:file", target: `~/${d}/aimy-ui/reference/${f}` })
+  }
   const init = registry.items.find((i) => i.name === "init")
   if (JSON.stringify(init.files) !== JSON.stringify(files)) {
     init.files = files

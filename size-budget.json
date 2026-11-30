@@ -1,5 +1,5 @@
 {
-  "$comment": "Gzipped limits in KB, checked by scripts/size-budget.mjs in pnpm build. item is the default per registry item; items lists the larger ones by name. Raise a limit on purpose, in the change that needs it.",
+  "$comment": "Gzipped limits in KB, checked by scripts/size-budget.mjs in pnpm build. item is the default per registry item; items lists the larger ones by name. Raise a limit on purpose, in the change that needs it. tokens is index.css and what it imports; sheets are the opt-in files (pet.css loads only in apps that show a pet).",
   "item": 9,
   "items": {
     "init": 140,
@@ -7,8 +7,25 @@
     "deck": 14,
     "recovery": 12,
     "behaviors-testing": 11,
-    "behaviors-agent": 11
+    "behaviors-agent": 11,
+    "pet-engine": 48
   },
   "tokens": 90,
-  "registry": 640
+  "registry": 640,
+  "sheet": 12,
+  "sheets": {
+    "pet.css": 30
+  },
+  "agents": {
+    "agents/AGENTS.md": 14,
+    "starter/.claude/skills/aimy-ui/SKILL.md": 14,
+    "starter/.claude/skills/aimy-ui-build/SKILL.md": 8,
+    "starter/.claude/skills/aimy-ui-presentations/SKILL.md": 24,
+    "starter/.claude/skills/aimy-ui-review/SKILL.md": 8,
+    "starter/.claude/skills/aimy-ui-visual-review/SKILL.md": 8,
+    "starter/.claude/skills/aimy-ui-upgrade/SKILL.md": 6,
+    "starter/.github/instructions/aimy-ui.instructions.md": 14,
+    "public/llms.txt": 4
+  },
+  "reference": 14
 }

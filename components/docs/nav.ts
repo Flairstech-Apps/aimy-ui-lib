@@ -246,6 +246,7 @@ const LIBRARY: NavGroup[] = [
     label: "AI: voice",
     items: [
       { href: "/components/orb/", label: "Orb" },
+      { href: "/components/aimy-pet/", label: "Pets" },
       { href: "/components/voice-mode/", label: "Voice mode" },
       { href: "/components/note-taker/", label: "Note taker" },
       { href: "/components/note-canvas/", label: "Meeting in the canvas" },
