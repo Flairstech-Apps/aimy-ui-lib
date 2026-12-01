@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { Field, FieldRow } from "@/registry/aimy/ui/field"
 import { Formula, Formulas, formulaProblems } from "@/registry/aimy/ui/formula"
 import { Input } from "@/registry/aimy/ui/input"
+import { Select, SelectItem } from "@/registry/aimy/ui/select"
 import { toast, Toaster, TOAST_LIMITS } from "@/registry/aimy/ui/toast"
 import { a11yViolations } from "../a11y"
 
@@ -117,6 +118,29 @@ describe("stress test fixes (1 Dec)", () => {
     expect(warn).toHaveBeenLastCalledWith(expect.stringContaining('the action "Show the 2 contacts with no email address" is 41 characters'))
     expect(screen.getByRole("button", { name: "Show the 2 contacts with no email address" })).toHaveClass("max-w-[40%]")
     act(() => toast.dismiss())
+  })
+})
+
+describe("Select beside text fields", () => {
+  it("takes the inputs' border, padding and line inside a Field, and stays the 32px pill outside one", () => {
+    render(
+      <>
+        <Field label="Pay period">
+          <Select defaultValue="monthly">
+            <SelectItem value="monthly">Monthly</SelectItem>
+          </Select>
+        </Field>
+        <Select defaultValue="monthly" label="Owner">
+          <SelectItem value="monthly">Monthly</SelectItem>
+        </Select>
+      </>
+    )
+    const inField = screen.getByRole("combobox", { name: "Pay period" })
+    const alone = screen.getByRole("combobox", { name: "Owner" })
+    expect(inField).toHaveClass("border", "border-edge-hover", "py-1.5", "leading-6", "min-h-0", "rounded-pill")
+    expect(inField).not.toHaveClass("min-h-8")
+    expect(alone).toHaveClass("min-h-8", "py-1")
+    expect(alone).not.toHaveClass("border")
   })
 })
 

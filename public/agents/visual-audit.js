@@ -297,6 +297,18 @@ function visualProblems(root = document.body, options = {}) {
                         message: `Fields side by side have their controls ${round(spread)}px apart in height: a label or help wraps in some of them. Lay them out with FieldRow, or keep each label to one line.`,
                         measured: { spread: round(spread) },
                     });
+                // One-line controls on a line are one height, so their bottom edges meet too (a textarea is
+                // taller on purpose and is left out).
+                const oneLine = line.filter(([, c]) => c.tagName !== "TEXTAREA").map(([, c]) => c.getBoundingClientRect().height);
+                const hSpread = oneLine.length > 1 ? Math.max(...oneLine) - Math.min(...oneLine) : 0;
+                if (hSpread > tol)
+                    add({
+                        kind: "fields",
+                        severity: "fix",
+                        element: parent,
+                        message: `Fields side by side have boxes of different heights (${oneLine.map(round).join(", ")}px), so their bottom edges don't meet.`,
+                        measured: { spread: round(hSpread) },
+                    });
             }
         }
     // Edges: cards and tiles in a stack or a grid share their edges.

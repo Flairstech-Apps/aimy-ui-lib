@@ -115,7 +115,7 @@
     "name": "select",
     "title": "Select",
     "group": "Forms",
-    "description": "The only select control; never a native <select>. A pill with an inset ring that opens a raised panel; the chosen option is in the AI ink with a dot. Full keyboard model and typeahead. Opens and closes with transitions.dev menu dropdown (05). Use label when it is not inside a Field.",
+    "description": "The only select control; never a native <select>. A pill with an inset ring that opens a raised panel; the chosen option is in the AI ink with a dot. Full keyboard model and typeahead. Opens and closes with transitions.dev menu dropdown (05). Use label when it is not inside a Field. Inside a Field it takes the text fields' height (same border, padding and line), so a row of fields shares one bottom edge; on its own it stays the 32px pill.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/select/"
   },
   {
