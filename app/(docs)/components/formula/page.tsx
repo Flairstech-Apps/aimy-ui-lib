@@ -27,6 +27,7 @@ export default function Page() {
         <div className="flex flex-col gap-3">
           <DoDont doText="Explain a calculation as an equation, one per result, with the person's own figures under each name, so they can check it against their own numbers." dontText="Write it as prose: Subtract insurance from monthly Gross, multiply by 12, and subtract the personal exemption." />
           <DoDont doText="Put a condition on the result (rounding, a floor, a cap) in rule, in plain words under the equation." dontText="Fold the condition into the equation, or put it in small faint text at the foot of the section." />
+          <DoDont doText="Pass figures as they are, negatives included: Formula writes them as maths does (minus a negative is plus, a negative after × or ÷ goes in brackets)." dontText="Flip signs by hand, or leave a minus sign next to a negative figure: − −1,837.00." />
           <DoDont doText="Name each quantity as the screen does (Monthly Gross, Paid days), and show the figure as the screen formats it." dontText="Use symbols or variable names (G, ins, d) a person has to look up." />
         </div>
       </Section>

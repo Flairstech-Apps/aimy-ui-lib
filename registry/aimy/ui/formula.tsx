@@ -117,7 +117,37 @@ export function formulaProblems(parts: FormulaToken[]): string[] {
   return out
 }
 
-export function Formula({ result, parts, rule, className }: FormulaProps) {
+const NEGATIVE = /^(\s*)[-−‒–]\s*/
+
+/**
+ * The parts with negative figures written as maths writes them: minus a negative is plus ("− −1,837"
+ * becomes "+ 1,837"), plus a negative is minus, a negative after × or ÷ is bracketed ("× (−3)"), and
+ * every minus is the real sign, not a hyphen. Only figures given as text are read.
+ */
+export function formulaSigns(parts: FormulaToken[]): FormulaToken[] {
+  const out: FormulaToken[] = []
+  for (const p of parts) {
+    if (typeof p === "string" || typeof p.value !== "string" || !NEGATIVE.test(p.value)) {
+      out.push(p)
+      continue
+    }
+    const abs = p.value.replace(NEGATIVE, "$1")
+    const prev = out[out.length - 1]
+    if (prev === "-" || prev === "−") {
+      out[out.length - 1] = "+"
+      out.push({ ...p, value: abs })
+    } else if (prev === "+") {
+      out[out.length - 1] = "−"
+      out.push({ ...p, value: abs })
+    } else if (prev === "*" || prev === "×" || prev === "/" || prev === "÷") out.push({ ...p, value: `(−${abs})` })
+    else out.push({ ...p, value: `−${abs}` })
+  }
+  return out
+}
+
+export function Formula({ result: givenResult, parts: given, rule, className }: FormulaProps) {
+  const parts = formulaSigns(given)
+  const result = typeof givenResult.value === "string" ? { ...givenResult, value: givenResult.value.replace(NEGATIVE, "$1−") } : givenResult
   if (dev) {
     const problems = formulaProblems(parts)
     if (problems.length) console.warn(`AiMY formula "${result.label}": ${problems.join(" ")}`)

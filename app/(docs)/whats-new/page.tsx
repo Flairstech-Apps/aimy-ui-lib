@@ -39,7 +39,7 @@ const ENTRIES: Entry[] = [
     title: "Fields in line, sums & toasts",
     items: [
       { kind: "new", name: "FieldRow", href: c("field"), text: "Fields side by side share their rows, so every box on a line starts at one height when a label or help wraps." },
-      { kind: "new", name: "Formula", href: c("formula"), text: "Explains how a number is worked out as an equation with the person's own figures, not a paragraph." },
+      { kind: "new", name: "Formula", href: c("formula"), text: "Explains how a number is worked out as an equation with the person's own figures, not a paragraph; negative figures are written as maths writes them." },
       { kind: "new", name: "Toast tones", href: c("toast"), text: "celebrate when a target someone set is reached, warn when it's done but needs a look; titles over 40 characters are reported in development." },
       { kind: "changed", name: "Select", href: c("select"), text: "Inside a Field it takes the text fields' height, so a row of fields shares one bottom edge. On its own it stays the 32px pill." },
       { kind: "changed", name: "Visual audit", href: "/agents/visual-audit.js", text: "Finds fields side by side whose boxes start at different heights or are different heights." },

@@ -3204,7 +3204,7 @@
       "name": "formula",
       "type": "registry:component",
       "title": "Formula",
-      "description": "How a number is worked out, as an equation instead of a paragraph: the result, =, then each quantity with its label above its figure and the operators between (−, ×, ÷, brackets). Give the person's own figures for a worked example they can check, or leave them out for the rule; a condition (rounding, a floor) goes in rule, under it. Figures share one line; a long one wraps between quantities. Read out as a sentence. Formulas stacks several with a hairline between. formulaProblems(parts) says what is malformed (two signs in a row, a bracket that never closes); Formula reports it in development, and draws nothing when there is nothing after =.",
+      "description": "How a number is worked out, as an equation instead of a paragraph: the result, =, then each quantity with its label above its figure and the operators between (−, ×, ÷, brackets). Give the person's own figures for a worked example they can check, or leave them out for the rule; a condition (rounding, a floor) goes in rule, under it. Figures share one line; a long one wraps between quantities. Negative figures are written as maths writes them (formulaSigns: minus a negative is plus, plus a negative is minus, a negative after × or ÷ is bracketed). Read out as a sentence. Formulas stacks several with a hairline between. formulaProblems(parts) says what is malformed (two signs in a row, a bracket that never closes); Formula reports it in development, and draws nothing when there is nothing after =.",
       "dependencies": [],
       "registryDependencies": [
         "@aimy/theme",

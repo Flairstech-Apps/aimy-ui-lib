@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { Field, FieldRow } from "@/registry/aimy/ui/field"
-import { Formula, Formulas, formulaProblems } from "@/registry/aimy/ui/formula"
+import { Formula, Formulas, formulaProblems, formulaSigns } from "@/registry/aimy/ui/formula"
 import { Input } from "@/registry/aimy/ui/input"
 import { Select, SelectItem } from "@/registry/aimy/ui/select"
 import { toast, Toaster, TOAST_LIMITS } from "@/registry/aimy/ui/toast"
@@ -118,6 +118,32 @@ describe("stress test fixes (1 Dec)", () => {
     expect(warn).toHaveBeenLastCalledWith(expect.stringContaining('the action "Show the 2 contacts with no email address" is 41 characters'))
     expect(screen.getByRole("button", { name: "Show the 2 contacts with no email address" })).toHaveClass("max-w-[40%]")
     act(() => toast.dismiss())
+  })
+})
+
+describe("formulaSigns: negatives written as maths writes them", () => {
+  const t = (value: string) => ({ label: "x", value })
+  it("minus a negative is plus, plus a negative is minus, times a negative is bracketed", () => {
+    expect(formulaSigns([t("30,000.00"), "−", t("−1,837.00")])).toEqual([t("30,000.00"), "+", t("1,837.00")])
+    expect(formulaSigns([t("30"), "-", t("-5")])).toEqual([t("30"), "+", t("5")])
+    expect(formulaSigns([t("30"), "+", t("−5")])).toEqual([t("30"), "−", t("5")])
+    expect(formulaSigns([t("30"), "×", t("-3")])).toEqual([t("30"), "×", t("(−3)")])
+    expect(formulaSigns([t("30"), "/", t("−3")])).toEqual([t("30"), "/", t("(−3)")])
+  })
+  it("a negative first, or first inside a bracket, keeps its sign as the real minus", () => {
+    expect(formulaSigns([t("-5"), "+", t("2")])).toEqual([t("−5"), "+", t("2")])
+    expect(formulaSigns([t("2"), "×", "(", t("-5"), "+", t("1"), ")"])).toEqual([t("2"), "×", "(", t("−5"), "+", t("1"), ")"])
+  })
+  it("leaves positives, figures that aren't text, and labels alone", () => {
+    const node = { label: "Gross", value: <b>−5</b> }
+    const parts = [t("5"), "−", node, "−", { label: "Rate" }] as const
+    expect(formulaSigns([...parts])).toEqual([...parts])
+  })
+  it("draws it and reads it out that way", () => {
+    const { container } = render(<Formula result={{ label: "Net", value: "-10.00" }} parts={[t("30.00"), "−", t("−1,837.00")]} />)
+    expect(container.textContent).toContain("−10.00")
+    expect(container.textContent).toContain("+plus")
+    expect(container.textContent).not.toContain("minus")
   })
 })
 
