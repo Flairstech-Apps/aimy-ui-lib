@@ -53,9 +53,14 @@ function Term({ term, strong }: { term: FormulaTerm; strong?: boolean }) {
   return (
     // The figure centred under its label, so an operator sits midway between the quantities either side.
     // The result keeps the formula's left edge, so results line up down a list of formulas.
-    <span data-slot="formula-term" className={cn("flex flex-col gap-0.5", has ? "max-w-[12rem]" : "max-w-full", has && !strong && "items-center text-center")}>
-      {has ? <span className="text-xs text-balance text-ink-secondary">{term.label}</span> : null}
-      <span className={cn("text-base leading-normal text-ink tabular-nums", strong ? "font-semibold" : "font-medium")}>
+    // A label that can't break (a long compound) wraps anywhere; a figure never breaks, and always reads
+    // left to right, so "−1,837.00" keeps its sign in front on a right-to-left page.
+    <span data-slot="formula-term" className={cn("flex min-w-0 flex-col gap-0.5", has ? "max-w-[12rem]" : "max-w-full", has && !strong && "items-center text-center")}>
+      {has ? <span className="text-xs text-balance text-ink-secondary [overflow-wrap:anywhere]">{term.label}</span> : null}
+      <span
+        dir={has ? "ltr" : undefined}
+        className={cn("text-base leading-normal text-ink tabular-nums", has ? "whitespace-nowrap" : "[overflow-wrap:anywhere]", strong ? "font-semibold" : "font-medium")}
+      >
         {has ? term.value : term.label}
       </span>
       {has ? <span className="sr-only">,</span> : null}
@@ -72,7 +77,53 @@ function Op({ sign, said }: { sign: string; said: string }) {
   )
 }
 
+const dev = (() => {
+  try {
+    return process.env.NODE_ENV !== "production"
+  } catch {
+    return false
+  }
+})()
+
+/**
+ * What is wrong with an equation's parts, as sentences; empty when it reads right. A quantity and a
+ * sign take turns, brackets open before they close and every one closes. Formula reports these in
+ * development; call it in a test to keep a formula honest.
+ */
+export function formulaProblems(parts: FormulaToken[]): string[] {
+  const out: string[] = []
+  if (!parts.length) return ["It has nothing after the equals sign; give it the quantities it adds up."]
+  let depth = 0
+  // What came before: "start", a quantity, a sign, an opening or a closing bracket.
+  let prev = "start" as "start" | "q" | "o" | "l" | "r"
+  for (const [i, t] of parts.entries()) {
+    const at = `part ${i + 1}`
+    const kind = typeof t !== "string" ? "q" : t === "(" ? "l" : t === ")" ? "r" : "o"
+    if (kind === "q" && (prev === "q" || prev === "r")) out.push(`Two quantities meet at ${at} with no sign between them.`)
+    if (kind === "o" && (prev === "o" || prev === "l" || prev === "start")) out.push(`A sign at ${at} has no quantity before it.`)
+    if (kind === "l" && (prev === "q" || prev === "r")) out.push(`A bracket opens at ${at} straight after a quantity, with no sign between.`)
+    if (kind === "r") {
+      if (prev === "o" || prev === "l" || prev === "start") out.push(`A bracket closes at ${at} with no quantity before it.`)
+      if (--depth < 0) {
+        out.push(`A bracket closes at ${at} that never opened.`)
+        depth = 0
+      }
+    }
+    if (kind === "l") depth++
+    prev = kind
+  }
+  if (prev === "o" || prev === "l") out.push("It ends on a sign or an opening bracket.")
+  if (depth > 0) out.push(`${depth} bracket${depth > 1 ? "s open" : " opens"} and never close${depth > 1 ? "" : "s"}.`)
+  return out
+}
+
 export function Formula({ result, parts, rule, className }: FormulaProps) {
+  if (dev) {
+    const problems = formulaProblems(parts)
+    if (problems.length) console.warn(`AiMY formula "${result.label}": ${problems.join(" ")}`)
+  }
+  // Nothing to explain: no dangling "Take-home =".
+  if (!parts.some((p) => typeof p !== "string")) return null
   // A line breaks before a sign, as typeset maths does: each sign and opening bracket travels with the
   // quantity after it, a closing bracket with the one before, so no line ends on "−".
   const units: React.ReactNode[][] = [[<Term key="r" term={result} strong />]]

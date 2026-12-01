@@ -55,8 +55,8 @@ type ToastItem = ToastInput & { id: number; title: string }
 
 const life = (t: ToastItem) => (t.tone === "err" || t.tone === "warn" ? 8000 : t.onUndo || t.action ? 6000 : 4000)
 
-/** The longest title and second line, in characters: a toast is read at a glance. */
-export const TOAST_LIMITS = { title: 40, sub: 60 } as const
+/** The longest title, second line and action label, in characters: a toast is read at a glance. */
+export const TOAST_LIMITS = { title: 40, sub: 60, action: 20 } as const
 
 const TONE: Record<Tone, { Icon: typeof CircleAlert; tile: string; edge: string; bar: string; press: string }> = {
   celebrate: { Icon: PartyPopper, tile: "border-ok-border bg-ok-bg text-ok-text", edge: "border-ok-border", bar: "bg-ok", press: "text-ok-text" },
@@ -79,6 +79,10 @@ const dev = (() => {
 
 export function toast(title: string, options: ToastInput = {}) {
   if (dev) {
+    if (!title.trim()) console.warn("AiMY toast: the title is empty; say what happened in a few words.")
+    const press = options.action?.label ?? (options.onUndo ? options.undoLabel : undefined)
+    if (press && press.length > TOAST_LIMITS.action)
+      console.warn(`AiMY toast: the action "${press}" is ${press.length} characters; keep it to ${TOAST_LIMITS.action} (a verb and its object: Show them, Try again).`)
     if (title.length > TOAST_LIMITS.title)
       console.warn(`AiMY toast: the title is ${title.length} characters ("${title}"); keep it to ${TOAST_LIMITS.title} and put the rest on the screen.`)
     if (options.sub && options.sub.length > TOAST_LIMITS.sub)
@@ -203,7 +207,8 @@ export function Toaster({ offset = "1.5rem" }: ToasterProps) {
                   press.onClick()
                 }}
                 className={cn(
-                  "min-h-6 shrink-0 rounded-sm text-xs font-bold transition-[color] duration-(--t-fast) ease-out hover:text-ink",
+                  // At most 40% of the card: a long label wraps rather than squeezing the words beside it.
+                  "min-h-6 max-w-[40%] shrink-0 rounded-sm text-xs leading-snug font-bold text-balance transition-[color] duration-(--t-fast) ease-out hover:text-ink",
                   tone ? tone.press : "text-ai-ink"
                 )}
               >

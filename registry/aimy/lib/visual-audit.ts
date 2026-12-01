@@ -186,8 +186,8 @@ function spill(el: Element) {
 }
 
 const INTERACTIVE = "button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button], [role=tab], [role=checkbox], [role=switch], [role=radio], [role=option], [role=menuitem], [role=treeitem], [role=slider]"
-const CONTROL = "input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea, select, [data-slot=select-trigger], [role=combobox]"
-const PILLISH ="button, [role=button], [data-slot=chip], [data-slot=tag], [data-slot=button], [data-slot=select-trigger], [data-slot=count-badge], a[data-slot=link]"
+const CONTROL = "input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea, select, [data-slot=select], [role=combobox]"
+const PILLISH ="button, [role=button], [data-slot=chip], [data-slot=tag], [data-slot=button], [data-slot=select], [data-slot=count-badge], a[data-slot=link]"
 
 export function visualProblems(root: Element = document.body, options: VisualAuditOptions = {}): VisualProblem[] {
   const tol = options.tolerance ?? 1

@@ -19,7 +19,7 @@ Build from the library's parts. Nothing on the screen is a new design: when a pa
 6. **Compose.** The shell first (`AppShell`, `Topnav`, `Rail`, `Page`), then the content. Any spacing between parts comes from the theme's tokens.
 7. **Wire the doctrine.** Each action declares its entry mode and each item its work state. What AiMY proposes is shown for Accept, Edit or Reject; a direct action ends in a toast with Undo. AI is marked with `AimyMark`. Anything AiMY says or makes (a conversation, an answer, a draft, a drill-through) opens in the `Canvas`, never in a `Sheet` or a side panel, unless the brief explicitly asks for a side sheet. When AiMY runs tools, map the agent's stream once with `@aimy/agent-run` and show the run above its words: `AgentPlan`, `Reasoning text`, `AgentSteps`, and `ActionReview` before anything with side effects.
 8. **Write the copy.** Plain English, a verb on every button, errors that say what to do next.
-9. **Check it.** If the AiMY UI MCP server is connected, run `check_code` on every file you wrote and fix what it finds. Then both themes, 1536px and phone width, the keyboard alone. If the `aimy-ui-review` and `aimy-ui-visual-review` skills are present, run both on what you built: one reads the code, the other looks at the screen.
+9. **Check it.** If the AiMY UI MCP server is connected, run `check_code` on every file you wrote and fix what it finds. Then both themes, 1536px and phone width, the keyboard alone. Run `aimy-ui-review` on the code, and `aimy-ui-visual-review` on the screen. The visual review is not optional: run it again after every later pass too (a fix, a restyle, a copy change, a stress test's fixes), fix what it finds, and only then call the work done or show it.
 
 ## Which component
 

@@ -248,7 +248,7 @@
     "name": "toast",
     "title": "Toast",
     "group": "Feedback & overlays",
-    "description": "The confirmation every action ends with: act at once, then toast what happened with Undo. toast(title, { sub, onUndo }). One at a time; 6s with Undo, 4s without; waits while hovered or focused; announced politely. Render <Toaster /> once at the root (offset lifts it above a composer bar; it also rises above a phone's home indicator). Rises and leaves with transitions.dev toast (22). A receipt, not a message: a title of a few words (TOAST_LIMITS: 40 characters) and at most one short line (60); longer is reported in development. The tone says the moment: celebrate when a target someone set is reached (party popper, green), warn when it's done but needs a look (warning sign, amber, 8s, with the action that fixes it), err for a failed action (alert icon, red, announced at once, 8s, with Try again).",
+    "description": "The confirmation every action ends with: act at once, then toast what happened with Undo. toast(title, { sub, onUndo }). One at a time; 6s with Undo, 4s without; waits while hovered or focused; announced politely. Render <Toaster /> once at the root (offset lifts it above a composer bar; it also rises above a phone's home indicator). Rises and leaves with transitions.dev toast (22). A receipt, not a message: a title of a few words (TOAST_LIMITS: 40 characters), at most one short line (60) and an action of a few words (20); longer is reported in development. The tone says the moment: celebrate when a target someone set is reached (party popper, green), warn when it's done but needs a look (warning sign, amber, 8s, with the action that fixes it), err for a failed action (alert icon, red, announced at once, 8s, with Try again).",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/toast/"
   },
   {
@@ -416,7 +416,7 @@
     "name": "formula",
     "title": "Formula",
     "group": "Data display",
-    "description": "How a number is worked out, as an equation instead of a paragraph: the result, =, then each quantity with its label above its figure and the operators between (−, ×, ÷, brackets). Give the person's own figures for a worked example they can check, or leave them out for the rule; a condition (rounding, a floor) goes in rule, under it. Figures share one line; a long one wraps between quantities. Read out as a sentence. Formulas stacks several with a hairline between.",
+    "description": "How a number is worked out, as an equation instead of a paragraph: the result, =, then each quantity with its label above its figure and the operators between (−, ×, ÷, brackets). Give the person's own figures for a worked example they can check, or leave them out for the rule; a condition (rounding, a floor) goes in rule, under it. Figures share one line; a long one wraps between quantities. Read out as a sentence. Formulas stacks several with a hairline between. formulaProblems(parts) says what is malformed (two signs in a row, a bracket that never closes); Formula reports it in development, and draws nothing when there is nothing after =.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/formula/"
   },
   {

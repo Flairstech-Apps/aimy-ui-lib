@@ -57,7 +57,8 @@ export function Field({ label, help, error, optional, id: given, className, chil
   const describedBy = error ? errorId : help ? helpId : undefined
   return (
     <FieldContext.Provider value={{ id, describedBy, invalid: Boolean(error), error, required: !optional }}>
-      <div data-slot="field" className={cn("flex flex-col gap-1.5", className)}>
+      {/* Words that can't break (a long compound, a URL) wrap anywhere rather than spill out of the field. */}
+      <div data-slot="field" className={cn("flex min-w-0 flex-col gap-1.5 [overflow-wrap:anywhere]", className)}>
         <label htmlFor={id} className="text-xs font-semibold text-ink-secondary">
           {label}
           {optional ? <span className="ms-1.5 font-medium text-ink-quiet">Optional</span> : null}
@@ -99,7 +100,8 @@ export function FieldRow({ min = "14rem", className, children }: { min?: string;
         // No row gutters: a gutter stays even beside an empty help row (a subgrid's own gap only splits
         // the difference). Inside a field the 6px is the label's and the help's own margin; between
         // lines, 20px is each field's bottom margin, which the row takes back after its last line.
-        "-mb-5 grid gap-x-4 gap-y-0",
+        // With no fields it takes no room: its negative margin would pull what follows up.
+        "-mb-5 grid gap-x-4 gap-y-0 empty:hidden",
         "[&>[data-slot=field]]:row-span-3 [&>[data-slot=field]]:mb-5 [&>[data-slot=field]]:grid [&>[data-slot=field]]:grid-rows-subgrid [&>[data-slot=field]]:gap-y-0",
         "[&>[data-slot=field]>label]:mb-1.5 [&>[data-slot=field]>p]:mt-1.5",
         // Each part keeps its own height at the top of its row: a short input beside a textarea isn't stretched.

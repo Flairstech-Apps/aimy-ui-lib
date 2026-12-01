@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { Field, FieldRow } from "@/registry/aimy/ui/field"
-import { Formula, Formulas } from "@/registry/aimy/ui/formula"
+import { Formula, Formulas, formulaProblems } from "@/registry/aimy/ui/formula"
 import { Input } from "@/registry/aimy/ui/input"
 import { toast, Toaster, TOAST_LIMITS } from "@/registry/aimy/ui/toast"
 import { a11yViolations } from "../a11y"
@@ -49,6 +49,74 @@ describe("Formula", () => {
     for (const sign of container.querySelectorAll("[data-slot=formula-op] > [aria-hidden=true]")) expect(["=", "−", "(", "×", ")", "÷"]).toContain(sign.textContent)
     expect(screen.getByText("Rounded to two decimals.")).toBeInTheDocument()
     expect(await a11yViolations(container)).toEqual([])
+  })
+})
+
+describe("stress test fixes (1 Dec)", () => {
+  afterEach(() => vi.restoreAllMocks())
+
+  it("formulaProblems names doubled signs, stray and unclosed brackets, and an empty right side", () => {
+    const q = { label: "Gross", value: "1" }
+    expect(formulaProblems([q, "-", q])).toEqual([])
+    expect(formulaProblems(["(", "(", q, "+", q, ")", "*", q, ")"])).toEqual([])
+    expect(formulaProblems([])).toEqual(["It has nothing after the equals sign; give it the quantities it adds up."])
+    expect(formulaProblems(["−", ")", q, "×", "×", q, "("])).toEqual([
+      "A sign at part 1 has no quantity before it.",
+      "A bracket closes at part 2 with no quantity before it.",
+      "A bracket closes at part 2 that never opened.",
+      "Two quantities meet at part 3 with no sign between them.",
+      "A sign at part 5 has no quantity before it.",
+      "A bracket opens at part 7 straight after a quantity, with no sign between.",
+      "It ends on a sign or an opening bracket.",
+      "1 bracket opens and never closes.",
+    ])
+  })
+
+  it("draws nothing for a formula with nothing after =, and reports it", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+    const { container } = render(<Formula result={{ label: "Take-home", value: "" }} parts={[]} />)
+    expect(container).toBeEmptyDOMElement()
+    expect(warn).toHaveBeenCalledOnce()
+  })
+
+  it("keeps a figure left to right and whole, so a minus stays in front on a right-to-left page", () => {
+    const { container } = render(
+      <div dir="rtl">
+        <Formula result={{ label: "Net", value: "1.00" }} parts={[{ label: "Insurance", value: "−1,837.00" }]} />
+      </div>
+    )
+    const figure = screen.getByText("−1,837.00")
+    expect(figure).toHaveAttribute("dir", "ltr")
+    expect(figure).toHaveClass("whitespace-nowrap")
+    expect(container.querySelector("[data-slot=formula-term] > span")).toHaveClass("[overflow-wrap:anywhere]")
+  })
+
+  it("an empty FieldRow takes no room, and a field's words wrap anywhere", () => {
+    const { container } = render(
+      <>
+        <FieldRow>{[]}</FieldRow>
+        <Field label="Benachrichtigungseinstellungen">
+          <Input />
+        </Field>
+      </>
+    )
+    expect(container.querySelector("[data-slot=field-row]")).toHaveClass("empty:hidden")
+    expect(container.querySelector("[data-slot=field]")).toHaveClass("min-w-0", "[overflow-wrap:anywhere]")
+  })
+
+  it("a toast reports an empty title and a long action, and caps the action's width", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+    render(<Toaster />)
+    act(() => {
+      toast(" ", { tone: "warn" })
+    })
+    expect(warn).toHaveBeenCalledWith("AiMY toast: the title is empty; say what happened in a few words.")
+    act(() => {
+      toast("Sent to 48 of 50", { tone: "warn", action: { label: "Show the 2 contacts with no email address", onClick: () => {} } })
+    })
+    expect(warn).toHaveBeenLastCalledWith(expect.stringContaining('the action "Show the 2 contacts with no email address" is 41 characters'))
+    expect(screen.getByRole("button", { name: "Show the 2 contacts with no email address" })).toHaveClass("max-w-[40%]")
+    act(() => toast.dismiss())
   })
 })
 

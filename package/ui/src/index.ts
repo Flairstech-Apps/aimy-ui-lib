@@ -245,7 +245,7 @@ export {
 export { UsageLimit } from "../../../registry/aimy/ui/usage-limit"
 export { StatTiles, StatTile } from "../../../registry/aimy/ui/stat-tile"
 export { DescriptionList, FactGroup, FactGroups, type Fact } from "../../../registry/aimy/ui/description-list"
-export { Formula, Formulas, type FormulaTerm, type FormulaToken } from "../../../registry/aimy/ui/formula"
+export { Formula, Formulas, formulaProblems, type FormulaTerm, type FormulaToken } from "../../../registry/aimy/ui/formula"
 export { Timeline, TimelineMonth, TimelineItem } from "../../../registry/aimy/ui/timeline"
 export { Journey, trimJourney, type JourneyStep, type JourneyTone } from "../../../registry/aimy/ui/journey"
 export { HoverCard, HoverCardPanel, useHoverIntent, type HoverCardAction, type HoverCardBody } from "../../../registry/aimy/ui/hover-card"

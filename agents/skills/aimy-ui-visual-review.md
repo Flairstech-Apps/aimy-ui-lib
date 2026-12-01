@@ -1,6 +1,6 @@
 ---
 name: aimy-ui-visual-review
-description: Audit an AiMY screen by looking at it rendered, not by reading its code — alignment of icons, text, pills and edges; spacing; overflow; contrast; both themes, desk and phone widths, right to left. Measures with AiMY UI's visual audit script and zoomed screenshots, and reports each problem with the pixels and a fix. Use when asked to check how a screen looks, to do a visual or design QA pass, before showing UI work to a person, or after building or restyling a screen.
+description: Audit an AiMY screen by looking at it rendered, not by reading its code — alignment of icons, text, pills and edges; spacing; overflow; contrast; both themes, desk and phone widths, right to left. Measures with AiMY UI's visual audit script and zoomed screenshots, and reports each problem with the pixels and a fix. Run it after every pass on anything visible (building, fixing, restyling, copy changes, a stress test's fixes) and before showing UI work to a person, and whenever asked to check how a screen looks.
 ---
 
 # Visual review of an AiMY screen
