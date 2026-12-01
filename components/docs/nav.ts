@@ -129,6 +129,7 @@ const LIBRARY: NavGroup[] = [
     items: [
       { href: "/components/stat-tile/", label: "Stat tiles" },
       { href: "/components/description-list/", label: "Description list" },
+      { href: "/components/formula/", label: "Formula" },
       { href: "/components/timeline/", label: "Timeline" },
       { href: "/components/journey/", label: "Journey" },
       { href: "/components/data-table/", label: "Data table" },

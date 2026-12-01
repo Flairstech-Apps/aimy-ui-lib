@@ -196,5 +196,81 @@ export function fixtures(d: DataSet) {
 
   const history = d === "empty" ? 0 : d === "one" ? 1 : d === "demo" ? 3 : d === "huge" ? 150 : 12
 
-  return { review, plan, reasoning, calls, queue, helpers, rules, options, questions, suites, diffBefore, diffAfter, terminal, stack, link, people, history, LONG_NAME, LONG_EMAIL, LONG_URL, GERMAN }
+  // 2.2.1: fields side by side, a worked formula, toasts.
+  type LabField = { label: string; help?: string; error?: string; optional?: boolean; kind?: "input" | "textarea" | "select"; value?: string }
+  const fields: LabField[] =
+    d === "empty"
+      ? []
+      : d === "one"
+        ? [{ label: "Paid days", value: "1" }]
+        : d === "demo"
+          ? [
+              { label: "Monthly base Gross (EGP)", value: "30,000" },
+              { label: "Insured wage", help: "Per month, in EGP. Blank uses the workspace default.", value: "16,700" },
+              { label: "Paid days", value: "30" },
+              { label: "Loyalty bonus Gross", help: "Leave blank if there is no bonus.", optional: true },
+            ]
+          : d === "huge"
+            ? many(60, (i) => ({ label: i % 7 === 0 ? `Allowance ${i + 1} for ${LONG_NAME} (EGP per month)` : `Allowance ${i + 1}`, help: i % 5 === 0 ? "Paid with the March run." : undefined, value: String(i * 125) }))
+            : [
+                { label: `Confirmed loyalty bonus Gross for ${LONG_NAME} (EGP per month, before tax)`, help: "Only bonuses HR confirmed before the payroll cut-off on the 25th count here.", value: "1,234,567,890.12" },
+                { label: "Jo", value: "0" },
+                { label: `${GERMAN}szeitraum`, error: "It needs a whole number of days between 0 and 31. You typed 1,284.", value: "1284" },
+                { label: "Notes for payroll", kind: "textarea", help: LONG_URL, value: "Back pay for March and April.\nPaid in two parts." },
+                { label: "Đặng Thị Ngọc Hân's insured wage", optional: true, value: "" },
+                { label: "王秀英 的工资", kind: "select", value: "monthly" },
+                { label: "Email for the payslip", value: LONG_EMAIL },
+              ]
+
+  type Tok = import("@/registry/aimy/ui/formula").FormulaToken
+  type Term = import("@/registry/aimy/ui/formula").FormulaTerm
+  const formula: { result: Term; parts: Tok[]; rule?: string } =
+    d === "empty"
+      ? { result: { label: "Take-home", value: "" }, parts: [] }
+      : d === "one"
+        ? { result: { label: "Take-home", value: "1.00" }, parts: [{ label: "Gross", value: "1.00" }] }
+        : d === "demo"
+          ? { result: { label: "Take-home", value: "22,576.44" }, parts: [{ label: "Gross", value: "30,000.00" }, "−", { label: "Employee insurance", value: "1,837.00" }, "−", { label: "Withholding", value: "5,586.56" }], rule: "Rounded to two decimals." }
+          : d === "huge"
+            ? { result: { label: "Total allowances", value: "EGP 221,250.00" }, parts: many(120, (i): Tok[] => [...(i ? (["+"] as Tok[]) : []), { label: `Allowance ${i + 1}`, value: (i * 125).toLocaleString("en-GB") }]).flat() }
+            : {
+                result: { label: `Annual taxable income for ${LONG_NAME}`, value: "EGP 14,814,814,681.44" },
+                parts: [
+                  "(",
+                  "(",
+                  { label: `Confirmed loyalty bonus Gross (${GERMAN})`, value: "1,234,567,890.12" },
+                  "-",
+                  { label: "Employee insurance", value: "−1,837.00" },
+                  ")",
+                  "*",
+                  { label: "Months", value: "12" },
+                  ")",
+                  "−",
+                  { label: "Personal exemption", value: "0" },
+                  "/",
+                  { label: "Đặng Thị Ngọc Hân", value: "1" },
+                  "+",
+                  { label: "王秀英" },
+                ],
+                rule: `Rounded down to the nearest 10, never below zero, and capped at the band limit set in ${GERMAN} for ${LONG_EMAIL}.`,
+              }
+
+  type LabToast = { title: string; sub?: string; tone?: "celebrate" | "warn" | "err"; action?: string; undo?: boolean }
+  const toasts: LabToast[] =
+    d === "demo"
+      ? [
+          { title: "Week's call target reached", sub: "40 calls, the target Engy set.", tone: "celebrate" },
+          { title: "Sent to 48 of 50 contacts", sub: "2 have no email address.", tone: "warn", action: "Show them" },
+        ]
+      : d === "one"
+        ? [{ title: "1 of 1 sent", tone: "celebrate" }, { title: "Sent to 0 of 1", tone: "warn" }]
+        : d === "empty"
+          ? [{ title: "", tone: "warn" }, { title: " ", sub: "", tone: "celebrate" }]
+          : [
+              { title: `${GERMAN} gespeichert für ${LONG_NAME}`, sub: `2 have no email address: ${LONG_EMAIL} and 1 more.`, tone: "warn", action: "Show the 2 contacts with no email address" },
+              { title: "Quarter target reached 🎉🎉🎉", sub: "1,284 calls, the target Engy set.", tone: "celebrate", undo: true },
+              { title: "Sent to 1,283 of 1,284 contacts", tone: "warn" },
+            ]
+
+  return { fields, formula, toasts, review, plan, reasoning, calls, queue, helpers, rules, options, questions, suites, diffBefore, diffAfter, terminal, stack, link, people, history, LONG_NAME, LONG_EMAIL, LONG_URL, GERMAN }
 }

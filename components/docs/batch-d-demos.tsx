@@ -39,6 +39,20 @@ export function ToastDemo() {
   )
 }
 
+export function ToastToneDemo() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button onClick={() => toast("Week's call target reached", { tone: "celebrate", sub: "40 calls, the target Engy set." })}>Log the 40th call</Button>
+      <Button onClick={() => toast("Sent to 48 of 50 contacts", { tone: "warn", sub: "2 have no email address.", action: { label: "Show them", onClick: () => {} } })}>
+        Send the update
+      </Button>
+      <Button onClick={() => toast("We couldn't export the report", { tone: "err", sub: "Nothing changed.", action: { label: "Try again", onClick: () => {} } })}>
+        Export the report
+      </Button>
+    </div>
+  )
+}
+
 export function DialogDemo() {
   const [confirm, setConfirm] = useState(false)
   return (

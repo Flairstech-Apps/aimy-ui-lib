@@ -29,9 +29,9 @@ Load AiMY UI's audit into the page and run it on the screen's main region.
 
 - In Playwright with the package installed: `import { visualProblems } from "@flairstech-aimy/ui/testing"` and run it through `page.evaluate`, or add the script with `page.addScriptTag({ url: "https://aimy-ui-lib.aimy.flairstech.com/agents/visual-audit.js" })`.
 
-It returns sentences with the element and the pixels: icons off the capitals' centre, pills or buttons of different heights or centres in one row, stacked items whose edges don't line up, text off a shared baseline, content spilling out of its box or cut with no ellipsis, the page scrolling sideways, text under 12px, targets under 24px, text under 4.5:1 contrast (3:1 when large). "Fix" breaks a rule; "Check" needs your eye, because it may be on purpose (a size demo, a deliberate overhang).
+It returns sentences with the element and the pixels: icons off the capitals' centre, pills or buttons of different heights or centres in one row, fields side by side whose boxes start at different heights (a label or help wrapped in one of them), stacked items whose edges don't line up, text off a shared baseline, content spilling out of its box or cut with no ellipsis, the page scrolling sideways, text under 12px, targets under 24px, text under 4.5:1 contrast (3:1 when large). "Fix" breaks a rule; "Check" needs your eye, because it may be on purpose (a size demo, a deliberate overhang).
 
-Run it in every combination from step 1: a phone width and the light theme find different problems.
+Run it in every combination from step 1: a phone width and the light theme find different problems. Also try a width between the two (1024px): fields side by side and rows of pills often line up at 1536 and fall apart where a label first wraps.
 
 ## 3. Look closely at what it found, and at what it can't measure
 
@@ -41,6 +41,10 @@ Run it in every combination from step 1: a phone width and the light theme find 
   - Icons and logos beside text: the top of a mark as tall as the capitals meets the top of the capitals; a chevron or a bigger icon sits centred on them. An icon beside wrapping text stays on the first line.
   - Text beside text: a shared baseline, or a shared left edge down a column.
   - Pills and buttons: centred on their row and the same height as their neighbours.
+  - Fields side by side: every box on a line starts at the same height, whatever its label or help wraps to (`FieldRow`). A label that needs two lines is usually carrying a unit or period that belongs in help.
+  - A calculation explained: an equation (`Formula`) with the person's figures, the figures on one line and the signs midway between them; never a paragraph of steps.
+  - Nothing cut at the edge of its container (a first letter clipped by a negative margin or an overflow), and no small faint footnote under a section.
+  - Toasts: fire each one and look. A title of a few words on one line, at most one short second line, the tone that fits the moment (celebrate, warn, err).
   - Columns, cards and tiles: edges and rows line up with each other; gaps come from one spacing step, not a mix.
   - One primary action per area; every number says what it means and has its action beside it; no muted text (a state is shown in words and colour, not by fading the text).
   - The screen's states: empty, loading, error, very long names and numbers, many items, one item.

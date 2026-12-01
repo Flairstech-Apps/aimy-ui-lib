@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { FieldsDemo } from "@/components/docs/forms-demos"
+import { FieldRowDemo, FieldsDemo } from "@/components/docs/forms-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
 import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
 
@@ -19,14 +19,21 @@ export default function Page() {
           <FieldsDemo variant="line" />
         </ThemePair>
       </Section>
-      <Install name="field input textarea password-field" exports="Field, Input, Textarea, PasswordField" />
+      <Section title="Fields side by side. Narrow the window: the boxes stay on one line">
+        <ThemePair>
+          <FieldRowDemo />
+        </ThemePair>
+      </Section>
+      <Install name="field input textarea password-field" exports="Field, FieldRow, Input, Textarea, PasswordField" />
       <Section title="Use it">
-        <CodeBlock>{"<Field label=\"Contact name\" error={errors.name}>\n  <Input value={name} onChange={e => setName(e.target.value)} />\n</Field>\n<Field label=\"Notes\" help=\"AiMY drafts the reply from this.\" optional>\n  <Textarea rows={2} />\n</Field>\n<Field label=\"Auth token\">\n  <PasswordField secretName=\"the token\" />\n</Field>"}</CodeBlock>
+        <CodeBlock>{"<Field label=\"Contact name\" error={errors.name}>\n  <Input value={name} onChange={e => setName(e.target.value)} />\n</Field>\n<Field label=\"Notes\" help=\"AiMY drafts the reply from this.\" optional>\n  <Textarea rows={2} />\n</Field>\n\n// side by side: every box on a line starts at one height\n<FieldRow>\n  <Field label=\"Monthly base Gross (EGP)\"><Input /></Field>\n  <Field label=\"Paid days\" help=\"Of the 30 in the month.\"><Input /></Field>\n</FieldRow>\n<Field label=\"Auth token\">\n  <PasswordField secretName=\"the token\" />\n</Field>"}</CodeBlock>
       </Section>
       <Section title="Rules">
         <div className="flex flex-col gap-3">
           <DoDont doText="Put the label above the field and say what is wrong and how to fix it: It still needs a name." dontText="Use the placeholder as the label, or write Invalid input." />
           <DoDont doText="Mark the optional fields and leave required ones plain." dontText="Put a red asterisk on every required field." />
+          <DoDont doText="Put fields side by side in a FieldRow, so every box on a line starts at the same height whatever its label or help wraps to." dontText="Lay Fields out in your own grid or flex row: one label that wraps to two lines drops its box below its neighbours'." />
+          <DoDont doText="Keep a label short enough for one line, and put the unit or the rule in help: Insured wage, help Per month, in EGP." dontText="Load the label with the unit and the period until it wraps: Other deductions (EGP per month)." />
         </div>
       </Section>
       <Source>

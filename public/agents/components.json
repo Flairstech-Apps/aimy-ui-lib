@@ -101,7 +101,7 @@
     "name": "field",
     "title": "Inputs",
     "group": "Forms",
-    "description": "Wraps a form control with its label above and help or an error below, and wires them up: the control gets the id, aria-describedby and aria-invalid. A new error makes the control shake once (transitions.dev 12); the message stays until fixed. Never use a placeholder as a label. Pass id to link an ErrorSummary to the control.",
+    "description": "Wraps a form control with its label above and help or an error below, and wires them up: the control gets the id, aria-describedby and aria-invalid. A new error makes the control shake once (transitions.dev 12); the message stays until fixed. Never use a placeholder as a label. Pass id to link an ErrorSummary to the control. FieldRow lays fields side by side on shared rows (subgrid), so every control on a line starts at the same height whatever its label or help wraps to.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/field/"
   },
   {
@@ -248,7 +248,7 @@
     "name": "toast",
     "title": "Toast",
     "group": "Feedback & overlays",
-    "description": "The confirmation every action ends with: act at once, then toast what happened with Undo. toast(title, { sub, onUndo }). One at a time; 6s with Undo, 4s without; waits while hovered or focused; announced politely. Render <Toaster /> once at the root (offset lifts it above a composer bar; it also rises above a phone's home indicator). Rises and leaves with transitions.dev toast (22). tone err for a failed action: the alert icon on a red tile, announced at once, 8s, with an action such as Try again.",
+    "description": "The confirmation every action ends with: act at once, then toast what happened with Undo. toast(title, { sub, onUndo }). One at a time; 6s with Undo, 4s without; waits while hovered or focused; announced politely. Render <Toaster /> once at the root (offset lifts it above a composer bar; it also rises above a phone's home indicator). Rises and leaves with transitions.dev toast (22). A receipt, not a message: a title of a few words (TOAST_LIMITS: 40 characters) and at most one short line (60); longer is reported in development. The tone says the moment: celebrate when a target someone set is reached (party popper, green), warn when it's done but needs a look (warning sign, amber, 8s, with the action that fixes it), err for a failed action (alert icon, red, announced at once, 8s, with Try again).",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/toast/"
   },
   {
@@ -411,6 +411,13 @@
     "group": "Data display",
     "description": "Label and value pairs in the products' two shapes: beside (Sales' record facts, the label in an 8rem column; stacks when narrow) and stacked (Knowledge's facts, a small upper-case label over the value, a note, a hairline between rows, one control on the right). An unknown value says 'Not known' in words. FactGroup is Sales' titled card around a list; FactGroups lays them out.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/description-list/"
+  },
+  {
+    "name": "formula",
+    "title": "Formula",
+    "group": "Data display",
+    "description": "How a number is worked out, as an equation instead of a paragraph: the result, =, then each quantity with its label above its figure and the operators between (−, ×, ÷, brackets). Give the person's own figures for a worked example they can check, or leave them out for the rule; a condition (rounding, a floor) goes in rule, under it. Figures share one line; a long one wraps between quantities. Read out as a sentence. Formulas stacks several with a hairline between.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/formula/"
   },
   {
     "name": "timeline",

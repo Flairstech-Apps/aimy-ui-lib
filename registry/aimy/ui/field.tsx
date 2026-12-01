@@ -78,6 +78,40 @@ export function Field({ label, help, error, optional, id: given, className, chil
   )
 }
 
+/**
+ * Fields side by side. Each Field's label, control and help sit on rows shared
+ * across the line (CSS subgrid), so a label or help that wraps in one field
+ * never pushes its control below its neighbours': every control on a line
+ * starts at the same height. Lays out as many columns as fit at `min` wide, and
+ * wraps to a new line rather than squeezing. Children are Fields.
+ *
+ *   <FieldRow>
+ *     <Field label="Monthly base Gross"><Input /></Field>
+ *     <Field label="Paid days" help="Of 30."><Input /></Field>
+ *   </FieldRow>
+ */
+export function FieldRow({ min = "14rem", className, children }: { min?: string; className?: string; children: React.ReactNode }) {
+  return (
+    <div
+      data-slot="field-row"
+      style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${min}), 1fr))` } as React.CSSProperties}
+      className={cn(
+        // No row gutters: a gutter stays even beside an empty help row (a subgrid's own gap only splits
+        // the difference). Inside a field the 6px is the label's and the help's own margin; between
+        // lines, 20px is each field's bottom margin, which the row takes back after its last line.
+        "-mb-5 grid gap-x-4 gap-y-0",
+        "[&>[data-slot=field]]:row-span-3 [&>[data-slot=field]]:mb-5 [&>[data-slot=field]]:grid [&>[data-slot=field]]:grid-rows-subgrid [&>[data-slot=field]]:gap-y-0",
+        "[&>[data-slot=field]>label]:mb-1.5 [&>[data-slot=field]>p]:mt-1.5",
+        // Each part keeps its own height at the top of its row: a short input beside a textarea isn't stretched.
+        "[&>[data-slot=field]>*]:self-start",
+        className
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
 /** Shared look for text controls. box: Knowledge's .set2-fld. line: the underline both products use in forms. */
 export const controlStyles = {
   base: [

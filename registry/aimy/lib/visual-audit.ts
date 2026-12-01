@@ -10,13 +10,14 @@
 // - An icon beside text is centred on the capitals (not on the line box, which reads as low). A mark
 //   as tall as the capitals then has its top on theirs.
 // - Pills and buttons in one row share a height and a centre.
+// - Fields side by side have their controls on one line, whatever their labels and help wrap to.
 // - Cards, tiles and columns in a stack or grid share their edges.
 // - Text sits on a shared baseline with the text beside it in a row.
 // - Nothing spills out of its box or makes the page scroll sideways; nothing is cut without an ellipsis.
 // - No text under 12px, no target under 24px, no text under 4.5:1 contrast (3:1 when large).
 
 export type VisualProblem = {
-  kind: "icon" | "row" | "edges" | "baseline" | "overflow" | "page-width" | "text-size" | "target" | "contrast" | "cut"
+  kind: "icon" | "row" | "fields" | "edges" | "baseline" | "overflow" | "page-width" | "text-size" | "target" | "contrast" | "cut"
   /** "fix" breaks a rule; "check" needs a person's eye (it may be on purpose). */
   severity: "fix" | "check"
   message: string
@@ -185,7 +186,8 @@ function spill(el: Element) {
 }
 
 const INTERACTIVE = "button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button], [role=tab], [role=checkbox], [role=switch], [role=radio], [role=option], [role=menuitem], [role=treeitem], [role=slider]"
-const PILLISH = "button, [role=button], [data-slot=chip], [data-slot=tag], [data-slot=button], [data-slot=select-trigger], [data-slot=count-badge], a[data-slot=link]"
+const CONTROL = "input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea, select, [data-slot=select-trigger], [role=combobox]"
+const PILLISH ="button, [role=button], [data-slot=chip], [data-slot=tag], [data-slot=button], [data-slot=select-trigger], [data-slot=count-badge], a[data-slot=link]"
 
 export function visualProblems(root: Element = document.body, options: VisualAuditOptions = {}): VisualProblem[] {
   const tol = options.tolerance ?? 1
@@ -270,6 +272,40 @@ export function visualProblems(root: Element = document.body, options: VisualAud
           if (Math.abs(off) > tol + 0.5)
             add({ kind: "baseline", severity: "check", element: parent, message: `Text beside text sits ${round(Math.abs(off))}px off a shared baseline.`, measured: { offset: round(off) } })
         }
+      }
+    }
+
+  // Fields side by side: the controls on one line start at one height. A label or help that wraps in
+  // one field pushes its box down unless the fields share rows (FieldRow).
+  if (on("fields"))
+    for (const parent of all) {
+      const s = getComputedStyle(parent)
+      if (!/flex|grid/.test(s.display) || (s.display.includes("flex") && s.flexDirection.startsWith("column"))) continue
+      const items = Array.from(parent.children)
+        .filter(visible)
+        .map((k) => [k, k.matches(CONTROL) ? k : k.querySelector(CONTROL)] as const)
+        .filter((x): x is readonly [Element, Element] => !!x[1] && visible(x[1]) && x[1] !== x[0])
+      if (items.length < 2) continue
+      // Group the fields by the line they start on (a wrapping row has several).
+      const lines: (readonly [Element, Element])[][] = []
+      for (const it of items) {
+        const top = it[0].getBoundingClientRect().top
+        const line = lines.find((l) => Math.abs(l[0]![0].getBoundingClientRect().top - top) <= 4)
+        if (line) line.push(it)
+        else lines.push([it])
+      }
+      for (const line of lines) {
+        if (line.length < 2) continue
+        const tops = line.map(([, c]) => c.getBoundingClientRect().top)
+        const spread = Math.max(...tops) - Math.min(...tops)
+        if (spread > tol)
+          add({
+            kind: "fields",
+            severity: "fix",
+            element: parent,
+            message: `Fields side by side have their controls ${round(spread)}px apart in height: a label or help wraps in some of them. Lay them out with FieldRow, or keep each label to one line.`,
+            measured: { spread: round(spread) },
+          })
       }
     }
 

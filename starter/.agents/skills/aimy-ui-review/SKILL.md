@@ -28,6 +28,9 @@ Find every place the work breaks an AiMY rule, say what a person would notice, a
 
 - AI never applies a change silently. A change AiMY proposes is shown for Accept, Edit or Reject (`Suggestion`, `ChangeReview`). Flag AI output written straight into a record.
 - A direct action happens at once and ends in a toast with Undo. Flag a direct action with no Undo, and an Undo that does not restore what was there.
+- Flag a toast title over 40 characters or a second line over 60, two sentences in a toast, a plain toast where part of the action didn't go (`tone: "warn"`), and `celebrate` on anything but a target someone set.
+- Flag Fields laid side by side in the app's own grid or flex row instead of a `FieldRow`, and a label carrying its unit or period ("(EGP per month)") that belongs in help.
+- Flag a calculation explained in prose ("Subtract …, multiply by 12 …"); it is a `Formula` with the person's figures.
 - Each action declares its entry mode (`EntryAction`) and each surfaced item its work state (`WorkState`).
 - An insight comes with its next step, and a number in a sentence opens the set it counts.
 - A conversation, an answer, generated content, a draft, confirmation of a workflow and drill-through open in the AiMY Canvas (`Canvas`), over the work they are about. Flag any of them on a new page, in a `Sheet` or in a side panel, unless the brief explicitly asked for a side sheet.

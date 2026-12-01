@@ -54,6 +54,8 @@ Doctrine, from the AiMY Knowledge-to-Action doctrine and the products:
 - One-click inline controls with toast undo. No modal, picker, choice list or drag as the only way to do something. Ask before anything destructive with a typed confirmation, never a plain "Are you sure?".
 - When space runs out, change a component's form (a drawer, a menu, its own line). Never hide it, and never shrink it past use.
 - Mark AI with the AiMY mark (`AimyMark`), never with sparkles.
+- Line things up as the eye sees them, not as the boxes say. Fields side by side go in a `FieldRow`, so every box on a line starts at one height and a label or help that wraps never drops its box below its neighbours'; keep labels to one line and put the unit or the rule in help. An icon beside text sits on the first line's capitals; pills and buttons in a row share a height. Check every screen with the `aimy-ui-visual-review` skill before showing it.
+- A toast is a receipt: a title of a few words (40 characters at most) and, only if needed, one short line (60 at most); never two sentences or what the screen already shows. Its tone says the moment: none for done as asked, `celebrate` when a target someone set is reached, `warn` when it's done but something needs a look (with the action that fixes it), `err` when it failed.
 
 Accessibility (WCAG 2.2 AA in both themes):
 
@@ -67,6 +69,7 @@ Writing:
 - Plain English. Say "call", never "ring"; "contacts", never "board" or "book". No sales slang.
 - A verb on every button that names the action; never "Open" or "Learn more" when the real action has a name. A card captioned with the page it opens says "Open": the diary door is captioned Diary, so its link is Open.
 - Errors say what happened and what to do next.
+- Explain how a number is worked out as an equation (`Formula`, several in `Formulas`), never a paragraph of "subtract, multiply, divide": the result, =, each quantity named as the screen names it with the person's own figure under it, and the real signs (−, ×, ÷). A condition such as rounding or a floor goes in its `rule`, in words.
 
 Never:
 
@@ -100,7 +103,7 @@ Which component (one file per family; with the AiMY UI MCP server, `search_compo
 - Shell (8) → `reference/components-shell.md`
 - Documents (2) → `reference/components-documents.md`
 - Presentations (3) → `reference/components-presentations.md`
-- Data display (9) → `reference/components-data-display.md`
+- Data display (10) → `reference/components-data-display.md`
 - Charts (10) → `reference/components-charts.md`
 - Chat widgets (15) → `reference/components-chat-widgets.md`
 - AI: conversation (14) → `reference/components-ai-conversation.md`

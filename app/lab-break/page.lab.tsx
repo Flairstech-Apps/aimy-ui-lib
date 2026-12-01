@@ -33,6 +33,12 @@ import { TestResults } from "@/registry/aimy/ui/test-results"
 import { ToolResults } from "@/registry/aimy/ui/tool-results"
 import { stepsFromToolCalls } from "@/registry/aimy/lib/agent-run"
 import { fuzzyScore } from "@/registry/aimy/lib/text-match"
+import { Field, FieldRow } from "@/registry/aimy/ui/field"
+import { Formula, Formulas } from "@/registry/aimy/ui/formula"
+import { Input } from "@/registry/aimy/ui/input"
+import { Select, SelectItem } from "@/registry/aimy/ui/select"
+import { Textarea } from "@/registry/aimy/ui/textarea"
+import { toast } from "@/registry/aimy/ui/toast"
 
 const SETS: DataSet[] = ["demo", "worst", "empty", "one", "huge"]
 const SET_NAMES: Record<DataSet, string> = { demo: "Demo data", worst: "Worst case", empty: "Empty", one: "One", huge: "1,000 rows" }
@@ -103,7 +109,52 @@ export default function BreakLab() {
 
   return (
     <div dir={dir} className="mx-auto flex max-w-[90rem] flex-col gap-8 px-4 py-6 pb-28" key={`${data}-${dir}`}>
-      <h1 className="text-xl font-semibold text-ink">Break lab: parts new in 2.2.0 · {SET_NAMES[data]}</h1>
+      <h1 className="text-xl font-semibold text-ink">Break lab: parts new in 2.2.0 and 2.2.1 · {SET_NAMES[data]}</h1>
+
+      <Frame title="FieldRow (2.2.1)" real="64rem" width={width}>
+        <FieldRow>
+          {f.fields.map((x, i) => (
+            <Field key={i} label={x.label} help={x.help} error={x.error} optional={x.optional}>
+              {x.kind === "textarea" ? (
+                <Textarea defaultValue={x.value} rows={2} />
+              ) : x.kind === "select" ? (
+                <Select defaultValue={x.value}>
+                  <SelectItem value="monthly">Monthly</SelectItem>
+                  <SelectItem value="weekly">{data === "worst" ? `Every other week, on the last working day (${f.GERMAN})` : "Weekly"}</SelectItem>
+                </Select>
+              ) : (
+                <Input defaultValue={x.value} />
+              )}
+            </Field>
+          ))}
+        </FieldRow>
+        <p className="mt-4 text-xs text-ink">Content after the row.</p>
+      </Frame>
+
+      <Frame title="Formula (2.2.1)" real="40rem" width={width}>
+        <Formulas>
+          <Formula result={f.formula.result} parts={f.formula.parts} rule={f.formula.rule} />
+          <Formula result={{ label: "Employee insurance" }} parts={data === "worst" ? ["−", ")", { label: "Insured wage" }, "×", "×", { label: `${f.GERMAN} rate` }, "("] : [{ label: "Insured wage" }, "×", { label: "Rate" }]} />
+        </Formulas>
+      </Frame>
+
+      <Frame title="Toast tones (2.2.1): press each" real="40rem" width={width}>
+        <div className="flex flex-wrap gap-2">
+          {f.toasts.map((t, i) => (
+            <button
+              key={i}
+              type="button"
+              className="rounded border border-edge px-2 py-1 text-xs text-ink"
+              onClick={() => toast(t.title, { tone: t.tone, sub: t.sub, action: t.action ? { label: t.action, onClick: () => {} } : undefined, onUndo: t.undo ? () => {} : undefined })}
+            >
+              Toast {i + 1} ({t.tone})
+            </button>
+          ))}
+          <button type="button" className="rounded border border-edge px-2 py-1 text-xs text-ink" onClick={() => (toast("We couldn't send it", { tone: "err" }), window.setTimeout(() => toast("Sent to 48 of 50 contacts", { tone: "warn" }), 300))}>
+            Err then warn, 300ms apart
+          </button>
+        </div>
+      </Frame>
 
       <Frame title="Message: cut and refused, with the run above" real="53rem" width={width}>
         <Message speaker="aimy" status="cut" note={data === "worst" ? `AiMY ran out of room before it finished. ${f.LONG_URL}` : undefined} before={<AgentPlan items={f.plan} planning={data === "empty"} />}>

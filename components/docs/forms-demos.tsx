@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Button } from "@/registry/aimy/ui/button"
 import { Checkbox } from "@/registry/aimy/ui/checkbox"
 import { CopyButton } from "@/registry/aimy/ui/copy-button"
-import { Field } from "@/registry/aimy/ui/field"
+import { Field, FieldRow } from "@/registry/aimy/ui/field"
 import { Input } from "@/registry/aimy/ui/input"
 import { PasswordField } from "@/registry/aimy/ui/password-field"
 import { SearchField } from "@/registry/aimy/ui/search-field"
@@ -40,6 +40,25 @@ export function FieldsDemo({ variant }: { variant: "box" | "line" }) {
         </Button>
       </div>
     </form>
+  )
+}
+
+export function FieldRowDemo() {
+  return (
+    <FieldRow>
+      <Field label="Monthly base Gross (EGP)">
+        <Input defaultValue="30,000" inputMode="decimal" />
+      </Field>
+      <Field label="Insured wage (EGP per month)" help="Blank uses the workspace default. Zero means no contribution.">
+        <Input defaultValue="16,700" inputMode="decimal" />
+      </Field>
+      <Field label="Paid days">
+        <Input defaultValue="30" inputMode="numeric" />
+      </Field>
+      <Field label="Confirmed loyalty bonus Gross (EGP)" help="Leave blank if there is no bonus." optional>
+        <Input inputMode="decimal" />
+      </Field>
+    </FieldRow>
   )
 }
 
