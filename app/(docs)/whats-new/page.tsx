@@ -44,7 +44,7 @@ const ENTRIES: Entry[] = [
       { kind: "changed", name: "Select", href: c("select"), text: "Inside a Field it takes the text fields' height, so a row of fields shares one bottom edge. On its own it stays the 32px pill." },
       { kind: "changed", name: "Visual audit", href: "/agents/visual-audit.js", text: "Finds fields side by side whose boxes start at different heights or are different heights." },
     ],
-    run: "pnpm up @flairstech-aimy/ui@latest",
+    run: BOTH,
   },
   {
     label: "2.2.0",
