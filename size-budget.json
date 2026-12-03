@@ -1,5 +1,5 @@
 {
-  "$comment": "Gzipped limits in KB, checked by scripts/size-budget.mjs in pnpm build. item is the default per registry item; items lists the larger ones by name. Raise a limit on purpose, in the change that needs it. tokens is index.css and what it imports; sheets are the opt-in files (pet.css loads only in apps that show a pet). mcp: what the MCP server answers, in KB of text: get_component concise, detailed and with source (its files capped at 60,000 characters by the server), and search_components listing 50; rules is get_rules and each rules resource, skill each get_skill and skill resource.",
+  "$comment": "Gzipped limits in KB, checked by scripts/size-budget.mjs in pnpm build. item is the default per registry item; items lists the larger ones by name. Raise a limit on purpose, in the change that needs it. tokens is index.css and what it imports; sheets are the opt-in files (pet.css loads only in apps that show a pet). mcp: what the MCP server answers, in KB of text: get_component concise, detailed and with source (its files capped at 60,000 characters by the server), and search_components listing 50; rules is get_rules and each rules resource, skill each get_skill and skill resource. behaviors-agent rose to 13 on 3 Dec 2026: WebMCP on the current draft (AbortSignal per offer, annotations) and the bridge refusing a go-ahead whose part moved.",
   "item": 9,
   "items": {
     "init": 140,
@@ -7,7 +7,7 @@
     "deck": 14,
     "recovery": 12,
     "behaviors-testing": 11,
-    "behaviors-agent": 11,
+    "behaviors-agent": 13,
     "pet-engine": 48
   },
   "tokens": 90,

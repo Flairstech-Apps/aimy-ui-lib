@@ -523,7 +523,8 @@
         }
       ],
       "registryDependencies": [
-        "@aimy/theme-constants"
+        "@aimy/theme-constants",
+        "@aimy/announce"
       ],
       "meta": {
         "docs": "/foundations/behaviors/"
@@ -1405,7 +1406,8 @@
       "registryDependencies": [
         "@aimy/theme",
         "@aimy/utils",
-        "@aimy/button"
+        "@aimy/button",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -1543,7 +1545,8 @@
       ],
       "registryDependencies": [
         "@aimy/theme",
-        "@aimy/utils"
+        "@aimy/utils",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -1569,7 +1572,10 @@
         "@aimy/calendar",
         "@aimy/popover",
         "@aimy/behaviors",
-        "@aimy/behaviors-agent"
+        "@aimy/behaviors-agent",
+        "@aimy/button",
+        "@aimy/field",
+        "@aimy/input"
       ],
       "files": [
         {
@@ -2234,7 +2240,8 @@
         "@aimy/aimy-mark",
         "@aimy/orb",
         "@aimy/use-voice",
-        "@aimy/dialog-primitive"
+        "@aimy/dialog-primitive",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -2260,7 +2267,8 @@
         "@aimy/aimy-mark",
         "@aimy/button",
         "@aimy/orb",
-        "@aimy/use-voice"
+        "@aimy/use-voice",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -2511,7 +2519,8 @@
         "@aimy/agent-run",
         "@aimy/icon-button",
         "@aimy/input",
-        "@aimy/toast"
+        "@aimy/toast",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -2538,7 +2547,8 @@
         "@aimy/input",
         "@aimy/textarea",
         "@aimy/agent-run",
-        "@aimy/toast"
+        "@aimy/toast",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -2662,7 +2672,8 @@
         "@aimy/utils",
         "@aimy/button",
         "@aimy/textarea",
-        "@aimy/option-list"
+        "@aimy/option-list",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -2680,7 +2691,8 @@
       "registryDependencies": [
         "@aimy/theme",
         "@aimy/utils",
-        "@aimy/button"
+        "@aimy/button",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -2839,7 +2851,8 @@
         "@aimy/theme",
         "@aimy/utils",
         "@aimy/progress",
-        "@aimy/agent-run"
+        "@aimy/agent-run",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -2861,7 +2874,8 @@
         "@aimy/utils",
         "@aimy/icon-button",
         "@aimy/input",
-        "@aimy/toast"
+        "@aimy/toast",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -2903,7 +2917,8 @@
         "@aimy/theme",
         "@aimy/utils",
         "@aimy/button",
-        "@aimy/toast"
+        "@aimy/toast",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -2944,7 +2959,8 @@
       "registryDependencies": [
         "@aimy/theme",
         "@aimy/utils",
-        "@aimy/icon-button"
+        "@aimy/icon-button",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -3105,7 +3121,8 @@
       "dependencies": [],
       "registryDependencies": [
         "@aimy/theme",
-        "@aimy/utils"
+        "@aimy/utils",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -3185,7 +3202,8 @@
       "registryDependencies": [
         "@aimy/theme",
         "@aimy/utils",
-        "@aimy/thinking"
+        "@aimy/thinking",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -3308,7 +3326,8 @@
         "@aimy/utils",
         "@aimy/segmented",
         "@aimy/toast",
-        "@aimy/ai-types"
+        "@aimy/ai-types",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -3379,7 +3398,8 @@
         "@aimy/theme",
         "@aimy/utils",
         "@aimy/aimy-mark",
-        "@aimy/icon-button"
+        "@aimy/icon-button",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -3711,7 +3731,8 @@
       "dependencies": [],
       "registryDependencies": [
         "@aimy/theme",
-        "@aimy/utils"
+        "@aimy/utils",
+        "@aimy/behaviors-agent"
       ],
       "files": [
         {
@@ -3787,7 +3808,8 @@
       "dependencies": [],
       "registryDependencies": [
         "@aimy/theme",
-        "@aimy/utils"
+        "@aimy/utils",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -3879,7 +3901,8 @@
         "@aimy/utils",
         "@aimy/chip",
         "@aimy/segmented",
-        "@aimy/hover-card"
+        "@aimy/hover-card",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -4109,7 +4132,8 @@
       ],
       "registryDependencies": [
         "@aimy/theme",
-        "@aimy/utils"
+        "@aimy/utils",
+        "@aimy/announce"
       ],
       "files": [
         {
@@ -4179,7 +4203,8 @@
         "@aimy/button",
         "@aimy/icon-button",
         "@aimy/thinking",
-        "@aimy/toast"
+        "@aimy/toast",
+        "@aimy/announce"
       ],
       "files": [
         {
