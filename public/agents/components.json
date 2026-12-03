@@ -1844,7 +1844,7 @@
     "title": "Generative UI",
     "group": "AI: conversation",
     "kind": "component",
-    "description": "AiMY answers with interface drawn only from library parts: GenerativeUI renders a model's show_ui spec (finished or streaming, each part as soon as it is whole) with WidgetFrame, StatTiles, TrendChart, KpiWidget, RankedList, DataTable, Donut, TargetBar, DescriptionList, Notice, Tag and Button. AIMY_UI is the catalogue (every figure must say what it means), AIMY_UI_RENDER how each is drawn; extend both with your own parts. No model code runs; what is left out goes to onProblems.",
+    "description": "AiMY answers with interface drawn only from library parts: GenerativeUI renders a model's show_ui spec (finished or streaming, each part as soon as it is whole) with WidgetFrame, StatTiles, TrendChart, KpiWidget, RankedList, DataTable, Donut, TargetBar, DescriptionList, Notice, Tag and Button, and the parts to ask and collect: fields side by side (FieldRow), text and number fields, a choice (Select), one-click options (OptionList), a review before acting (ActionReview) and people (CandidateCards). AIMY_UI is the catalogue (every figure must say what it means), AIMY_UI_RENDER how each is drawn; extend both with your own parts. Inputs bound to a data model write back through onBind. No model code runs; what is left out goes to onProblems.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/generative-ui/",
     "words": [
       "generated ui",
@@ -2708,7 +2708,7 @@
     "title": "A2UI",
     "group": "AI: standards",
     "kind": "component",
-    "description": "An A2UI surface drawn with AiMY's own parts: useA2ui folds the agent's messages, A2uiSurfaceView draws a surface through GenerativeUI (catalogue parts only, anything else dropped and named) and sends a person's actions back as A2UI action messages.",
+    "description": "An A2UI surface drawn with AiMY's own parts: useA2ui folds the agent's messages (1.0, or 0.9 and 0.8 upgraded) and answers its function calls with the functions you offer, A2uiSurfaceView draws a surface through GenerativeUI (catalogue parts only, anything else dropped and named), writes the person's answers into the data model (onDataChange) and sends their actions back as A2UI action messages, with the data model when the surface asked.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/a2ui-surface/",
     "words": [
       "a2ui",
@@ -2719,7 +2719,7 @@
     ],
     "use": [
       "Let agents build only from the catalogue; anything else is dropped and named back to the agent.",
-      "Answer each surface's actions with the data model when the surface asks for it."
+      "Bind fields to the data model and pass onDataChange, so what the person types goes back with the next action."
     ]
   },
   {
@@ -3183,7 +3183,7 @@
     "title": "A2UI",
     "group": "Libraries and hooks",
     "kind": "lib",
-    "description": "A2UI (Google's open agent-to-user interface standard, 1.0 and v0.9) for the library: a2uiCatalog exports the generative UI catalogue as an A2UI catalog (prop schemas, children rules, rules text, catalog id); applyA2ui folds createSurface, updateComponents, updateDataModel and deleteSurface (and v0.8 names); surfaceToUi turns a surface into the tree GenerativeUI draws, resolving data bindings; a2uiAction writes what a person did back to the agent.",
+    "description": "A2UI (Google's open agent-to-user interface standard) for the library, speaking 1.0 and reading 0.9 and 0.8 (a2uiUpgrade): a2uiCatalog writes the generative UI catalogue as an A2UI 1.0 catalog (protocolVersion, one flat schema per part, allowedChildren, instructions, functions with allowedCallers) under a versioned id; applyA2ui folds createSurface (with components and dataModel), updateComponents, updateDataModel (null removes a key) and deleteSurface, refusing unknown @ keys and themes; surfaceToUi resolves {\"@path\"} bindings, list templates and remembers what is bound so inputs write back (a2uiSet); runA2uiFunction answers callRendererFunction under the spec's rules (rendererOnly and gesture-only functions refused), and bridgeFunctions offers the agent bridge's actions through it; a2uiAction writes what a person did back to the agent.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/a2ui-surface/",
     "words": [
       "a2ui",
@@ -3192,10 +3192,15 @@
       "a2uiCatalog",
       "readPointer",
       "writePointer",
+      "a2uiUpgrade",
       "applyA2ui",
+      "a2uiSet",
       "surfaceToUi",
       "a2uiAction",
-      "AIMY_CATALOG_ID"
+      "runA2uiFunction",
+      "bridgeFunctions",
+      "AIMY_CATALOG_ID",
+      "AIMY_CATALOG_IDS"
     ]
   },
   {

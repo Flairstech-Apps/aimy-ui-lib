@@ -3,7 +3,7 @@
   "title": "A2UI",
   "group": "AI: standards",
   "kind": "component",
-  "description": "An A2UI surface drawn with AiMY's own parts: useA2ui folds the agent's messages, A2uiSurfaceView draws a surface through GenerativeUI (catalogue parts only, anything else dropped and named) and sends a person's actions back as A2UI action messages.",
+  "description": "An A2UI surface drawn with AiMY's own parts: useA2ui folds the agent's messages (1.0, or 0.9 and 0.8 upgraded) and answers its function calls with the functions you offer, A2uiSurfaceView draws a surface through GenerativeUI (catalogue parts only, anything else dropped and named), writes the person's answers into the data model (onDataChange) and sends their actions back as A2UI action messages, with the data model when the surface asked.",
   "lead": "Google's open standard for agent-drawn interface, drawn with AiMY's own parts.",
   "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/a2ui-surface/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/a2ui-surface.json",
@@ -27,6 +27,12 @@
           "description": "The client-to-server message for what the person did."
         },
         {
+          "name": "onDataChange",
+          "type": "(message: { version: string; updateDataModel: { surfaceId: string; path: string; value: unknown; }; }) => void",
+          "optional": true,
+          "description": "A person's change to a bound value, as the local updateDataModel message: pass useA2ui's apply."
+        },
+        {
           "name": "catalog",
           "type": "UiCatalog",
           "optional": true
@@ -47,20 +53,22 @@
     {
       "name": "useA2ui",
       "kind": "function",
-      "signature": "useA2ui(): { surfaces: A2uiSurfaces; apply: ActionDispatch<[m: unknown]>; }",
-      "description": "Holds every surface the agent has opened, folded from its messages."
+      "signature": "useA2ui(options?: UseA2uiOptions): { surfaces: A2uiSurfaces; apply: (message: unknown) => void; }",
+      "description": "Holds every surface the agent has opened, folded from its messages; answers its function calls."
     }
   ],
   "examples": [
-    "const a2ui = useA2ui()\nagent.on(\"a2ui\", (message) => a2ui.apply(message))   // AG-UI CUSTOM events, MCP tool results, A2A\n<A2uiSurfaceView surfaces={a2ui.surfaces} surfaceId=\"renewals\" onSend={(msg) => agent.send(msg)} />\n\n// Tell the agent which catalog to build from: createSurface's catalogId\nconst catalog = a2uiCatalog(AIMY_UI)   // or fetch https://aimy-ui-lib.aimy.flairstech.com/a2ui/catalog.json"
+    "const a2ui = useA2ui({ functions: bridgeFunctions(bridge), send: (msg) => agent.send(msg) })\nagent.on(\"a2ui\", (message) => a2ui.apply(message))   // AG-UI CUSTOM events, MCP tool results, A2A\n<A2uiSurfaceView surfaces={a2ui.surfaces} surfaceId=\"renewals\"\n  onSend={(msg) => agent.send(msg)} onDataChange={a2ui.apply} />\n\n// Tell the agent which catalog to build from: createSurface's catalogId\nconst catalog = a2uiCatalog(AIMY_UI)   // or fetch https://aimy-ui-lib.aimy.flairstech.com/a2ui/catalog/v2.json"
   ],
   "do": [
     "Let agents build only from the catalogue; anything else is dropped and named back to the agent.",
-    "Answer each surface's actions with the data model when the surface asks for it."
+    "Bind fields to the data model and pass onDataChange, so what the person types goes back with the next action.",
+    "Offer the page's actions to the agent with bridgeFunctions, so the person's rules, asks and recent edits still decide."
   ],
   "dont": [
     "Render HTML or code an agent sends.",
-    "Act on a button the person didn't press."
+    "Act on a button the person didn't press.",
+    "Give an agent a function that changes the page without the bridge, or one marked to need the person's own click."
   ],
   "synonyms": [
     "a2ui",

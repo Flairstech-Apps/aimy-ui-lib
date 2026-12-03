@@ -24,7 +24,11 @@ export type UiPart = {
 
 export type UiCatalog = Record<string, UiPart>
 
-export type UiNode = { type: string; props: Record<string, unknown>; children?: UiNode[] }
+/**
+ * One part of an answer. bind names the props that stand for a value in a data model (an A2UI surface's
+ * JSON Pointer path), so an input the person changes writes back there.
+ */
+export type UiNode = { type: string; props: Record<string, unknown>; children?: UiNode[]; bind?: Record<string, string> }
 
 export type UiCheck = { node: UiNode | null; problems: string[] }
 
@@ -126,6 +130,10 @@ export function checkUi(spec: unknown, catalog: UiCatalog, options: { partial?: 
     const props = checkProps(part.props, isObj(raw.props) ? raw.props : {}, here, problems, partial)
     if (!props.ok) return null
     const node: UiNode = { type: raw.type, props: props.value }
+    if (isObj(raw.bind)) {
+      const bind = Object.fromEntries(Object.entries(raw.bind).filter(([k, v]) => typeof v === "string" && Object.hasOwn(part.props, k)))
+      if (Object.keys(bind).length) node.bind = bind as Record<string, string>
+    }
     if (part.children) {
       const kids = Array.isArray(raw.children) ? raw.children : []
       node.children = kids.map((k, i) => walk(k, `${here}.children[${i}]`)).filter((n): n is UiNode => !!n)

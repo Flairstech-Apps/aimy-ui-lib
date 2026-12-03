@@ -121,6 +121,77 @@ export const AIMY_UI: UiCatalog = {
     description: "A few short labels.",
     props: { items: { type: "array", description: "The labels", max: 12, items: { type: "object", description: "One label", props: { text: str("The words"), tone: { type: "string", description: "Its colour", enum: ["neutral", "ok", "warn", "err", "info", "ai"], optional: true } } } } },
   },
+  Fields: {
+    description: "Fields side by side on a wide screen, one under another on a narrow one; every box on a line starts at one height.",
+    props: {},
+    children: true,
+  },
+  TextField: {
+    description: "A labelled text box the person fills in. Bind value to the data model so the answer is sent with the next action.",
+    props: {
+      label: str("What to enter, in one line"),
+      value: str("What it holds now", true),
+      help: str("The unit, the rule or an example, under the box", true),
+      multiline: { type: "boolean", description: "Several lines (a note, a message)", optional: true },
+    },
+  },
+  NumberField: {
+    description: "A labelled number box. Put the unit in help, not the label.",
+    props: { label: str("What the number is"), value: num("What it holds now", true), help: str("The unit or the rule", true) },
+  },
+  Choice: {
+    description: "Pick one from a list of more than four; for fewer, use Options.",
+    props: {
+      label: str("What is being chosen"),
+      value: str("The chosen option's value", true),
+      options: { type: "array", description: "The options", max: 50, items: { type: "object", description: "One option", props: { value: str("Its value"), label: str("Its words") } } },
+    },
+  },
+  Options: {
+    description: "A question with a few one-click answers; the answer goes back as the action.",
+    props: {
+      question: str("The question", true),
+      action: str("The action name the answer is sent with"),
+      options: {
+        type: "array",
+        description: "Two to six answers",
+        max: 6,
+        items: { type: "object", description: "One answer", props: { value: str("Its value"), label: str("Its words"), description: str("A line under it", true) } },
+      },
+    },
+  },
+  Review: {
+    description: "AiMY asks before it acts: what it will do as a question, the exact values, the action's own verb to go ahead, and Don't do it. The decision goes back as the action (payload approve or reject).",
+    props: {
+      title: str("The question: Send the renewal email to Dana Whitfield?"),
+      verb: str("The go-ahead button's words: Send the email"),
+      values: { type: "record", description: "Exactly what it will send, by name", optional: true },
+      action: str("The action name the decision is sent with"),
+    },
+  },
+  People: {
+    description: "People as cards: a shortlist, contacts to call, candidates. One person in full is a Facts list.",
+    props: {
+      items: {
+        type: "array",
+        description: "The people, best first",
+        max: 12,
+        items: {
+          type: "object",
+          description: "One person",
+          props: {
+            id: str("Unique id"),
+            name: str("Their name"),
+            role: str("Their role", true),
+            company: str("Where they work", true),
+            location: str("Where they are", true),
+            match: num("How well they fit, 0 to 100", true),
+          },
+        },
+      },
+      action: str("The action name sent when the person opens one (payload: its id)", true),
+    },
+  },
   Actions: {
     description: "Buttons for what to do next; the app decides what each does.",
     props: {

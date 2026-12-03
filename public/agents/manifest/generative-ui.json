@@ -3,7 +3,7 @@
   "title": "Generative UI",
   "group": "AI: conversation",
   "kind": "component",
-  "description": "AiMY answers with interface drawn only from library parts: GenerativeUI renders a model's show_ui spec (finished or streaming, each part as soon as it is whole) with WidgetFrame, StatTiles, TrendChart, KpiWidget, RankedList, DataTable, Donut, TargetBar, DescriptionList, Notice, Tag and Button. AIMY_UI is the catalogue (every figure must say what it means), AIMY_UI_RENDER how each is drawn; extend both with your own parts. No model code runs; what is left out goes to onProblems.",
+  "description": "AiMY answers with interface drawn only from library parts: GenerativeUI renders a model's show_ui spec (finished or streaming, each part as soon as it is whole) with WidgetFrame, StatTiles, TrendChart, KpiWidget, RankedList, DataTable, Donut, TargetBar, DescriptionList, Notice, Tag and Button, and the parts to ask and collect: fields side by side (FieldRow), text and number fields, a choice (Select), one-click options (OptionList), a review before acting (ActionReview) and people (CandidateCards). AIMY_UI is the catalogue (every figure must say what it means), AIMY_UI_RENDER how each is drawn; extend both with your own parts. Inputs bound to a data model write back through onBind. No model code runs; what is left out goes to onProblems.",
   "lead": "AiMY answers with interface, not only words: figures, a trend, a ranked list, a table, the next step as a button. The model describes the answer; the library draws it with its own parts, so every answer is on brand and accessible, and no model code ever runs.",
   "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/generative-ui/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/generative-ui.json",
@@ -45,6 +45,12 @@
           "type": "(problems: string[]) => void",
           "optional": true,
           "description": "What was left out, as sentences to send back to the model. Called when the answer is finished."
+        },
+        {
+          "name": "onBind",
+          "type": "(path: string, value: unknown) => void",
+          "optional": true,
+          "description": "The person changed a bound value (an input whose value is bound to a data model): its path and the new value."
         },
         {
           "name": "className",
@@ -114,6 +120,13 @@
     "tag",
     "target-bar",
     "trend-chart",
-    "widget-frame"
+    "widget-frame",
+    "action-review",
+    "candidate-card",
+    "field",
+    "input",
+    "option-list",
+    "select",
+    "textarea"
   ]
 }

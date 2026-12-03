@@ -2,16 +2,23 @@
 
 import { BarChart3, Calendar, FileText, LayoutGrid, type LucideIcon, Table2, Users, Wallet } from "lucide-react"
 import { Component, type ReactNode, useEffect, useMemo } from "react"
+import { ActionReview } from "@/components/action-review"
 import { Button } from "@/components/button"
+import { CandidateCards } from "@/components/candidate-card"
 import { DataTable } from "@/components/data-table"
 import { DescriptionList } from "@/components/description-list"
+import { Field, FieldRow } from "@/components/field"
+import { Input } from "@/components/input"
 import { Donut } from "@/components/donut"
 import { KpiWidget } from "@/components/kpi-widget"
 import { Notice } from "@/components/notice"
+import { OptionList } from "@/components/option-list"
 import { RankedList } from "@/components/ranked-list"
+import { Select, SelectItem } from "@/components/select"
 import { StatTile, StatTiles } from "@/components/stat-tile"
 import { Tag } from "@/components/tag"
 import { TargetBar } from "@/components/target-bar"
+import { Textarea } from "@/components/textarea"
 import { TrendChart } from "@/components/trend-chart"
 import { WidgetFrame } from "@/components/widget-frame"
 import { type UiCatalog, type UiNode, checkUi, parsePartialJson } from "@/lib/generative-ui"
@@ -29,7 +36,13 @@ import { AIMY_UI } from "@/components/generative-ui-catalog"
 export { AIMY_UI, ICON_NAMES } from "@/components/generative-ui-catalog"
 
 type P = Record<string, unknown>
-type Ctx = { onAction?: (action: string, payload?: string) => void }
+type Ctx = {
+  onAction?: (action: string, payload?: string) => void
+  /** Whether a prop is bound to a data model (an A2UI surface's): then the part shows that value and writes back to it. */
+  bound: (prop: string) => boolean
+  /** The person changed a bound value. */
+  set: (prop: string, value: unknown) => void
+}
 type Renderer = (props: P, children: ReactNode, ctx: Ctx) => ReactNode
 
 const fmt = (unit: unknown) => (n: number) =>
@@ -105,6 +118,69 @@ export const AIMY_UI_RENDER: Record<string, Renderer> = {
       ))}
     </div>
   ),
+  Fields: (_p, c) => <FieldRow>{c}</FieldRow>,
+  TextField: (p, _c, ctx) => {
+    const value = p.value === undefined ? "" : String(p.value)
+    const box = ctx.bound("value") ? { value, onChange: (e: { target: { value: string } }) => ctx.set("value", e.target.value) } : { defaultValue: value }
+    return (
+      <Field label={String(p.label)} help={p.help as string | undefined}>
+        {p.multiline ? <Textarea {...box} /> : <Input {...box} />}
+      </Field>
+    )
+  },
+  NumberField: (p, _c, ctx) => {
+    const value = p.value === undefined ? "" : String(p.value)
+    return (
+      <Field label={String(p.label)} help={p.help as string | undefined}>
+        {ctx.bound("value") ? (
+          <Input
+            inputMode="decimal"
+            value={value}
+            onChange={(e) => ctx.set("value", e.target.value.trim() !== "" && Number.isFinite(Number(e.target.value)) ? Number(e.target.value) : e.target.value)}
+          />
+        ) : (
+          <Input inputMode="decimal" defaultValue={value} />
+        )}
+      </Field>
+    )
+  },
+  Choice: (p, _c, ctx) => (
+    <Field label={String(p.label)}>
+      <Select {...(ctx.bound("value") ? { value: String(p.value ?? "") } : { defaultValue: p.value as string | undefined })} onValueChange={(v) => ctx.set("value", v)}>
+        {(p.options as P[]).map((o) => (
+          <SelectItem key={String(o.value)} value={String(o.value)}>
+            {String(o.label)}
+          </SelectItem>
+        ))}
+      </Select>
+    </Field>
+  ),
+  Options: (p, _c, ctx) => (
+    <OptionList
+      question={p.question as string | undefined}
+      options={(p.options as P[]).map((o) => ({ value: String(o.value), label: String(o.label), ...(o.description ? { description: String(o.description) } : {}) }))}
+      onPick={(values) => ctx.onAction?.(String(p.action), values.join(","))}
+    />
+  ),
+  Review: (p, _c, ctx) => (
+    <ActionReview
+      actions={[{ name: String(p.action), title: String(p.title), verb: String(p.verb), args: (p.values as Record<string, unknown> | undefined) ?? {}, allowed: ["approve", "reject"] }]}
+      onSubmit={([d]) => d && ctx.onAction?.(String(p.action), d.type === "reject" && d.message ? `reject: ${d.message}` : d.type)}
+    />
+  ),
+  People: (p, _c, ctx) => (
+    <CandidateCards
+      candidates={(p.items as P[]).map((i) => ({
+        id: String(i.id),
+        name: String(i.name),
+        ...(i.role ? { role: String(i.role) } : {}),
+        ...(i.company ? { company: String(i.company) } : {}),
+        ...(i.location ? { location: String(i.location) } : {}),
+        ...(typeof i.match === "number" ? { match: i.match } : {}),
+      }))}
+      {...(p.action ? { onView: (c: { id: string }) => ctx.onAction?.(String(p.action), c.id) } : {})}
+    />
+  ),
   Actions: (p, _c, ctx) => (
     <div className="flex flex-wrap justify-end gap-2">
       {(p.buttons as P[]).map((b, i) => (
@@ -142,10 +218,12 @@ type GenerativeUIProps = {
   onAction?: (action: string, payload?: string) => void
   /** What was left out, as sentences to send back to the model. Called when the answer is finished. */
   onProblems?: (problems: string[]) => void
+  /** The person changed a bound value (an input whose value is bound to a data model): its path and the new value. */
+  onBind?: (path: string, value: unknown) => void
   className?: string
 }
 
-export function GenerativeUI({ spec, stream, catalog = AIMY_UI, render = AIMY_UI_RENDER, onAction, onProblems, className }: GenerativeUIProps) {
+export function GenerativeUI({ spec, stream, catalog = AIMY_UI, render = AIMY_UI_RENDER, onAction, onProblems, onBind, className }: GenerativeUIProps) {
   const streaming = stream !== undefined
   const raw = useMemo(() => (streaming ? parsePartialJson(stream) : typeof spec === "string" ? parsePartialJson(spec) : spec), [streaming, stream, spec])
   const checked = useMemo(() => checkUi(raw, catalog, { partial: streaming }), [raw, catalog, streaming])
@@ -164,7 +242,14 @@ export function GenerativeUI({ spec, stream, catalog = AIMY_UI, render = AIMY_UI
           data-part={n.type}
           className="flex min-w-0 flex-col transition-[opacity,translate] duration-(--t-slow) ease-out motion-reduce:transition-none starting:translate-y-1.5 starting:opacity-0 [&>*]:flex-1"
         >
-          {r(n.props, kids, { onAction })}
+          {r(n.props, kids, {
+            onAction,
+            bound: (prop) => Boolean(n.bind?.[prop]),
+            set: (prop, value) => {
+              const path = n.bind?.[prop]
+              if (path) onBind?.(path, value)
+            },
+          })}
         </div>
       </PartBoundary>
     )

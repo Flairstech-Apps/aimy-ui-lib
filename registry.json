@@ -1708,7 +1708,7 @@
       "name": "a2ui",
       "type": "registry:lib",
       "title": "A2UI",
-      "description": "A2UI (Google's open agent-to-user interface standard, 1.0 and v0.9) for the library: a2uiCatalog exports the generative UI catalogue as an A2UI catalog (prop schemas, children rules, rules text, catalog id); applyA2ui folds createSurface, updateComponents, updateDataModel and deleteSurface (and v0.8 names); surfaceToUi turns a surface into the tree GenerativeUI draws, resolving data bindings; a2uiAction writes what a person did back to the agent.",
+      "description": "A2UI (Google's open agent-to-user interface standard) for the library, speaking 1.0 and reading 0.9 and 0.8 (a2uiUpgrade): a2uiCatalog writes the generative UI catalogue as an A2UI 1.0 catalog (protocolVersion, one flat schema per part, allowedChildren, instructions, functions with allowedCallers) under a versioned id; applyA2ui folds createSurface (with components and dataModel), updateComponents, updateDataModel (null removes a key) and deleteSurface, refusing unknown @ keys and themes; surfaceToUi resolves {\"@path\"} bindings, list templates and remembers what is bound so inputs write back (a2uiSet); runA2uiFunction answers callRendererFunction under the spec's rules (rendererOnly and gesture-only functions refused), and bridgeFunctions offers the agent bridge's actions through it; a2uiAction writes what a person did back to the agent.",
       "dependencies": [],
       "registryDependencies": [
         "@aimy/generative-ui-core"
@@ -1804,7 +1804,7 @@
       "name": "generative-ui",
       "type": "registry:component",
       "title": "Generative UI",
-      "description": "AiMY answers with interface drawn only from library parts: GenerativeUI renders a model's show_ui spec (finished or streaming, each part as soon as it is whole) with WidgetFrame, StatTiles, TrendChart, KpiWidget, RankedList, DataTable, Donut, TargetBar, DescriptionList, Notice, Tag and Button. AIMY_UI is the catalogue (every figure must say what it means), AIMY_UI_RENDER how each is drawn; extend both with your own parts. No model code runs; what is left out goes to onProblems.",
+      "description": "AiMY answers with interface drawn only from library parts: GenerativeUI renders a model's show_ui spec (finished or streaming, each part as soon as it is whole) with WidgetFrame, StatTiles, TrendChart, KpiWidget, RankedList, DataTable, Donut, TargetBar, DescriptionList, Notice, Tag and Button, and the parts to ask and collect: fields side by side (FieldRow), text and number fields, a choice (Select), one-click options (OptionList), a review before acting (ActionReview) and people (CandidateCards). AIMY_UI is the catalogue (every figure must say what it means), AIMY_UI_RENDER how each is drawn; extend both with your own parts. Inputs bound to a data model write back through onBind. No model code runs; what is left out goes to onProblems.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1823,7 +1823,14 @@
         "@aimy/tag",
         "@aimy/target-bar",
         "@aimy/trend-chart",
-        "@aimy/widget-frame"
+        "@aimy/widget-frame",
+        "@aimy/action-review",
+        "@aimy/candidate-card",
+        "@aimy/field",
+        "@aimy/input",
+        "@aimy/option-list",
+        "@aimy/select",
+        "@aimy/textarea"
       ],
       "files": [
         {
@@ -1840,7 +1847,7 @@
       "name": "a2ui-surface",
       "type": "registry:component",
       "title": "A2uiSurfaceView",
-      "description": "An A2UI surface drawn with AiMY's own parts: useA2ui folds the agent's messages, A2uiSurfaceView draws a surface through GenerativeUI (catalogue parts only, anything else dropped and named) and sends a person's actions back as A2UI action messages.",
+      "description": "An A2UI surface drawn with AiMY's own parts: useA2ui folds the agent's messages (1.0, or 0.9 and 0.8 upgraded) and answers its function calls with the functions you offer, A2uiSurfaceView draws a surface through GenerativeUI (catalogue parts only, anything else dropped and named), writes the person's answers into the data model (onDataChange) and sends their actions back as A2UI action messages, with the data model when the surface asked.",
       "dependencies": [],
       "registryDependencies": [
         "@aimy/theme",

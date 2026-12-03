@@ -50,7 +50,7 @@ const A2UI_MESSAGES: unknown[] = [
           id: "tiles",
           component: "StatTiles",
           items: [
-            { label: "Contracts due", value: { path: "/due" }, sub: "Three more than November" },
+            { label: "Contracts due", value: { "@path": "/due" }, sub: "Three more than November" },
             { label: "Value", value: "£184,000", sub: "A quarter of the year's renewals" },
           ],
         },
@@ -87,7 +87,7 @@ export function A2uiCatalogDemo() {
   const first = Object.entries(catalog.components).slice(0, 1)
   return (
     <CodeBlock what="the catalog, first component">
-      {JSON.stringify({ catalogId: catalog.catalogId, version: catalog.version, components: Object.fromEntries(first), rules: catalog.rules.split("\n").slice(0, 4).join("\n") + "\n…" }, null, 2)}
+      {JSON.stringify({ catalogId: catalog.catalogId, protocolVersion: catalog.protocolVersion, components: Object.fromEntries(first), instructions: catalog.instructions.split("\n").slice(0, 4).join("\n") + "\n…" }, null, 2)}
     </CodeBlock>
   )
 }

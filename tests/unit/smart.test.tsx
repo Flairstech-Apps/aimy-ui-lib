@@ -1,5 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
+import { mkdtempSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
 import path from "node:path"
 import { useState } from "react"
 import { describe, expect, it, vi } from "vitest"
@@ -34,7 +36,7 @@ describe("A2UI", () => {
     const widget = c.components.Widget as { required: string[]; properties: Record<string, unknown> }
     expect(widget.required).toEqual(expect.arrayContaining(["id", "component", "title"]))
     expect(widget.properties.children).toBeTruthy()
-    expect(c.rules).toMatch(/^Use only these components: Stack, Columns, Widget/)
+    expect(c.instructions).toMatch(/^Use only these components: Stack, Columns, Widget/)
   })
 
   it("folds messages into a surface, resolves bindings, and writes actions back", () => {
@@ -50,7 +52,7 @@ describe("A2UI", () => {
         ],
       },
     })
-    expect(surfaceToUi(s.x)).toEqual({ type: "Stack", props: {}, children: [{ type: "Heading", props: { text: "Dana" } }] })
+    expect(surfaceToUi(s.x)).toEqual({ type: "Stack", props: {}, children: [{ type: "Heading", props: { text: "Dana" }, bind: { text: "/who" } }] })
     expect(a2uiAction(s.x!, "go", { a: 1 }).action).toMatchObject({ name: "go", surfaceId: "x", context: { a: 1 }, dataModel: { who: "Dana" } })
     expect(applyA2ui(s, { deleteSurface: { surfaceId: "x" } })).toEqual({})
   })
@@ -257,5 +259,17 @@ describe("Agent benchmark", () => {
     expect(tasks.length).toBeGreaterThanOrEqual(5)
     for (const t of tasks) expect(scoreTask(t, path.resolve("bench/agent/reference", t.id!)).score).toBe(100)
     expect(scoreTask(tasks[0]!, path.resolve("bench/agent/nowhere")).score).toBe(0)
+  })
+
+  it("gives a stub that imports the right parts and draws nothing at most half", () => {
+    const task = loadTasks().find((t) => t.id === "approve-email")!
+    const dir = mkdtempSync(path.join(tmpdir(), "aimy-stub-"))
+    writeFileSync(
+      path.join(dir, "Screen.tsx"),
+      'import { ActionReview } from "@/components/action-review"\nimport { AgentPlan } from "@/components/agent-plan"\nimport { Message } from "@/components/message"\nexport default function Screen() { void ActionReview; void AgentPlan; void Message; return null }\n'
+    )
+    const r = scoreTask(task, dir, { typeErrs: [], drawn: { rendered: false, error: "It drew nothing.", axe: [] } })
+    expect(r.score).toBeLessThanOrEqual(50)
+    expect(r.notes.join(" ")).toMatch(/Didn't use on the screen: Message, ActionReview, AgentPlan/)
   })
 })

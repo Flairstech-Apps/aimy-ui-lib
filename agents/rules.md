@@ -107,7 +107,7 @@ An agent at work (AiMY running tools, from LangChain or any agent backend; map t
 - When AiMY needs the person to choose, it asks in the thread: `OptionList` for choices, `QuestionFlow` for several questions, `ChoiceSlider` for a number with what it means. Never a modal or a dropdown.
 - Long conversations: `Checkpoint` to go back (at once, with Undo); `ContextMeter` when the conversation is nearly too long for AiMY, with Summarise and carry on.
 - For developer products, AiMY's output is `CodeDiff`, `TerminalOutput`, `TestResults` and `StackTrace`; never a stack trace for anyone else (use `RecoveryState`).
-- Open standards: agents that speak A2UI draw only from the catalogue (`A2uiSurfaceView`, catalog at /a2ui/catalog.json); agents that speak AG-UI are read with `useAgUiRun` into the same parts.
+- Open standards: agents that speak A2UI (1.0; 0.9 and 0.8 are upgraded) draw only from the catalogue (`A2uiSurfaceView`, catalog at /a2ui/catalog/v2.json); pass `onDataChange={a2ui.apply}` so fields write the person's answers back, and offer the page's actions to the agent only through `bridgeFunctions(bridge)`, so the person's rules still decide. Agents that speak AG-UI are read with `useAgUiRun` into the same parts.
 - The composer takes the person's earlier questions (`history`): up arrow brings one back. Search results mark what matched (`Highlight`, `fuzzyScore`). Shortcuts are written once (`useShortcut("mod+k")`, `formatShortcut`, `ariaKeyshortcuts`). Anything fixed to a phone's bottom edge adds `var(--keyboard-inset, 0px)` (`useAvoidKeyboard`).
 
 Results inside a chat reply:
