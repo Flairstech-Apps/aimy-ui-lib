@@ -617,7 +617,10 @@
     "what is ai doing",
     "run banner",
     "background run",
-    "status"
+    "status",
+    "stuck",
+    "run is stuck",
+    "no progress"
   ],
   "run-problem": [
     "run failed",

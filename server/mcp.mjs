@@ -198,15 +198,34 @@ const wordsOf = (s) =>
     .toLowerCase()
     .split(/[^a-z0-9]+/)
     .filter((w) => w.length > 1)
-const same = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && (a.startsWith(b) || b.startsWith(a)))
+/**
+ * How well a part's word matches a query word: 1 for the same word, ½ when the query word starts the
+ * part's word ("approv" in "approval"), never the other way round ("checkbox" doesn't match "check").
+ */
+const same = (x, w) => (x === w ? 1 : (w.length >= 5 && x.startsWith(w)) || (x.length >= 5 && w.startsWith(x) && w.length - x.length <= 2) ? 0.5 : 0)
+
+// Small words that say nothing even when a part's name has them ("theme-toggle" has "to").
+const SMALL = new Set(["a", "as", "at", "by", "do", "go", "id", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"])
+const known = new WeakMap()
+/** The short words the catalogue's own names, titles and groups use, such as "ai", "ui" and "ag". */
+function shortWords(all) {
+  if (!known.has(all)) {
+    const out = new Set()
+    for (const c of all) for (const w of [...wordsOf(c.name), ...wordsOf(c.title), ...wordsOf(c.group)]) if (w.length <= 2 && !SMALL.has(w)) out.add(w)
+    known.set(all, out)
+  }
+  return known.get(all)
+}
+/** The words of a query that can find something: not stop words, and short only when a part's name uses them. */
+const queryWords = (query, all) => wordsOf(query).filter((w) => !STOP.has(w) && (w.length > 2 || shortWords(all).has(w)))
 
 /**
  * How well a part fits the words. Its name and title count most, then the other words people use for it
  * (agents/synonyms.json) and its exports, then its docs' Do lines and group, then its description; every
  * word found counts again, and the whole phrase found in a name or another word counts most.
  */
-function score(c, query) {
-  const ws = wordsOf(query).filter((w) => !STOP.has(w) && w.length > 2)
+function score(c, query, catalogue = []) {
+  const ws = queryWords(query, catalogue)
   if (!ws.length) return 0
   const fields = {
     name: new Set([...wordsOf(c.name), ...wordsOf(c.title)].map(stem)),
@@ -215,14 +234,12 @@ function score(c, query) {
     group: new Set(wordsOf(c.group).map(stem)),
   }
   const desc = wordsOf(c.description).map(stem)
-  const has = (set, w) => [...set].some((x) => same(x, w))
+  const has = (set, w) => Math.max(0, ...[...set].map((x) => same(x, w)))
   let s = 0
   let hit = 0
   for (const w of ws.map(stem)) {
-    const inName = has(fields.name, w)
-    const inWords = has(fields.words, w)
-    const n = desc.filter((x) => same(x, w)).length
-    const got = (inName ? 8 : 0) + (inWords ? 6 : 0) + (has(fields.use, w) ? 2 : 0) + (has(fields.group, w) ? 2 : 0) + Math.min(3, n)
+    const n = desc.reduce((sum, x) => sum + same(x, w), 0)
+    const got = 8 * has(fields.name, w) + 6 * has(fields.words, w) + 2 * has(fields.use, w) + 2 * has(fields.group, w) + Math.min(3, n)
     s += got
     if (got) hit++
   }
@@ -261,10 +278,14 @@ function usage(m, { exports = 3, props = 12, examples = 1, functions } = {}) {
 
 async function searchComponents(ctx, { query = "", limit = 10, offset = 0, detail = "concise" } = {}) {
   const all = await components(ctx)
-  const hasWords = wordsOf(query).some((w) => !STOP.has(w) && w.length > 2)
+  const hasWords = queryWords(query, all).length > 0
+  // Words were given but none can find anything ("a", "UX"): say so, rather than list the whole catalogue.
+  if (!hasWords && String(query ?? "").trim()) {
+    return text(`"${query}" is too short or too general to search for. Say what the screen needs in a few words, such as "a table that sorts" or "AI asks before acting".`)
+  }
   const ranked = hasWords
     ? all
-        .map((c) => ({ c, s: score(c, query) }))
+        .map((c) => ({ c, s: score(c, query, all) }))
         .filter((h) => h.s > 0)
         .sort((a, b) => b.s - a.s)
         .map((h) => h.c)
@@ -327,7 +348,7 @@ async function nearest(ctx, name) {
     .replace(/([a-z])([A-Z])/g, "$1 $2")
     .replace(/[-_]/g, " ")
   return all
-    .map((c) => ({ c, s: score(c, words) }))
+    .map((c) => ({ c, s: score(c, words, all) }))
     .filter((h) => h.s > 0)
     .sort((a, b) => b.s - a.s)
     .slice(0, 3)
@@ -547,7 +568,8 @@ async function note(entry) {
 function noteOf(name, args, result) {
   const textOf = result?.content?.[0]?.text ?? ""
   if (name === "search_components") {
-    const hits = Number(textOf.match(/^(\d+) match/)?.[1] ?? (textOf.startsWith("No component") ? 0 : NaN))
+    // "12 matches for …", "192 components" (an empty query lists them all), or nothing found.
+    const hits = Number(textOf.match(/^(\d+) (?:match|component)/)?.[1] ?? 0)
     const top = textOf.match(/^- ([a-z0-9-]+):/m)?.[1]
     return { tool: name, query: String(args.query ?? "").slice(0, 120), hits, ...(top ? { top } : {}) }
   }

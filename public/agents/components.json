@@ -2418,6 +2418,9 @@
       "run banner",
       "background run",
       "status",
+      "stuck",
+      "run is stuck",
+      "no progress",
       "RunStatus",
       "RunBanner"
     ],

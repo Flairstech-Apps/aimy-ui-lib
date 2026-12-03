@@ -53,6 +53,28 @@ describe("the MCP server", () => {
     expect((await tool("get_component", { name: "buton" })).isError).toBe(true)
   })
 
+  it("ranks the right part first for the queries agents actually write (golden queries)", async () => {
+    const golden: [string, string][] = [
+      ["checkbox", "checkbox"],
+      ["ag-ui", "ag-ui"],
+      ["the run is stuck", "run-status"],
+      ["dropdown", "select"],
+      ["ask before acting", "action-review"],
+      ["approve", "action-review"],
+      ["fields side by side", "field"],
+      ["toast with undo", "toast"],
+      ["table that sorts", "data-table"],
+      ["date range", "date-picker"],
+      ["mock stream", "agent-mock"],
+    ]
+    for (const [query, top] of golden) expect((await tool("search_components", { query })).content[0]!.text, query).toMatch(new RegExp(`^\\d+ match(es)? for "[^"]*":\\n\\n- ${top}:`))
+    // Short words are kept only when a part's name uses them, and a query of nothing usable says so.
+    expect((await tool("search_components", { query: "AI" })).content[0]!.text).not.toMatch(/^19\d components/)
+    for (const query of ["a", "UX"]) expect((await tool("search_components", { query })).content[0]!.text, query).toMatch(/too short or too general/)
+    const log = readFileSync(process.env.AIMY_MCP_LOG!, "utf8").trim().split("\n").map((l) => JSON.parse(l) as { tool: string; hits?: number })
+    for (const l of log.filter((x) => x.tool === "search_components")) expect(Number.isFinite(l.hits)).toBe(true)
+  })
+
   it("takes a part by the names the rules use: export names, spaces, @aimy/, and topic titles", async () => {
     for (const name of ["ActionReview", "action review", "@aimy/action-review", "action-review.tsx"]) {
       const r = await tool("get_component", { name })
