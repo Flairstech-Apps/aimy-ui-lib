@@ -6,11 +6,13 @@ what the agent built, not the names it imported: the answer has to type-check, d
 
 ## The tasks
 
-`tasks/` holds 20 jobs, written as a product person would ask, never naming a component: new screens
+`tasks/` holds 21 jobs, written as a product person would ask, never naming a component: new screens
 (forms, tables, a dashboard, the shell, a deck, agents at work, A2UI, right to left, errors, toasts),
 a migration from raw HTML, two fixes (`start/` holds the broken files the agent starts from), and a
 part rebuilt after its file was deleted. Each task's front matter says what a good answer uses
-(`expect`, hidden from the agent) and what it must avoid.
+(`expect`, hidden from the agent) and what it must avoid. A task marked `parts: starter` runs with only
+the starter's own parts and no way to install more, so the rules' no-shell fallback (import from the
+package, or say which part is missing) stays tested; every other task gets every library part.
 
 `BRIEF.md` is what every agent is told before the task: work in `answer/`, and export a `Screen` that
 draws the finished screen with sample data.

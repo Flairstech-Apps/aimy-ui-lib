@@ -39,7 +39,7 @@ export function loadTasks(dir = TASKS) {
         pattern: new RegExp(a[1].replace(/\\\\/g, "\\")),
         why: a[2].trim(),
       }))
-      return { id: field("id"), type: field("type") ?? "new-screen", area: field("area") ?? "", expect: list("expect"), avoid, start: field("start"), brief: m[2].trim() }
+      return { id: field("id"), type: field("type") ?? "new-screen", area: field("area") ?? "", expect: list("expect"), avoid, start: field("start"), parts: field("parts") ?? "all", brief: m[2].trim() }
     })
 }
 

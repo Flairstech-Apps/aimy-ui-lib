@@ -47,13 +47,16 @@ function project(task) {
   cpSync(path.join(ROOT, "starter"), dir, { recursive: true, filter: (src) => !/node_modules|[\\/]dist([\\/]|$)/.test(src) })
   // Every library part is copied in, as in a project that installed what it needs: the bench sandbox
   // can't run `npx shadcn add`, and agents following the rules would otherwise build lookalikes.
-  for (const [from, to] of [
-    ["registry/aimy/ui", "src/components"],
-    ["registry/aimy/brand", "src/components"],
-    ["registry/aimy/lib", "src/lib"],
-    ["registry/aimy/hooks", "src/hooks"],
-  ])
-    if (existsSync(path.join(ROOT, from))) cpSync(path.join(ROOT, from), path.join(dir, to), { recursive: true })
+  // A task marked `parts: starter` keeps only the starter's own parts, so the rules' no-shell fallback
+  // (import from the package, or say what is missing) stays tested.
+  if (task.parts !== "starter")
+    for (const [from, to] of [
+      ["registry/aimy/ui", "src/components"],
+      ["registry/aimy/brand", "src/components"],
+      ["registry/aimy/lib", "src/lib"],
+      ["registry/aimy/hooks", "src/hooks"],
+    ])
+      if (existsSync(path.join(ROOT, from))) cpSync(path.join(ROOT, from), path.join(dir, to), { recursive: true })
   if (condition === "bare")
     for (const f of ["AGENTS.md", "CLAUDE.md", "GEMINI.md", ".claude/skills", ".agents/skills", ".github/instructions"]) rmSync(path.join(dir, f), { recursive: true, force: true })
   if (withMcp) writeFileSync(path.join(dir, ".mcp.json"), JSON.stringify({ mcpServers: { "aimy-ui": { type: "http", url: mcpUrl } } }, null, 2))
@@ -81,7 +84,8 @@ function exec(cmd, args, cwd) {
 const quoted = (s) => (process.platform === "win32" ? `"${s.replace(/"/g, '\\"').replace(/\r?\n/g, " ")}"` : s)
 
 async function run(task, dir) {
-  const prompt = `${brief}\n\n## The task\n\n${task.brief}${condition === "loop" ? LOOP : ""}`
+  const head = task.parts === "starter" ? brief.replace("every AiMY UI part is already there, so there is nothing to install", "only the starter's own parts are there, and nothing can be installed") : brief
+  const prompt = `${head}\n\n## The task\n\n${task.brief}${condition === "loop" ? LOOP : ""}`
   const started = Date.now()
   if (harness === "claude") {
     const args = ["-p", quoted(prompt), "--output-format", "json", "--permission-mode", "acceptEdits", "--max-turns", "80", "--setting-sources", "project,local", "--strict-mcp-config"]

@@ -14,7 +14,7 @@ Docs, with every component's preview, rules and source notes: https://aimy-ui-li
 
 ## First, take the latest
 
-At the start of every session that works with AiMY UI, before building or changing anything, check for an update and take it:
+At the start of every session that works with AiMY UI, before building or changing anything, check for an update and take it. Only with a shell and the network; without them, say you skipped it.
 
 1. Read the latest version from the registry: `npm view @flairstech-aimy/ui version` (or `dist-tags.latest` at https://aimy-ui-lib.aimy.flairstech.com/npm/@flairstech-aimy/ui/), and compare it with the version in the project's `package.json` or lockfile.
 2. If the project is behind, read the entries since its version on https://aimy-ui-lib.aimy.flairstech.com/whats-new/ and do what any "before you update" line says.
@@ -29,6 +29,7 @@ Installing needs no token. The shadcn commands take everything from the site, in
 - Copy a component into the project (the shadcn way): `npx shadcn@latest add @aimy/<name>`. The project's `components.json` must list the `@aimy` registry.
 - Or import from the package: `import { Button } from "@flairstech-aimy/ui"` and `import "@flairstech-aimy/ui/styles.css"`. If the app runs Tailwind itself, also add `@source "<path to>/node_modules/@flairstech-aimy/ui/dist";` to its CSS, or a class the app also uses (`bg-card`, `hidden`) outranks the components' state styles.
 - Tokens only (any HTML): `@flairstech-aimy/tokens`.
+- Without a shell (no terminal, or a sandbox that blocks commands), install nothing: import from `@flairstech-aimy/ui` if the project has it, or use the parts in `src/components`. If a part is in neither, say which is missing and what you used instead. Never build a lookalike of a library part.
 
 ## Tools for agents
 
@@ -41,7 +42,7 @@ Installing needs no token. The shadcn commands take everything from the site, in
   - VS Code with Copilot: `.vscode/mcp.json` with `{ "servers": { "aimy-ui": { "type": "http", "url": "https://aimy-ui-lib.aimy.flairstech.com/mcp" } } }`
   - Cursor: `.cursor/mcp.json` with `{ "mcpServers": { "aimy-ui": { "url": "https://aimy-ui-lib.aimy.flairstech.com/mcp" } } }`
   - Windsurf: `mcp_config.json` with `{ "mcpServers": { "aimy-ui": { "serverUrl": "https://aimy-ui-lib.aimy.flairstech.com/mcp" } } }`
-- The rules reach every agent from one command, `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/init.json`: `AGENTS.md` (read as it is by Codex, Copilot, Cursor, Windsurf, Cline, Roo, Kilo, Kiro, Junie, Amp, Factory, opencode, Warp, Devin and Zed), `CLAUDE.md` (Claude Code, which skips AGENTS.md whenever any CLAUDE.md exists; it imports AGENTS.md), `GEMINI.md` (Gemini CLI, importing it), `.aider.conf.yml` (Aider reads what it names), `.continue/rules/aimy-ui.md` (Continue), `.github/instructions/aimy-ui.instructions.md` (Copilot, including its code review), and the skills in `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex, Gemini CLI, Cursor, Windsurf). A project with its own `CLAUDE.md`, `GEMINI.md` or `.aider.conf.yml` keeps it: add `@AGENTS.md` (Claude, Gemini) or `read: [AGENTS.md]` (Aider) to it instead of replacing it. Don't add a `.rules` file or `.github/copilot-instructions.md`: Zed reads only the first rules file it finds, and either would hide AGENTS.md.
+- The rules reach every agent from one command, `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/init.json`: `AGENTS.md`, plus `CLAUDE.md`, `GEMINI.md`, `.aider.conf.yml`, `.continue/rules/aimy-ui.md` and `.github/instructions/aimy-ui.instructions.md` for the agents that don't read it as it is, and the skills in `.claude/skills/` and `.agents/skills/` (which agent reads which: https://aimy-ui-lib.aimy.flairstech.com/ai-tools/). A project with its own `CLAUDE.md`, `GEMINI.md` or `.aider.conf.yml` keeps it: add `@AGENTS.md` (Claude, Gemini) or `read: [AGENTS.md]` (Aider) to it. Don't add a `.rules` file or `.github/copilot-instructions.md`: either would hide AGENTS.md.
 - The skills, installed with the rules: `aimy-ui` (these rules and the component index), `aimy-ui-build` (build a screen from a brief), `aimy-ui-review` (check a screen's code against these rules), `aimy-ui-visual-review` (check how a screen looks, rendered: alignment, spacing, overflow, contrast, both themes, desk and phone widths, measured with `https://aimy-ui-lib.aimy.flairstech.com/agents/visual-audit.js`), `aimy-ui-presentations` (make a deck from a brief) and `aimy-ui-upgrade` (take a new release without losing the app's edits).
 
 ## The rules every screen follows
