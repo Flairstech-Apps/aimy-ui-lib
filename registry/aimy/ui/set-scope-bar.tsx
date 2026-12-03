@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // Bulk work states its scope before it acts: how many are selected, of what,
 // filtered how, and the actions that apply to all of them. The design
@@ -23,9 +24,10 @@ type SetScopeBarProps = {
 }
 
 export function SetScopeBar({ count, scope, actions, onClear, clearLabel = "Clear", className }: SetScopeBarProps) {
+  useAnnounce(`${count.toLocaleString("en-GB")} selected`)
   return (
     <div data-slot="set-scope-bar" role="region" aria-label="Selection" className={cn("set-scope-bar", className)}>
-      <span className="ss-count" aria-live="polite">
+      <span className="ss-count">
         <span className="ss-num">{count.toLocaleString("en-GB")}</span> selected
       </span>
       <span className="ss-scope">{scope}</span>

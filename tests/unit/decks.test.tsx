@@ -30,7 +30,8 @@ const lanes: LanesStory = {
 }
 
 const deck = () => screen.getByRole("region", { name: cover.title })
-const count = () => screen.getByText(/ of \d+$/)
+// The deck's own count (the page's announcer says the same words).
+const count = () => screen.getByText(/ of \d+$/, { selector: ".dk-count" })
 
 describe("HorizonDeck", () => {
   it("is a named slide deck that starts on its cover", async () => {

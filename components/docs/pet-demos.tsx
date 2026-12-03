@@ -6,6 +6,7 @@ import { PET_CHARACTERS, PET_FOR_PRODUCT, PET_LOOKS, PET_STATES, type PetCharact
 import { AimyPet } from "@/registry/aimy/ui/aimy-pet"
 import { Button } from "@/registry/aimy/ui/button"
 import { Segmented } from "@/registry/aimy/ui/segmented"
+import { useAnnounce } from "@/registry/aimy/lib/announce"
 
 const NAMES: Record<PetCharacter, string> = { lilac: "Lilac · Sales", wisp: "Wisp · Knowledge", indigo: "Indigo · Talent", pixel: "Pixel · QA", orb: "Orb · Voice" }
 const LOOKS: Record<PetLook, string> = { pixel: "Pixel", sticker: "Sticker", glossy: "Glossy" }
@@ -29,6 +30,7 @@ export function PetPlayground() {
   const [pet, setPet] = useState<PetCharacter>("lilac")
   const [look, setLook] = useState<PetLook>("pixel")
   const [now, setNow] = useState<PetState>("idle")
+  useAnnounce(`Now: ${LABEL(now)}`)
   const [log, setLog] = useState<string[]>([])
   const ref = useRef<PetHandle>(null)
   const timers = useRef<number[]>([])
@@ -56,7 +58,7 @@ export function PetPlayground() {
           }}
         />
       </div>
-      <p className="text-meta font-semibold text-ink" aria-live="polite">
+      <p className="text-meta font-semibold text-ink">
         Now: {LABEL(now)}
       </p>
       <div className="flex flex-wrap gap-2">

@@ -216,6 +216,7 @@
     "aimy-mark",
     "button",
     "orb",
-    "use-voice"
+    "use-voice",
+    "announce"
   ]
 }

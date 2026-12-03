@@ -22,6 +22,7 @@ import { Button } from "@/components/button"
 import { Orb } from "@/components/orb"
 import { voiceClock } from "@/hooks/use-voice"
 import { cn } from "@/lib/utils"
+import { announce } from "@/lib/announce"
 
 // The note taker: AiMY takes notes in a meeting (Knowledge's notetaker.js,
 // AIMY-2684; drawn by notetaker.css). It is started from a voice session
@@ -261,6 +262,14 @@ export function NoteTaker({
   const root = useRef<HTMLDivElement>(null)
   const fold = useRef<HTMLButtonElement>(null)
   const stream = useRef<HTMLDivElement>(null)
+  // A new note or answer is said once, through the page's one live region; those there at the start aren't.
+  const heard = useRef(items.length)
+  useEffect(() => {
+    if (items.length <= heard.current) return
+    heard.current = items.length
+    const last = stream.current?.lastElementChild?.textContent?.trim()
+    if (last) announce(last)
+  }, [items.length])
   const input = useRef<HTMLInputElement>(null)
   // Items already there when the widget mounted are drawn still.
   const [seen] = useState(() => new Set(items.map((i) => i.id)))
@@ -488,7 +497,7 @@ export function NoteTaker({
   const bodyEl = (
     <div className="nt-body" role="tabpanel">
       {tab === "chat" ? (
-        <div ref={stream} className="nt-stream" aria-live="polite">
+        <div ref={stream} className="nt-stream">
           {items.map(item)}
         </div>
       ) : (

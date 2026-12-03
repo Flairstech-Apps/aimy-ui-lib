@@ -108,43 +108,10 @@ export function tokenEase(name: string, fallback = "ease-out"): string {
 }
 
 // ── Announcer ───────────────────────────────────────────────
-// One polite and one assertive live region, created on first use. Drag,
-// reorder, resize and the like say what happened in plain English.
+// The page's one polite and one assertive live region (lib/announce.ts): drag, reorder, resize and the like
+// say what happened in plain English, in the same place as AiMY's status.
 
-const regions: Partial<Record<"polite" | "assertive", HTMLElement>> = {}
-
-function region(politeness: "polite" | "assertive") {
-  let el = regions[politeness]
-  if (el?.isConnected) return el
-  // The same two regions as lib/announce.ts: one per page, whoever made it first.
-  const found = document.querySelector<HTMLElement>(`[data-slot="announcer"][aria-live="${politeness}"]`)
-  if (found) return (regions[politeness] = found)
-  el = document.createElement("div")
-  el.setAttribute("aria-live", politeness)
-  el.setAttribute("aria-atomic", "true")
-  el.setAttribute("data-slot", "announcer")
-  el.style.cssText =
-    "position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0"
-  document.body.appendChild(el)
-  regions[politeness] = el
-  return el
-}
-
-/** Says a message to screen readers without moving focus. */
-export function announce(message: string, politeness: "polite" | "assertive" = "polite") {
-  if (!isBrowser || !message) return
-  const el = region(politeness)
-  // Clear first so the same words said twice are read twice.
-  el.textContent = ""
-  requestAnimationFrame(() => {
-    el.textContent = message
-  })
-}
-
-/** Reads the current text of the announcer (for tests). */
-export function lastAnnouncement(politeness: "polite" | "assertive" = "polite"): string {
-  return regions[politeness]?.textContent ?? ""
-}
+export { announce, lastAnnouncement } from "./announce"
 
 /** Ids that stay stable for the life of the page. */
 let uid = 0

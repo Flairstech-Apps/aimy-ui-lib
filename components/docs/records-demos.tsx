@@ -10,6 +10,7 @@ import { Tag } from "@/registry/aimy/ui/tag"
 import { Timeline, TimelineItem, TimelineMonth } from "@/registry/aimy/ui/timeline"
 import { toast } from "@/registry/aimy/ui/toast"
 import { VirtualList } from "@/registry/aimy/ui/virtual-list"
+import { useAnnounce } from "@/registry/aimy/lib/announce"
 
 /* ── Stat tiles ───────────────────────────────────────────────────── */
 export function StatTileDemo() {
@@ -171,6 +172,7 @@ const RUN_COLS: Column<Run>[] = [
 
 export function DataTableRowsDemo() {
   const [picked, setPicked] = useState<string[]>([])
+  useAnnounce(picked.length ? `${picked.length} selected.` : "Nothing selected.")
   return (
     <div className="flex flex-col gap-3">
       <DataTable
@@ -182,7 +184,7 @@ export function DataTableRowsDemo() {
         selected={picked}
         onSelectedChange={setPicked}
       />
-      <p className="text-meta text-ink-secondary" aria-live="polite">
+      <p className="text-meta text-ink-secondary">
         {picked.length ? `${picked.length} selected.` : "Nothing selected."}
       </p>
     </div>
@@ -287,6 +289,7 @@ const MANY = Array.from({ length: 5000 }, (_, i) => ({
 
 export function VirtualListDemo() {
   const [at, setAt] = useState(0)
+  useAnnounce(`On ${(at + 1).toLocaleString("en-GB")} of ${MANY.length.toLocaleString("en-GB")}`)
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2">
@@ -299,7 +302,7 @@ export function VirtualListDemo() {
         <Button size="sm" onClick={() => setAt(2500)}>
           Go to 2,500
         </Button>
-        <span className="text-meta text-ink-secondary" aria-live="polite">
+        <span className="text-meta text-ink-secondary">
           On {(at + 1).toLocaleString("en-GB")} of {MANY.length.toLocaleString("en-GB")}
         </span>
       </div>

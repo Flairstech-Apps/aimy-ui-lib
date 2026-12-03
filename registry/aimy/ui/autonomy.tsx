@@ -5,6 +5,7 @@ import { Segmented } from "@/components/segmented"
 import { toast } from "@/components/toast"
 import type { AutonomyLevel } from "@/lib/ai-types"
 import { cn } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // How much AiMY may do without asking, and per kind of work. Neither product
 // nor the design system has this; it is built from the doctrine. Trust grows
@@ -61,6 +62,7 @@ type AutonomyProps = {
 
 export function Autonomy({ title, value, onValueChange, evidence, className }: AutonomyProps) {
   const means = LEVELS.find((l) => l.value === value)?.means
+  useAnnounce(means)
   return (
     <section
       data-slot="autonomy"
@@ -81,7 +83,7 @@ export function Autonomy({ title, value, onValueChange, evidence, className }: A
           toast(label(v as AutonomyLevel), { sub: title, onUndo: () => onValueChange(was) })
         }}
       />
-      <p className="text-xs text-ink" aria-live="polite">
+      <p className="text-xs text-ink">
         {means}
       </p>
       <p className="flex items-start gap-1.5 text-xs text-ink-secondary">

@@ -3,6 +3,7 @@ import { X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { ThinkingIndicator } from "@/components/thinking"
 import { cn } from "@/lib/utils"
+import { announce } from "@/lib/announce"
 
 // AiMY's answer in a card that rises out of the float bar: a quick question
 // gets a quick answer without leaving the work (Sales' .b-peek, Knowledge's
@@ -57,6 +58,16 @@ export function Peek({
   const inner = useRef<HTMLSpanElement>(null)
   const drag = useRef<{ y: number; down: number; moved: boolean; dragged: boolean } | null>(null)
   const thinking = status === "thinking"
+  // What the peek says, read once it has its answer, through the page's one live region (not on first draw).
+  const drawn = useRef(false)
+  useEffect(() => {
+    if (!drawn.current) {
+      drawn.current = true
+      return
+    }
+    const said = inner.current?.textContent?.trim()
+    if (!thinking && said) announce(said)
+  }, [thinking])
 
   // Three lines show; a longer answer fades at the third.
   useEffect(() => {
@@ -160,7 +171,7 @@ export function Peek({
         </div>
         <div className="aimy-peek-main" inert={shut}>
           <button type="button" className="aimy-peek-open" onClick={onOpenCanvas}>
-            <span ref={body} className="aimy-peek-body" role="status" aria-live="polite">
+            <span ref={body} className="aimy-peek-body">
               <span ref={inner} className="block">
                 {thinking ? <ThinkingIndicator variant="bare" label={thinkingLabel} /> : children}
               </span>

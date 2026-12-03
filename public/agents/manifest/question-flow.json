@@ -63,6 +63,7 @@
     "utils",
     "button",
     "textarea",
-    "option-list"
+    "option-list",
+    "announce"
   ]
 }

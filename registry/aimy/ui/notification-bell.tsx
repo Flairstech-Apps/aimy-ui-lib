@@ -6,6 +6,7 @@ import { createPortal } from "react-dom"
 import { AimyMark } from "@/components/aimy-mark"
 import { IconButton } from "@/components/icon-button"
 import { cn } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // The topbar bell, and the small moments that say something landed (PLAN.md
 // §9a). The count slides on and pops when it changes (transitions.dev's
@@ -38,6 +39,8 @@ export function NotificationBell({ count, onClick, open, ping, className }: Noti
   const button = useRef<HTMLButtonElement>(null)
   const [ringing, setRinging] = useState(false)
   const [tip, setTip] = useState<{ ping: BellPing; cx: number; top: number; on: boolean } | null>(null)
+  // A ping in words is said; one drawn as more than words is read with the bell's label.
+  useAnnounce(typeof tip?.ping.text === "string" ? tip.ping.text : undefined)
   // The badge keeps its last number while it closes, so it pops away rather than vanishing.
   const [shown, setShown] = useState(count)
   if (count > 0 && count !== shown) setShown(count)
@@ -82,9 +85,6 @@ export function NotificationBell({ count, onClick, open, ping, className }: Noti
         <span className="t-badge-dot grid h-4.5 min-w-4.5 place-items-center rounded-pill border-2 border-body bg-badge px-1 text-2xs leading-none font-bold text-on-brand">
           {shown}
         </span>
-      </span>
-      <span className="sr-only" role="status" aria-live="polite">
-        {tip?.ping.text ?? ""}
       </span>
       {tip && typeof document !== "undefined"
         ? createPortal(

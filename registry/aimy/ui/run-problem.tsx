@@ -1,9 +1,10 @@
 "use client"
 
 import { CircleStop, TriangleAlert, Undo2 } from "lucide-react"
-import type { ReactNode } from "react"
+import { type ReactNode, useEffect } from "react"
 import { Button } from "@/components/button"
 import { toast } from "@/components/toast"
+import { announce } from "@/lib/announce"
 import { cn } from "@/lib/utils"
 
 // When a run goes wrong, the first thing a person needs to know is which kind
@@ -56,6 +57,8 @@ export function RunProblem({ kind, task, reason, done = [], kept, onRetry, onRet
       : undefined)
   const Icon = wrong ? TriangleAlert : CircleStop
   const title = wrong ? `Something AiMY did on ${task} needs taking back` : `AiMY stopped before it finished ${task}`
+  // A run that stopped is the one thing said assertively: the person must know at once, wherever they are.
+  useEffect(() => announce(title, "assertive"), [title])
   return (
     <section
       data-slot="run-problem"

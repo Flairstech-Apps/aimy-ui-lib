@@ -11,6 +11,18 @@
       "kind": "function",
       "signature": "announce(message: string, politeness?: \"polite\" | \"assertive\"): void",
       "description": "Says a message to screen readers without moving focus or showing anything."
+    },
+    {
+      "name": "lastAnnouncement",
+      "kind": "function",
+      "signature": "lastAnnouncement(politeness?: \"polite\" | \"assertive\"): string",
+      "description": "Reads the current text of the announcer (for tests)."
+    },
+    {
+      "name": "useAnnounce",
+      "kind": "function",
+      "signature": "useAnnounce(message: string | null | undefined, politeness?: \"polite\" | \"assertive\"): void",
+      "description": "Says a part's status when it changes, as an aria-live region on the part would, through the page's one region instead. Not on first render: what is there when the page opens is read with the page."
     }
   ],
   "examples": [

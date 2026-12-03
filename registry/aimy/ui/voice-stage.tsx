@@ -7,6 +7,7 @@ import { AimyMark } from "@/components/aimy-mark"
 import { Orb } from "@/components/orb"
 import { VOICE_SAY, voiceClock, type VoicePhase } from "@/hooks/use-voice"
 import { cn } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // A voice conversation is a place, not a row (both products' voice.js): the
 // page goes away and one orb stays, with a line saying what it is doing and
@@ -63,6 +64,8 @@ export function VoiceStage({
   const end = useRef<HTMLButtonElement>(null)
   const failed = phase === "error"
   const muted = phase === "muted"
+  // What the voice session is doing, said as it changes (never the words heard as they stream).
+  useAnnounce(open ? (failed ? (typeof error === "string" ? error : undefined) : VOICE_SAY[phase]) : undefined)
   return (
     <Primitive.Root open={open} onOpenChange={(o) => !o && onEnd()}>
       <Primitive.Portal>
@@ -98,7 +101,7 @@ export function VoiceStage({
               <Orb phase={phase} level={level} running={open} className="vx-silk" />
             </button>
             {asking ?? (
-              <p className="vx-state" role="status" aria-live="polite">
+              <p className="vx-state">
                 <b className="vx-state-n">{failed ? error : VOICE_SAY[phase]}</b>
                 <span className="vx-heard">{failed ? "" : heard}</span>
               </p>

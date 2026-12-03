@@ -65,6 +65,7 @@
     "utils",
     "icon-button",
     "input",
-    "toast"
+    "toast",
+    "announce"
   ]
 }

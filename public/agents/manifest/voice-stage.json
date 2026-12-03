@@ -103,6 +103,7 @@
     "aimy-mark",
     "orb",
     "use-voice",
-    "dialog-primitive"
+    "dialog-primitive",
+    "announce"
   ]
 }

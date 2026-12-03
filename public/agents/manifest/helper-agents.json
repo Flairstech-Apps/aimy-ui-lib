@@ -61,6 +61,7 @@
     "theme",
     "utils",
     "progress",
-    "agent-run"
+    "agent-run",
+    "announce"
   ]
 }

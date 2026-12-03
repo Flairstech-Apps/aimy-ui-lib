@@ -69,6 +69,7 @@
   "dependsOn": [
     "theme",
     "utils",
-    "thinking"
+    "thinking",
+    "announce"
   ]
 }

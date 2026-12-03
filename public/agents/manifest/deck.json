@@ -325,6 +325,7 @@
     "button",
     "icon-button",
     "thinking",
-    "toast"
+    "toast",
+    "announce"
   ]
 }

@@ -1,7 +1,8 @@
 import { act, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
-import { announce } from "@/registry/aimy/lib/announce"
+import { readdirSync, readFileSync } from "node:fs"
+import { announce, lastAnnouncement, useAnnounce } from "@/registry/aimy/lib/announce"
 import { announce as behaviorsAnnounce } from "@/registry/aimy/lib/behaviors-core"
 import { AgentSteps } from "@/registry/aimy/ui/agent-steps"
 import { Claim } from "@/registry/aimy/ui/claim-check"
@@ -120,5 +121,29 @@ describe("one status region", () => {
     expect(m.container.querySelector('[data-slot="message"]')).toHaveAttribute("aria-busy", "true")
     m.rerender(<Message speaker="aimy" status="done">Half an answer, now whole.</Message>)
     expect(m.container.querySelector('[data-slot="message"]')).not.toHaveAttribute("aria-busy")
+  })
+})
+
+describe("one live region for the page", () => {
+  it("says a run that stopped assertively, and a part's status only when it changes", async () => {
+    render(<RunProblem kind="stopped" task="Kestrel's renewal" reason="The CRM didn't answer." onRetry={() => {}} />)
+    await act(async () => void (await new Promise((r) => requestAnimationFrame(r))))
+    expect(lastAnnouncement("assertive")).toBe("AiMY stopped before it finished Kestrel's renewal")
+    function Count({ n }: { n: number }) {
+      useAnnounce(`${n} of 3 done`)
+      return null
+    }
+    const { rerender } = render(<Count n={1} />)
+    await act(async () => void (await new Promise((r) => requestAnimationFrame(r))))
+    expect(lastAnnouncement()).not.toBe("1 of 3 done")
+    rerender(<Count n={2} />)
+    await act(async () => void (await new Promise((r) => requestAnimationFrame(r))))
+    expect(lastAnnouncement()).toBe("2 of 3 done")
+  })
+
+  it("leaves no aria-live region in any part, but the conversation's log, the toaster and the speaker window", () => {
+    const allowed = new Set(["toast.tsx", "deck.tsx"])
+    const found = readdirSync("registry/aimy/ui").filter((f) => f.endsWith(".tsx") && !allowed.has(f) && /\baria-live=/.test(readFileSync(`registry/aimy/ui/${f}`, "utf8")))
+    expect(found).toEqual([])
   })
 })

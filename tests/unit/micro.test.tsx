@@ -2,6 +2,7 @@ import { act, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { Brief, BriefFigure, BriefHead, BriefLines, BriefLink, BriefNext, DayBrief } from "@/registry/aimy/ui/brief"
+import { lastAnnouncement } from "@/registry/aimy/lib/announce"
 import { NotificationBell } from "@/registry/aimy/ui/notification-bell"
 import { UsageLimit } from "@/registry/aimy/ui/usage-limit"
 import { a11yViolations } from "../a11y"
@@ -22,8 +23,9 @@ describe("NotificationBell", () => {
     act(() => vi.advanceTimersByTime(40))
     const bell = screen.getByRole("button")
     expect(bell).toHaveClass("is-ringing")
-    // Read out by a region that is always on the page; the tip under the bell is for the eye.
-    expect(screen.getByRole("status")).toHaveTextContent("Recording processed")
+    // Said through the page's one live region; the tip under the bell is for the eye.
+    act(() => vi.advanceTimersByTime(20))
+    expect(lastAnnouncement()).toBe("Recording processed")
     const tip = () => document.querySelector(".aimy-tip")
     expect(tip()).toHaveClass("is-on")
     expect(tip()).toHaveAttribute("aria-hidden", "true")
@@ -39,7 +41,7 @@ describe("NotificationBell", () => {
     act(() => vi.advanceTimersByTime(100))
     expect(screen.getByRole("button")).not.toHaveClass("is-ringing")
     expect(document.querySelector(".aimy-tip")).not.toBeInTheDocument()
-    expect(screen.getByRole("status")).toBeEmptyDOMElement()
+    expect(lastAnnouncement()).not.toBe("Analysis done")
   })
 
   it("marks a failure", () => {

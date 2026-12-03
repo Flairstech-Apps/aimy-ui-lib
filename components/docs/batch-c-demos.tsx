@@ -25,9 +25,11 @@ import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/registr
 import { Tab, TabPanel, Tabs, TabsList } from "@/registry/aimy/ui/tabs"
 import { Tag } from "@/registry/aimy/ui/tag"
 import { InfoTip, Tooltip } from "@/registry/aimy/ui/tooltip"
+import { useAnnounce } from "@/registry/aimy/lib/announce"
 
 export function CardDemo() {
   const [opened, setOpened] = useState<string>()
+  useAnnounce(opened ? `Opened ${opened}.` : undefined)
   return (
     <div className="flex flex-col gap-3">
       <div className="grid gap-4 column:grid-cols-2">
@@ -67,7 +69,7 @@ export function CardDemo() {
           </CardFoot>
         </Card>
       </div>
-      <p className="text-meta text-ink-secondary" aria-live="polite">
+      <p className="text-meta text-ink-secondary">
         {opened ? `Opened ${opened}.` : "Click anywhere on a card to open it; the call button works on its own."}
       </p>
     </div>

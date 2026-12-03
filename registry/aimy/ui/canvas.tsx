@@ -155,9 +155,10 @@ export function Canvas({
                   </div>
                 ) : null}
 
+                {/* The conversation is a log, the one region a chat keeps: it reads each new turn once it is whole
+                    (a streaming message says aria-busy). Everything else is said through announce. */}
                 <div
                   role="log"
-                  aria-live="polite"
                   aria-label="Conversation"
                   className={cn(
                     "flex flex-1 flex-col gap-4 overflow-y-auto pb-4 [scrollbar-gutter:stable]",

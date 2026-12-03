@@ -11,6 +11,7 @@ import { Textarea } from "@/components/textarea"
 import { toast } from "@/components/toast"
 import { actionWords, isPersonsAct, since, type ReviewAction, type ReviewDecision } from "@/lib/agent-run"
 import { cn } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // AiMY asks before it acts: an agent's human-in-the-loop interrupt (LangChain
 // HumanInTheLoopMiddleware, Deep Agents interrupt_on) as cards in the thread,
@@ -128,6 +129,7 @@ export function ActionReview({ actions, onSubmit, resolved, resolvedBy, askedAt,
   const shown = !actions.length && sent ? kept : actions
   const record = resolved ?? (sent ? (answers as ReviewDecision[]) : undefined)
   const given = answers.filter(Boolean).length
+  useAnnounce(shown.length > 1 && !record ? `${given} of ${shown.length} answered` : undefined)
 
   const answer = (i: number, d: ReviewDecision | undefined) => {
     if (record) return
@@ -153,7 +155,7 @@ export function ActionReview({ actions, onSubmit, resolved, resolvedBy, askedAt,
       {many && !record ? (
         <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-xs font-semibold text-ink">
           <span>AiMY wants to do {shown.length} things. Answer each; they go to AiMY together.</span>
-          <span className="font-medium text-ink-secondary tabular-nums" aria-live="polite">
+          <span className="font-medium text-ink-secondary tabular-nums">
             {given} of {shown.length} answered
           </span>
         </p>

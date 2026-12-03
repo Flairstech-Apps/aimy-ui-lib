@@ -6,6 +6,7 @@ import { Chip } from "@/components/chip"
 import type { HoverCardAction } from "@/components/hover-card"
 import { Segmented } from "@/components/segmented"
 import { cn } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // QA's quality-score trend (.chart-v2): a score over a range you choose,
 // against its goal, optionally beside the period before. The ranges are a
@@ -95,6 +96,8 @@ export function TrendChart({
   }
   useEffect(() => hold, [])
   const range = ranges.find((r) => r.key === rangeKey) ?? ranges[0]
+  // The point a person moves to, said through the page's one live region.
+  useAnnounce(at != null && range ? `${range.labels[at]}, ${format(range.scores[at] as number)}` : undefined)
   // The scale fits the data, the period before and the goal, on round ticks.
   // QA fixed it at 0 to 100, which put every score in the top quarter.
   const seen = [...(range?.scores ?? []), ...(range?.prev ?? []), ...(goal ? [goal.value] : [])]
@@ -383,9 +386,6 @@ export function TrendChart({
           ) : null
         )}
       </div>
-      <span className="sr-only" aria-live="polite">
-        {at != null ? `${range.labels[at]}, ${format(s[at] as number)}` : ""}
-      </span>
     </div>
   )
 }

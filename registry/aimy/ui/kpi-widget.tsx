@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { cn } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // Sales' floor widget (.b-wid): one measure over time against what was
 // promised. The name and a verdict word (kept, behind), the figure now, a
@@ -68,6 +69,9 @@ export function KpiWidget({
   const n = series.length
   const firstI = series.findIndex((v) => v != null)
   const vals = series.filter((v): v is number => v != null)
+  // The point a person moves to, said through the page's one live region.
+  const atValue = at != null ? series[at] : null
+  useAnnounce(at != null && atValue != null ? `${pointName(at)} · ${format(atValue)}` : undefined)
   if (!vals.length) return null
 
   // The scale: padded 14%, then stretched so the goal's word has room.
@@ -176,9 +180,6 @@ export function KpiWidget({
           </>
         ) : null}
       </div>
-      <span className="sr-only" aria-live="polite">
-        {readout}
-      </span>
       {start || keyLabel ? (
         <div className="b-wid-axis" aria-hidden="true">
           <span>{start}</span>

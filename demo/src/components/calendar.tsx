@@ -2,6 +2,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // Knowledge's mini calendar (.cal in the date filter and settings): a month
 // grid, today outlined, the chosen day in the accent, a range on an accent
@@ -43,6 +44,7 @@ export function Calendar(props: CalendarProps) {
   const selected = props.mode === "range" ? props.value?.from : props.value
   const [month, setMonth] = useState(() => new Date((selected ?? today).getFullYear(), (selected ?? today).getMonth(), 1))
   const [focus, setFocus] = useState<Date>(() => day0(selected ?? today))
+  useAnnounce(monthLabel.format(month))
   const grid = useRef<HTMLTableElement>(null)
   const moved = useRef(false)
 
@@ -115,7 +117,7 @@ export function Calendar(props: CalendarProps) {
         >
           <ChevronLeft aria-hidden="true" strokeWidth={2} className="size-4" />
         </button>
-        <p className="text-xs font-semibold text-ink" aria-live="polite">
+        <p className="text-xs font-semibold text-ink">
           {monthLabel.format(month)}
         </p>
         <button

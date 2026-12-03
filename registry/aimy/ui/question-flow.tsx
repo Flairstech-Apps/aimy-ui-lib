@@ -6,6 +6,7 @@ import { Button } from "@/components/button"
 import { Textarea } from "@/components/textarea"
 import { OptionList } from "@/components/option-list"
 import { cn } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // Several questions from AiMY, one at a time, where an answer can lead to a
 // different next question (Tool UI's Question Flow; shadcn's Questionnaire).
@@ -49,6 +50,9 @@ export function QuestionFlow({ questions, onSubmit, answered, className }: Quest
   const [path, setPath] = useState<string[]>(questions[0] ? [questions[0].id] : [])
   const [sent, setSent] = useState(false)
   const [draft, setDraft] = useState("")
+  // Which question is open, said as the flow moves on.
+  const open = questions.find((q) => q.id === path.at(-1))
+  useAnnounce(open && !sent && !answered ? `Question ${path.length}${questions.some((q) => q.next) ? "" : ` of ${questions.length}`}` : undefined)
   const tid = useId()
   const record = answered ?? (sent ? answers : null)
 
@@ -90,7 +94,7 @@ export function QuestionFlow({ questions, onSubmit, answered, className }: Quest
   return (
     <section data-slot="question-flow" aria-labelledby={tid} className={cn("flex flex-col gap-3 rounded-lg border border-edge bg-w03 p-3", className)}>
       <p className="flex items-center justify-between gap-3 text-2xs font-semibold text-ink-secondary tabular-nums">
-        <span aria-live="polite">
+        <span>
           Question {step}
           {branches ? "" : ` of ${questions.length}`}
         </span>

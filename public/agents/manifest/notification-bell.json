@@ -68,6 +68,7 @@
     "theme",
     "utils",
     "aimy-mark",
-    "icon-button"
+    "icon-button",
+    "announce"
   ]
 }

@@ -81,6 +81,7 @@
     "agent-run",
     "icon-button",
     "input",
-    "toast"
+    "toast",
+    "announce"
   ]
 }

@@ -9,6 +9,7 @@ import { IconButton } from "@/components/icon-button"
 import { sampleMark } from "@/components/thinking"
 import { toast } from "@/components/toast"
 import { cn, cssDuration } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // Decks: presentations told on a timeline. This is the engine both templates
 // (HorizonDeck, LanesDeck) share, and the motion they borrow from the Chrome
@@ -340,6 +341,7 @@ export function Deck({ label, count, titles, notes, problems, checkKey, onProble
   )
 
   const { i, prev } = nav
+  useAnnounce(`Slide ${i + 1} of ${count}`)
   // The logo travels when the deck leaves or reaches its cover or its close;
   // then the words wait for it to land.
   const flies = prev >= 0 && ((prev === 0) !== (i === 0) || (prev === last) !== (i === last))
@@ -409,7 +411,7 @@ export function Deck({ label, count, titles, notes, problems, checkKey, onProble
         <IconButton label="Previous slide" onClick={() => go(i - 1)} disabled={i === 0}>
           <ChevronLeft />
         </IconButton>
-        <span className="dk-count" aria-live="polite">
+        <span className="dk-count">
           {i + 1} of {count}
         </span>
         <IconButton label="Next slide" onClick={() => go(i + 1)} disabled={i === last}>
@@ -485,6 +487,7 @@ function SpeakerView({
   return (
     <main className="dk-speaker" aria-label={`Speaker view: ${label}`}>
       <header className="dk-speaker-head">
+        {/* The speaker view is its own window and document, so it keeps its own live region. */}
         <span className="dk-speaker-count" aria-live="polite">
           Slide {i + 1} of {count}
         </span>

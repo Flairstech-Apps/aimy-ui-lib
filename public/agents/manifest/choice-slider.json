@@ -90,6 +90,7 @@
   "dependsOn": [
     "theme",
     "utils",
-    "button"
+    "button",
+    "announce"
   ]
 }

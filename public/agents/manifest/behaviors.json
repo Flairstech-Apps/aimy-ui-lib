@@ -43,18 +43,6 @@
       "description": "Reads an easing token (--ease-smooth-out, --ease-spring) for the Web Animations API."
     },
     {
-      "name": "announce",
-      "kind": "function",
-      "signature": "announce(message: string, politeness?: \"polite\" | \"assertive\"): void",
-      "description": "Says a message to screen readers without moving focus."
-    },
-    {
-      "name": "lastAnnouncement",
-      "kind": "function",
-      "signature": "lastAnnouncement(politeness?: \"polite\" | \"assertive\"): string",
-      "description": "Reads the current text of the announcer (for tests)."
-    },
-    {
       "name": "isBrowser",
       "kind": "value",
       "type": "boolean"
@@ -63,6 +51,18 @@
       "name": "clamp",
       "kind": "function",
       "signature": "clamp(v: number, min: number, max: number): number"
+    },
+    {
+      "name": "announce",
+      "kind": "function",
+      "signature": "announce(message: string, politeness?: \"polite\" | \"assertive\"): void",
+      "description": "Says a message to screen readers without moving focus or showing anything."
+    },
+    {
+      "name": "lastAnnouncement",
+      "kind": "function",
+      "signature": "lastAnnouncement(politeness?: \"polite\" | \"assertive\"): string",
+      "description": "Reads the current text of the announcer (for tests)."
     },
     {
       "name": "nextId",
@@ -295,6 +295,7 @@
     "behaviours"
   ],
   "dependsOn": [
-    "theme-constants"
+    "theme-constants",
+    "announce"
   ]
 }

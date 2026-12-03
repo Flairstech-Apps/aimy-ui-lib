@@ -5,6 +5,7 @@ import { useState } from "react"
 import { Progress } from "@/components/progress"
 import type { Helper } from "@/lib/agent-run"
 import { cn } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // Work AiMY hands to helper agents (Deep Agents' subagents), as cards under
 // the step that started them. Each card names the helper and what it was
@@ -28,6 +29,7 @@ const WORDS = { running: "Working", done: "Done", failed: "Didn't finish" } as c
 
 export function HelperAgents({ helpers, renderSteps, className }: HelperAgentsProps) {
   const [toggled, setToggled] = useState<Record<string, boolean>>({})
+  useAnnounce(helpers.length ? `${helpers.filter((h) => h.status === "done").length} of ${helpers.length} done` : undefined)
   if (!helpers.length) return null
   const done = helpers.filter((h) => h.status === "done").length
   const many = helpers.length >= 5
@@ -39,7 +41,7 @@ export function HelperAgents({ helpers, renderSteps, className }: HelperAgentsPr
             <Users className="size-3.5 shrink-0 self-center" aria-hidden="true" />
             {helpers.length === 1 ? "A helper is on it" : `${helpers.length} helpers are on it`}
           </span>
-          <span className="font-medium text-ink-secondary tabular-nums" aria-live="polite">
+          <span className="font-medium text-ink-secondary tabular-nums">
             {done} of {helpers.length} done
           </span>
         </p>

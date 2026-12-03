@@ -8,6 +8,7 @@ import { Progress } from "@/components/progress"
 import { toast } from "@/components/toast"
 import { planProgress, type PlanItem } from "@/lib/agent-run"
 import { cn } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // AiMY's own plan for a task of several steps: LangChain's to-do list
 // (TodoListMiddleware's write_todos; Deep Agents' stream.values.todos) as
@@ -51,6 +52,15 @@ type AgentPlanProps = {
 export function AgentPlan({ items, planning, earlier, title = "Plan", onChange, className }: AgentPlanProps) {
   const [adding, setAdding] = useState("")
   const addId = useId()
+  // The plan's progress, said as a step finishes, through the page's one live region.
+  const progress = items.length ? planProgress(items) : undefined
+  useAnnounce(
+    progress
+      ? progress.done === progress.total
+        ? `All ${progress.total} done`
+        : `${progress.done} of ${progress.total} done${progress.current ? `. Now: ${progress.current.text}` : ""}`
+      : undefined
+  )
   if (!items.length) {
     if (!planning) return null
     return (
@@ -95,7 +105,7 @@ export function AgentPlan({ items, planning, earlier, title = "Plan", onChange, 
             {title}
             {earlier ? <span className="font-medium text-warn-text">· From your earlier request</span> : null}
           </h3>
-          <p className="text-xs font-medium text-ink-secondary tabular-nums" aria-live="polite">
+          <p className="text-xs font-medium text-ink-secondary tabular-nums">
             {finished ? `All ${total} done` : `${done} of ${total} done`}
             {current && !finished ? <span className="sr-only">. Now: {current.text}</span> : null}
           </p>

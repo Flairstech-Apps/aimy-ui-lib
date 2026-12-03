@@ -107,6 +107,7 @@
     "input",
     "textarea",
     "agent-run",
-    "toast"
+    "toast",
+    "announce"
   ]
 }

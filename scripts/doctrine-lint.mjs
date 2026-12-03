@@ -31,10 +31,6 @@ const EXEMPT = {
   "app/(docs)/foundations/focus/page.tsx": { "raw-control": "The focus page shows the ring on the browser's own button and field." },
   "app/(docs)/foundations/color/page.tsx": { "faint-text": "The colour page names every ink token, the faint ones included." },
   "app/(docs)/foundations/motion/page.tsx": { "raw-motion": "The motion page names the curves it rules out." },
-  "components/docs/batch-c-demos.tsx": { "own-live-region": "Its own live region moves onto announce with the parts' own (round 2, larger item 4)." },
-  "components/docs/file-drop-demo.tsx": { "own-live-region": "Its own live region moves onto announce with the parts' own (round 2, larger item 4)." },
-  "components/docs/pet-demos.tsx": { "own-live-region": "Its own live region moves onto announce with the parts' own (round 2, larger item 4)." },
-  "components/docs/records-demos.tsx": { "own-live-region": "Its own live region moves onto announce with the parts' own (round 2, larger item 4)." },
 }
 // Docs teach a rule by quoting its break: a Do/Don't's text is words about code, not code.
 const QUOTES = /\b(?:doText|dontText)=/

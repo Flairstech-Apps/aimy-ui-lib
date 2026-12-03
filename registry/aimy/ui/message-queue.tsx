@@ -6,6 +6,7 @@ import { IconButton } from "@/components/icon-button"
 import { Input } from "@/components/input"
 import { toast } from "@/components/toast"
 import { cn } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // What a person types while AiMY is still working: LangChain's message queue
 // pattern. The composer stays open during a run; what is sent then waits here,
@@ -66,10 +67,12 @@ type QueuedMessagesProps = {
 export function QueuedMessages({ queue, onSendNow, className }: QueuedMessagesProps) {
   const [editing, setEditing] = useState<string | null>(null)
   const [draft, setDraft] = useState("")
+  const waiting = queue.items.length
+  useAnnounce(waiting ? (waiting === 1 ? "Sends after this run" : `${waiting} messages send after this run, one at a time`) : undefined)
   if (!queue.items.length) return null
   return (
     <section data-slot="queued-messages" aria-label="Waiting to send" className={cn("flex flex-col gap-1.5", className)}>
-      <p className="flex items-center gap-1.5 text-xs font-semibold text-ink-secondary" aria-live="polite">
+      <p className="flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
         <Clock className="size-3.5 shrink-0" aria-hidden="true" />
         {queue.items.length === 1 ? "Sends after this run" : `${queue.items.length} messages send after this run, one at a time`}
       </p>

@@ -52,6 +52,7 @@
   "dependsOn": [
     "theme",
     "utils",
-    "icon-button"
+    "icon-button",
+    "announce"
   ]
 }

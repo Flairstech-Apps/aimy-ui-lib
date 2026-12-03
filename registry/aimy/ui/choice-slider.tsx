@@ -3,6 +3,7 @@
 import { useId, useState } from "react"
 import { Button } from "@/components/button"
 import { cn } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // A number AiMY asks the person to choose, on a slider (Tool UI's Parameter
 // Slider): a discount, a budget, how many contacts. The value and what it
@@ -41,13 +42,14 @@ export function ChoiceSlider({ label, min, max, step = 1, defaultValue, unit = "
   const shown = done ?? v
   const say = (n: number) => (format ? format(n) : `${n.toLocaleString("en-GB")}${unit}`)
   const pct = max > min ? ((shown - min) / (max - min)) * 100 : 0
+  useAnnounce(say(shown))
   return (
     <div data-slot="choice-slider" className={cn("flex flex-col gap-2", className)}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <label htmlFor={id} className="text-xs font-semibold text-ink">
           {label}
         </label>
-        <output htmlFor={id} className="text-meta font-semibold text-ink tabular-nums" aria-live="polite">
+        <output htmlFor={id} className="text-meta font-semibold text-ink tabular-nums">
           {say(shown)}
         </output>
       </div>

@@ -2909,10 +2909,10 @@
       "reducedMotion",
       "tokenMs",
       "tokenEase",
-      "announce",
-      "lastAnnouncement",
       "isBrowser",
       "clamp",
+      "announce",
+      "lastAnnouncement",
       "nextId",
       "rectOf"
     ]
@@ -3272,7 +3272,9 @@
     "kind": "lib",
     "description": "One polite and one assertive live region for the whole page, shared with the behaviours: announce(message) says AiMY's status to screen readers once, in one place, without showing anything or moving focus. Never the words of an answer as they stream; Message says aria-busy while it streams.",
     "words": [
-      "announce"
+      "announce",
+      "lastAnnouncement",
+      "useAnnounce"
     ]
   },
   {

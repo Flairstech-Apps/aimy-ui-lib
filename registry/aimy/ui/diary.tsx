@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
+import { useAnnounce } from "@/lib/announce"
 
 // Sales' diary (diaryPage, calBody): the month and the day beside it. The
 // month has its count of things and steps back and forward, with Today to
@@ -123,6 +124,7 @@ export function Diary({
   }, [sel])
 
   const d = fromIso(sel)
+  useAnnounce(sel === today ? `Today, ${d.toLocaleDateString("en-GB", { day: "numeric", month: "long" })}` : sayDay(sel))
   const y = d.getFullYear()
   const mo = d.getMonth()
   const lead = (new Date(y, mo, 1).getDay() + 6) % 7
@@ -257,7 +259,7 @@ export function Diary({
         </div>
 
         <div className="b-cal-side">
-          <p className="b-cal-cap" aria-live="polite">
+          <p className="b-cal-cap">
             {sel === today
               ? `Today, ${fromIso(sel).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`
               : sayDay(sel)}{" "}

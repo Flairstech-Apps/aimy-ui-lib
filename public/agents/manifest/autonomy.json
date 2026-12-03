@@ -95,6 +95,7 @@
     "utils",
     "segmented",
     "toast",
-    "ai-types"
+    "ai-types",
+    "announce"
   ]
 }
