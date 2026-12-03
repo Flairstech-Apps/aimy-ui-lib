@@ -15,10 +15,12 @@
     "index.d.ts",
     "doctrine-rules.mjs",
     "library-files.mjs",
-    "README.md"
+    "README.md",
+    "package.json"
   ],
   "peerDependencies": {
-    "eslint": ">=9"
+    "eslint": ">=9",
+    "@typescript-eslint/parser": ">=8"
   },
   "keywords": [
     "eslint",
@@ -30,5 +32,10 @@
     "url": "git+https://github.com/Flairstech-Apps/aimy-ui-lib.git",
     "directory": "package/eslint-plugin"
   },
-  "types": "./index.d.ts"
+  "types": "./index.d.ts",
+  "peerDependenciesMeta": {
+    "@typescript-eslint/parser": {
+      "optional": true
+    }
+  }
 }

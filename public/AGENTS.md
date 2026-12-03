@@ -25,12 +25,12 @@ Installing needs no token. The shadcn commands take everything from the site, in
 - Copy a component into the project (the shadcn way): `npx shadcn@latest add @aimy/<name>`. The project's `components.json` must list the `@aimy` registry.
 - Or import from the package: `import { Button } from "@flairstech-aimy/ui"` and `import "@flairstech-aimy/ui/styles.css"`. If the app runs Tailwind itself, also add `@source "<path to>/node_modules/@flairstech-aimy/ui/dist";` to its CSS, or a class the app also uses (`bg-card`, `hidden`) outranks the components' state styles.
 - Tokens only (any HTML): `@flairstech-aimy/tokens`.
-- Without a shell (no terminal, or a sandbox that blocks commands), install nothing: import from `@flairstech-aimy/ui` if the project has it, or use the parts in `src/components`. If a part is in neither, say which is missing and what you used instead. Never build a lookalike of a library part.
+- Without a shell (no terminal, or a sandbox), install nothing: import from `@flairstech-aimy/ui` if the project has it, or use the parts in `src/components`. If a part is in neither, say which is missing and what you used instead. Never build a lookalike of a library part.
 
 ## Tools for agents
 
 - The AiMY UI MCP server, at `https://aimy-ui-lib.aimy.flairstech.com/mcp` (Streamable HTTP; no sign-in while the docs site is public; when it is private, send the library token as a Bearer header). It finds components by what the screen needs (the best match comes with its props and an example), gives one part's props, example, do and don't and how to install it (its source only when asked), gives these rules by topic, and checks code against them (`check_code`: each break says what to use instead). In hosts with MCP Apps (Claude, ChatGPT, VS Code, Goose), `show_component` shows the person a part in AiMY's look before you build with it.
-- The same checks run without MCP as ESLint rules: `@flairstech-aimy/eslint-plugin` (`import aimy from "@flairstech-aimy/eslint-plugin"`, then `export default [aimy.configs.recommended]` in `eslint.config.js`). Mark a deliberate exception on its line with `// aimy-allow <rule>: <why>`; a mark without a reason is reported itself.
+- The same checks run without MCP as ESLint rules: `@flairstech-aimy/eslint-plugin` (`import aimy from "@flairstech-aimy/eslint-plugin"`, then `export default [...aimy.configs.recommended]` in `eslint.config.js`, with `@typescript-eslint/parser` for `.ts`). Mark a deliberate exception with `// aimy-allow <rule>: <why>`; a mark without a reason is reported.
 - Every docs page is also Markdown (add `.md` to its address), and each docs section has its own index at `/llms/<section>.txt`. Connect it in whichever agent the project uses:
   - Claude Code: `claude mcp add --transport http aimy-ui https://aimy-ui-lib.aimy.flairstech.com/mcp`
   - Codex: `codex mcp add aimy-ui --url https://aimy-ui-lib.aimy.flairstech.com/mcp`

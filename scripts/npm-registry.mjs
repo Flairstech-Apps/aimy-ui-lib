@@ -5,6 +5,7 @@
 //
 //   node scripts/npm-registry.mjs publish ui      pack package/ui into npm-store/
 //   node scripts/npm-registry.mjs publish tokens  pack package/tokens into npm-store/
+//   node scripts/npm-registry.mjs publish eslint-plugin  pack package/eslint-plugin into npm-store/
 //   node scripts/npm-registry.mjs build           write public/npm/ from npm-store/
 //
 // npm-store/ is committed and append-only: a published version is never
@@ -57,7 +58,7 @@ function compareVersions(a, b) {
 
 function publish(which) {
   const dir = path.join(ROOT, "package", which)
-  if (!existsSync(path.join(dir, "package.json"))) fail(`Unknown package "${which}". Use ui or tokens.`)
+  if (!existsSync(path.join(dir, "package.json"))) fail(`Unknown package "${which}". Use ui, tokens or eslint-plugin.`)
   const pkg = JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8"))
   const short = pkg.name.split("/")[1]
   const dest = path.join(STORE, SCOPE, short, `${short}-${pkg.version}.tgz`)
@@ -115,4 +116,4 @@ function build() {
 const [command, arg] = process.argv.slice(2)
 if (command === "publish") publish(arg)
 else if (command === "build") build()
-else fail("Usage: node scripts/npm-registry.mjs publish <ui|tokens> | build")
+else fail("Usage: node scripts/npm-registry.mjs publish <ui|tokens|eslint-plugin> | build")

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { Linter } from "eslint"
 import { describe, expect, it } from "vitest"
 import aimy from "@/package/eslint-plugin/index.js"
@@ -149,13 +150,18 @@ describe("check_code's rules", () => {
     expect(out).not.toContain("note")
   })
 
+  it("lint a .tsx file through the recommended config as it ships, with the package's own version", () => {
+    const linter = new Linter({ configType: "flat" })
+    const tsx = `type Props = { name: string }\nexport function Hello({ name }: Props) {\n  return <p className="ml-2">Hello {name as string}</p>\n}\n`
+    const messages = linter.verify(tsx, [...aimy.configs.recommended], "src/App.tsx")
+    expect(messages.filter((m) => m.fatal)).toEqual([])
+    expect(messages.map((m) => m.ruleId)).toEqual(["aimy/physical-side"])
+    expect(aimy.meta?.version).toBe(JSON.parse(readFileSync("package/eslint-plugin/package.json", "utf8")).version)
+  })
+
   it("run as ESLint rules with the same messages", () => {
     const linter = new Linter({ configType: "flat" })
-    const messages = linter.verify(
-      `export const A = () => <select><option>One</option></select>\n// aimy-allow pulse\n`,
-      [{ ...aimy.configs.recommended, languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } } }],
-      "App.jsx"
-    )
+    const messages = linter.verify(`export const A = () => <select><option>One</option></select>\n// aimy-allow pulse\n`, [...aimy.configs.recommended], "App.jsx")
     expect(messages.map((m) => m.ruleId).sort()).toEqual(["aimy/bad-allow", "aimy/native-select"])
     expect(messages.find((m) => m.ruleId === "aimy/native-select")?.message).toMatch(/Use: Select/)
   })
