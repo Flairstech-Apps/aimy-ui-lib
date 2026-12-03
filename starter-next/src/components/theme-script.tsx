@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/theme-script). To update: npx shadcn@latest add @aimy/theme-script --overwrite
 import { themeScript } from "@/lib/theme"
 
 /**

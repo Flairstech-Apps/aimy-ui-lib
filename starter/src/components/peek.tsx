@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/peek). To update: npx shadcn@latest add @aimy/peek --overwrite
 import { X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { ThinkingIndicator } from "@/components/thinking"

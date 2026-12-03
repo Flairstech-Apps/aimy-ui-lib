@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/notification-bell). To update: npx shadcn@latest add @aimy/notification-bell --overwrite
 "use client"
 
 import { Bell, TriangleAlert } from "lucide-react"

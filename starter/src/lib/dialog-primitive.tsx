@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/dialog-primitive). To update: npx shadcn@latest add @aimy/dialog-primitive --overwrite
 // AiMY's dialog primitive, built on the behaviours: focus moves in and is
 // trapped, Escape or a press outside closes (topmost layer only), focus
 // returns, the page behind can't scroll and is hidden from screen readers,

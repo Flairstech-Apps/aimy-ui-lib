@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/popper-primitive). To update: npx shadcn@latest add @aimy/popper-primitive --overwrite
 "use client"
 
 // The floating panel every popup part sits in: a fixed wrapper placed beside

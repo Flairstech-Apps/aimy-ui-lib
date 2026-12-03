@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/document). To update: npx shadcn@latest add @aimy/document --overwrite
 "use client"
 
 import {

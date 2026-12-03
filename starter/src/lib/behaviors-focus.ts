@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 // Focus and keys: one Tab stop per group, arrows inside it, typeahead, focus
 // that survives the focused item being removed, and focus traps for modal
 // layers. Keyboard is a first-class input in every AiMY product; these are

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/checkbox). To update: npx shadcn@latest add @aimy/checkbox --overwrite
 "use client"
 
 import { Checkbox as Primitive } from "radix-ui"

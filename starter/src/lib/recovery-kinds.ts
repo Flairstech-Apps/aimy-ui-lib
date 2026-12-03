@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 // What went wrong, in the words a person reads, and how to tell from the
 // error itself. AIMY-2979: engineering classifies the runtime error once,
 // with classifyError, and the screen shows the matching RecoveryState. The

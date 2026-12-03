@@ -10,10 +10,11 @@ export default function Page() {
     <>
       <PageHeader
         title="Confirmation & feedback"
+        // aimy-allow plain-confirm: the lead names the plain confirmation it rules out
         lead="What a person sees between pressing and done. Act at once and show the result; say what happened, with Undo; show progress only when it's slow enough to notice; and when something fails, put it back and say why, with Try again. A typed confirmation only for what can't be taken back, never a plain Are you sure?"
       />
       <Section title="The ladder" lead="Every action climbs only as far as it needs to.">
-        <ol data-ai="ol" className="flex max-w-[46rem] list-decimal flex-col gap-1.5 pl-5 text-body text-ink-secondary">
+        <ol data-ai="ol" className="flex max-w-[46rem] list-decimal flex-col gap-1.5 ps-5 text-body text-ink-secondary">
           <li data-ai="li">
             <strong className="text-ink">Act, then tell, with Undo.</strong> The change shows at once (optimistic), a toast
             says what happened, the save runs behind. This is almost everything.

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/disclosure). To update: npx shadcn@latest add @aimy/disclosure --overwrite
 "use client"
 
 import { useId, useState } from "react"

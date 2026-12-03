@@ -133,6 +133,7 @@ export function DocPageDemo() {
               <ul className="flex flex-col gap-1.5 text-meta">
                 <li className="flex items-center justify-between gap-2">
                   Billing FAQ
+                  {/* aimy-allow raw-control: Knowledge's own remove control on a connection, verbatim */}
                   <button
                     type="button"
                     className="cite-action"

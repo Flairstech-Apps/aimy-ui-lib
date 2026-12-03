@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/peek). To update: npx shadcn@latest add @aimy/peek --overwrite
 "use client"
 
 import { X } from "lucide-react"

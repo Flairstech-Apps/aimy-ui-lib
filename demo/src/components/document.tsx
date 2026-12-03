@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/document). To update: npx shadcn@latest add @aimy/document --overwrite
 import {
   AlertTriangle,
   Archive,
@@ -18,7 +19,7 @@ import {
   Upload,
   X,
 } from "lucide-react"
-import { Popover as Primitive } from "radix-ui"
+import * as Primitive from "@/lib/popover-primitive"
 import { useState } from "react"
 import { AimyMark } from "@/components/aimy-mark"
 import { Button } from "@/components/button"

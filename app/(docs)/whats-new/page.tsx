@@ -440,7 +440,7 @@ function Command({ children, what }: { children: string; what: string }) {
   return (
     <div
       data-theme="dark"
-      className="flex min-w-0 items-center gap-3 rounded-lg border border-hairline bg-code py-1.5 pr-1.5 pl-4"
+      className="flex min-w-0 items-center gap-3 rounded-lg border border-hairline bg-code py-1.5 pe-1.5 ps-4"
     >
       {/* One line wherever it fits. Only on a phone, where it can't, it breaks
           between words (never inside one) rather than scrolling out of view. */}
@@ -483,7 +483,7 @@ function EntryBlock({ entry, last }: { entry: Entry; last: boolean }) {
   return (
     <section className="grid grid-cols-[7rem_1.25rem_minmax(0,1fr)] gap-x-5 max-canvas:grid-cols-[1.25rem_minmax(0,1fr)] max-canvas:gap-x-3">
       {/* The version and its date, beside the line. */}
-      <div className="pb-12 text-right max-canvas:hidden">
+      <div className="pb-12 text-end max-canvas:hidden">
         <p className="text-2xl leading-tight font-semibold tracking-tight text-ink tabular-nums">{entry.label}</p>
         <p className="mt-1 text-xs font-semibold text-ink-secondary">{entry.date}</p>
       </div>
@@ -575,7 +575,7 @@ export default function WhatsNew() {
         , Watch, then Custom, then Releases.
       </p>
 
-      <div className="mt-14 border-t border-hairline pt-12">
+      <div className="mt-15 border-t border-hairline pt-12">
         {ENTRIES.map((e, i) => (
           <EntryBlock key={e.label + e.date} entry={e} last={i === ENTRIES.length - 1} />
         ))}

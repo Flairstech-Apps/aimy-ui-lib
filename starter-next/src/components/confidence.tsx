@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/confidence). To update: npx shadcn@latest add @aimy/confidence --overwrite
 "use client"
 
 import { BadgeCheck, CircleHelp, ClockAlert } from "lucide-react"

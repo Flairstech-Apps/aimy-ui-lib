@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/divider). To update: npx shadcn@latest add @aimy/divider --overwrite
 import { cn } from "@/lib/utils"
 
 // .ds-divider: a 1px edge-coloured rule. With children it becomes the

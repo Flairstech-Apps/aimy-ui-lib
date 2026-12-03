@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/version-list). To update: npx shadcn@latest add @aimy/version-list --overwrite
 import { AimyMark } from "@/components/aimy-mark"
 import { cn } from "@/lib/utils"
 

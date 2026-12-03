@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/use-voice). To update: npx shadcn@latest add @aimy/use-voice --overwrite
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 // Voice, ported from the products' voice.js (Knowledge and Sales ship the
@@ -298,6 +299,8 @@ export function useDictation({ onText, bars = 48 }: { onText: (said: string) => 
 
   useEffect(
     () => () => {
+      // First: a permission prompt answered after unmount must not start the mic and leave it on.
+      live.current = false
       rec.deafen()
       mic.close()
     },

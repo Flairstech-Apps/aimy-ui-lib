@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/streaming-text). To update: npx shadcn@latest add @aimy/streaming-text --overwrite
 "use client"
 
 import { useEffect, useState } from "react"

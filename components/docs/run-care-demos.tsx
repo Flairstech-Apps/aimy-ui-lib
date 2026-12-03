@@ -20,7 +20,7 @@ export function RunProblemDemo() {
         done={[{ label: "Read the last three emails with Dana Whitfield" }]}
         kept={<p>Dana asked for the same terms, with invoices sent monthly.</p>}
         onRetry={() => toast("Trying the CRM again")}
-        onRetryDifferently={() => toast("AiMY will ask the contracts folder instead")}
+        onRetryDifferently={() => toast("AiMY will ask the contracts folder")}
         onTakeOver={() => toast("Opened the contract for you")}
       />
       <RunProblem

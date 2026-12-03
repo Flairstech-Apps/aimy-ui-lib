@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/voice-stage). To update: npx shadcn@latest add @aimy/voice-stage --overwrite
 import { Mic, MicOff, NotebookPen, X } from "lucide-react"
 import * as Primitive from "@/lib/dialog-primitive"
 import { useRef } from "react"

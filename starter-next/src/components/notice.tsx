@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/notice). To update: npx shadcn@latest add @aimy/notice --overwrite
 import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react"
 import { cn } from "@/lib/utils"
 

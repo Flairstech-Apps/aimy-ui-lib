@@ -69,6 +69,16 @@
           "target": "~/.continue/rules/aimy-ui.md"
         },
         {
+          "path": "starter/eslint.config.js",
+          "type": "registry:file",
+          "target": "~/eslint.config.js"
+        },
+        {
+          "path": "starter/.mcp.json",
+          "type": "registry:file",
+          "target": "~/.mcp.json"
+        },
+        {
           "path": "starter/.github/instructions/aimy-ui.instructions.md",
           "type": "registry:file",
           "target": "~/.github/instructions/aimy-ui.instructions.md"

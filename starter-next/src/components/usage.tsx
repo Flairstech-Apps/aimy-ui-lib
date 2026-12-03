@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/usage). To update: npx shadcn@latest add @aimy/usage --overwrite
 import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 

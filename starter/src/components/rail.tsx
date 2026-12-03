@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/rail). To update: npx shadcn@latest add @aimy/rail --overwrite
 import { ChevronRight, Clock } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { useShell } from "@/components/app-shell"

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/entry-action). To update: npx shadcn@latest add @aimy/entry-action --overwrite
 import { AimyMark } from "@/components/aimy-mark"
 import type { EntryMode } from "@/lib/ai-types"
 import { cn } from "@/lib/utils"

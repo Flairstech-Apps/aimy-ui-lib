@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/rail). To update: npx shadcn@latest add @aimy/rail --overwrite
 "use client"
 
 import { ChevronRight, Clock } from "lucide-react"

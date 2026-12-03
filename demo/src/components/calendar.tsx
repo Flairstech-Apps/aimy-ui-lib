@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/calendar). To update: npx shadcn@latest add @aimy/calendar --overwrite
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
@@ -9,9 +10,15 @@ import { cn } from "@/lib/utils"
 // month, Enter to choose). Weeks start on Monday.
 export type DateRange = { from: Date; to?: Date }
 
+type CalendarBase = {
+  disableFuture?: boolean
+  /** Today, for a server-rendered page: pass the person's day so the server and the browser agree on it (as Diary takes it). The browser's clock by default. */
+  today?: Date
+  className?: string
+}
 type CalendarProps =
-  | { mode?: "single"; value?: Date; onValueChange?: (d: Date) => void; disableFuture?: boolean; className?: string }
-  | { mode: "range"; value?: DateRange; onValueChange?: (r: DateRange) => void; disableFuture?: boolean; className?: string }
+  | ({ mode?: "single"; value?: Date; onValueChange?: (d: Date) => void } & CalendarBase)
+  | ({ mode: "range"; value?: DateRange; onValueChange?: (r: DateRange) => void } & CalendarBase)
 
 const day0 = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate())
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
@@ -23,8 +30,16 @@ const monthLabel = new Intl.DateTimeFormat("en-GB", { month: "long", year: "nume
 const dayLabel = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
 const DOW = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
 
+// Right to left, ArrowLeft goes forward and ArrowRight back, as the page reads.
+const readingKey = (e: React.KeyboardEvent) =>
+  (e.key === "ArrowLeft" || e.key === "ArrowRight") && getComputedStyle(e.currentTarget).direction === "rtl"
+    ? e.key === "ArrowLeft"
+      ? "ArrowRight"
+      : "ArrowLeft"
+    : e.key
+
 export function Calendar(props: CalendarProps) {
-  const today = day0(new Date())
+  const today = day0(props.today ?? new Date())
   const selected = props.mode === "range" ? props.value?.from : props.value
   const [month, setMonth] = useState(() => new Date((selected ?? today).getFullYear(), (selected ?? today).getMonth(), 1))
   const [focus, setFocus] = useState<Date>(() => day0(selected ?? today))
@@ -60,6 +75,14 @@ export function Calendar(props: CalendarProps) {
     if (d.getMonth() !== month.getMonth() || d.getFullYear() !== month.getFullYear()) setMonth(new Date(d.getFullYear(), d.getMonth(), 1))
   }
 
+  // The month buttons carry the focused day with them, so the new month still has a day to Tab to.
+  const shiftMonth = (n: number) => {
+    const m = addMonths(month, n)
+    const f = addMonths(focus, n)
+    setMonth(m)
+    setFocus(f.getMonth() === m.getMonth() && f.getFullYear() === m.getFullYear() ? f : m)
+  }
+
   const onKey = (e: React.KeyboardEvent) => {
     const map: Record<string, Date> = {
       ArrowLeft: addDays(focus, -1),
@@ -71,7 +94,7 @@ export function Calendar(props: CalendarProps) {
       PageUp: addMonths(focus, -1),
       PageDown: addMonths(focus, 1),
     }
-    const next = map[e.key]
+    const next = map[readingKey(e)]
     if (next) {
       e.preventDefault()
       moveTo(next)
@@ -87,7 +110,7 @@ export function Calendar(props: CalendarProps) {
         <button
           type="button"
           aria-label="Previous month"
-          onClick={() => setMonth(addMonths(month, -1))}
+          onClick={() => shiftMonth(-1)}
           className="grid size-7 place-items-center rounded-md text-ink-secondary transition-[background-color,color] duration-(--t-fast) ease-out hover:bg-w07 hover:text-ink"
         >
           <ChevronLeft aria-hidden="true" strokeWidth={2} className="size-4" />
@@ -98,7 +121,7 @@ export function Calendar(props: CalendarProps) {
         <button
           type="button"
           aria-label="Next month"
-          onClick={() => setMonth(addMonths(month, 1))}
+          onClick={() => shiftMonth(1)}
           className="grid size-7 place-items-center rounded-md text-ink-secondary transition-[background-color,color] duration-(--t-fast) ease-out hover:bg-w07 hover:text-ink"
         >
           <ChevronRight aria-hidden="true" strokeWidth={2} className="size-4" />

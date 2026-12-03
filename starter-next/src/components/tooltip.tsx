@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/tooltip). To update: npx shadcn@latest add @aimy/tooltip --overwrite
 "use client"
 
 import { CircleHelp } from "lucide-react"

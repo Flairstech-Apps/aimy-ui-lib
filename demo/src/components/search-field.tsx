@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/search-field). To update: npx shadcn@latest add @aimy/search-field --overwrite
 import { Search, X } from "lucide-react"
 import { useState } from "react"
 import { cn } from "@/lib/utils"
@@ -50,7 +51,8 @@ export function SearchField({
         value={current}
         onChange={(e) => set(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === "Escape" && current) {
+          // An input method's Escape cancels its characters, not the search.
+          if (e.key === "Escape" && current && !e.nativeEvent.isComposing && e.keyCode !== 229) {
             e.preventDefault()
             set("")
           }

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/menu). To update: npx shadcn@latest add @aimy/menu --overwrite
 "use client"
 
 import { Check, Search } from "lucide-react"

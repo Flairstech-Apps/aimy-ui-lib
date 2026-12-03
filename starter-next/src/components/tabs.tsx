@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/tabs). To update: npx shadcn@latest add @aimy/tabs --overwrite
 "use client"
 
 import { Tabs as Primitive } from "radix-ui"

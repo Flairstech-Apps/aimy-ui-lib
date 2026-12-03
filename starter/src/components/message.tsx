@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/message). To update: npx shadcn@latest add @aimy/message --overwrite
 import { Ban, CircleAlert, Scissors } from "lucide-react"
 import { Avatar } from "@/components/avatar"
 import { ThinkingIndicator } from "@/components/thinking"

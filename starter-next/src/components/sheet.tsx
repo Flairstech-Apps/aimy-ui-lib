@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/sheet). To update: npx shadcn@latest add @aimy/sheet --overwrite
 "use client"
 
 import { X } from "lucide-react"

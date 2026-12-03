@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/confidence). To update: npx shadcn@latest add @aimy/confidence --overwrite
 import { BadgeCheck, CircleHelp, ClockAlert } from "lucide-react"
 import { useId, useState } from "react"
 import { Button } from "@/components/button"

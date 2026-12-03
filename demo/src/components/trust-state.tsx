@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/trust-state). To update: npx shadcn@latest add @aimy/trust-state --overwrite
 import { ArrowRight, Check, CircleHelp, Clock, Pen, RefreshCw, TriangleAlert } from "lucide-react"
 import type { TrustStatus } from "@/lib/ai-types"
 import { cn } from "@/lib/utils"

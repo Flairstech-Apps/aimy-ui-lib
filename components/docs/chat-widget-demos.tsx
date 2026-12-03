@@ -194,7 +194,8 @@ export function ChatTableDemo() {
           />
         </WidgetFrame>
       </Turn>
-      <div className="pl-11">
+      {/* aimy-allow off-scale-space: lines the follow-up up with the message text, past the avatar */}
+      <div className="ps-11">
         <Button
           size="sm"
           onClick={() => {

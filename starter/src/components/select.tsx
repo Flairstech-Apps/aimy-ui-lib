@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/select). To update: npx shadcn@latest add @aimy/select --overwrite
 import { ChevronDown } from "lucide-react"
 import { Children, isValidElement, useState } from "react"
 import * as Primitive from "@/lib/select-primitive"

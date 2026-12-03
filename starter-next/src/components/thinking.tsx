@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/thinking). To update: npx shadcn@latest add @aimy/thinking --overwrite
 "use client"
 
 import { useEffect, useRef, useState } from "react"

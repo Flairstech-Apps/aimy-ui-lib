@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 // Feedback, confirmation and optimistic UI: what a person sees between
 // pressing and done. AiMY's ladder (doctrine §3.1) is: act at once and say
 // so with Undo; a typed confirmation only for what can't be taken back;

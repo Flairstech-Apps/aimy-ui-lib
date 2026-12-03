@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/tooltip-primitive). To update: npx shadcn@latest add @aimy/tooltip-primitive --overwrite
 // AiMY's tooltip primitive: a hint on hover (after a delay) or keyboard
 // focus (at once). Moving from one tooltip to the next skips the delay;
 // pressing the control, Escape or leaving closes it. Same parts and props as

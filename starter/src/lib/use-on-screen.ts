@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/use-on-screen). To update: npx shadcn@latest add @aimy/use-on-screen --overwrite
 import { useEffect, useState } from "react"
 
 /**

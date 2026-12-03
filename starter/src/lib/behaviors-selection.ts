@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 // Selection: one or many items, ranges with Shift, toggles with Ctrl or Cmd,
 // a lasso drawn with the pointer, and rectangular cell ranges with copy and
 // paste as text a spreadsheet understands.

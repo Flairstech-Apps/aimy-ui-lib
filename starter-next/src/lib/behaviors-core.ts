@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 // The kernel every AiMY behaviour is built on: a small store, an announcer
 // for screen readers, and a few DOM helpers. Plain TypeScript with no
 // framework, so a behaviour can be unit-tested on its own and wrapped by the

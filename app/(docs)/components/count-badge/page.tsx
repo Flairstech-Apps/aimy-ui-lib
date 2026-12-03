@@ -44,6 +44,7 @@ export default function CountBadgePage() {
       </Section>
       <Source>
         <p>
+          {/* aimy-allow raw-colour: the source note quotes the products' old value, which the token replaced */}
           The design system&apos;s <code>.count-badge</code> on Sales&apos; <code>--badge-ground</code> (#d92d20), now a token.
           White on the dark theme&apos;s <code>--err</code> read only 2.6:1; on this ground it reads 4.8:1. At zero it
           renders nothing. The arrival animation (transitions.dev notification badge) lands with the topnav bell.

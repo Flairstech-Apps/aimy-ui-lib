@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/suggestions). To update: npx shadcn@latest add @aimy/suggestions --overwrite
 import { cn } from "@/lib/utils"
 
 // Questions AiMY offers, one click to ask. Both products draw them as

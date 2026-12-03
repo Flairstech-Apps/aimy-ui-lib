@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/orb). To update: npx shadcn@latest add @aimy/orb --overwrite
 import { useEffect, useRef } from "react"
 import { useOnScreen } from "@/lib/use-on-screen"
 import type { VoicePhase } from "@/hooks/use-voice"

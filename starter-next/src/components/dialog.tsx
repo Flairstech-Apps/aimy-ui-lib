@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/dialog). To update: npx shadcn@latest add @aimy/dialog --overwrite
 "use client"
 
 import { X } from "lucide-react"

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 // Preferences: a saved choice from a list that the page can apply before
 // first paint (the theme is one), and what kind of pointer the person is
 // using, so a part can grow its targets for a finger.

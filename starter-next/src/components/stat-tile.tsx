@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/stat-tile). To update: npx shadcn@latest add @aimy/stat-tile --overwrite
 import { ChevronRight } from "lucide-react"
 import { Children } from "react"
 import { cn } from "@/lib/utils"

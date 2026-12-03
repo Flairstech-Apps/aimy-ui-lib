@@ -20,7 +20,7 @@ export default function ChaptersDeckPage() {
       </Section>
       <Install name="chapters-deck" exports="ChaptersDeck" />
       <Section title="Which deck">
-        <ul data-ai="ul" className="flex max-w-[46rem] list-disc flex-col gap-1.5 pl-5 text-body text-ink-secondary">
+        <ul data-ai="ul" className="flex max-w-[46rem] list-disc flex-col gap-1.5 ps-5 text-body text-ink-secondary">
           <li data-ai="li">
             <b className="font-semibold text-ink">Horizon</b>: a story told on dates, to a room. Launches, all-hands,
             kick-offs.
@@ -59,7 +59,7 @@ export default function ChaptersDeckPage() {
     close: { title: "Answers in", turn: "seconds.", action: { label: "Approve the rollout" } },
   }}
 />`}</CodeBlock>
-        <ul data-ai="ul" className="mt-3 flex max-w-[46rem] list-disc flex-col gap-1.5 pl-5 text-meta text-ink-secondary">
+        <ul data-ai="ul" className="mt-3 flex max-w-[46rem] list-disc flex-col gap-1.5 ps-5 text-meta text-ink-secondary">
           <li data-ai="li">
             Two to five parts; three or four read best. Each opens with a divider (its number, its title and what it
             answers), and the agenda after the cover lists them. Pass{" "}
@@ -81,7 +81,7 @@ export default function ChaptersDeckPage() {
         </ul>
       </Section>
       <Section title="What moves">
-        <ul data-ai="ul" className="flex max-w-[46rem] list-disc flex-col gap-1.5 pl-5 text-body text-ink-secondary">
+        <ul data-ai="ul" className="flex max-w-[46rem] list-disc flex-col gap-1.5 ps-5 text-body text-ink-secondary">
           <li data-ai="li">
             The mark flies from the cover to the header as the rail slides in, and back for the close. Between slides it
             comes apart into dots and gathers back.

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/streaming-text). To update: npx shadcn@latest add @aimy/streaming-text --overwrite
 import { useEffect, useState } from "react"
 import { cn, cssDuration } from "@/lib/utils"
 

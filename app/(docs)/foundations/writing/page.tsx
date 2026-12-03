@@ -20,7 +20,7 @@ export default function WritingPage() {
         lead="Plain English, short sentences, a verb on every button. Words carry state, so they have to be readable and exact."
       />
       <Section title="The rules">
-        <ul className="flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
+        <ul className="flex max-w-[46rem] list-disc flex-col gap-2 ps-5 text-body text-ink-secondary">
           <li>Say &quot;call&quot;, never &quot;ring&quot;. Say &quot;contacts&quot;, never &quot;board&quot; or &quot;book&quot;.</li>
           <li>No sales slang: no &quot;warm&quot;, &quot;cold&quot;, &quot;hot&quot; or &quot;heating up&quot;.</li>
           <li>Name the action. Never &quot;Open&quot; or &quot;Learn more&quot; when the action has a real name.</li>

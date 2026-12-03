@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/checkbox). To update: npx shadcn@latest add @aimy/checkbox --overwrite
 import { Checkbox as Primitive } from "radix-ui"
 import { useId, useState } from "react"
 import { useAgentToggle } from "@/lib/behaviors-agent-react"

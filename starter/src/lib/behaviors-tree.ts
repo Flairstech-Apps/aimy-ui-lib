@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 // Trees: a collection that knows parents, children and levels; nested data
 // or file paths turned into one; the visible rows with their ARIA positions;
 // tri-state checks that roll up to parents; and the tree keyboard model

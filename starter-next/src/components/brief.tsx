@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/brief). To update: npx shadcn@latest add @aimy/brief --overwrite
 import { useId } from "react"
 import { AimyMark } from "@/components/aimy-mark"
 import { cn } from "@/lib/utils"

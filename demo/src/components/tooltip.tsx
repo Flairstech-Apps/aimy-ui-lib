@@ -1,7 +1,6 @@
-"use client"
-
+// From AiMY UI (@aimy/tooltip). To update: npx shadcn@latest add @aimy/tooltip --overwrite
 import { CircleHelp } from "lucide-react"
-import { Tooltip as Primitive } from "radix-ui"
+import * as Primitive from "@/lib/tooltip-primitive"
 import { cn } from "@/lib/utils"
 
 // A short hint on hover or keyboard focus. Knowledge's settings tip

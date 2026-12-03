@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/suggestion). To update: npx shadcn@latest add @aimy/suggestion --overwrite
 "use client"
 
 import { Check, X } from "lucide-react"

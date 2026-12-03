@@ -107,7 +107,7 @@ export function InlineEditDemo() {
           {edit.error ? <p className="mt-1 text-2xs text-err-text">{edit.error}</p> : null}
         </div>
       ) : (
-        <button type="button" onClick={edit.start} className="rounded-md px-2 py-1 text-left text-xl font-bold text-ink hover:bg-w05">
+        <button type="button" onClick={edit.start} className="rounded-md px-2 py-1 text-start text-xl font-bold text-ink hover:bg-w05">
           {title}
         </button>
       )}
@@ -158,7 +158,9 @@ export function SpansDemo() {
           >
             <div className="relative h-full rounded-sm border border-brand bg-brand-dim px-2 py-1 text-2xs font-semibold text-ink">
               {at(span.start)}–{at(span.end)}
+              {/* aimy-allow physical-side: the span's handles follow the pointer's x, a physical axis */}
               <span ref={s.span(span.id, "start")} data-span-edge="" className="absolute inset-y-0 left-0 w-1.5 cursor-ew-resize" />
+              {/* aimy-allow physical-side: the span's handles follow the pointer's x, a physical axis */}
               <span ref={s.span(span.id, "end")} data-span-edge="" className="absolute inset-y-0 right-0 w-1.5 cursor-ew-resize" />
             </div>
           </div>
@@ -198,6 +200,7 @@ export function ResizeDemo() {
           aria-valuemin={120}
           aria-valuemax={420}
           onKeyDown={(e) => r.onKeyDown("se", e)}
+          // aimy-allow physical-side: the resize grip sits in the corner its south-east cursor names
           className="absolute right-0 bottom-0 size-4 cursor-nwse-resize touch-none rounded-br-md border-r-2 border-b-2 border-brand"
         />
       </div>
@@ -219,6 +222,7 @@ export function ViewportDemo() {
     <div className={box}>
       <div ref={viewportRef} tabIndex={0} aria-label="Canvas: drag to pan, Ctrl and wheel or + and - to zoom" className="relative h-56 touch-none overflow-hidden rounded-md bg-raised">
         <div data-canvas-ground="" className="absolute inset-0" />
+        {/* aimy-allow physical-side: the canvas is placed by a translate in x and y, a physical frame */}
         <div className="pointer-events-none absolute top-0 left-0 origin-top-left" style={{ transform: `translate(${x}px, ${y}px) scale(${zoom})` }}>
           {nodes.map((n) => (
             <div key={n.label} style={{ left: n.x, top: n.y }} className="absolute rounded-md border border-edge bg-card px-3 py-2 text-xs whitespace-nowrap text-ink shadow-md">
@@ -226,7 +230,7 @@ export function ViewportDemo() {
             </div>
           ))}
         </div>
-        <span className="absolute right-2 bottom-2 rounded-sm bg-card px-2 py-0.5 text-2xs text-ink-secondary">{Math.round(zoom * 100)}%</span>
+        <span className="absolute end-2 bottom-2 rounded-sm bg-card px-2 py-0.5 text-2xs text-ink-secondary">{Math.round(zoom * 100)}%</span>
       </div>
       <p className={hint}>Drag the ground to pan; Ctrl and the wheel, or a pinch, zooms at the pointer. Focused: arrows pan, + and - zoom, 0 resets.</p>
     </div>

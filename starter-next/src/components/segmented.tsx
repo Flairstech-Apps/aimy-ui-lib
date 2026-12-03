@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/segmented). To update: npx shadcn@latest add @aimy/segmented --overwrite
 "use client"
 
 import { RadioGroup } from "radix-ui"

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/suggestion). To update: npx shadcn@latest add @aimy/suggestion --overwrite
 import { Check, X } from "lucide-react"
 import { useRef, useState } from "react"
 import { AimyMark } from "@/components/aimy-mark"

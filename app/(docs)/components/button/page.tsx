@@ -102,6 +102,7 @@ export default function ButtonPage() {
       </Source>
       <A11y
         items={[
+          // aimy-allow raw-control: the note names the element Button renders, for screen-reader users
           "A real <button type=\"button\">, so it works with Enter and Space and never submits a form by accident.",
           "loading disables the button and sets aria-busy; the label stays, so screen readers still hear what is happening.",
           "Focus shows the brand ring from the theme. Disabled is the one place reduced opacity is allowed.",

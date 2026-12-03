@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/reasoning). To update: npx shadcn@latest add @aimy/reasoning --overwrite
 import { Clock } from "lucide-react"
 import { useState } from "react"
 import { Disclosure } from "@/components/disclosure"

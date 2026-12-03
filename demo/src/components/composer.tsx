@@ -1,5 +1,6 @@
+// From AiMY UI (@aimy/composer). To update: npx shadcn@latest add @aimy/composer --overwrite
 import { AudioLines, Check, FileText, Mic, Paperclip, Send, X } from "lucide-react"
-import { Popover } from "radix-ui"
+import * as Popover from "@/lib/popover-primitive"
 import { useEffect, useId, useRef, useState } from "react"
 import { AimyMark } from "@/components/aimy-mark"
 import { CountBadge } from "@/components/count-badge"
@@ -39,7 +40,7 @@ function UsageMark({ usage, badge }: { usage: Usage; badge?: number }) {
           onPointerEnter={() => hover && later(() => setOpen(true), 220)}
           onPointerLeave={() => hover && later(() => setOpen(false), 240)}
           onFocus={() => setOpen(true)}
-          // A press pins it open (Radix would toggle it shut after focus opened it).
+          // A press pins it open (a plain trigger would toggle it shut after focus opened it).
           onClick={(e) => {
             e.preventDefault()
             setOpen(true)
@@ -127,6 +128,12 @@ type ComposerProps = {
   usage?: Usage
   /** What the send button says to a screen reader. Sales' float bar says "Run". */
   sendLabel?: string
+  /**
+   * The person's earlier questions, oldest first. Up arrow in an empty box (or at the start of the
+   * text) brings back the one before, as a terminal does; down arrow goes forward, back to what was
+   * being typed. Nothing is sent until the person sends it.
+   */
+  history?: string[]
   className?: string
 }
 
@@ -154,8 +161,11 @@ export function Composer({
   onRemoveAttachment,
   sendLabel = "Send",
   usage,
+  history,
   className,
 }: ComposerProps) {
+  // Where up arrow has got to in the history (null: not recalling), and what was typed before it started.
+  const [recall, setRecall] = useState<{ at: number; draft: string } | null>(null)
   const [inner, setInner] = useState(defaultValue)
   const text = value ?? inner
   const [leaving, setLeaving] = useState<string[]>([])
@@ -168,7 +178,8 @@ export function Composer({
     if (!unavailable && queued) {
       setQueued(null)
       setFlush({ text: queued })
-      if (value === undefined) setInner("")
+      // Clear the field only if it still holds the queued question, not something typed since.
+      if (value === undefined && inner.trim() === queued.trim()) setInner("")
     }
   }
   const submit = useRef(onSubmit)
@@ -233,11 +244,39 @@ export function Composer({
       return
     }
     onSubmit(t)
+    setRecall(null)
     if (value === undefined) setInner("")
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+    if (history?.length && (e.key === "ArrowUp" || e.key === "ArrowDown") && !e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+      const el = e.currentTarget as HTMLInputElement | HTMLTextAreaElement
+      const atStart = el.selectionStart === 0 && el.selectionEnd === 0
+      const atEnd = el.selectionStart === el.value.length
+      if (e.key === "ArrowUp" && (text === "" || (recall && atStart) || atStart)) {
+        const at = recall ? recall.at - 1 : history.length - 1
+        if (at >= 0) {
+          e.preventDefault()
+          setRecall({ at, draft: recall?.draft ?? text })
+          set(history[at]!)
+        }
+        return
+      }
+      if (e.key === "ArrowDown" && recall && atEnd) {
+        e.preventDefault()
+        const at = recall.at + 1
+        if (at < history.length) {
+          setRecall({ ...recall, at })
+          set(history[at]!)
+        } else {
+          setRecall(null)
+          set(recall.draft)
+        }
+        return
+      }
+    }
+    // Safari confirms an input method's characters with an Enter whose isComposing is false: keyCode 229.
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode !== 229) {
       e.preventDefault()
       if (!generating && !empty) send()
     }

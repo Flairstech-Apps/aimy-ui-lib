@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/note-taker). To update: npx shadcn@latest add @aimy/note-taker --overwrite
 "use client"
 
 import {

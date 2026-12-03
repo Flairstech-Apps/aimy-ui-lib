@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 // React hooks over the AiMY behaviours. Each hook creates its behaviour once,
 // keeps it reading your latest options, binds it to the element you hand it
 // through the returned ref, re-renders on its state, and cleans up on

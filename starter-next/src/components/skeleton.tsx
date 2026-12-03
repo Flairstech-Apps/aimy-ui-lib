@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/skeleton). To update: npx shadcn@latest add @aimy/skeleton --overwrite
 "use client"
 
 import { useEffect, useState } from "react"

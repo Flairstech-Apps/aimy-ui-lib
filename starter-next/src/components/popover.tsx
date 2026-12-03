@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/popover). To update: npx shadcn@latest add @aimy/popover --overwrite
 "use client"
 
 import * as Primitive from "@/lib/popover-primitive"

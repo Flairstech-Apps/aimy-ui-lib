@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/funnel). To update: npx shadcn@latest add @aimy/funnel --overwrite
 import { HoverCard, type HoverCardAction } from "@/components/hover-card"
 import { cn } from "@/lib/utils"
 

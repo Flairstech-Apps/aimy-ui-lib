@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/hover-card). To update: npx shadcn@latest add @aimy/hover-card --overwrite
 "use client"
 
 import { useCallback, useEffect, useId, useRef, useState } from "react"

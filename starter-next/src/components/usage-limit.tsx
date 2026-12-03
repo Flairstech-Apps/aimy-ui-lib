@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/usage-limit). To update: npx shadcn@latest add @aimy/usage-limit --overwrite
 import { Notice } from "@/components/notice"
 
 // What a person is told when they reach a usage limit, in the products' words

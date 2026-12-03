@@ -9,10 +9,14 @@
 // and which section of the rules it enforces. Code is read with its comments
 // blanked out, so a comment may name what it forbids, and a pattern may span
 // lines. Rules marked app apply to an app's own code, not to the library,
-// which builds the primitives those rules point to; a file copied in from the
-// library (components/button.tsx, lib/utils.ts) is read as library code.
+// which builds the primitives those rules point to. A file copied in from the
+// library is read as library code by what it holds, never by its name: the
+// header line the registry writes into every copy, or the exact source of a
+// current library file. An app's own components/card.tsx is the app's code.
 
-import { LIBRARY_FILES } from "./library-files.mjs"
+import { LIBRARY_FILES, LIBRARY_PRINTS } from "./library-files.mjs"
+
+export { LIBRARY_FILES }
 
 /** @typedef {{ id: string, why: string, use: string, ref: string, test: RegExp, app?: boolean, css?: boolean, onlyIf?: RegExp, unlessLine?: RegExp, unless?: (hit: string, line: string) => boolean }} Rule */
 
@@ -56,7 +60,7 @@ export const RULES = [
     test: /\btext-[a-z0-9-]+\/\d{1,2}\b|\btext-opacity-|(?<![\w:-])opacity-(?:[1-9]\d?|\[0?\.\d+\])(?![\w-])/,
     // A disabled control may fade (WCAG exempts it, and the library's controls do it at 38%): the
     // disabled attribute or a disabled flag on the line, not the word in text. An image or icon isn't text.
-    unlessLine: /(?:^|[\s{(,.!])(?:disabled|isDisabled)(?:\s*(?:=|&&|\?|\}|\/?>)|\s+[\w-]+=)|\baria-disabled\b|<(?:img|svg|Image|video|picture)\b/,
+    unlessLine: /(?:^|[\s{(,.!])(?:disabled|isDisabled)(?:\s*(?:=|&&|\?|\/?>)|\s+[\w-]+=)|\baria-disabled\b|<(?:img|svg|Image|video|picture)\b/,
   },
   {
     id: "faint-text",
@@ -67,7 +71,7 @@ export const RULES = [
   },
   {
     id: "off-scale-space",
-    why: "Spacing stays on the AiMY 4px scale: 0, px, 0.5, 1-6, 8, 10, 12, 15.",
+    why: "Spacing stays on the AiMY 4px scale: 0, px, 0.5 to 6 (halves up to 3.5), 8, 10, 12, 15.",
     use: "The nearest step on the scale (p-6, gap-8, mt-10).",
     ref: "Doctrine",
     test: /(?<![\w-])-?(?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y)-(?:7|9|11|1[3-46-9]|[2-9]\d|\d{3,})\b/,
@@ -77,7 +81,7 @@ export const RULES = [
     why: "A made-up size in brackets is off the scale: spacing, type and corners come from the tokens.",
     use: "The 4px spacing scale (p-3, gap-2), the type scale (text-2xs, text-xs, text-meta, text-sm) and the radius tokens (rounded-md, rounded-lg).",
     ref: "Doctrine",
-    test: /(?<![\w-])-?(?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y|text|leading|tracking|rounded(?:-[a-z]{1,2})?)-\[-?\d+(?:\.\d+)?(?:px|rem|em)?\]/,
+    test: /(?<![\w-])-?(?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y|text|leading|tracking|rounded(?:-[a-z]{1,2})?)-\[-?\d+(?:\.\d+)?(?:px|rem|em)?\]|(?<![\w-])-?(?:w|h|size|inset|inset-x|inset-y|top|right|bottom|left|start|end)-\[-?\d+(?:\.\d+)?px\]/,
     app: true,
   },
   {
@@ -85,9 +89,11 @@ export const RULES = [
     why: "Left and right break a right-to-left page: an app's own classes use the logical forms.",
     use: "ms-/me-, ps-/pe-, start-/end-, text-start/text-end, border-s/border-e, rounded-s/rounded-e.",
     ref: "Moving between pages",
-    test: /(?<![\w-])-?(?:ml|mr|pl|pr|left|right|scroll-ml|scroll-mr)-(?:\d|\[|px\b|auto\b|full\b)|\btext-(?:left|right)\b|\bfloat-(?:left|right)\b|\brounded-(?:l|r|tl|tr|bl|br)(?![\w-])|\brounded-(?:l|r|tl|tr|bl|br)-|\bborder-[lr](?![\w-])|\bborder-[lr]-(?:0|edge|hairline|transparent)\b/,
+    // Tailwind classes, a style object's marginLeft or textAlign: "left", and CSS's margin-left or text-align: left.
+    test: /(?<![\w-])-?(?:ml|mr|pl|pr|left|right|scroll-ml|scroll-mr)-(?:\d|\[|px\b|auto\b|full\b)|\btext-(?:left|right)\b|\bfloat-(?:left|right)\b|\brounded-(?:l|r|tl|tr|bl|br)(?![\w-])|\brounded-(?:l|r|tl|tr|bl|br)-|\bborder-[lr](?![\w-])|\bborder-[lr]-(?:0|edge|hairline|transparent)\b|\b(?:margin|padding)(?:Left|Right)\s*:|(?<![\w-])(?:margin|padding)-(?:left|right)\s*:|\btextAlign\s*:\s*["'`](?:left|right)|\btext-align\s*:\s*(?:left|right)\b/,
     // Centring (left-1/2 with -translate-x-1/2) reads the same in either direction.
     unless: (hit, line) => /^-?left-1$/.test(hit) && /(?<![\w-])left-1\/2\b/.test(line) && /-translate-x-1\/2\b/.test(line),
+    css: true,
     app: true,
   },
   {
@@ -111,7 +117,7 @@ export const RULES = [
     why: "Every colour is a token; no hex, rgb(), hsl() or oklch() in components.",
     use: "A theme token: text-ink, bg-card, border-edge, text-ok-text, bg-warn-bg …",
     ref: "Doctrine",
-    test: /(?<!\b(?:href|to|id|htmlFor|hash)=["'\x60{]*)(?:(?<=[[:(,=]\s*|["'\x60])#(?![0-9]{4}(?:[0-9]{4})?(?![\w-]))|(?<=\s)#(?=[0-9]*[a-fA-F])|(?<=\b(?:solid|dashed|dotted|double)\s+)#)(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])|\brgba?\(|\bhsla?\(|\boklch\(/,
+    test: /(?<!\b(?:href|to|id|htmlFor|hash)=["'\x60{]*)(?:(?<=[[:(,=]\s*|["'\x60])#(?![0-9]{4}(?:[0-9]{4})?(?![\w-]))|(?<=\b(?:solid|dashed|dotted|double)\s+|\d(?:px|rem|em)?\s+)#)(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])|\brgba?\(|\bhsla?\(|\boklch\(/,
     css: true,
   },
   {
@@ -147,14 +153,17 @@ export const RULES = [
     why: "A toast is a receipt: a title of 40 characters at most and one line of 60 at most.",
     use: "A title of a few words; the detail in sub, or on the screen it is about.",
     ref: "Doctrine",
-    test: /\btoast(?:\.\w+)?\(\s*(["'`])(?:(?!\1)[^\\\n$]|\\.){41,}\1|\btoast(?:\.\w+)?\([^)]{0,200}?\bsub:\s*(["'`])(?:(?!\2)[^\\\n$]|\\.){61,}\2/,
+    // The title as toast's first argument or an object's title, and the sub line after any first argument
+    // (t("saved") included). A ${…} counts as one character: its value's length isn't known.
+    test: /\btoast(?:\.\w+)?\(\s*(?:\{[^}]{0,200}?\btitle:\s*)?(["'`])(?:(?!\1)[^\\\n$]|\\.|\$\{[^}]*\}){41,}\1|\btoast(?:\.\w+)?\((?:[^()]|\([^()]*\)){0,200}?\bsub:\s*(["'`])(?:(?!\2)[^\\\n$]|\\.|\$\{[^}]*\}){61,}\2/,
   },
   {
     id: "vague-button",
     why: "Every button names its action with a verb.",
     use: "The action's own words: \"Send the email\", \"Save the deal\", \"Book the call\".",
     ref: "Writing",
-    test: /<(?:Button|button)\b(?:=>|[^>])*>\s*(?:Approve|Submit|OK|Ok|Okay|Yes|Learn more|Click here|Go)\s*<\//,
+    // Props in braces may hold a > (onClick={() => n > 2 && go()}); the words may sit in {"…"}.
+    test: /<(?:Button|button)\b(?:[^>{]|\{(?:[^{}]|\{[^{}]*\})*\})*>\s*(?:\{\s*["'`])?(?:Approve|Submit|OK|Ok|Okay|Yes|Learn more|Click here|Go)(?:["'`]\s*\})?\s*<\//,
   },
   {
     id: "plain-confirm",
@@ -162,14 +171,15 @@ export const RULES = [
     use: "toast(…, { onUndo }) or useUndoable (@aimy/feedback); TypeToConfirm (@aimy/dialog) for the irreversible.",
     ref: "Doctrine",
     // The browser's confirm(), not a method or prop of that name (onConfirm, dialog.confirm()).
-    test: /\bwindow\.confirm\(|(?<![\w.$]|function\s+)confirm\(|["'`>][^"'`<\n]*\bAre you sure\b/,
+    // "Are you sure?" or "Are you sure you want to…", not help text that happens to ask ("Are you sure the CRM is connected?").
+    test: /\bwindow\.confirm\(|(?<![\w.$]|function\s+)confirm\(|["'`>][^"'`<\n]*\bAre you sure(?:\s*\?|\s+(?:that\s+)?you\s+want)/,
   },
   {
     id: "hand-built-overlay",
     why: "Never build a dialog, menu or list box by hand, or straight on Radix: the library's carry the keyboard model and ARIA.",
     use: "Dialog, Menu, Popover, Select or Tooltip from the library, or its primitives (@aimy/dialog-primitive, menu-primitive, popover-primitive).",
     ref: "Never",
-    test: /\brole=["'{]+(?:dialog|alertdialog|menu|listbox)["'}]|\bimport\s*(?:type\s*)?\{[^}]*\b(?:Dialog|AlertDialog|DropdownMenu|ContextMenu|Menubar|NavigationMenu|Popover|Select|HoverCard|Tooltip|Toast|Toolbar|OneTimePasswordField)\b[^}]*\}\s*from\s+["']radix-ui["']|from\s+["']@radix-ui\/react-(?:dialog|alert-dialog|dropdown-menu|context-menu|menubar|navigation-menu|popover|select|hover-card|tooltip|toast)["']/,
+    test: /\brole=["'{]+(?:dialog|alertdialog|menu|listbox|combobox)["'}]|<dialog\b|<[a-z][\w-]*\s[^<>]*\bpopover(?:=["'{]|(?=[\s/>]))|\bimport\s*(?:type\s*)?\{[^}]*\b(?:Dialog|AlertDialog|DropdownMenu|ContextMenu|Menubar|NavigationMenu|Popover|Select|HoverCard|Tooltip|Toast|Toolbar|OneTimePasswordField)\b[^}]*\}\s*from\s+["']radix-ui["']|from\s+["']@radix-ui\/react-(?:dialog|alert-dialog|dropdown-menu|context-menu|menubar|navigation-menu|popover|select|hover-card|tooltip|toast)["']/,
     app: true,
   },
   {
@@ -187,6 +197,64 @@ export const RULES = [
     ref: "Doctrine",
     test: /<Sheet(?:Content)?\b/,
     onlyIf: /<(?:Message|Composer|ActionReview|AgentPlan|AgentSteps|Reasoning|StreamingText|GenerativeUI|ToolResults|Suggestion|ChangeReview)\b/,
+    app: true,
+  },
+  {
+    id: "raw-table",
+    why: "A table of records is the library's: it sorts, keeps its header, and says when it's empty, loading or failed.",
+    use: "DataTable (@aimy/data-table); ChatTable (@aimy/chat-table) for a table inside a chat reply.",
+    ref: "Showing data",
+    test: /<table\b/,
+    app: true,
+  },
+  {
+    id: "raw-json",
+    why: "People never read raw JSON: a value is shown in words, or as the interface it describes.",
+    use: "A DescriptionList (@aimy/description-list) for a record; GenerativeUI (@aimy/generative-ui) for an answer drawn as interface.",
+    ref: "An agent at work",
+    // Code shown to developers (CodeBlock, pre, code) is fine.
+    test: /(?<!<(?:CodeBlock|pre|code)\b[^>]*>\s*)\{\s*JSON\.stringify\(/,
+    app: true,
+  },
+  {
+    id: "icon-stroke",
+    why: "Icons are Lucide at stroke 2, the weight the type is drawn for.",
+    use: "Leave strokeWidth out; size the icon with size-* instead.",
+    ref: "Icons",
+    test: /<[A-Z][\w.]*\b[^>]*\bstrokeWidth=\{?["']?(?!2\b)\d/,
+    app: true,
+  },
+  {
+    id: "mark-in-message",
+    why: "AiMY's turn in a conversation carries no mark: the AiMY mark is for AI elsewhere on a screen.",
+    use: "Message (@aimy/message) with speaker=\"aimy\", as it is; no AimyMark inside it.",
+    ref: "Conversations",
+    test: /<Message\b[^>]*[^/]>(?:(?!<\/Message>)[\s\S]){0,4000}?<AimyMark\b/,
+    app: true,
+  },
+  {
+    id: "deck-truncate",
+    why: "A slide never cuts its words short: text wraps, or the slide fits it smaller and says so.",
+    use: "Let it wrap; shorten the words; or split the slide.",
+    ref: "Presentations",
+    test: /\btruncate\b|\bline-clamp-(?:\d|\[)|\btext-ellipsis\b/,
+    onlyIf: /from\s+["']@\/components\/(?:deck|[\w-]+-deck)["']/,
+    app: true,
+  },
+  {
+    id: "own-live-region",
+    why: "One live region speaks for the page: a part's own aria-live talks over it, or isn't heard.",
+    use: "announce(message) from @aimy/announce; assertive only for a run that failed.",
+    ref: "Accessibility",
+    test: /\baria-live=/,
+    app: true,
+  },
+  {
+    id: "own-key-listener",
+    why: "A shortcut written as a keydown listener fires while the person types, and no one can see it exists.",
+    use: "useShortcut (@aimy/shortcuts), which skips fields and is shown with Kbd; a part's own keys come with the part.",
+    ref: "Accessibility",
+    test: /\baddEventListener\(\s*["'`]key(?:down|up)["'`]/,
     app: true,
   },
 ]
@@ -216,11 +284,45 @@ export const LIBRARY_EXEMPT = {
 
 const baseName = (file) => String(file).split(/[\\/]/).pop() ?? ""
 
-/** Whether a file is a copy of a library file (shadcn add puts them in components/, lib/ or hooks/). */
-export function isLibraryCopy(file) {
-  const parts = String(file).split(/[\\/]/)
-  const base = parts.pop() ?? ""
-  return LIBRARY_FILES.has(base) && /^(components|ui|lib|hooks|brand)$/.test(parts.pop() ?? "")
+/** The line the registry writes at the top of every file it ships, naming its item. */
+export const libraryHeader = (item, file = ".tsx") =>
+  /\.css$/.test(file)
+    ? `/* From AiMY UI (@aimy/${item}). To update: npx shadcn@latest add @aimy/${item} --overwrite */`
+    : `// From AiMY UI (@aimy/${item}). To update: npx shadcn@latest add @aimy/${item} --overwrite`
+const HEADER = /^\s*(?:\/\/|\/\*) From AiMY UI \(@aimy\/[a-z0-9-]+\)/
+
+/**
+ * A library file's fingerprint, the same however an app's tooling wrote it: line endings, trailing
+ * spaces, the header, "use client" (dropped in apps without server components) and where an "@/"
+ * import points (an app may alias components/ui) don't change it.
+ */
+export function libraryPrint(text) {
+  const norm = String(text)
+    .replace(/\r\n/g, "\n")
+    .replace(/^\s*(?:\/\/|\/\*) From AiMY UI \(@aimy\/[a-z0-9-]+\)[^\n]*\n/, "")
+    .replace(/^\s*(["'])use client\1;?/, "")
+    .replace(/(from\s+["'])@\/[\w./-]*\/([\w.-]+)(["'])/g, "$1@/$2$3")
+    .split("\n")
+    .map((l) => l.trimEnd())
+    .join("\n")
+    .trim()
+  // FNV-1a, 32 bits, as 8 hex digits.
+  let h = 0x811c9dc5
+  for (let i = 0; i < norm.length; i++) {
+    h ^= norm.charCodeAt(i)
+    h = Math.imul(h, 0x01000193) >>> 0
+  }
+  return h.toString(16).padStart(8, "0")
+}
+
+/**
+ * Whether a file is a copy of a library file, by what it holds: the registry's header line, or the exact
+ * source of a library file as it is now. A file only named like one (an app's own components/card.tsx) is not.
+ */
+export function isLibraryCopy(file, text) {
+  if (text === undefined) return false
+  const src = String(text)
+  return HEADER.test(src.slice(0, 400)) || (LIBRARY_FILES.has(baseName(file)) && LIBRARY_PRINTS.has(libraryPrint(src)))
 }
 
 // A deliberate exception, on the line or the line above: `// aimy-allow <rule-id>: why`, or ESLint's
@@ -228,89 +330,162 @@ export function isLibraryCopy(file) {
 const ALLOW = /aimy-allow\s+([a-z-]+)(?:\s*:\s*(.*))?|eslint-disable(?:-next)?-line\s+(?:@flairstech-aimy\/|aimy\/)([a-z-]+)(?:.*?--\s*(.*))?/
 
 /**
- * The source with every comment replaced by spaces, newlines kept, so line numbers and positions
- * stay true. Strings are kept (class names live in them). A quote in JSX text can open a string the
- * scanner never closes; strings in quotes end at the line, so the damage stops there.
+ * The source with every comment replaced by spaces, newlines kept, so line numbers and positions stay
+ * true. Strings, template text and JSX text are kept (class names and words live there).
+ *
+ * It reads the code the way the language does, not line by line: JSX text is text, so `src/*.tsx`,
+ * `a // b`, `Don't` or `5"` in it can't open a comment or a string; a regex is told from division by
+ * what came before it (`return /[/*]/` is a regex); template literals nest. A file this scanner can't
+ * follow loses nothing silently: an unclosed JSX element leaves the rest of the file unblanked, so its
+ * breaks are still read. jsx: false for .ts files, where `<T>` is a type.
  */
-export function blankComments(src, css = false) {
+export function blankComments(src, css = false, jsx = true) {
   const s = String(src)
-  let out = ""
-  let i = 0
   const n = s.length
-  // What came before, to tell a regex literal from division: a regex follows an operator or bracket.
-  let prev = ""
-  const templates = []
+  const out = s.split("")
+  const blank = (a, b) => {
+    for (let k = a; k < b && k < n; k++) if (out[k] !== "\n" && out[k] !== "\r") out[k] = " "
+  }
+  const lineEnd = (i) => {
+    const e = s.indexOf("\n", i)
+    return e < 0 ? n : e
+  }
+  const blockEnd = (i) => {
+    const e = s.indexOf("*/", i + 2)
+    return e < 0 ? n : e + 2
+  }
+
+  if (css) {
+    for (let i = 0; i < n; ) {
+      const c = s[i]
+      if (c === "/" && s[i + 1] === "*") {
+        const e = blockEnd(i)
+        blank(i, e)
+        i = e
+      } else if (c === '"' || c === "'") {
+        let j = i + 1
+        while (j < n && s[j] !== c && s[j] !== "\n") j += s[j] === "\\" ? 2 : 1
+        i = j + 1
+      } else i++
+    }
+    return out.join("")
+  }
+
+  // Words after which an expression starts, so a / is a regex and a < is JSX.
+  const EXPR_KW = new Set(["return", "typeof", "instanceof", "in", "of", "new", "delete", "void", "throw", "case", "do", "else", "yield", "await", "default", "extends"])
+  // The contexts, innermost last: code (counting its own braces), a template literal, a JSX tag, JSX text.
+  const stack = [{ t: "code", braces: 0 }]
+  // In code: whether an expression may start here ("op"), or a value just ended ("val").
+  let prev = "op"
+  let i = 0
+  const popTo = () => {
+    stack.pop()
+    if (stack.at(-1)?.t === "code") prev = "val"
+  }
   while (i < n) {
+    const top = stack.at(-1)
     const c = s[i]
     const d = s[i + 1]
+    if (top.t === "tpl") {
+      if (c === "\\") i += 2
+      else if (c === "`") {
+        stack.pop()
+        prev = "val"
+        i++
+      } else if (c === "$" && d === "{") {
+        stack.push({ t: "code", braces: 0 })
+        prev = "op"
+        i += 2
+      } else i++
+      continue
+    }
+    if (top.t === "tag") {
+      if (c === '"' || c === "'") {
+        // An attribute's value: may run over lines.
+        const e = s.indexOf(c, i + 1)
+        i = e < 0 ? n : e + 1
+      } else if (c === "{") {
+        stack.push({ t: "code", braces: 0 })
+        prev = "op"
+        i++
+      } else if (c === "/" && d === ">") {
+        i += 2
+        popTo()
+      } else if (c === "/" && d === "*") {
+        const e = blockEnd(i)
+        blank(i, e)
+        i = e
+      } else if (c === "/" && d === "/") {
+        const e = lineEnd(i)
+        blank(i, e)
+        i = e
+      } else if (c === ">") {
+        top.t = "text"
+        i++
+      } else i++
+      continue
+    }
+    if (top.t === "text") {
+      if (c === "{") {
+        stack.push({ t: "code", braces: 0 })
+        prev = "op"
+        i++
+      } else if (c === "<" && d === "/") {
+        // A closing tag: </Name> or </>.
+        const e = s.indexOf(">", i)
+        i = e < 0 ? n : e + 1
+        popTo()
+      } else if (c === "<" && (d === ">" || /[A-Za-z]/.test(d ?? ""))) {
+        stack.push({ t: "tag" })
+        i++
+      } else i++
+      continue
+    }
+
+    // Code.
     if (c === "/" && d === "*") {
-      const end = s.indexOf("*/", i + 2)
-      const stop = end < 0 ? n : end + 2
-      out += s.slice(i, stop).replace(/[^\n]/g, " ")
-      i = stop
+      const e = blockEnd(i)
+      blank(i, e)
+      i = e
       continue
     }
-    if (!css && c === "/" && d === "/" && s[i - 1] !== ":") {
-      let stop = s.indexOf("\n", i)
-      if (stop < 0) stop = n
-      out += " ".repeat(stop - i)
-      i = stop
+    if (c === "/" && d === "/") {
+      const e = lineEnd(i)
+      blank(i, e)
+      i = e
       continue
     }
-    if (!css && (c === '"' || c === "'")) {
+    if (c === '"' || c === "'") {
       let j = i + 1
       while (j < n && s[j] !== c && s[j] !== "\n") j += s[j] === "\\" ? 2 : 1
-      out += s.slice(i, j + 1)
       i = j + 1
-      prev = c
+      prev = "val"
       continue
     }
-    if (!css && c === "`") {
-      let j = i + 1
-      while (j < n && s[j] !== "`") {
-        if (s[j] === "\\") j += 2
-        else if (s[j] === "$" && s[j + 1] === "{") break
-        else j++
-      }
-      if (s[j] === "$") {
-        templates.push(0)
-        out += s.slice(i, j + 2)
-        i = j + 2
-      } else {
-        out += s.slice(i, j + 1)
-        i = j + 1
-      }
-      prev = "`"
+    if (c === "`") {
+      stack.push({ t: "tpl" })
+      i++
       continue
     }
-    if (!css && templates.length) {
-      if (c === "{") templates[templates.length - 1]++
-      else if (c === "}") {
-        if (templates[templates.length - 1] === 0) {
-          // Back inside the template literal: read on to its end or the next ${.
-          templates.pop()
-          let j = i + 1
-          while (j < n && s[j] !== "`") {
-            if (s[j] === "\\") j += 2
-            else if (s[j] === "$" && s[j + 1] === "{") break
-            else j++
-          }
-          if (s[j] === "$") {
-            templates.push(0)
-            out += s.slice(i, j + 2)
-            i = j + 2
-          } else {
-            out += s.slice(i, j + 1)
-            i = j + 1
-          }
-          continue
-        }
-        templates[templates.length - 1]--
-      }
+    if (c === "{") {
+      top.braces++
+      prev = "op"
+      i++
+      continue
     }
-    // Not "</" (a closing tag) or "/>" (a self-closing one).
-    if (!css && c === "/" && d !== ">" && prev !== "<" && /^$|[(,=:[!&|?{};+\-*%~^]$/.test(prev)) {
-      // A regex literal: copy it whole, so a // or /* inside it isn't read as a comment.
+    if (c === "}") {
+      i++
+      if (top.braces === 0 && stack.length > 1) {
+        // The end of a ${…} or a JSX {…}: back to the template, tag or text around it.
+        stack.pop()
+        continue
+      }
+      top.braces = Math.max(0, top.braces - 1)
+      prev = "op"
+      continue
+    }
+    if (c === "/" && prev === "op") {
+      // A regex literal: to the unescaped / outside a [class], on this line.
       let j = i + 1
       let cls = false
       while (j < n && s[j] !== "\n") {
@@ -323,17 +498,40 @@ export function blankComments(src, css = false) {
         }
       }
       if (s[j] === "/") {
-        out += s.slice(i, j + 1)
         i = j + 1
-        prev = "/"
+        while (i < n && /[a-z]/i.test(s[i])) i++
+        prev = "val"
         continue
       }
     }
-    out += c
-    if (!/\s/.test(c)) prev = c
+    // A < that opens a line starts JSX too: a statement ended on the line before (no ; needed).
+    const opensLine = /^\s*$/.test(s.slice(s.lastIndexOf("\n", i - 1) + 1, i))
+    if (c === "<" && jsx && (prev === "op" || opensLine) && (d === ">" || /[A-Za-z]/.test(d ?? ""))) {
+      // JSX, unless it is a generic's type parameter: <T,> or <T extends …>.
+      const m = s.slice(i + 1, i + 80).match(/^([A-Za-z_$][\w$.:-]*)\s*(,|extends\b)?/)
+      if (!m?.[2]) {
+        stack.push({ t: "tag" })
+        i++
+        continue
+      }
+    }
+    if (/[A-Za-z_$]/.test(c)) {
+      let j = i + 1
+      while (j < n && /[\w$]/.test(s[j])) j++
+      prev = EXPR_KW.has(s.slice(i, j)) ? "op" : "val"
+      i = j
+      continue
+    }
+    if (/[0-9]/.test(c)) {
+      while (i < n && /[\w.]/.test(s[i])) i++
+      prev = "val"
+      continue
+    }
+    if (c === ")" || c === "]") prev = "val"
+    else if (!/\s/.test(c)) prev = "op"
     i++
   }
-  return out
+  return out.join("")
 }
 
 const lineStarts = (text) => {
@@ -360,10 +558,11 @@ const lineOf = (starts, at) => {
  */
 export function checkSource(text, file = "code", skip = {}, opts = {}) {
   const src = String(text)
-  const library = opts.library ?? isLibraryCopy(file)
+  const library = opts.library ?? isLibraryCopy(file, src)
   skip = { ...(library ? (LIBRARY_EXEMPT[baseName(file)] ?? {}) : {}), ...skip }
   const css = /\.css$/i.test(file)
-  const code = blankComments(src, css)
+  // opts.code: the source with its comments blanked already (the ESLint plugin, from the parser's own comments).
+  const code = opts.code ?? blankComments(src, css, !/\.[cm]?ts$/i.test(file))
   const lines = src.split(/\r?\n/)
   const starts = lineStarts(code)
   const codeLines = code.split(/\r?\n/)

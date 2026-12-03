@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/use-theme). To update: npx shadcn@latest add @aimy/use-theme --overwrite
 "use client"
 
 import { useCallback, useSyncExternalStore } from "react"

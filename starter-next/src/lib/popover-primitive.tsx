@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/popover-primitive). To update: npx shadcn@latest add @aimy/popover-primitive --overwrite
 "use client"
 
 // AiMY's popover primitive: a panel tied to a control. Opens beside it and

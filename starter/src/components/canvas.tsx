@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/canvas). To update: npx shadcn@latest add @aimy/canvas --overwrite
 import { PanelLeft, X } from "lucide-react"
 import * as Primitive from "@/lib/dialog-primitive"
 import { useRef } from "react"

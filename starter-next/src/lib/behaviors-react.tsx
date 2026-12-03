@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 "use client"
 
 // React hooks over the AiMY behaviours. Each hook creates its behaviour once,

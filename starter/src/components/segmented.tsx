@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/segmented). To update: npx shadcn@latest add @aimy/segmented --overwrite
 import { RadioGroup } from "radix-ui"
 import { useCallback, useLayoutEffect, useRef, useState } from "react"
 import { useAgentSurface } from "@/lib/behaviors-agent-react"

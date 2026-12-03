@@ -311,13 +311,23 @@ for (const [f, text] of Object.entries(refFiles)) {
 }
 out["public/agents/components.json"] = JSON.stringify(components, null, 2) + "\n"
 for (const m of manifest) out[`public/agents/manifest/${m.name}.json`] = JSON.stringify(m, null, 2) + "\n"
-// The library's own file names, so the doctrine checks read a copied-in component as library code.
+// The library's own files, so the doctrine checks know a copied-in one by what it holds: its name and the
+// fingerprint of its current source (for a copy made before the registry wrote its header line).
 {
+  const { libraryPrint } = await import("../server/doctrine-rules.mjs")
   const names = new Set()
-  for (const i of registry.items) for (const f of i.files ?? []) if (/\.(tsx?|css)$/.test(f.path)) names.add(f.path.split("/").pop())
-  out["server/library-files.mjs"] = `// Written by scripts/agent-files.mjs from registry.json. Every file name the library ships, so the
-// doctrine checks read a copy of one (components/button.tsx in an app) as library code.
+  const prints = new Set()
+  for (const i of registry.items)
+    for (const f of i.files ?? [])
+      if (/\.(tsx?|css)$/.test(f.path)) {
+        names.add(f.path.split("/").pop())
+        prints.add(libraryPrint(read(f.path)))
+      }
+  out["server/library-files.mjs"] = `// Written by scripts/agent-files.mjs from registry.json. Every file name the library ships, and the
+// fingerprint of each one's current source (libraryPrint in doctrine-rules.mjs), so the doctrine checks
+// know a copy of a library file by what it holds, not by its name.
 export const LIBRARY_FILES = new Set(${JSON.stringify([...names].sort(), null, 2)})
+export const LIBRARY_PRINTS = new Set(${JSON.stringify([...prints].sort())})
 `
   // The ESLint plugin carries the same checks: copies, so it installs without this repo.
   out["package/eslint-plugin/library-files.mjs"] = out["server/library-files.mjs"]
@@ -384,8 +394,25 @@ ${core}
 
 ${router(LOCAL, `If the folder isn't in the project, the same files are at ${SITE}/agents/reference/.`)}`
 const SKILL_DIRS = [".claude/skills", ".agents/skills"]
+// The checks outside MCP: ESLint with AiMY's plugin, so "check_code (or the ESLint plugin) finds nothing"
+// can be met in any editor, terminal or CI. And the MCP server itself, for the agents that read .mcp.json.
+const eslintConfig = `// Written by scripts/agent-files.mjs. AiMY UI's rules as ESLint rules: the same checks as the AiMY UI
+// MCP server's check_code. Run them with npx eslint . (or pnpm lint). React's hook rules come too: the
+// library's own files name them where they make a deliberate exception.
+import aimy from "@flairstech-aimy/eslint-plugin"
+import reactHooks from "eslint-plugin-react-hooks"
+
+export default [
+  { ignores: ["dist/", ".next/", "out/", "node_modules/"] },
+  ...aimy.configs.recommended,
+  { files: ["**/*.{js,jsx,ts,tsx}"], plugins: { "react-hooks": reactHooks }, rules: reactHooks.configs.recommended.rules },
+]
+`
+const mcpJson = `${JSON.stringify({ mcpServers: { "aimy-ui": { type: "http", url: `${SITE}/mcp` } } }, null, 2)}\n`
 const STARTERS = ["starter", "starter-next"]
 for (const s of STARTERS) {
+  out[`${s}/eslint.config.js`] = eslintConfig
+  out[`${s}/.mcp.json`] = mcpJson
   out[`${s}/GEMINI.md`] = gemini
   out[`${s}/CLAUDE.md`] = claudeMd
   out[`${s}/.aider.conf.yml`] = aider
@@ -413,6 +440,8 @@ for (const k of SKILLS)
     { path: "starter/CLAUDE.md", type: "registry:file", target: "~/CLAUDE.md" },
     { path: "starter/.aider.conf.yml", type: "registry:file", target: "~/.aider.conf.yml" },
     { path: "starter/.continue/rules/aimy-ui.md", type: "registry:file", target: "~/.continue/rules/aimy-ui.md" },
+    { path: "starter/eslint.config.js", type: "registry:file", target: "~/eslint.config.js" },
+    { path: "starter/.mcp.json", type: "registry:file", target: "~/.mcp.json" },
     {
       path: "starter/.github/instructions/aimy-ui.instructions.md",
       type: "registry:file",

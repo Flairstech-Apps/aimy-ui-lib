@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/icon). To update: npx shadcn@latest add @aimy/icon --overwrite
 import type { LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 // Popups and layers: placing a panel beside its control and flipping it
 // when there's no room, a stack of layers where Escape and a press outside
 // close only the topmost, layers that stay usable over a modal (toasts),

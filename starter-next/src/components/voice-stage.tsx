@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/voice-stage). To update: npx shadcn@latest add @aimy/voice-stage --overwrite
 "use client"
 
 import { Mic, MicOff, NotebookPen, X } from "lucide-react"

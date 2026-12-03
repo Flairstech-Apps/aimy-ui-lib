@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/data-table). To update: npx shadcn@latest add @aimy/data-table --overwrite
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react"
 import { useState } from "react"
 import { Checkbox } from "@/components/checkbox"

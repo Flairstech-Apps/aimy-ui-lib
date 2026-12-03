@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 // Transitions and gestures: panels that open to their own height, hidden
 // content the browser's find can still reach, enter and exit states for CSS
 // animations (the transitions.dev snippets key off data-state), and the

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/button). To update: npx shadcn@latest add @aimy/button --overwrite
 import { cva, type VariantProps } from "class-variance-authority"
 import { LoaderCircle } from "lucide-react"
 import { Slot } from "radix-ui"

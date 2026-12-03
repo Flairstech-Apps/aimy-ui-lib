@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/hover-card). To update: npx shadcn@latest add @aimy/hover-card --overwrite
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import * as Primitive from "@/lib/popover-primitive"
 import { Slot } from "@/lib/behaviors-react"

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/tabs). To update: npx shadcn@latest add @aimy/tabs --overwrite
 import { Tabs as Primitive } from "radix-ui"
 import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState } from "react"
 import { useAgentSurface } from "@/lib/behaviors-agent-react"

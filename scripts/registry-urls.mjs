@@ -16,6 +16,7 @@
 
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
+import { libraryHeader } from "../server/doctrine-rules.mjs"
 
 const DIR = "public/r"
 const { url } = JSON.parse(readFileSync("site.json", "utf8"))
@@ -29,8 +30,16 @@ const toTarball = (dep) => {
   return `${SCOPE}${pkg}@${url}/npm/${SCOPE}${pkg}/-/${pkg}-${version}.tgz`
 }
 
+// Every code file an app copies in starts with a line naming its item, so check_code and the ESLint
+// plugin read it as library code by what it holds (never by its name), and a reader knows how to update it.
+const withHeader = (item, f) =>
+  typeof f.content === "string" && /\.(tsx?|css)$/.test(f.path ?? "") && !f.content.includes("From AiMY UI (@aimy/")
+    ? { ...f, content: `${libraryHeader(item.name, f.path)}\n${f.content}` }
+    : f
+
 const fix = (item) => ({
   ...item,
+  ...(Array.isArray(item.files) && { files: item.files.map((f) => withHeader(item, f)) }),
   ...(Array.isArray(item.registryDependencies) && { registryDependencies: item.registryDependencies.map(toUrl) }),
   ...(Array.isArray(item.dependencies) && { dependencies: item.dependencies.map(toTarball) }),
 })

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/popper-primitive). To update: npx shadcn@latest add @aimy/popper-primitive --overwrite
 // The floating panel every popup part sits in: a fixed wrapper placed beside
 // its anchor (so the panel's own transform stays free for the open and close
 // animation), the CSS variables the parts read (--available-height,

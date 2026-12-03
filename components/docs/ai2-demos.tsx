@@ -139,7 +139,7 @@ export function TrustDisclosureDemo() {
               onClick={() => {
                 setStaged(true)
                 toast("Request staged for a person", {
-                  sub: "Nothing was sent — there is no routing yet. The question and its scope are recorded.",
+                  sub: "Nothing was sent: there is no routing yet.",
                 })
               }}
             >

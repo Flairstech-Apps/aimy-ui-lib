@@ -39,7 +39,8 @@ export function RecordingLog() {
               <span className="text-meta text-ink-secondary">{c.meta}</span>
             </span>
           </div>
-          <CallRecording id={c.id} seconds={c.secs} kind={c.kind} className="ml-[46px] w-[calc(100%-46px)]" />
+          {/* aimy-allow arbitrary-size: the recording lines up under the message, past the 46px avatar column */}
+          <CallRecording id={c.id} seconds={c.secs} kind={c.kind} className="ms-[46px] w-[calc(100%-46px)]" />
         </div>
       ))}
     </div>

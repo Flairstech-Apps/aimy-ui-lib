@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/timeline). To update: npx shadcn@latest add @aimy/timeline --overwrite
 import { ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 

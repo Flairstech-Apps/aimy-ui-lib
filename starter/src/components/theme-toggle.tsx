@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/theme-toggle). To update: npx shadcn@latest add @aimy/theme-toggle --overwrite
 import { Moon, Sun } from "lucide-react"
 import { IconButton } from "@/components/icon-button"
 import { useTheme } from "@/hooks/use-theme"

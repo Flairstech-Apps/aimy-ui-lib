@@ -26,6 +26,26 @@ try {
 } catch {
   tsParser = undefined
 }
+// CSS files go through ESLint's CSS language (@eslint/css, also an optional peer): the CSS rules
+// (raw colours, transition: all, motion, physical sides) then run in the editor too.
+let css
+try {
+  css = (await import("@eslint/css")).default
+} catch {
+  css = undefined
+}
+
+/**
+ * The source with its comments blanked, from the parser's own comment list: it knows JSX text from a
+ * comment and a regex from division, so nothing is guessed. Undefined when the language gives no list
+ * (checkSource then reads the file itself).
+ */
+function blanked(source) {
+  if (typeof source.getAllComments !== "function") return undefined
+  const out = source.text.split("")
+  for (const c of source.getAllComments()) for (let k = c.range[0]; k < c.range[1]; k++) if (out[k] !== "\n" && out[k] !== "\r") out[k] = " "
+  return out.join("")
+}
 
 const DOCS = "https://aimy-ui-lib.aimy.flairstech.com/AGENTS.md"
 
@@ -37,14 +57,14 @@ const make = (id, description) => ({
     schema: [],
   },
   create(context) {
-    return {
-      Program() {
-        const source = context.sourceCode ?? context.getSourceCode()
-        const file = context.filename ?? context.getFilename()
-        for (const p of checkSource(source.text, file, {}, { only: id }))
-          context.report({ loc: { line: p.line, column: Math.max(0, p.column - 1) }, messageId: "break", data: { why: p.why, use: p.use } })
-      },
+    const run = () => {
+      const source = context.sourceCode ?? context.getSourceCode()
+      const file = context.filename ?? context.getFilename()
+      for (const p of checkSource(source.text, file, {}, { only: id, code: blanked(source) }))
+        context.report({ loc: { line: p.line, column: Math.max(0, p.column - 1) }, messageId: "break", data: { why: p.why, use: p.use } })
     }
+    // Program in JavaScript and TypeScript, StyleSheet in CSS.
+    return { Program: run, StyleSheet: run }
   },
 })
 
@@ -68,6 +88,7 @@ plugin.configs.recommended = [
   tsParser
     ? { name: "aimy/recommended/ts", files: ["**/*.{ts,tsx,mts,cts}"], plugins: { aimy: plugin }, languageOptions: { parser: tsParser, ...jsx }, rules: all }
     : { name: "aimy/recommended/ts", files: ["**/*.{ts,tsx,mts,cts}"], plugins: { aimy: plugin }, rules: all },
+  ...(css ? [{ name: "aimy/recommended/css", files: ["**/*.css"], plugins: { aimy: plugin, css }, language: "css/css", rules: all }] : []),
 ]
 
 export default plugin

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/virtual-list). To update: npx shadcn@latest add @aimy/virtual-list --overwrite
 "use client"
 
 import { useEffect, useRef, useState } from "react"

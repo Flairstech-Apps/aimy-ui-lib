@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/switch). To update: npx shadcn@latest add @aimy/switch --overwrite
 import { Switch as Primitive } from "radix-ui"
 import { useId, useState } from "react"
 import { useAgentToggle } from "@/lib/behaviors-agent-react"

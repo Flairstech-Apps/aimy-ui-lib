@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/theme-constants). To update: npx shadcn@latest add @aimy/theme-constants --overwrite
 // Plain constants, deliberately not a "use client" module: a Next.js server
 // component that imports from a client module gets a stub, not the value, so
 // the pre-paint script must live here to work in <head>.

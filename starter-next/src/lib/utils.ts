@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/utils). To update: npx shadcn@latest add @aimy/utils --overwrite
 import { clsx, type ClassValue } from "clsx"
 import { extendTailwindMerge } from "tailwind-merge"
 

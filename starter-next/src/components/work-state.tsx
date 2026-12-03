@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/work-state). To update: npx shadcn@latest add @aimy/work-state --overwrite
 import type { WorkStateValue } from "@/lib/ai-types"
 import { cn } from "@/lib/utils"
 

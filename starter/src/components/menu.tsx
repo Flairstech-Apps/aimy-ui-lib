@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/menu). To update: npx shadcn@latest add @aimy/menu --overwrite
 import { Check, Search } from "lucide-react"
 import * as Primitive from "@/lib/menu-primitive"
 import { cn } from "@/lib/utils"

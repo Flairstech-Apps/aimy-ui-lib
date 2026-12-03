@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/orb). To update: npx shadcn@latest add @aimy/orb --overwrite
 "use client"
 
 import { useEffect, useRef } from "react"

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/thinking). To update: npx shadcn@latest add @aimy/thinking --overwrite
 import { useEffect, useRef, useState } from "react"
 import { useOnScreen } from "@/lib/use-on-screen"
 import { MARK_BOX, MARK_GRADIENT, MARK_ICON } from "@/components/aimy-mark"

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/icon-button). To update: npx shadcn@latest add @aimy/icon-button --overwrite
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 

@@ -71,6 +71,8 @@ const RULES: [string, string][] = [
   [".github/instructions/aimy-ui.instructions.md", "Copilot, including its code review on pull requests."],
   [".claude/skills/", "the skills for Claude Code."],
   [".agents/skills/", "the same skills for Codex, Gemini CLI, Cursor and Windsurf."],
+  [".mcp.json", "the AiMY UI MCP server, for the agents that read it (Claude Code asks before it connects)."],
+  ["eslint.config.js", "the same checks as check_code, in the editor, the terminal and CI, with @flairstech-aimy/eslint-plugin. A project that has its own config adds ...aimy.configs.recommended to it."],
 ]
 
 export default function AiTools() {
@@ -93,7 +95,7 @@ export default function AiTools() {
             </div>
           ))}
         </div>
-        <ul data-ai="li" className="mt-6 flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
+        <ul data-ai="li" className="mt-6 flex max-w-[46rem] list-disc flex-col gap-2 ps-5 text-body text-ink-secondary">
           <li>
             <Code>search_components</Code>: finds parts by what the screen needs, such as &quot;a table that sorts&quot;
             or &quot;AI proposes a change&quot;, ten at a time, one line each (ask for detailed to get more). It knows the
@@ -133,7 +135,7 @@ export default function AiTools() {
         lead="One command puts the rules and the skills in your project, in the file each agent reads. Run it again with --overwrite to take a newer version."
       >
         <CodeBlock>{`npx shadcn@latest add ${SITE}/r/init.json`}</CodeBlock>
-        <ul data-ai="li" className="mt-6 flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
+        <ul data-ai="li" className="mt-6 flex max-w-[46rem] list-disc flex-col gap-2 ps-5 text-body text-ink-secondary">
           {RULES.map(([file, words]) => (
             <li key={file}>
               <Code>{file}</Code>: {words}
@@ -175,7 +177,7 @@ export default function AiTools() {
             <h3 data-ai="h3" className="text-lg font-semibold text-ink">
               What to ask
             </h3>
-            <ul data-ai="li" className="mt-2 flex list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
+            <ul data-ai="li" className="mt-2 flex list-disc flex-col gap-2 ps-5 text-body text-ink-secondary">
               <li>
                 <b className="text-ink">To build:</b> &quot;Build the reviews page from this screenshot with AiMY
                 UI.&quot; The agent uses aimy-ui-build: it lists the parts, finds each one with{" "}
@@ -210,7 +212,7 @@ export default function AiTools() {
             <p data-ai="p" className="mt-1.5 text-body text-ink-secondary">
               When you want one skill and no guessing:
             </p>
-            <ul data-ai="li" className="mt-2 flex list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
+            <ul data-ai="li" className="mt-2 flex list-disc flex-col gap-2 ps-5 text-body text-ink-secondary">
               <li>
                 Claude Code, with the skills in your project: <Code>/aimy-ui-review</Code>, <Code>/aimy-ui-build</Code>{" "}
                 or <Code>/aimy-ui-upgrade</Code>, followed by what it is for.
@@ -253,7 +255,7 @@ Not checked: motion and focus in a real browser.`}</CodeBlock>
       </Section>
 
       <Section title="For agents that read the web">
-        <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
+        <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 ps-5 text-body text-ink-secondary">
           <li>
             <Code>/llms.txt</Code> lists every component with its page; <Code>/AGENTS.md</Code> has the rules.
           </li>

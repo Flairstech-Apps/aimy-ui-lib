@@ -1,6 +1,5 @@
-"use client"
-
-import { Popover as Primitive } from "radix-ui"
+// From AiMY UI (@aimy/popover). To update: npx shadcn@latest add @aimy/popover --overwrite
+import * as Primitive from "@/lib/popover-primitive"
 import { cn } from "@/lib/utils"
 
 // A small panel tied to a control, for a few fields or a short explanation

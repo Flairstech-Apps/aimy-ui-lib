@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/reasoning). To update: npx shadcn@latest add @aimy/reasoning --overwrite
 "use client"
 
 import { Clock } from "lucide-react"

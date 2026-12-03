@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 // Drag and drop: a pointer drag with capture, a threshold and Escape to
 // cancel; reordering lists, grids and trees by pointer or keyboard; moving
 // items between lists; a drag preview; edge auto-scroll; and the sentences a

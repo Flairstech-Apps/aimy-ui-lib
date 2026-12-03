@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 // Canvas: a viewport that pans and zooms (wheel, pinch, drag on the ground,
 // keyboard) and converts between screen and canvas coordinates, and
 // connecting ports (a flow's steps, a workflow's nodes) by pointer or

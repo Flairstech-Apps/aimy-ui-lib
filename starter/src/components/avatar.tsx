@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/avatar). To update: npx shadcn@latest add @aimy/avatar --overwrite
 import { useState } from "react"
 import { AimyMark } from "@/components/aimy-mark"
 import { cn } from "@/lib/utils"

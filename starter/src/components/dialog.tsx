@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/dialog). To update: npx shadcn@latest add @aimy/dialog --overwrite
 import { X } from "lucide-react"
 import * as Primitive from "@/lib/dialog-primitive"
 import { useState } from "react"

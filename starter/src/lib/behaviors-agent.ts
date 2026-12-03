@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors-agent). To update: npx shadcn@latest add @aimy/behaviors-agent --overwrite
 // The agent bridge: what lets AiMY see and work the interface. Parts
 // register as surfaces (what they are, the state they show, the actions they
 // can take); an agent reads the screen as plain data and calls those

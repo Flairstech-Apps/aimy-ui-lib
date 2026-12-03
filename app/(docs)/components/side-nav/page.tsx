@@ -13,7 +13,7 @@ export default function Page() {
         lead="The pages of a product down the left. Sales' tabs are the main form: a few pages at the top of the rail, the one you are on holding AiMY's reading of it. QA's form is the variant, for a product with many pages and nested flows."
       />
       <Section title="Which one">
-        <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink">
+        <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 ps-5 text-body text-ink">
           <li>
             <b>Sales&apos; tabs (the default)</b> for a product with a few pages to move between, four or five. They sit
             in the first card of the <code className="font-mono">Rail</code>, above its doors, so the rail stays one

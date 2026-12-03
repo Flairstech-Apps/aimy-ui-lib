@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/menu-primitive). To update: npx shadcn@latest add @aimy/menu-primitive --overwrite
 "use client"
 
 // AiMY's menu primitive (a menu button's menu). Opens from its trigger by

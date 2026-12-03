@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/menu-primitive). To update: npx shadcn@latest add @aimy/menu-primitive --overwrite
 // AiMY's menu primitive (a menu button's menu). Opens from its trigger by
 // press, Enter, Space or the arrows; inside, the arrows, Home and End move,
 // letters type ahead, Enter or Space chooses; Escape, Tab or a press outside

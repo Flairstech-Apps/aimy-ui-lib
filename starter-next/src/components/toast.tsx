@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/toast). To update: npx shadcn@latest add @aimy/toast --overwrite
 "use client"
 
 import { CircleAlert, PartyPopper, TriangleAlert } from "lucide-react"

@@ -96,7 +96,7 @@ export default function DataPage() {
         lead="Every number on an AiMY screen says what it means, against something someone set, with the action that uses it beside it. Pick the visual by the question the reader is asking, not by the shape of the data."
       />
       <Section title="The rules">
-        <ul data-ai="ul" className="flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
+        <ul data-ai="ul" className="flex max-w-[46rem] list-disc flex-col gap-2 ps-5 text-body text-ink-secondary">
           <li>
             A number says what it is against: a target, a band or a limit someone actually set, the last period, or a
             usual day. Never invent a target or a plan to compare with. With nothing set, say so in words (No band set,

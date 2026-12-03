@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/select-primitive). To update: npx shadcn@latest add @aimy/select-primitive --overwrite
 "use client"
 
 // AiMY's select primitive: a button that opens a list of options and shows

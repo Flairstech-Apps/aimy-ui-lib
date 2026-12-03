@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/description-list). To update: npx shadcn@latest add @aimy/description-list --overwrite
 import { cn } from "@/lib/utils"
 
 // Label and value pairs, in the two shapes the products draw them.

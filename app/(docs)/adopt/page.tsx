@@ -16,7 +16,7 @@ export default function Adopt() {
         title="Pick your way in"
         lead="All three are built from the same source, so nothing is written twice and you can mix them."
       >
-        <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
+        <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 ps-5 text-body text-ink-secondary">
           <li>
             <b className="text-ink">Copy the components in</b> if your app uses Tailwind v4 and you want to own the
             code: <Code>npx shadcn@latest add @aimy/button</Code>. Each component lands in your project, with what it
@@ -40,7 +40,7 @@ export default function Adopt() {
       </Section>
 
       <Section title="Set up once" lead="No sign-in and no token: every install works on any machine and in CI.">
-        <ol data-ai="li" className="flex max-w-[46rem] list-decimal flex-col gap-2 pl-5 text-body text-ink-secondary">
+        <ol data-ai="li" className="flex max-w-[46rem] list-decimal flex-col gap-2 ps-5 text-body text-ink-secondary">
           <li>
             For the package and the tokens, add the line from{" "}
             <Link className="text-ink-action underline" href="/start/">
@@ -80,7 +80,7 @@ export default function Adopt() {
       </Section>
 
       <Section title="Staying up to date">
-        <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
+        <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 ps-5 text-body text-ink-secondary">
           <li>
             Copied components are yours. See what changed upstream with <Code>npx shadcn@latest diff</Code>, and take a
             change with <Code>npx shadcn@latest add @aimy/&lt;name&gt; --overwrite</Code>. Commit first, so your own
@@ -98,7 +98,7 @@ export default function Adopt() {
       </Section>
 
       <Section title="What comes with it" lead="The library is the products' rules as much as their pixels.">
-        <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
+        <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 ps-5 text-body text-ink-secondary">
           <li>
             AGENTS.md and the aimy-ui skill teach Claude Code and Copilot the doctrine, the accessibility and writing
             rules, and which component to use for what. The docs site has <Code>/llms.txt</Code>, and every page has

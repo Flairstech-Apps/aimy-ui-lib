@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/topnav). To update: npx shadcn@latest add @aimy/topnav --overwrite
 "use client"
 
 import { ChevronDown, PanelLeft } from "lucide-react"

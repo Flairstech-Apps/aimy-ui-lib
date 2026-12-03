@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/dialog-primitive). To update: npx shadcn@latest add @aimy/dialog-primitive --overwrite
 "use client"
 
 // AiMY's dialog primitive, built on the behaviours: focus moves in and is

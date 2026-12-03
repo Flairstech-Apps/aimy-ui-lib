@@ -9,6 +9,7 @@
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
+import { libraryHeader } from "../server/doctrine-rules.mjs"
 
 const ROOT = path.resolve(import.meta.dirname, "..")
 const check = process.argv.includes("--check")
@@ -20,6 +21,9 @@ const FOLDERS = [
   ["registry/aimy/lib", "lib"],
   ["registry/aimy/hooks", "hooks"],
 ]
+// Which item ships each file, for the header line.
+const itemOf = new Map()
+for (const item of JSON.parse(readFileSync(path.join(ROOT, "registry.json"), "utf8")).items) for (const f of item.files ?? []) if (!itemOf.has(f.path)) itemOf.set(f.path, item.name)
 const source = new Map()
 for (const [from, to] of FOLDERS)
   for (const f of readdirSync(path.join(ROOT, from))) source.set(`${to}/${f}`, path.join(ROOT, from, f))
@@ -27,7 +31,10 @@ for (const [from, to] of FOLDERS)
 /** The registry file as shadcn writes it into this app: without "use client" where the app has no server components. */
 function asWritten(file, rsc) {
   const text = readFileSync(file, "utf8").replace(/\r\n/g, "\n")
-  return rsc ? text : text.replace(/^(["'])use client\1;?\n+/, "")
+  const body = rsc ? text : text.replace(/^(["'])use client\1;?\n+/, "")
+  // The registry writes a line naming the item at the top of every code file (scripts/registry-urls.mjs).
+  const item = itemOf.get(path.relative(ROOT, file).split(path.sep).join("/"))
+  return item && /\.(tsx?|css)$/.test(file) ? `${libraryHeader(item, file)}\n${body}` : body
 }
 
 /** The library files a source imports (@/components/x, @/lib/x, @/hooks/x, or ./x beside it), as "lib/x.ts" keys. */
@@ -51,7 +58,7 @@ const packagesOf = (text) =>
 
 const problems = []
 let wrote = 0
-for (const starter of ["starter", "starter-next"]) {
+for (const starter of ["starter", "starter-next", "demo"]) {
   const dir = path.join(ROOT, starter)
   const rsc = JSON.parse(readFileSync(path.join(dir, "components.json"), "utf8")).rsc === true
   const pkg = JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8"))

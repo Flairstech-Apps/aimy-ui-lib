@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/ambient-background). To update: npx shadcn@latest add @aimy/ambient-background --overwrite
 import { cn } from "@/lib/utils"
 
 // The wash Sales and Knowledge draw behind the whole app: two ellipse glows on

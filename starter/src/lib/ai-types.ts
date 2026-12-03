@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/ai-types). To update: npx shadcn@latest add @aimy/ai-types --overwrite
 // The data the AI components take, kept apart from where it comes from. The
 // dev team streams over SignalR; another product may use the Vercel AI SDK.
 // Either way it is mapped to these shapes once, and every component reads them.

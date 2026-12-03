@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/app-shell). To update: npx shadcn@latest add @aimy/app-shell --overwrite
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from "react"
 import { AmbientBackground } from "@/components/ambient-background"
 import { cn } from "@/lib/utils"

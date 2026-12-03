@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/skeleton). To update: npx shadcn@latest add @aimy/skeleton --overwrite
 import { useEffect, useState } from "react"
 import { cn, cssDuration } from "@/lib/utils"
 

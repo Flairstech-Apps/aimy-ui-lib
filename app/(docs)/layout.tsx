@@ -16,10 +16,10 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
           <AimyMark variant="lockup" title="" className="h-6" />
           <span className="rounded-sm bg-w07 px-2 py-0.5 text-2xs font-semibold text-ink-secondary">UI</span>
         </Link>
-        <div className="ml-2 canvas:ml-6">
+        <div className="ms-2 canvas:ms-6">
           <DocsSearch />
         </div>
-        <span className="ml-auto" />
+        <span className="ms-auto" />
         <Link
           href="/whats-new/"
           className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-ink-secondary transition-[background-color,color] duration-(--t-fast) ease-out hover:bg-w05 hover:text-ink"
@@ -42,7 +42,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
         <Sidebar />
       </details>
       <div className="mx-auto grid max-w-(--bp-ref) grid-cols-1 rail:grid-cols-[var(--sidebar-width)_1fr]">
-        <aside className="hidden border-r border-hairline rail:block">
+        <aside className="hidden border-e border-hairline rail:block">
           <div
             data-scroll
             className="sticky top-(--topbar-height) max-h-[calc(100dvh-var(--topbar-height))] overflow-y-auto"

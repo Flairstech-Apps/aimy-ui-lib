@@ -40,7 +40,7 @@ export function DurationDemo({ rows }: { rows: Row[] }) {
             </div>
             <div className="relative h-6 rounded-pill bg-w04 [container-type:inline-size]">
               <span
-                className="absolute top-1 left-1 size-4 rounded-pill bg-brand"
+                className="absolute top-1 left-1 size-4 rounded-pill bg-brand" // aimy-allow physical-side: the knob slides on translateX, a physical axis; the demo shows the motion, not a layout
                 style={{
                   transform: on ? "translateX(calc(100cqw - 1.5rem))" : "translateX(0)",
                   transition: on ? `transform var(${r.token}) var(--ease-smooth-out)` : "none",
@@ -74,7 +74,7 @@ export function EasingDemo({ rows }: { rows: Row[] }) {
             </div>
             <div className="relative h-6 rounded-pill bg-w04 [container-type:inline-size]">
               <span
-                className="absolute top-1 left-1 size-4 rounded-pill bg-accent"
+                className="absolute top-1 left-1 size-4 rounded-pill bg-accent" // aimy-allow physical-side: the knob slides on translateX, a physical axis; the demo shows the motion, not a layout
                 style={{
                   transform: on ? "translateX(calc(100cqw - 1.5rem))" : "translateX(0)",
                   transition: on ? `transform 900ms var(${r.token})` : "none",

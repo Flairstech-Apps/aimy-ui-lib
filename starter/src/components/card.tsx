@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/card). To update: npx shadcn@latest add @aimy/card --overwrite
 import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 

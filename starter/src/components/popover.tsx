@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/popover). To update: npx shadcn@latest add @aimy/popover --overwrite
 import * as Primitive from "@/lib/popover-primitive"
 import { cn } from "@/lib/utils"
 

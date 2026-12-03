@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/progress). To update: npx shadcn@latest add @aimy/progress --overwrite
 import { cn } from "@/lib/utils"
 
 // How much of something is done or used: Knowledge's settings progress bar

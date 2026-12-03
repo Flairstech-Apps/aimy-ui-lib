@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/popover-primitive). To update: npx shadcn@latest add @aimy/popover-primitive --overwrite
 // AiMY's popover primitive: a panel tied to a control. Opens beside it and
 // flips when there's no room; focus moves in and comes back; Escape, a press
 // outside or focus leaving closes it (pressing its own trigger toggles).

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/aimy-mark). To update: npx shadcn@latest add @aimy/aimy-mark --overwrite
 // The AiMY mark and lockup. Path data is copied verbatim from Sales' inline
 // <symbol id="aimy-logo-small"> and <symbol id="aimy-logo-full">, the canonical
 // logo (design-system/assets has the same shapes under swapped file names).

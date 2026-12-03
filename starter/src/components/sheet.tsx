@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/sheet). To update: npx shadcn@latest add @aimy/sheet --overwrite
 import { X } from "lucide-react"
 import * as Primitive from "@/lib/dialog-primitive"
 import { cn } from "@/lib/utils"

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/doc-editor). To update: npx shadcn@latest add @aimy/doc-editor --overwrite
 import { Code, Heading2, Heading3, List, ListOrdered, Pilcrow, Plus, Quote, Redo2, Undo2 } from "lucide-react"
 import * as Primitive from "@/lib/popover-primitive"
 import { useCallback, useEffect, useRef, useState } from "react"

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/select-primitive). To update: npx shadcn@latest add @aimy/select-primitive --overwrite
 // AiMY's select primitive: a button that opens a list of options and shows
 // the chosen one. Opens by press, Enter, Space or the arrows; inside, the
 // arrows, Home and End move, letters type ahead, Enter or Space or a click

@@ -32,7 +32,7 @@ export default function HorizonDeckPage() {
     close: { title: "Knowledge to", turn: "Action.", sub: "Every insight comes with a next step.", action: { label: "Browse the parts", href: "/start/" } },
   }}
 />`}</CodeBlock>
-        <ul data-ai="ul" className="mt-3 flex max-w-[46rem] list-disc flex-col gap-1.5 pl-5 text-meta text-ink-secondary">
+        <ul data-ai="ul" className="mt-3 flex max-w-[46rem] list-disc flex-col gap-1.5 ps-5 text-meta text-ink-secondary">
           <li data-ai="li">
             Each moment is a date and a chapter on the horizon, and a headline with a line under it on the slide. Two
             to seven moments fit; five reads best.
@@ -65,7 +65,7 @@ export default function HorizonDeckPage() {
         </ul>
       </Section>
       <Section title="What moves">
-        <ul data-ai="ul" className="flex max-w-[46rem] list-disc flex-col gap-1.5 pl-5 text-body text-ink-secondary">
+        <ul data-ai="ul" className="flex max-w-[46rem] list-disc flex-col gap-1.5 ps-5 text-body text-ink-secondary">
           <li data-ai="li">
             The mark rests large on the cover. Leaving it, the mark winds up, flies to the header in an arc with one
             turn, lands with a spring, and the word AiMY wipes in behind it. It flies back for the close.

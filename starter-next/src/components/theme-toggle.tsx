@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/theme-toggle). To update: npx shadcn@latest add @aimy/theme-toggle --overwrite
 "use client"
 
 import { Moon, Sun } from "lucide-react"

@@ -1,5 +1,4 @@
-"use client"
-
+// From AiMY UI (@aimy/peek). To update: npx shadcn@latest add @aimy/peek --overwrite
 import { X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { ThinkingIndicator } from "@/components/thinking"
@@ -128,6 +127,8 @@ export function Peek({
       onKeyDown={(e) => {
         if (e.key === "Escape" && !shut) {
           e.stopPropagation()
+          // Focus moves to the grip first: the answer goes inert, and focus inside it would drop to the page.
+          card.current?.querySelector<HTMLElement>(".aimy-peek-grip")?.focus()
           setShut(true)
         }
       }}

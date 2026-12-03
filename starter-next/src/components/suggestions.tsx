@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/suggestions). To update: npx shadcn@latest add @aimy/suggestions --overwrite
 "use client"
 
 import { cn } from "@/lib/utils"

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/toast). To update: npx shadcn@latest add @aimy/toast --overwrite
 import { CircleAlert, PartyPopper, TriangleAlert } from "lucide-react"
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { AimyMark } from "@/components/aimy-mark"

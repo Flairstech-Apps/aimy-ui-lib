@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/message). To update: npx shadcn@latest add @aimy/message --overwrite
 "use client"
 
 import { Ban, CircleAlert, Scissors } from "lucide-react"

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/select). To update: npx shadcn@latest add @aimy/select --overwrite
 "use client"
 
 import { ChevronDown } from "lucide-react"

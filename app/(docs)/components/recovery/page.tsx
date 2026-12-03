@@ -168,7 +168,7 @@ toast("We couldn't export the report", { tone: "err", sub: "Nothing changed.", a
         title="From error to kind"
         lead="classifyError reads these and returns the kind, the status, Retry-After in seconds and the correlation ID. The codes are for logs; they never appear on the screen."
       >
-        <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
+        <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 ps-5 text-body text-ink-secondary">
           {MAP.map(([from, to]) => (
             <li key={from}>
               {from}: <Code>{to}</Code>
@@ -183,7 +183,7 @@ toast("We couldn't export the report", { tone: "err", sub: "Nothing changed.", a
       </Section>
 
       <Section title="Writing the words">
-        <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
+        <ul data-ai="li" className="flex max-w-[46rem] list-disc flex-col gap-2 ps-5 text-body text-ink-secondary">
           <li>The title says what happened, in the person&apos;s terms: &quot;We couldn&apos;t save your changes&quot;, not &quot;Save failed (500)&quot;.</li>
           <li>The message says what is safe and what to do: &quot;Your changes are still here.&quot;, &quot;Nothing changed, so trying again is safe.&quot;</li>
           <li>The action names the recovery: Try again, Sign in again, Check access again, Try saving again. Never OK.</li>

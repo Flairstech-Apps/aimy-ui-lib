@@ -145,6 +145,7 @@ export function PeekDemo() {
   }, [status])
   return (
     <div className="flex flex-col gap-4">
+      {/* aimy-allow off-scale-space: room above the field for the Peek, which opens upwards over it */}
       <div className="relative mx-auto mt-48 w-full max-w-[47.5rem]">
         {status ? (
           <Peek
@@ -246,7 +247,7 @@ export function BriefingDemo() {
     <div className="flex flex-col gap-3 rounded-xl border border-edge bg-card p-4">
       <div className="flex items-center gap-2">
         <span className="text-xs font-semibold text-ink">Coverage gaps</span>
-        <WorkState state="detected" className="ml-auto" />
+        <WorkState state="detected" className="ms-auto" />
       </div>
       <p className="text-xs text-ink-secondary">
         142 questions went unanswered this week. Four topics account for most of them.

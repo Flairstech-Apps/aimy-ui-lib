@@ -31,7 +31,7 @@ export default function LanesDeckPage() {
     close: { title: "Knowledge to", turn: "Action.", action: { label: "Browse the parts", href: "/start/" } },
   }}
 />`}</CodeBlock>
-        <ul data-ai="ul" className="mt-3 flex max-w-[46rem] list-disc flex-col gap-1.5 pl-5 text-meta text-ink-secondary">
+        <ul data-ai="ul" className="mt-3 flex max-w-[46rem] list-disc flex-col gap-1.5 ps-5 text-meta text-ink-secondary">
           <li data-ai="li">
             Every moment needs both halves: what was learned (or a figure) and what was done about it. When nothing
             was done yet, say &quot;Next: …&quot;; never invent it. A figure takes the learned card&apos;s words, with
@@ -54,7 +54,7 @@ export default function LanesDeckPage() {
         </ul>
       </Section>
       <Section title="What moves">
-        <ul data-ai="ul" className="flex max-w-[46rem] list-disc flex-col gap-1.5 pl-5 text-body text-ink-secondary">
+        <ul data-ai="ul" className="flex max-w-[46rem] list-disc flex-col gap-1.5 ps-5 text-body text-ink-secondary">
           <li data-ai="li">
             The mark flies from the cover to the header, lands on the glass rail as it slides in, and flies back for the
             close. Between moments it comes apart into dots and gathers back.

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/notification-center). To update: npx shadcn@latest add @aimy/notification-center --overwrite
 "use client"
 
 import * as Primitive from "@/lib/popover-primitive"

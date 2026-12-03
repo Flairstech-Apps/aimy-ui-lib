@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/app-shell). To update: npx shadcn@latest add @aimy/app-shell --overwrite
 "use client"
 
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from "react"

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/target-bar). To update: npx shadcn@latest add @aimy/target-bar --overwrite
 import { AimyMark } from "@/components/aimy-mark"
 import { cn } from "@/lib/utils"
 

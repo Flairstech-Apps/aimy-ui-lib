@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/response-actions). To update: npx shadcn@latest add @aimy/response-actions --overwrite
 import { Copy, FileText, RefreshCw, ThumbsDown, ThumbsUp } from "lucide-react"
 import { useState } from "react"
 import { toast } from "@/components/toast"

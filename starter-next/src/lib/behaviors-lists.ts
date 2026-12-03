@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 // Lists: a listbox that highlights with the arrows and filters as you type
 // (the heart of Select, Combobox and Menu), a virtualizer for long lists, a
 // chat log that follows new messages until the reader scrolls up, a

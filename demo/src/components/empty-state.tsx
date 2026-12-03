@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/empty-state). To update: npx shadcn@latest add @aimy/empty-state --overwrite
 import { CircleAlert, RotateCcw } from "lucide-react"
 import { Button } from "@/components/button"
 import { cn } from "@/lib/utils"

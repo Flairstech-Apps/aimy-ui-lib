@@ -304,10 +304,11 @@ export function CanvasDemo() {
       chats={
         <nav className="flex flex-col gap-1 text-xs">
           {["Who is due today?", "Pricing for Kestrel", "Calls that went to voicemail"].map((c) => (
+            // aimy-allow raw-control: the canvas's list of past chats, drawn as the products draw it
             <button
               key={c}
               type="button"
-              className="rounded-md px-2 py-1.5 text-left text-ink-secondary hover:bg-w05 hover:text-ink"
+              className="rounded-md px-2 py-1.5 text-start text-ink-secondary hover:bg-w05 hover:text-ink"
             >
               {c}
             </button>

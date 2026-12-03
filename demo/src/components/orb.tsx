@@ -1,6 +1,6 @@
-"use client"
-
+// From AiMY UI (@aimy/orb). To update: npx shadcn@latest add @aimy/orb --overwrite
 import { useEffect, useRef } from "react"
+import { useOnScreen } from "@/lib/use-on-screen"
 import type { VoicePhase } from "@/hooks/use-voice"
 import { cn } from "@/lib/utils"
 
@@ -241,7 +241,7 @@ type OrbProps = {
   phase?: VoicePhase
   /** Your voice, 0 to 1. The orb only hears it while listening. */
   level?: number
-  /** False stops the frame loop, e.g. while the orb is out of view. */
+  /** False stops the frame loop. It also stops by itself while the orb is off screen or the tab is hidden. */
   running?: boolean
   className?: string
 }
@@ -250,6 +250,7 @@ type OrbProps = {
 export function Orb({ phase = "listening", level = 0, running = true, className }: OrbProps) {
   const ref = useRef<HTMLCanvasElement>(null)
   const silk = useRef<ReturnType<typeof makeSilk>>(null)
+  const onScreen = useOnScreen(ref)
 
   useEffect(() => {
     if (ref.current && !silk.current) silk.current = makeSilk(ref.current)
@@ -263,10 +264,10 @@ export function Orb({ phase = "listening", level = 0, running = true, className 
   useEffect(() => {
     const s = silk.current
     if (!s) return
-    if (running) s.start()
+    if (running && onScreen) s.start()
     else s.stop()
     return () => s.stop()
-  }, [running])
+  }, [running, onScreen])
 
   return <canvas ref={ref} data-slot="orb" aria-hidden="true" className={cn("block size-full", className)} />
 }

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/pager). To update: npx shadcn@latest add @aimy/pager --overwrite
 import { Button } from "@/components/button"
 import { cn } from "@/lib/utils"
 

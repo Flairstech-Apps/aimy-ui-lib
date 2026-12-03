@@ -3,7 +3,7 @@
 AiMY's doctrine as ESLint rules: the same checks the AiMY UI MCP server's `check_code` runs, so the editor, the terminal, CI and an AI agent's own loop all say the same thing.
 
 ```sh
-npm i -D @flairstech-aimy/eslint-plugin @typescript-eslint/parser   # with @flairstech-aimy:registry in .npmrc
+npm i -D @flairstech-aimy/eslint-plugin @typescript-eslint/parser @eslint/css   # with @flairstech-aimy:registry in .npmrc
 ```
 
 ```js
@@ -12,7 +12,7 @@ import aimy from "@flairstech-aimy/eslint-plugin"
 export default [...aimy.configs.recommended]
 ```
 
-`recommended` is two configs, one for JavaScript and one for TypeScript and TSX through typescript-eslint's parser (an optional peer: without it, only JavaScript files can be read).
+`recommended` is a config for JavaScript, one for TypeScript and TSX through typescript-eslint's parser, and one for CSS through `@eslint/css` (both optional peers: without the parser only JavaScript files can be read, and without `@eslint/css` CSS isn't linted). The rules read the parser's own comments, so JSX text such as `src/*.tsx` or `Don't` never hides code.
 
 Every message says what is wrong and what to use instead: `No native <select> … Use: Select (@aimy/select)`. Files copied in from the library (`components/button.tsx`) are read as library code, so the app-only rules (hand-built controls, physical left and right, made-up sizes) don't fire on them.
 

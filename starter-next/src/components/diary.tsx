@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/diary). To update: npx shadcn@latest add @aimy/diary --overwrite
 "use client"
 
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react"

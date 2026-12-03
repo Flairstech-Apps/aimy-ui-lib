@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/composer). To update: npx shadcn@latest add @aimy/composer --overwrite
 "use client"
 
 import { AudioLines, Check, FileText, Mic, Paperclip, Send, X } from "lucide-react"

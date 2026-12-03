@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/search-field). To update: npx shadcn@latest add @aimy/search-field --overwrite
 "use client"
 
 import { Search, X } from "lucide-react"

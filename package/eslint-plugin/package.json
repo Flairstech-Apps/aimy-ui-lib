@@ -1,6 +1,6 @@
 {
   "name": "@flairstech-aimy/eslint-plugin",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "AiMY's doctrine as ESLint rules: the same checks as the AiMY UI MCP server's check_code, in the editor, the terminal and CI. Internal to FlairsTech; served from the AiMY UI registry.",
   "type": "module",
   "main": "./index.js",
@@ -20,7 +20,8 @@
   ],
   "peerDependencies": {
     "eslint": ">=9",
-    "@typescript-eslint/parser": ">=8"
+    "@typescript-eslint/parser": ">=8",
+    "@eslint/css": ">=1"
   },
   "keywords": [
     "eslint",
@@ -35,6 +36,9 @@
   "types": "./index.d.ts",
   "peerDependenciesMeta": {
     "@typescript-eslint/parser": {
+      "optional": true
+    },
+    "@eslint/css": {
       "optional": true
     }
   }

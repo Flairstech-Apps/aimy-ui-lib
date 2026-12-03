@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/canvas). To update: npx shadcn@latest add @aimy/canvas --overwrite
 "use client"
 
 import { PanelLeft, X } from "lucide-react"

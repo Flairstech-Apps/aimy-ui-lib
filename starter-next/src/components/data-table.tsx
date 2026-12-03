@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/data-table). To update: npx shadcn@latest add @aimy/data-table --overwrite
 "use client"
 
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react"

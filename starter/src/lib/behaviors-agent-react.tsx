@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors-agent). To update: npx shadcn@latest add @aimy/behaviors-agent --overwrite
 // React side of the agent bridge, with no UI of its own: the context parts
 // read, and the hook a part uses to show itself to AiMY. The provider that
 // adds toasts and the approval card is AgentProvider in agent-bridge.tsx.

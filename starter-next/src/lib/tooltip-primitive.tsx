@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/tooltip-primitive). To update: npx shadcn@latest add @aimy/tooltip-primitive --overwrite
 "use client"
 
 // AiMY's tooltip primitive: a hint on hover (after a delay) or keyboard

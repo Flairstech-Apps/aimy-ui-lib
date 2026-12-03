@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/switch). To update: npx shadcn@latest add @aimy/switch --overwrite
 "use client"
 
 import { Switch as Primitive } from "radix-ui"

@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors). To update: npx shadcn@latest add @aimy/behaviors --overwrite
 // Moving and resizing: free objects moved by pointer or keyboard, boxes
 // resized from edges and corners, swipe actions behind a row, press-and-hold
 // and repeat, a two-axis pad, ranges on tracks (time on a calendar, segments

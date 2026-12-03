@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/behaviors-agent). To update: npx shadcn@latest add @aimy/behaviors-agent --overwrite
 "use client"
 
 // React side of the agent bridge, with no UI of its own: the context parts

@@ -94,6 +94,7 @@ export function DiaryDemo() {
         entries={ENTRIES}
         onAdd={() => toast("Add to the diary", { sub: "Tell AiMY who and when; it lands here" })}
         actions={
+          // aimy-allow raw-control: the diary's own call-log button, verbatim from Sales
           <button type="button" className="b-cal-btn is-word" onClick={open("the call log")}>
             Call log <span className="b-cal-btn-n">3</span>
           </button>

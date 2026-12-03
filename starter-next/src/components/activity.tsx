@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/activity). To update: npx shadcn@latest add @aimy/activity --overwrite
 import { cn } from "@/lib/utils"
 
 // What happened, who did it and when: Sales' activity rows (campTouchRow,

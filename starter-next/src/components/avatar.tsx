@@ -1,3 +1,4 @@
+// From AiMY UI (@aimy/avatar). To update: npx shadcn@latest add @aimy/avatar --overwrite
 "use client"
 
 import { useState } from "react"

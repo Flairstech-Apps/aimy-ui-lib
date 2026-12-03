@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
-    "aimy:add": "shadcn add"
+    "aimy:add": "shadcn add",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@flairstech-aimy/tokens": "2.2.1",
@@ -21,11 +22,16 @@
     "radix-ui": "1.8.1"
   },
   "devDependencies": {
+    "@eslint/css": "2.0.1",
+    "@flairstech-aimy/eslint-plugin": "1.1.0",
     "@tailwindcss/vite": "4.3.3",
     "@types/node": "24.19.2",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "@typescript-eslint/parser": "8.72.1",
     "@vitejs/plugin-react": "6.1.2",
+    "eslint": "10.13.0",
+    "eslint-plugin-react-hooks": "7.1.1",
     "shadcn": "4.23.0",
     "tailwindcss": "4.3.3",
     "typescript": "6.0.3",
