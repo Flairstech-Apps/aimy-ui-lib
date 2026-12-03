@@ -58,6 +58,15 @@ describe("one tool-call lifecycle", () => {
     expect(agUiProblems({ type: "TOOL_CALL_START", toolCallId: "x" })).toEqual(["TOOL_CALL_START needs toolCallName."])
   })
 
+  it("AG-UI: an answer goes as the object its responseSchema asks for, not wrapped", () => {
+    const s = fold([
+      { type: "RUN_STARTED", threadId: "t", runId: "r" },
+      { type: "RUN_FINISHED", outcome: { type: "interrupt", interrupts: [{ id: "q", reason: "input_required", message: "Which quarter?", responseSchema: { properties: { quarter: { type: "string" } } } }] } },
+    ])
+    const actions = reviewFromAgUi(s)
+    expect(agUiResume(s, [{ type: "respond", message: "Q3" }], actions)).toEqual([{ interruptId: "q", status: "resolved", payload: { quarter: "Q3" } }])
+  })
+
   it("AG-UI: a deadline that passes while the person answers cancels; an interrupt with no id gets no invented one", () => {
     const soon = new Date(Date.now() + 60_000).toISOString()
     const s = fold([

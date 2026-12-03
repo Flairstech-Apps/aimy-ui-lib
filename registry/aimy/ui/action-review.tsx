@@ -267,6 +267,7 @@ function ReviewCard({
           {action.description ? (
             <p className="mt-0.5 text-xs text-ink-secondary [overflow-wrap:anywhere]">{action.description}</p>
           ) : null}
+          {action.expiresAt !== undefined ? <Deadline at={action.expiresAt} /> : null}
         </div>
         {editing ? (
           <EditArgs
@@ -370,6 +371,22 @@ function ReviewCard({
         )}
       </div>
     </div>
+  )
+}
+
+/** When AiMY stops waiting, in words: by a time today, or by a day. Said once it is drawn, not ticking. */
+function Deadline({ at }: { at: string | number | Date }) {
+  const [now] = useState(() => Date.now())
+  const when = new Date(at)
+  if (Number.isNaN(+when)) return null
+  const late = +when <= now
+  const sameDay = when.toDateString() === new Date(now).toDateString()
+  const time = when.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })
+  const day = when.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })
+  return (
+    <p className="mt-0.5 text-xs font-semibold text-warn-text">
+      {late ? "AiMY stopped waiting for this answer; it moved on without it." : `AiMY waits until ${sameDay ? time : `${day}, ${time}`}, then moves on without it.`}
+    </p>
   )
 }
 

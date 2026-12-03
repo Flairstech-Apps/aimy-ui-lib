@@ -141,6 +141,25 @@ const asInterrupts = (list: unknown): AgUiInterrupt[] =>
     .filter((i): i is Record<string, unknown> => !!i && typeof i === "object")
     .map((i) => ({ ...i, id: str(i.id), reason: str(i.reason) || "confirmation" }) as AgUiInterrupt)
 
+/**
+ * An answer to an input_required interrupt, as its responseSchema asks (AG-UI sends the object itself, not
+ * wrapped): one property takes the words; several take the words as JSON when they parse as an object.
+ * With no schema, { answer }.
+ */
+function answerPayload(i: AgUiInterrupt, message: string): Record<string, unknown> {
+  const props = Object.keys((i.responseSchema?.properties ?? {}) as Record<string, unknown>)
+  if (props.length === 1) return { [props[0]!]: message }
+  if (props.length > 1) {
+    try {
+      const parsed: unknown = JSON.parse(message)
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed as Record<string, unknown>
+    } catch {
+      // Not JSON: the words go as the answer.
+    }
+  }
+  return { answer: message }
+}
+
 /** Whether an interrupt's deadline has passed. */
 const expired = (i: AgUiInterrupt, now: number) => !!i.expiresAt && Date.parse(i.expiresAt) <= now
 
@@ -324,6 +343,7 @@ export function reviewFromAgUi(
         args: question ? {} : args,
         allowed: question ? ["respond", "reject"] : "editedArgs" in props ? ["approve", "edit", "reject"] : ["approve", "reject"],
         ...(i.message ? { description: i.message } : {}),
+        ...(i.expiresAt ? { expiresAt: i.expiresAt } : {}),
         ...(question && i.message ? { title: i.message } : {}),
         ...(!question && !words ? { title: `${actionWords(name || "action")}?` } : {}),
         ...(words?.(name, args) ?? {}),
@@ -353,7 +373,7 @@ export function agUiResume(s: AgUiState, decisions: ReviewDecision[], actions: R
             ? { approved: true, editedArgs: d.args }
             : d.type === "reject"
               ? { approved: false, ...(d.message ? { reason: d.message } : {}) }
-              : { answer: d.message }
+              : answerPayload(i, d.message)
       return { interruptId: i.id, status: "resolved", payload }
     })
 }

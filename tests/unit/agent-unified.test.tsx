@@ -193,6 +193,12 @@ describe("one approval card and one history", () => {
     expect(screen.queryByRole("button", { name: "Do it and stop asking" })).toBeNull()
   })
 
+  it("says when AiMY stops waiting for an answer", () => {
+    const at = new Date(Date.now() + 30 * 60_000)
+    render(<ActionReview actions={[{ ...ask[0]!, expiresAt: at.toISOString() }]} onSubmit={() => {}} />)
+    expect(screen.getByText(/^AiMY waits until (?:\w+ \d+ \w+, )?\d\d:\d\d, then moves on without it\.$/)).toBeInTheDocument()
+  })
+
   it("offers to stop asking after five go-aheads, and says the count", async () => {
     const stop = vi.fn(() => () => {})
     const onSubmit = vi.fn()

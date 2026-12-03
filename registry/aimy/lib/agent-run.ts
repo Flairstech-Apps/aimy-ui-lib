@@ -141,6 +141,8 @@ export type ReviewAction = {
   allowed: ReviewDecisionType[]
   /** Names for the args, shown instead of their keys: { to: "To", subject: "Subject" }. */
   labels?: Record<string, string>
+  /** When the agent stops waiting for this answer (AG-UI's expiresAt): the card says so, and an answer after it is sent as cancelled. */
+  expiresAt?: string | number | Date
 }
 
 export type ReviewDecision =
