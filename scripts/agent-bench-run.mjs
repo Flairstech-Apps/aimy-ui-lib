@@ -5,6 +5,7 @@
 //
 //   node scripts/agent-bench-run.mjs --condition mcp --runs 3 --parallel 4
 //   node scripts/agent-bench-run.mjs --condition mcp --mcp-url http://localhost:5199/mcp   (a local build)
+//   node scripts/agent-bench-run.mjs --model claude-opus-5-5 --answers answers/opus --condition loop --runs 3
 //   node scripts/agent-bench-run.mjs --harness codex --condition rules --tasks approve-email,payroll-estimate
 //
 // Conditions (what the agent has, each adding to the one before):
@@ -38,6 +39,8 @@ const parallel = Math.max(1, Number(arg("parallel", "1")))
 const model = arg("model")
 const mcpUrl = arg("mcp-url", "https://aimy-ui-lib.aimy.flairstech.com/mcp")
 const only = arg("tasks")?.split(",")
+// Where answers go: answers/<harness> by default; give each model its own (answers/opus) to run them side by side.
+const answers = arg("answers", path.join("answers", harness))
 if (!["bare", "rules", "mcp", "loop", "review"].includes(condition)) throw new Error(`Unknown condition ${condition}`)
 const withMcp = condition === "mcp" || condition === "loop" || condition === "review"
 // review: loop, and a local tool that draws the screen in Chrome and runs the visual audit (bench/agent/look-mcp.mjs).
@@ -133,7 +136,7 @@ async function worker() {
     const dir = project(task)
     const meta = await run(task, dir)
     spent += meta.cost ?? 0
-    const dest = path.join(ROOT, "answers", harness, condition, String(n), task.id)
+    const dest = path.join(ROOT, answers, condition, String(n), task.id)
     rmSync(dest, { recursive: true, force: true })
     mkdirSync(dest, { recursive: true })
     if (existsSync(path.join(dir, "answer"))) cpSync(path.join(dir, "answer"), dest, { recursive: true })
@@ -145,4 +148,4 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: parallel }, worker))
-console.log(`\nDone: ${jobs.length} sessions, $${spent.toFixed(2)}. Score them: node scripts/agent-bench.mjs answers/${harness}/${condition} --save ${harness}-${condition}`)
+console.log(`\nDone: ${jobs.length} sessions, $${spent.toFixed(2)}. Score them: node scripts/agent-bench.mjs ${answers.split(path.sep).join("/")}/${condition} --save ${harness}-${condition}`)
