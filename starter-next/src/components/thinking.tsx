@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useOnScreen } from "@/lib/use-on-screen"
 import { MARK_BOX, MARK_GRADIENT, MARK_ICON } from "@/components/aimy-mark"
 import { cn, cssDuration } from "@/lib/utils"
 
@@ -25,7 +26,7 @@ const T_HOLD = 420
 const T_CYCLE = T_SCATTER + T_ORBIT + T_GATHER + T_HOLD
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
-type Pt = {
+export type Pt = {
   x: number
   y: number
   c: string
@@ -65,8 +66,8 @@ function stopColour(o: number): Channels {
 
 /* A jittered grid over the mark, so an even spread reads as the shape. Each
    point gets a fixed orbit seat, so it always leaves for the same place and
-   comes back to the same petal. */
-function sampleMark(): Pt[] {
+   comes back to the same petal. Exported for the decks' header mark. */
+export function sampleMark(): Pt[] {
   if (POINTS) return POINTS
   POINTS = []
   try {
@@ -153,9 +154,11 @@ function frame(cv: HTMLCanvasElement, css: number, ms: number) {
 /** The particle mark on its own (26px; 22px in a peek card). */
 export function ThinkMark({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
+  // A thread can hold many: only the ones on screen, in a visible tab, spend frames.
+  const onScreen = useOnScreen(ref)
   useEffect(() => {
     const cv = ref.current
-    if (!cv) return
+    if (!cv || !onScreen) return
     const css = cv.clientWidth || 26
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
     if (still) {
@@ -170,7 +173,7 @@ export function ThinkMark({ className }: { className?: string }) {
     }
     step()
     return () => cancelAnimationFrame(raf)
-  }, [])
+  }, [onScreen])
   return (
     <canvas
       ref={ref}
@@ -228,7 +231,7 @@ function ThinkLine({ states }: { states: string[] }) {
   const text = current
   const longest = states.reduce((a, b) => (b.length > a.length ? b : a), "")
   return (
-    <span className="t-think text-left text-sm font-semibold">
+    <span className="t-think text-start text-sm font-semibold">
       <span className="t-think-sizer" aria-hidden="true">
         {longest}
       </span>

@@ -1,5 +1,3 @@
-"use client"
-
 import { Copy, FileText, RefreshCw, ThumbsDown, ThumbsUp } from "lucide-react"
 import { useState } from "react"
 import { toast } from "@/components/toast"
@@ -14,6 +12,10 @@ import { cn } from "@/lib/utils"
 // row until the answer was hovered and drew it in faint ink, which touch
 // screens never reveal and the no-muted-text rule doesn't allow.
 //
+// Retry runs the agent again, tools and all, and what they did is not undone
+// (LangChain's branching guidance). When the run acted, pass retryRepeats so
+// the button says so: "Retry, runs 1 action again".
+//
 //   <ResponseActions text={answer} onRetry={ask} sources={3}
 //     sourcesOpen={open} onSourcesChange={setOpen} onRate={save} />
 
@@ -22,6 +24,8 @@ type ResponseActionsProps = {
   text: string
   /** Asks the same question again as a new turn. Leave out when the question is unknown. */
   onRetry?: () => void
+  /** What the run did that Retry will do again (it is not undone first): ["Send the email to Dana"]. Said on the button. */
+  retryRepeats?: string[]
   /** How many sources the answer stands on. Shows the sources button. */
   sources?: number
   sourcesOpen?: boolean
@@ -40,6 +44,7 @@ const act =
 export function ResponseActions({
   text,
   onRetry,
+  retryRepeats,
   sources,
   sourcesOpen,
   onSourcesChange,
@@ -84,9 +89,16 @@ export function ResponseActions({
         Copy
       </button>
       {onRetry ? (
-        <button type="button" className={act} onClick={onRetry}>
+        <button
+          type="button"
+          className={act}
+          onClick={onRetry}
+          title={retryRepeats?.length ? `Runs again: ${retryRepeats.join("; ")}` : undefined}
+        >
           <RefreshCw aria-hidden="true" />
-          Retry
+          {retryRepeats?.length
+            ? `Retry, runs ${retryRepeats.length === 1 ? "1 action" : `${retryRepeats.length} actions`} again`
+            : "Retry"}
         </button>
       ) : null}
       {sources ? (
@@ -100,7 +112,7 @@ export function ResponseActions({
           {sources} {sources === 1 ? "source" : "sources"}
         </button>
       ) : null}
-      <span className="ml-auto flex items-center gap-1">
+      <span className="ms-auto flex items-center gap-1">
         <button
           type="button"
           className={act}

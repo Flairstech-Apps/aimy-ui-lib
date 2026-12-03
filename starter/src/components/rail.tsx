@@ -1,5 +1,3 @@
-"use client"
-
 import { ChevronRight, Clock } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { useShell } from "@/components/app-shell"

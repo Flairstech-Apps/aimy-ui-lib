@@ -1,3 +1,5 @@
+"use client"
+
 import { Moon, Sun } from "lucide-react"
 import { IconButton } from "@/components/icon-button"
 import { useTheme } from "@/hooks/use-theme"

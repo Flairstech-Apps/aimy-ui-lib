@@ -1,5 +1,3 @@
-"use client"
-
 import { ChevronDown, PanelLeft } from "lucide-react"
 import { Avatar } from "@/components/avatar"
 import { IconButton } from "@/components/icon-button"

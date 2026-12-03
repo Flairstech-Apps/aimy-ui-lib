@@ -1,3 +1,5 @@
+"use client"
+
 import { BadgeCheck, CircleHelp, ClockAlert } from "lucide-react"
 import { useId, useState } from "react"
 import { Button } from "@/components/button"

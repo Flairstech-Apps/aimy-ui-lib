@@ -1,5 +1,3 @@
-"use client"
-
 import { cn } from "@/lib/utils"
 
 // Questions AiMY offers, one click to ask. Both products draw them as

@@ -1,3 +1,5 @@
+"use client"
+
 import { useCallback, useSyncExternalStore } from "react"
 
 import { THEME_KEY, type Theme } from "@/lib/theme"
