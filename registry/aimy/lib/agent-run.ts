@@ -460,10 +460,13 @@ export function isPersonsAct(e: { isTrusted?: boolean; nativeEvent?: { isTrusted
  * Agents): "tell" and "log" tools don't interrupt; the rest allow approve,
  * edit and reject (locked ones approve and reject only). Rules with a limit
  * carry it as `limit`, for the backend's `when` predicate: ask only when
- * `args[limit.arg] > limit.over`.
+ * `args[limit.arg] > limit.over`. Pass the agent's tool names too, so a tool
+ * with no rule interrupts, as shouldAsk and the page's bridge ask for it:
+ * `toInterruptOn(rules, tools.map((t) => t.name))`.
  */
-export function toInterruptOn(rules: ActionRule[]) {
+export function toInterruptOn(rules: ActionRule[], tools: string[] = []) {
   const out: Record<string, false | { allowed_decisions: ReviewDecisionType[]; limit?: { arg: string; over: number } }> = {}
+  for (const name of tools) out[name] = { allowed_decisions: ["approve", "edit", "reject"] }
   for (const r of rules) {
     if ((r.level === "tell" || r.level === "log") && !r.locked) {
       out[r.name] = false

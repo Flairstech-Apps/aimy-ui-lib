@@ -120,7 +120,7 @@
     }
   ],
   "examples": [
-    "<AgentProvider levelFor={(surface, action) => autonomy[surface] ?? \"tell\"} webmcp>\n  <InlineEdit agent=\"deal-name\" label=\"Deal name\" value={name} onSave={setName} />\n  <Field label=\"Company\">\n    <Combobox agent=\"deal-company\" options={companies} value={company} onValueChange={setCompany} />\n  </Field>\n  <SortableList agent=\"deal-steps\" label=\"Next steps\" items={steps} … />\n  <AgentAsks />\n  <AgentLog />\n</AgentProvider>",
+    "<AgentProvider levelFor={(surface, action) => autonomy[surface]} webmcp>\n  <InlineEdit agent=\"deal-name\" label=\"Deal name\" value={name} onSave={setName} />\n  <Field label=\"Company\">\n    <Combobox agent=\"deal-company\" options={companies} value={company} onValueChange={setCompany} />\n  </Field>\n  <SortableList agent=\"deal-steps\" label=\"Next steps\" items={steps} … />\n  <AgentAsks />\n  <AgentLog />\n</AgentProvider>",
     "const bridge = useAgent()\n\n// with the request to your model\ntools: bridge.tools()\n\n// for each tool call in its reply\nconst result = await bridge.act(call.name, call.input)\n// result: { ok: true, message: \"AiMY chose Atlas Energy in Company.\", state }\n//      or { ok: false, message: \"option must be one of: …\" }  → send it back so the model can correct itself"
   ],
   "do": [

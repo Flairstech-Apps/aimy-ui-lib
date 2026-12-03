@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils"
 // permissions, is locked to asking and says why. Every change says so in a
 // toast with Undo.
 //
-// The rules drive the agent: toInterruptOn(rules) is LangChain's interrupt_on
+// The rules drive the agent: toInterruptOn(rules, toolNames) is LangChain's interrupt_on
 // (limits go to the backend's `when` check), shouldAsk(rules, name, args)
 // answers the same question in a JavaScript backend, and the same rules drive
 // the agent bridge on the page (<AgentProvider rules={rules}>). One setting,

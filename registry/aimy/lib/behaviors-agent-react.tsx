@@ -145,6 +145,7 @@ export function useAgentTextField(id: string | undefined, el: HTMLInputElement |
       actions: {
         write: {
           description: "Write a new value",
+          level: "tell",
           keywords: "fill type enter set change replace",
           params: { text: { type: "string", description: "The new value" } },
           say: (p) => `wrote “${String(p.text)}”`,
@@ -172,6 +173,7 @@ export function useAgentToggle(id: string | undefined, el: HTMLElement | null, k
       actions: {
         set: {
           description: "Turn it on or off",
+          level: "tell",
           keywords: "check uncheck tick enable disable toggle",
           params: { on: { type: "boolean", description: "On or off" } },
           say: (p) => (p.on ? "turned on" : "turned off"),

@@ -95,6 +95,7 @@ export function Segmented({ options, value, defaultValue, onValueChange, label, 
       actions: {
         choose: {
           description: "Choose an option",
+          level: "tell",
           keywords: "pick select show switch",
           params: { option: { type: "string", description: "The option's name as shown", enum: options.map(nameOf) } },
           say: (p) => `chose ${String(p.option)}`,

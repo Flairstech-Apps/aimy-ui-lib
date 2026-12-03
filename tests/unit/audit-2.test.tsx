@@ -66,8 +66,8 @@ describe("AI surfaces", () => {
     const bridge = createAgentBridge()
     const a = vi.fn()
     const b = vi.fn()
-    bridge.register({ id: "deal.title", kind: "x", label: "A", state: () => null, actions: { set: { description: "Set", params: { to: { type: "string", description: "To" } }, run: a } } })
-    bridge.register({ id: "deal_title", kind: "x", label: "B", state: () => null, actions: { set: { description: "Set", run: b } } })
+    bridge.register({ id: "deal.title", kind: "x", label: "A", state: () => null, actions: { set: { description: "Set", level: "tell", params: { to: { type: "string", description: "To" } }, run: a } } })
+    bridge.register({ id: "deal_title", kind: "x", label: "B", state: () => null, actions: { set: { description: "Set", level: "tell", run: b } } })
     const r = await bridge.act("deal_title__set", {})
     expect(r.ok).toBe(false)
     expect(a).not.toHaveBeenCalled()
@@ -97,8 +97,8 @@ describe("agent bridge: several steps and finding", () => {
     let owner = ""
     let stage = ""
     const bridge = createAgentBridge({ approve: async () => false })
-    bridge.register({ id: "owner", kind: "select", label: "Owner", state: () => owner, actions: { choose: { description: "Choose", params: { who: { type: "string", description: "Owner", enum: ["Dana", "Rami"] } }, run: (p) => void (owner = String(p.who)) } } })
-    bridge.register({ id: "stage", kind: "select", label: "Stage", state: () => stage, actions: { set: { description: "Set", params: { to: { type: "string", description: "Stage" } }, run: (p) => void (stage = String(p.to)) } } })
+    bridge.register({ id: "owner", kind: "select", label: "Owner", state: () => owner, actions: { choose: { description: "Choose", level: "tell", params: { who: { type: "string", description: "Owner", enum: ["Dana", "Rami"] } }, run: (p) => void (owner = String(p.who)) } } })
+    bridge.register({ id: "stage", kind: "select", label: "Stage", state: () => stage, actions: { set: { description: "Set", level: "tell", params: { to: { type: "string", description: "Stage" } }, run: (p) => void (stage = String(p.to)) } } })
     bridge.register({ id: "deal", kind: "x", label: "Deal", state: () => null, actions: { close: { description: "Close", undoable: false, run: () => {} } } })
     const ok = await bridge.act("do_steps", { steps: [{ tool: "owner__choose", input: { who: "Rami" } }, { tool: "stage__set", input: { to: "Won" } }] })
     expect(ok.ok).toBe(true)

@@ -34,7 +34,7 @@ export type AgentAction = {
   /** Other words people use for it, so the command bar finds it: "rename edit". */
   keywords?: string
   params?: Record<string, AgentParam>
-  /** The level this action asks for. The bridge's levelFor can lower or raise it. Default "tell". */
+  /** The level this action asks for. The bridge's levelFor can lower or raise it. Default "ask": an action nothing sets a level for asks first, as the backend does (shouldAsk) and LangChain does (toInterruptOn). */
   level?: AutonomyLevel
   /** The go-ahead button's words when AiMY asks: "Send the email". Default "Go ahead". */
   verb?: string
@@ -153,10 +153,8 @@ const toolName = (surface: string, action: string) => `${surface}__${action}`.re
  */
 export function levelFromRules(rules: ActionRule[]) {
   return (surface: AgentSurface, action: string, params: Record<string, unknown> = {}): AutonomyLevel | undefined => {
-    const r =
-      rules.find((x) => x.name === toolName(surface.id, action)) ??
-      rules.find((x) => x.name === `${surface.id}.${action}`) ??
-      rules.find((x) => x.name === action)
+    // The full name only: a rule for one part's "set" must not cover every part's "set".
+    const r = rules.find((x) => x.name === toolName(surface.id, action)) ?? rules.find((x) => x.name === `${surface.id}.${action}`)
     if (!r) return undefined
     if (r.locked || r.level === "ask") return "ask"
     if (r.level !== "over") return r.level
@@ -403,7 +401,7 @@ export function createAgentBridge(options: AgentBridgeOptions = {}) {
       // fuzzy-matched command bar must not send or delete with nothing to take it back. Otherwise a
       // person running a command has already chosen: it acts, then tells with Undo.
       const level: AutonomyLevel =
-        action.undoable === false ? "ask" : person ? "tell" : (options.levelFor?.(surface, actionName, input) ?? action.level ?? "tell")
+        action.undoable === false ? "ask" : person ? "tell" : (options.levelFor?.(surface, actionName, input) ?? action.level ?? "ask")
       const tool = toolName(surface.id, actionName)
       const entry: AgentActivity = { id: nextId("agent"), surface: surface.id, label: surface.label, sentence, by: person ? "person" : "aimy", level, status: "asked", at: Date.now() }
 

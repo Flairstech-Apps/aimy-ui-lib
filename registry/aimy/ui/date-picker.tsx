@@ -65,6 +65,7 @@ export function DatePicker(props: DatePickerProps) {
       actions: {
         set: {
           description: "Set the dates",
+          level: "tell",
           keywords: "date range from to between period",
           params: {
             from: { type: "string", description: "First day, YYYY-MM-DD" },
@@ -85,6 +86,7 @@ export function DatePicker(props: DatePickerProps) {
           ? {
               choose: {
                 description: "Choose a preset range",
+                level: "tell",
                 keywords: "last week month quarter",
                 params: { preset: { type: "string" as const, description: "The preset's name as shown", enum: presets.map((p) => p.label) } },
                 say: (p) => `chose ${String(p.preset)}`,
@@ -100,6 +102,7 @@ export function DatePicker(props: DatePickerProps) {
           : {}),
         clear: {
           description: "Clear the dates",
+          level: "tell",
           say: () => "cleared the dates",
           run: () => {
             const prev = value

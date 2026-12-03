@@ -20,7 +20,7 @@ export default function Page() {
       </Section>
       <Install name="agent-bridge" exports="AgentProvider, AgentAsks, AgentLog, useAgent, useAgentSurface" />
       <Section title="Show parts to AiMY" lead="Wrap the page, and give each part AiMY may work an agent id. Parts without one stay invisible to it.">
-        <CodeBlock>{`<AgentProvider levelFor={(surface, action) => autonomy[surface] ?? "tell"} webmcp>
+        <CodeBlock>{`<AgentProvider levelFor={(surface, action) => autonomy[surface]} webmcp>
   <InlineEdit agent="deal-name" label="Deal name" value={name} onSave={setName} />
   <Field label="Company">
     <Combobox agent="deal-company" options={companies} value={company} onValueChange={setCompany} />
@@ -49,12 +49,13 @@ const result = await bridge.act(call.name, call.input)
   actions: {
     assign: {
       description: "Assign an owner",
+      level: "tell", // left out, and with no rule for it, AiMY asks first
       params: { person: { type: "string", description: "Their name", enum: people.map((p) => p.name) } },
       say: (p) => \`assigned \${p.person}\`,
       run: (p) => {
         const before = owner
         setOwner(byName(p.person))
-        return () => setOwner(before) // no undo returned: it always asks
+        return () => setOwner(before) // how to take it back
       },
     },
   },

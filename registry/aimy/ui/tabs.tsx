@@ -42,6 +42,7 @@ export function Tabs({ size = "section", className, agent, ...props }: TabsProps
       actions: {
         open: {
           description: "Open a tab",
+          level: "tell",
           keywords: "show switch go view",
           get params() {
             return { tab: { type: "string" as const, description: "The tab's name as shown", enum: tabs().map(nameOf) } }

@@ -125,7 +125,7 @@
     {
       "name": "toInterruptOn",
       "kind": "function",
-      "signature": "toInterruptOn(rules: ActionRule[]): Record<string, false | { allowed_decisions: ReviewDecisionType[]; limit?: { arg: string; over: number; } | undefined; }>",
+      "signature": "toInterruptOn(rules: ActionRule[], tools?: string[]): Record<string, false | { allowed_decisions: ReviewDecisionType[]; limit?: { arg: string; over: number; } | undefined; }>",
       "description": "The rules as LangChain's `interrupt_on` (HumanInTheLoopMiddleware, Deep Agents): \"tell\" and \"log\" tools don't interrupt; the rest allow approve, edit and reject (locked ones approve and reject only). Rules with a limit carry it as `limit`, for the backend's `when` predicate: ask only when `args[lim…"
     },
     {

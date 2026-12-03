@@ -14,7 +14,7 @@ const surface = (over: Partial<AgentSurface> = {}): AgentSurface => ({
   label: "Deal",
   state: () => ({}),
   actions: {
-    discount: { description: "Give a discount", params: { amount: { type: "number", description: "Discount" } }, run: () => () => {} },
+    discount: { description: "Give a discount", level: "tell", params: { amount: { type: "number", description: "Discount" } }, run: () => () => {} },
   },
   ...over,
 })
@@ -25,6 +25,24 @@ describe("one scale for the bridge and the agent", () => {
     { name: "send_email", label: "Send an email", level: "log" },
     { name: "delete_deal", label: "Delete a deal", level: "tell", locked: "Can't be undone" },
   ]
+
+  it("asks for an action no rule covers, on the page, in the backend and in LangChain's interrupt_on alike", async () => {
+    // The backend: an unknown tool asks.
+    expect(shouldAsk(rules, "deal__archive")).toBe(true)
+    // LangChain: given the tool list, a tool with no rule interrupts.
+    expect(toInterruptOn(rules, ["deal__archive", "send_email"])).toMatchObject({ deal__archive: { allowed_decisions: ["approve", "edit", "reject"] }, send_email: false })
+    // The page: an action that sets no level, with no rule for it, waits for the person.
+    const approve = vi.fn(async () => false)
+    const bridge = createAgentBridge({ approve, levelFor: (s, a, p) => levelFromRules(rules)(s, a, p) })
+    let archived = false
+    bridge.register(surface({ actions: { archive: { description: "Archive the deal", run: () => void (archived = true) } } }))
+    expect(await bridge.act("deal__archive")).toMatchObject({ ok: false })
+    expect(approve).toHaveBeenCalledTimes(1)
+    expect(archived).toBe(false)
+    // A rule for one part's action covers that part only, not every part's action of the same name.
+    const levelFor = levelFromRules([{ name: "set", label: "Set", level: "tell" }])
+    expect(levelFor(surface(), "set", {})).toBeUndefined()
+  })
 
   it("reads the same rules on the page and in the backend", () => {
     const levelFor = levelFromRules(rules)
@@ -57,7 +75,7 @@ describe("one scale for the bridge and the agent", () => {
     expect(coerceParams({ n: { type: "number", description: "" }, b: { type: "boolean", description: "" } }, { n: "5", b: "true" })).toEqual({ n: 5, b: true })
     let got: unknown
     const bridge = createAgentBridge()
-    bridge.register(surface({ actions: { discount: { description: "Give a discount", params: { amount: { type: "number", description: "Discount" } }, run: (p) => void (got = p.amount) } } }))
+    bridge.register(surface({ actions: { discount: { description: "Give a discount", level: "tell", params: { amount: { type: "number", description: "Discount" } }, run: (p) => void (got = p.amount) } } }))
     const r = await bridge.act("deal__discount", { amount: "5" })
     expect(r.ok).toBe(true)
     expect(got).toBe(5)
@@ -67,7 +85,7 @@ describe("one scale for the bridge and the agent", () => {
     let got: unknown
     const answers: unknown[] = [{ ok: true, params: { amount: "120" } }, { ok: false, instead: "Offer free delivery" }]
     const bridge = createAgentBridge({ levelFor: () => "ask", approve: () => answers.shift() as never })
-    bridge.register(surface({ actions: { discount: { description: "Give a discount", params: { amount: { type: "number", description: "Discount" } }, run: (p) => void (got = p.amount) } } }))
+    bridge.register(surface({ actions: { discount: { description: "Give a discount", level: "tell", params: { amount: { type: "number", description: "Discount" } }, run: (p) => void (got = p.amount) } } }))
     expect((await bridge.act("deal__discount", { amount: 300 })).ok).toBe(true)
     expect(got).toBe(120)
     const no = await bridge.act("deal__discount", { amount: 300 })
@@ -159,7 +177,7 @@ describe("one approval card and one history", () => {
     }
     function Page() {
       const [v, setV] = useState(0)
-      const s = surface({ actions: { discount: { description: "Give a discount", params: { amount: { type: "number", description: "Discount" } }, run: (p) => { const was = v; setV(p.amount as number); return () => setV(was) } } } })
+      const s = surface({ actions: { discount: { description: "Give a discount", level: "tell", params: { amount: { type: "number", description: "Discount" } }, run: (p) => { const was = v; setV(p.amount as number); return () => setV(was) } } } })
       return (
         <AgentProvider>
           <Probe />

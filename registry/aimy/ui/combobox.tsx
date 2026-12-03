@@ -108,6 +108,7 @@ export function Combobox({
       actions: {
         choose: {
           description: "Choose an option",
+          level: "tell",
           keywords: "pick select set change",
           params: { option: { type: "string", description: "The option's name as shown", enum: usable.map((o) => o.label) } },
           say: (p) => `chose ${p.option}`,
@@ -119,6 +120,7 @@ export function Combobox({
         },
         clear: {
           description: "Clear the choice",
+          level: "tell",
           say: () => "cleared the choice",
           run: () => {
             const prev = value

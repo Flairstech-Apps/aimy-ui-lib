@@ -35,7 +35,7 @@
     }
   ],
   "examples": [
-    "<ActionAutonomy rules={rules} onChange={save} />\n// LangChain: create_agent(…, middleware=[HumanInTheLoopMiddleware(interrupt_on=toInterruptOn(rules))])\n// Or in a JavaScript backend: if (shouldAsk(rules, call.name, call.args)) interrupt(…)"
+    "<ActionAutonomy rules={rules} onChange={save} />\n// LangChain: create_agent(…, middleware=[HumanInTheLoopMiddleware(interrupt_on=toInterruptOn(rules, toolNames))])  // toolNames: every tool, so one with no rule asks\n// Or in a JavaScript backend: if (shouldAsk(rules, call.name, call.args)) interrupt(…)"
   ],
   "do": [
     "Lock anything that can't be undone to asking, and say why.",

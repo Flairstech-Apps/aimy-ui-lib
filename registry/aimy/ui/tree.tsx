@@ -105,6 +105,7 @@ export function Tree({ items, label, defaultExpanded, selected, onSelect, checka
       actions: {
         open: {
           description: "Open a folder",
+          level: "tell",
           keywords: "expand show",
           params: { item: { type: "string", description: "The folder's name", enum: folders.map((n) => n.data.label) } },
           say: (p) => `opened ${p.item}`,
@@ -112,6 +113,7 @@ export function Tree({ items, label, defaultExpanded, selected, onSelect, checka
         },
         close: {
           description: "Close a folder",
+          level: "tell",
           keywords: "collapse hide",
           params: { item: { type: "string", description: "The folder's name", enum: folders.map((n) => n.data.label) } },
           say: (p) => `closed ${p.item}`,
@@ -121,6 +123,7 @@ export function Tree({ items, label, defaultExpanded, selected, onSelect, checka
           ? {
               check: {
                 description: "Check or clear an item (a folder checks or clears everything inside)",
+                level: "tell",
                 params: {
                   item: { type: "string" as const, description: "The item's name", enum: all.map((n) => n.data.label) },
                   checked: { type: "boolean" as const, description: "True to check, false to clear" },
@@ -142,6 +145,7 @@ export function Tree({ items, label, defaultExpanded, selected, onSelect, checka
           : {
               choose: {
                 description: "Choose an item",
+                level: "tell",
                 params: { item: { type: "string" as const, description: "The item's name", enum: all.map((n) => n.data.label) } },
                 say: (p: Record<string, unknown>) => `chose ${p.item}`,
                 run: (p: Record<string, unknown>) => {

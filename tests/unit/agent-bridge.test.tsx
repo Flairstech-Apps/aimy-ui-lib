@@ -44,7 +44,7 @@ describe("agent bridge core", () => {
       state: () => n,
       element: () => el,
       actions: {
-        add: { description: "Add one", say: () => "added one", run: () => ((n += 1), () => void (n -= 1)) },
+        add: { description: "Add one", level: "tell", say: () => "added one", run: () => ((n += 1), () => void (n -= 1)) },
         careful: { description: "Add ten", run: () => ((n += 10), () => void (n -= 10)) },
         send: { description: "Send it", undoable: false, run: () => void (n = 99) },
       },
@@ -66,7 +66,7 @@ describe("agent bridge core", () => {
     const provideContext = vi.fn()
     Object.defineProperty(navigator, "modelContext", { value: { provideContext }, configurable: true })
     const b = make()
-    b.register({ id: "x", kind: "k", label: "X", state: () => 1, actions: { go: { description: "Go", run: () => () => {} } } })
+    b.register({ id: "x", kind: "k", label: "X", state: () => 1, actions: { go: { description: "Go", level: "tell", run: () => () => {} } } })
     const off = b.registerWebMCP()
     const tools = provideContext.mock.calls[0]![0].tools
     expect(tools.map((t: { name: string }) => t.name)).toEqual(["read_screen", "do_steps", "find", "x__go"])

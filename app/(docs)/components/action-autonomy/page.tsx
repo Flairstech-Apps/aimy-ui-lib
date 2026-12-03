@@ -16,7 +16,7 @@ export default function Page() {
       </Section>
       <Install name="action-autonomy" exports="ActionAutonomy" />
       <Section title="Use it">
-        <CodeBlock>{"<ActionAutonomy rules={rules} onChange={save} />\n// LangChain: create_agent(…, middleware=[HumanInTheLoopMiddleware(interrupt_on=toInterruptOn(rules))])\n// Or in a JavaScript backend: if (shouldAsk(rules, call.name, call.args)) interrupt(…)"}</CodeBlock>
+        <CodeBlock>{"<ActionAutonomy rules={rules} onChange={save} />\n// LangChain: create_agent(…, middleware=[HumanInTheLoopMiddleware(interrupt_on=toInterruptOn(rules, toolNames))])  // toolNames: every tool, so one with no rule asks\n// Or in a JavaScript backend: if (shouldAsk(rules, call.name, call.args)) interrupt(…)"}</CodeBlock>
       </Section>
       <Section title="Rules">
         <div className="flex flex-col gap-3">
