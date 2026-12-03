@@ -193,6 +193,23 @@ describe("one approval card and one history", () => {
     expect(screen.queryByRole("button", { name: "Do it and stop asking" })).toBeNull()
   })
 
+  it("refuses a go-ahead for values that changed while the person was deciding", async () => {
+    let owner = "Dana"
+    let ran = false
+    const bridge = createAgentBridge({
+      // The person takes a while; meanwhile someone else changes the owner.
+      approve: async () => {
+        owner = "Rami"
+        return true
+      },
+    })
+    bridge.register(surface({ state: () => ({ owner }), actions: { reassign: { description: "Reassign the deal", level: "ask", run: () => void (ran = true) } } }))
+    const r = await bridge.act("deal__reassign")
+    expect(r).toMatchObject({ ok: false })
+    expect(r.message).toMatch(/changed while the person was deciding/)
+    expect(ran).toBe(false)
+  })
+
   it("says when AiMY stops waiting for an answer", () => {
     const at = new Date(Date.now() + 30 * 60_000)
     render(<ActionReview actions={[{ ...ask[0]!, expiresAt: at.toISOString() }]} onSubmit={() => {}} />)

@@ -163,6 +163,15 @@ export function levelFromRules(rules: ActionRule[]) {
   }
 }
 
+/** A part's state as one string, to tell whether it moved while a person decided. */
+function stateKey(surface: AgentSurface): string {
+  try {
+    return JSON.stringify(surface.state())
+  } catch {
+    return ""
+  }
+}
+
 /**
  * A model's values in the types the action declared: "5" for a number is 5, "true" for a yes-or-no is
  * true (as generative UI reads them). Anything that still doesn't fit is left for checkParams to name.
@@ -413,7 +422,12 @@ export function createAgentBridge(options: AgentBridgeOptions = {}) {
       }
       // The person's answer, read once: go ahead (maybe with values they changed), or no (maybe with what to do instead).
       const ask = async (): Promise<{ ok: boolean; instead?: string; reason?: string }> => {
+        // What the person reviewed. A go-ahead is checked against the part as it is when it arrives, not trusted
+        // as a click: if the part changed while they decided, the approval is for something that no longer exists.
+        const reviewed = stateKey(surface)
         const said = options.approve ? await options.approve({ surface, action: actionName, tool, params: input, sentence }) : false
+        const moved = (said === true || (said && said.ok)) && stateKey(surface) !== reviewed
+        if (moved) return { ok: false, reason: `Nothing was done: ${surface.label} changed while the person was deciding, so their go-ahead was for values that are gone. Ask again with what is there now.` }
         if (said === true) return { ok: true }
         if (!said) return { ok: false }
         if (said.ok) {
