@@ -22,6 +22,7 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { NOT_CHECKED, allowsIn, checkSource } from "./doctrine-rules.mjs"
 import { checkNames } from "./names-check.mjs"
+import { mapToComponents } from "./map-components.mjs"
 import { suggestToken, suggestionFor } from "./suggest-token.mjs"
 
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
@@ -111,6 +112,17 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: { topic: { type: "string", description: 'A topic or family from the core\'s list: its title ("An agent at work", "AI: actions") or its file name without .md ("rules-phones").' } },
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "map_to_components",
+    description:
+      "Read HTML (a mock, Figma's code output, an old page) as the AiMY parts it should become, element by element: each with its install name and why, and what has no part. Rebuild it from those parts rather than copy the markup, then run check_code. It reads markup only: turn a screenshot into HTML first.",
+    inputSchema: {
+      type: "object",
+      properties: { html: { type: "string", description: "The markup, HTML or JSX." } },
+      required: ["html"],
     },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
@@ -490,6 +502,18 @@ async function tokensOf(ctx) {
   return tokenIndex.get(ctx.root)
 }
 
+function mapTool({ html } = {}) {
+  if (typeof html !== "string" || !html.trim()) return fail("Give the markup as html.")
+  if (html.length > 200_000) return fail("That is over 200 KB; map it in parts.")
+  const { outline, unplaced } = mapToComponents(html)
+  const tail = unplaced.length ? `\n\nNo part for: ${unplaced.map((t) => `<${t}>`).join(", ")}. Build these from the parts above, or say the library lacks them.` : ""
+  const head = outline.length ? `The parts it becomes, in the order of the markup:\n\n${outline.join("\n")}` : "Nothing in it maps to a part: it is layout and words."
+  return {
+    content: [{ type: "text", text: `${head}${tail}\n\nget_component gives each part's props and example; check_code checks what you build.` }],
+    structuredContent: { outline, unplaced },
+  }
+}
+
 async function suggest(ctx, { value, property } = {}) {
   if (!value || !property) return fail("Give the raw value and the property it is for, such as { value: \"#1f6feb\", property: \"background-color\" }.")
   const s = suggestToken(String(value), String(property), await tokensOf(ctx))
@@ -694,6 +718,7 @@ export async function call(ctx, method, params = {}) {
         if (params.name === "get_rules") return getRules(ctx, args)
         if (params.name === "check_code") return checkCode(ctx, args)
         if (params.name === "suggest_token") return suggest(ctx, args)
+        if (params.name === "map_to_components") return mapTool(args)
         if (params.name === "show_component") return showComponent(ctx, args)
         if (params.name === "get_skill") {
           const s = await getSkill(ctx, args.name)

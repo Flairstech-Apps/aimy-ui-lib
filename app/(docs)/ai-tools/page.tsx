@@ -113,11 +113,22 @@ export default function AiTools() {
             <Code>rules-phones</Code> or <Code>components-forms</Code>) only when the task needs it.
           </li>
           <li>
-            <Code>check_code</Code>: checks the files an agent wrote against 23 rules (tokens and scales, the Never list,
+            <Code>check_code</Code>: checks the files an agent wrote against 29 rules (tokens and scales, the Never list,
             muted text, left and right in a right-to-left page, vague button words, long toasts, hand-built controls,
-            AI in a side sheet) and lists each break with its line and what to use instead, before anyone sees the
-            screen. A clean answer also says what no pattern can see. The same rules run in ESLint:{" "}
+            AI in a side sheet) and against the library itself (an import it doesn&apos;t export, a prop a part
+            doesn&apos;t take), and lists each break with its line and what to use instead, the nearest token
+            included, before anyone sees the screen. A clean answer also says what no pattern can see. The same rules run in ESLint:{" "}
             <Code>@flairstech-aimy/eslint-plugin</Code>.
+          </li>
+          <li>
+            <Code>suggest_token</Code>: the token for a raw colour or size. An exact match is a replacement, spacing
+            within 2px of a step snaps to it, and a colour is only ever a suggestion, from the tokens meant for that
+            property. The tokens themselves are Design Tokens (DTCG 2025.10) at <Code>/tokens/aimy.tokens.json</Code>,
+            with a resolver for the light theme.
+          </li>
+          <li>
+            <Code>map_to_components</Code>: reads HTML (a mock, a design tool&apos;s code, an old page) as the AiMY parts
+            it should become, element by element, and what has no part.
           </li>
           <li>
             <Code>show_component</Code>: shows a part to you in AiMY&apos;s look, in the conversation, in hosts that

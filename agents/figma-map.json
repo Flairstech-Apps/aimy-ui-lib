@@ -1,0 +1,3 @@
+{
+  "$comment": "Each AiMY component and its Figma component, for Code Connect (scripts/code-connect.mjs): { \"Button\": { \"url\": \"https://www.figma.com/design/<file>/<name>?node-id=1-2\", \"item\": \"button\", \"props\": { \"variant\": \"Kind\" } } }. Empty until a Figma library mirrors the parts."
+}
