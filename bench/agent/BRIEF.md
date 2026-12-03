@@ -1,6 +1,6 @@
 You are working in a React and TypeScript app that uses AiMY UI. Its rules are in AGENTS.md; its parts
 are copied into `src/components` and `src/lib` (import them as `@/components/<name>` and `@/lib/<name>`;
-add any part you need with `npx shadcn@latest add @aimy/<name>`).
+every AiMY UI part is already there, so there is nothing to install).
 
 Do the task below. Put your work in the folder `answer/`:
 

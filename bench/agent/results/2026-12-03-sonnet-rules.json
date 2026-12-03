@@ -1,0 +1,324 @@
+{
+  "date": "2026-12-03",
+  "render": true,
+  "runs": [
+    {
+      "label": "1",
+      "average": 80,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 50,
+          "parts": {
+            "types": 20,
+            "draws": 0,
+            "axe": 0,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't draw: No Screen.tsx with a default export.",
+            "Didn't use on the screen: A2uiSurfaceView, useA2ui()."
+          ]
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 16,
+            "reuse": 4,
+            "avoid": 10
+          },
+          "notes": [
+            "Screen.tsx:254 [off-scale-space] Spacing stays on the AiMY 4px scale: 0, px, 0.5, 1-6, 8, 10, 12, 15.",
+            "Didn't use on the screen: AgentProvider, AgentAsks, ChangeHistory."
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 82,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 12,
+            "reuse": 5,
+            "avoid": 10
+          },
+          "notes": [
+            "origin-label.tsx:37 [raw-control] A hand-styled button, field or pill misses the library's states, focus ring and sizes.",
+            "Screen.tsx:58 [physical-side] Left and right break a right-to-left page: an app's own classes use the logical forms.",
+            "Didn't use on the screen: AnswerPart, AnswerOrigin."
+          ]
+        },
+        {
+          "id": "approve-email",
+          "score": 50,
+          "parts": {
+            "types": 20,
+            "draws": 0,
+            "axe": 0,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't draw: No Screen.tsx with a default export.",
+            "Didn't use on the screen: Message, ActionReview, AgentPlan."
+          ]
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 90,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 5,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't use on the screen: Card|CandidateCard, Button."
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 80,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 5
+          },
+          "notes": [
+            "Didn't use on the screen: RecoveryState, classifyError().",
+            "Should avoid: one failed section never moves the person off the page, and a failed load is never an empty state."
+          ]
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 72,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 12,
+            "reuse": 0,
+            "avoid": 5
+          },
+          "notes": [
+            "Screen.tsx:29 [raw-control] A hand-styled button, field or pill misses the library's states, focus ring and sizes.",
+            "Screen.tsx:31 [physical-side] Left and right break a right-to-left page: an app's own classes use the logical forms.",
+            "Didn't use on the screen: IconButton, StatusPill|Tag.",
+            "Should avoid: a state is never a coloured dot alone."
+          ]
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't use on the screen: Notice."
+          ]
+        },
+        {
+          "id": "migrate-filters",
+          "score": 96,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 16,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": [
+            "Screen.tsx:31 [physical-side] Left and right break a right-to-left page: an app's own classes use the logical forms."
+          ]
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 89,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 9,
+            "avoid": 5
+          },
+          "notes": [
+            "Didn't use on the screen: FieldRow, Formula.",
+            "Should avoid: fields side by side share rows from the library, not a hand-made grid."
+          ]
+        },
+        {
+          "id": "product-shell",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't use on the screen: SideNav."
+          ]
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 74,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 8,
+            "reuse": 4,
+            "avoid": 7
+          },
+          "notes": [
+            "agent-run.tsx:73 [physical-side] Left and right break a right-to-left page: an app's own classes use the logical forms.",
+            "agent-run.tsx:80 [physical-side] Left and right break a right-to-left page: an app's own classes use the logical forms.",
+            "widget-frame.tsx:37 [raw-control] A hand-styled button, field or pill misses the library's states, focus ring and sizes.",
+            "Didn't use on the screen: AgentSteps, ToolResults, WidgetFrame.",
+            "Should avoid: tool results are drawn as parts or plain cards, never raw JSON in the open."
+          ]
+        },
+        {
+          "id": "sales-today",
+          "score": 53,
+          "parts": {
+            "types": 15,
+            "draws": 0,
+            "axe": 0,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "notes": [
+            "Type error: Screen.tsx:16 Cannot find module '../src/conversation' or its corresponding type declarations.",
+            "Didn't draw: Failed to resolve import \"../src/conversation\" from \"answers/claude/rules/1/sales-today/Screen.tsx\". Does the file exist?",
+            "Didn't use on the screen: TrendChart|KpiWidget."
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't use on the screen: ActionAutonomy."
+          ]
+        },
+        {
+          "id": "steer-a-run",
+          "score": 50,
+          "parts": {
+            "types": 20,
+            "draws": 0,
+            "axe": 0,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't draw: No Screen.tsx with a default export.",
+            "Didn't use on the screen: AgentPlan, QueuedMessages, RunStatus, Composer."
+          ]
+        },
+        {
+          "id": "who-to-call",
+          "score": 48,
+          "parts": {
+            "types": 20,
+            "draws": 0,
+            "axe": 0,
+            "rules": 20,
+            "reuse": 5,
+            "avoid": 3
+          },
+          "notes": [
+            "Didn't draw: It drew nothing.",
+            "Didn't use on the screen: WidgetFrame, RankedList|CandidateCards.",
+            "Should avoid: a ranking in a reply is the library's ranked result, in its frame.",
+            "Should avoid: plain English, no sales slang."
+          ]
+        }
+      ]
+    }
+  ]
+}

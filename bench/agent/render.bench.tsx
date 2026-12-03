@@ -6,7 +6,14 @@ import { existsSync, readdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { it } from "vitest"
-import { a11yViolations } from "../../tests/a11y"
+import axe from "axe-core"
+
+// axe on the whole page (portals included), without the two rules jsdom or a lone screen can't meet: colour
+// contrast needs real rendering, and "region" asks for landmarks the app's shell gives the screen.
+async function violations(page: Element) {
+  const r = await axe.run(page, { rules: { "color-contrast": { enabled: false }, region: { enabled: false } } })
+  return r.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length} node(s))`)
+}
 
 const answers = process.env.BENCH_ANSWERS ?? ""
 const out = process.env.BENCH_OUT ?? ""
@@ -28,8 +35,11 @@ it("renders every answer", async () => {
       await act(async () => {
         await new Promise((r) => setTimeout(r, 50))
       })
-      const drew = (container.textContent ?? "").trim().length > 0 || container.querySelector("svg,canvas,img,input,button") !== null
-      results[id] = drew ? { rendered: true, axe: await a11yViolations(container) } : { rendered: false, error: "It drew nothing.", axe: [] }
+      // The whole page, not only the container: the Canvas, dialogs and toasts draw into portals.
+      const page = document.body
+      const drew = (page.textContent ?? "").trim().length > 0 || page.querySelector("svg,canvas,img,input,button") !== null
+      void container
+      results[id] = drew ? { rendered: true, axe: await violations(page) } : { rendered: false, error: "It drew nothing.", axe: [] }
     } catch (e) {
       results[id] = { rendered: false, error: e instanceof Error ? e.message.split("\n")[0]!.slice(0, 300) : String(e), axe: [] }
     } finally {

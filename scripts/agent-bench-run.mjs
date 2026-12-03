@@ -31,6 +31,7 @@ const arg = (k, d) => {
 const harness = arg("harness", "claude")
 const condition = arg("condition", "mcp")
 const runs = Number(arg("runs", "1"))
+const first = Number(arg("first", "1"))
 const parallel = Math.max(1, Number(arg("parallel", "1")))
 const model = arg("model")
 const mcpUrl = arg("mcp-url", "https://aimy-ui-lib.aimy.flairstech.com/mcp")
@@ -44,6 +45,15 @@ const LOOP = "\n\nBefore you stop, run the AiMY UI MCP server's check_code on ev
 function project(task) {
   const dir = mkdtempSync(path.join(tmpdir(), `aimy-bench-${task.id}-`))
   cpSync(path.join(ROOT, "starter"), dir, { recursive: true, filter: (src) => !/node_modules|[\\/]dist([\\/]|$)/.test(src) })
+  // Every library part is copied in, as in a project that installed what it needs: the bench sandbox
+  // can't run `npx shadcn add`, and agents following the rules would otherwise build lookalikes.
+  for (const [from, to] of [
+    ["registry/aimy/ui", "src/components"],
+    ["registry/aimy/brand", "src/components"],
+    ["registry/aimy/lib", "src/lib"],
+    ["registry/aimy/hooks", "src/hooks"],
+  ])
+    if (existsSync(path.join(ROOT, from))) cpSync(path.join(ROOT, from), path.join(dir, to), { recursive: true })
   if (condition === "bare")
     for (const f of ["AGENTS.md", "CLAUDE.md", "GEMINI.md", ".claude/skills", ".agents/skills", ".github/instructions"]) rmSync(path.join(dir, f), { recursive: true, force: true })
   if (withMcp) writeFileSync(path.join(dir, ".mcp.json"), JSON.stringify({ mcpServers: { "aimy-ui": { type: "http", url: mcpUrl } } }, null, 2))
@@ -91,6 +101,8 @@ async function run(task, dir) {
       usage: out.usage,
       cost: out.total_cost_usd,
       error: out.is_error ? out.result : out.error,
+      // What the agent said at the end, to read why an answer is missing or odd.
+      said: typeof out.result === "string" ? out.result.slice(0, 3000) : undefined,
     }
   }
   // Codex CLI: not tried here; the flags are its documented non-interactive mode.
@@ -100,7 +112,7 @@ async function run(task, dir) {
 
 const tasks = loadTasks().filter((t) => !only || only.includes(t.id))
 const jobs = []
-for (let n = 1; n <= runs; n++) for (const task of tasks) jobs.push({ n, task })
+for (let n = first; n < first + runs; n++) for (const task of tasks) jobs.push({ n, task })
 let next = 0
 let spent = 0
 async function worker() {
