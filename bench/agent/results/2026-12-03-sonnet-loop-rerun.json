@@ -1,0 +1,289 @@
+{
+  "date": "2026-12-03",
+  "render": true,
+  "runs": [
+    {
+      "label": "1",
+      "average": 95,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 60,
+          "parts": {
+            "types": 15,
+            "draws": 0,
+            "axe": 0,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": [
+            "Type error: Screen.tsx:4 Module '\"@/lib/a2ui\"' has no exported member 'useA2ui'.",
+            "Didn't draw: (0 , __vite_ssr_import_3__.useA2ui) is not a function"
+          ]
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": [
+            "axe: landmark-unique: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination (1 node(s))"
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "approve-email",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 85,
+          "parts": {
+            "types": 15,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 5,
+            "avoid": 10
+          },
+          "notes": [
+            "Type error: Screen.tsx:70 Property 'topnav' is missing in type '{ children: Element; }' but required in type 'AppShellProps'.",
+            "Didn't use on the screen: Card|CandidateCard, Tag."
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't use on the screen: classifyError()."
+          ]
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't use on the screen: StatusPill|Tag."
+          ]
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't use on the screen: Notice."
+          ]
+        },
+        {
+          "id": "migrate-filters",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "product-shell",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 90,
+          "parts": {
+            "types": 10,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": [
+            "Type error: story.test.ts:4 Cannot find name 'test'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types fi",
+            "Type error: story.test.ts:4 Cannot find name 'expect'."
+          ]
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "sales-today",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "steer-a-run",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "who-to-call",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        }
+      ]
+    }
+  ]
+}

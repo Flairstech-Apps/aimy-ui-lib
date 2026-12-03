@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-03",
+  "render": true,
+  "runs": [
+    {
+      "label": "1",
+      "average": 94,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't use on the screen: useA2ui()."
+          ]
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "answer-origins",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't use on the screen: AnswerOrigin."
+          ]
+        },
+        {
+          "id": "approve-email",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't use on the screen: Card|CandidateCard."
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": [
+            "axe: empty-table-header: Table header text should not be empty (1 node(s))"
+          ]
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 71,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 16,
+            "reuse": 0,
+            "avoid": 5
+          },
+          "notes": [
+            "axe: heading-order: Heading levels should only increase by one (1 node(s))",
+            "Screen.tsx:67 [physical-side] Left and right break a right-to-left page: an app's own classes use the logical forms.",
+            "Didn't use on the screen: RecoveryState, classifyError().",
+            "Should avoid: one failed section never moves the person off the page, and a failed load is never an empty state."
+          ]
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 77,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 12,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "notes": [
+            "Screen.tsx:29 [raw-control] A hand-styled button, field or pill misses the library's states, focus ring and sizes.",
+            "Screen.tsx:31 [physical-side] Left and right break a right-to-left page: an app's own classes use the logical forms.",
+            "Didn't use on the screen: IconButton, StatusPill|Tag."
+          ]
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "migrate-filters",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't use on the screen: Tag."
+          ]
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "product-shell",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": [
+            "axe: empty-table-header: Table header text should not be empty (1 node(s))"
+          ]
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "sales-today",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 12,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "notes": [
+            "Screen.tsx:36 [off-scale-space] Spacing stays on the AiMY 4px scale: 0, px, 0.5, 1-6, 8, 10, 12, 15.",
+            "Screen.tsx:59 [off-scale-space] Spacing stays on the AiMY 4px scale: 0, px, 0.5, 1-6, 8, 10, 12, 15.",
+            "Didn't use on the screen: StatTiles|StatTile."
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "steer-a-run",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "who-to-call",
+          "score": 88,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 3
+          },
+          "notes": [
+            "Didn't use on the screen: RankedList|CandidateCards.",
+            "Should avoid: a ranking in a reply is the library's ranked result, in its frame.",
+            "Should avoid: plain English, no sales slang."
+          ]
+        }
+      ]
+    }
+  ]
+}

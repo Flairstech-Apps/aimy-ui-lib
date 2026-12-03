@@ -1,0 +1,291 @@
+{
+  "date": "2026-12-03",
+  "render": true,
+  "runs": [
+    {
+      "label": "1",
+      "average": 95,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": [
+            "axe: landmark-unique: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination (1 node(s))"
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "approve-email",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't use on the screen: Card|CandidateCard, Tag, Button."
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": [
+            "axe: heading-order: Heading levels should only increase by one (1 node(s))"
+          ]
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 72,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 12,
+            "reuse": 0,
+            "avoid": 5
+          },
+          "notes": [
+            "Screen.tsx:29 [raw-control] A hand-styled button, field or pill misses the library's states, focus ring and sizes.",
+            "Screen.tsx:31 [physical-side] Left and right break a right-to-left page: an app's own classes use the logical forms.",
+            "Didn't use on the screen: IconButton, StatusPill|Tag.",
+            "Should avoid: a state is never a coloured dot alone."
+          ]
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "notes": [
+            "Didn't use on the screen: Notice."
+          ]
+        },
+        {
+          "id": "migrate-filters",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "product-shell",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 90,
+          "parts": {
+            "types": 10,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": [
+            "Type error: story.test.ts:4 Cannot find name 'test'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types fi",
+            "Type error: story.test.ts:4 Cannot find name 'expect'."
+          ]
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "sales-today",
+          "score": 60,
+          "parts": {
+            "types": 15,
+            "draws": 0,
+            "axe": 0,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": [
+            "Type error: Screen.tsx:16 Cannot find module '@/conversation' or its corresponding type declarations.",
+            "Didn't draw: Failed to resolve import \"@/conversation\" from \"answers/claude/rules/1/sales-today/Screen.tsx\". Does the file exist?"
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "steer-a-run",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        },
+        {
+          "id": "who-to-call",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "notes": []
+        }
+      ]
+    }
+  ]
+}
