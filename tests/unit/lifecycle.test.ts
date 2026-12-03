@@ -108,6 +108,8 @@ describe("one tool-call lifecycle", () => {
     expect(aiSdkApprovals([{ type: "reject", message: "Wait for Lina" }], actions)).toEqual([{ id: "ap1", approved: false, reason: "Wait for Lina" }])
     expect(aiSdkSources(message)).toEqual([{ id: "s1", title: "Renewals policy", url: "https://x.co/policy" }])
     expect(endedAs("content-filter").status).toBe("refused")
+    // A tool the page runs itself: its input is ready, it isn't running on the server.
+    expect(aiSdkToolCalls({ parts: [{ type: "tool-pick_date", toolCallId: "9", state: "input-available", input: {} }] }, { clientTools: ["pick_date"] })[0]!.state).toBe("input-ready")
   })
 
   it("reads Claude's thinking and AI SDK reasoning text, and LangGraph's several interrupts by id", () => {

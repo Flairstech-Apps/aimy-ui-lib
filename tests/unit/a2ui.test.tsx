@@ -4,7 +4,7 @@ import { useState } from "react"
 import { describe, expect, it, vi } from "vitest"
 import { A2uiSurfaceView, useA2ui } from "@/registry/aimy/ui/a2ui-surface"
 import { AIMY_UI } from "@/registry/aimy/ui/generative-ui-catalog"
-import { AIMY_CATALOG_ID, a2uiCatalog, a2uiUpgrade, applyA2ui, bridgeFunctions, runA2uiFunction, surfaceToUi, type A2uiSurfaces } from "@/registry/aimy/lib/a2ui"
+import { AIMY_CATALOG_ID, a2uiCatalog, a2uiUpgrade, applyA2ui, bridgeFunctions, runA2uiFunction, surfaceToUi, writePointer, type A2uiSurfaces } from "@/registry/aimy/lib/a2ui"
 import { createAgentBridge } from "@/registry/aimy/lib/behaviors-agent"
 
 globalThis.ResizeObserver ??= class {
@@ -170,5 +170,18 @@ describe("A2uiSurfaceView", () => {
     await userEvent.type(await screen.findByRole("textbox", { name: "What to tell Dana" }), "Hi")
     await act(async () => userEvent.click(screen.getByRole("button", { name: "Send the note" })))
     expect(sent.mock.calls[0]![0].action).toMatchObject({ name: "send_note", dataModel: { note: "Hi" } })
+  })
+})
+
+describe("A2UI's data model and messages at their edges", () => {
+  it("writes at the root, appends at -, reads 0.8's lists, and finds an unknown @ key anywhere", () => {
+    expect(writePointer({ a: 1 }, "/", { b: 2 })).toEqual({ b: 2 })
+    expect(writePointer({ a: 1 }, "/", null)).toEqual({})
+    expect(writePointer({ team: ["Dana"] }, "/team/-", "Rami")).toEqual({ team: ["Dana", "Rami"] })
+    const up = a2uiUpgrade({ dataModelUpdate: { surfaceId: "y", contents: [{ key: "team", valueList: [{ valueString: "Dana" }, { valueString: "Rami" }] }] } })
+    expect(up).toMatchObject({ updateDataModel: { value: { team: ["Dana", "Rami"] } } })
+    const s = applyA2ui({}, { version: "1.0", createSurface: { surfaceId: "z", components: [{ id: "root", component: "Stack", children: [{ id: "t", component: "Text", text: { "@style": "x" } }] }] } })
+    expect(s.z!.components.root).toBeUndefined()
+    expect(s.z!.problems?.join(" ")).toMatch(/@style/)
   })
 })

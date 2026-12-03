@@ -22,7 +22,7 @@
     {
       "name": "aiSdkToolCalls",
       "kind": "function",
-      "signature": "aiSdkToolCalls(message: unknown): (ToolCall & { callId: string; status: \"error\" | \"running\" | \"finished\"; })[]",
+      "signature": "aiSdkToolCalls(message: unknown, { clientTools }?: { clientTools?: string[] | undefined; }): (ToolCall & { callId: string; status: \"error\" | \"running\" | \"finished\"; })[]",
       "description": "Every tool part, on the shared lifecycle, with the name a person reads in steps."
     },
     {

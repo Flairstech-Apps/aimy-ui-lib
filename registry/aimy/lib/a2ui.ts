@@ -145,19 +145,22 @@ export function readPointer(root: unknown, path: string): unknown {
 
 /** JSON Pointer write, making objects on the way; returns a new root. A null value removes the key (1.0's upsert). */
 export function writePointer(root: Record<string, unknown>, path: string | undefined, value: unknown): Record<string, unknown> {
-  if (!path || path === "/") return isObj(value) ? { ...value } : root
+  // The whole model: an object replaces it, null clears it. Nothing else can be the model.
+  if (!path || path === "/") return isObj(value) ? { ...value } : value === null ? {} : root
   const keys = path.replace(/^\//, "").split("/").map(unescape)
   const set = (node: unknown, i: number): unknown => {
     const k = keys[i]!
     const base: Record<string, unknown> | unknown[] = Array.isArray(node) ? [...node] : isObj(node) ? { ...node } : {}
+    // In a list, "-" is the end: a write there appends (JSON Pointer's past-the-end).
+    const at = Array.isArray(base) && k === "-" ? String(base.length) : k
     if (i === keys.length - 1 && value === null) {
-      if (Array.isArray(base)) base.splice(Number(k), 1)
+      if (Array.isArray(base)) base.splice(Number(at), 1)
       else delete base[k]
       return base
     }
-    const next = i === keys.length - 1 ? value : set((base as Record<string, unknown>)[k], i + 1)
-    if (Array.isArray(base)) base[Number(k)] = next
-    else base[k] = next
+    const next = i === keys.length - 1 ? value : set((base as Record<string, unknown>)[at], i + 1)
+    if (Array.isArray(base)) base[Number(at)] = next
+    else base[at] = next
     return base
   }
   return set(root, 0) as Record<string, unknown>
@@ -200,13 +203,23 @@ function upComponent(c: unknown): unknown {
   return out
 }
 
+/** One 0.8 value: a string, number or boolean, a map (its own contents) or a list of values. */
+function upEntry(e: Record<string, unknown>): unknown {
+  if ("valueString" in e) return e.valueString
+  if ("valueNumber" in e) return e.valueNumber
+  if ("valueBoolean" in e) return e.valueBoolean
+  if ("valueMap" in e) return upContents(e.valueMap)
+  if ("valueList" in e && Array.isArray(e.valueList)) return e.valueList.map((x) => (isObj(x) ? upEntry(x) : x))
+  return undefined
+}
+
 /** 0.8's dataModelUpdate contents ([{ key, valueString | valueNumber | valueBoolean | valueMap }]) as a plain object. */
 function upContents(contents: unknown): unknown {
   if (!Array.isArray(contents)) return contents
   const out: Record<string, unknown> = {}
   for (const e of contents as Record<string, unknown>[]) {
     if (!isObj(e) || typeof e.key !== "string") continue
-    out[e.key] = "valueString" in e ? e.valueString : "valueNumber" in e ? e.valueNumber : "valueBoolean" in e ? e.valueBoolean : "valueMap" in e ? upContents(e.valueMap) : undefined
+    out[e.key] = upEntry(e)
   }
   return out
 }
@@ -289,7 +302,17 @@ function withComponents(s: A2uiSurface, list: unknown[]): A2uiSurface {
   const problems = [...(s.problems ?? [])]
   for (const raw of list) {
     if (!isObj(raw) || typeof raw.id !== "string" || typeof raw.component !== "string") continue
-    const bad = Object.keys(raw).filter((k) => k.startsWith("@") && !KNOWN_AT.has(k))
+    // Unknown "@" keys anywhere in the component, not only at its top.
+    const bad: string[] = []
+    const scan = (v: unknown) => {
+      if (Array.isArray(v)) v.forEach(scan)
+      else if (isObj(v))
+        for (const [k, x] of Object.entries(v)) {
+          if (k.startsWith("@") && !KNOWN_AT.has(k) && !bad.includes(k)) bad.push(k)
+          scan(x)
+        }
+    }
+    scan(raw)
     if (bad.length) {
       problems.push(`${raw.id}: ${bad.join(", ")} isn't an A2UI key; the component was left out.`)
       continue

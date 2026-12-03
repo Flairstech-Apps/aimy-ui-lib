@@ -61,7 +61,11 @@ const STATES: Record<string, ToolCallState> = {
 }
 
 /** Every tool part, on the shared lifecycle, with the name a person reads in steps. */
-export function aiSdkToolCalls(message: unknown): (ToolCall & { callId: string; status: "running" | "finished" | "error" })[] {
+export function aiSdkToolCalls(
+  message: unknown,
+  /** The tools the page runs itself (no execute on the server): their input-available means ready, not running. */
+  { clientTools = [] }: { clientTools?: string[] } = {}
+): (ToolCall & { callId: string; status: "running" | "finished" | "error" })[] {
   const out: (ToolCall & { callId: string; status: "running" | "finished" | "error" })[] = []
   for (const p of partsOf(message)) {
     const type = str(p.type)
@@ -73,6 +77,7 @@ export function aiSdkToolCalls(message: unknown): (ToolCall & { callId: string; 
     // A preliminary output is one the tool is still streaming: the call hasn't finished.
     if (raw === "output-available" && p.preliminary === true) state = "running"
     if (raw === "approval-responded") state = approval?.approved === false ? "denied" : "approved"
+    if (raw === "input-available" && clientTools.includes(name)) state = "input-ready"
     const id = str(p.toolCallId) || `${name}-${out.length}`
     out.push({
       id,
