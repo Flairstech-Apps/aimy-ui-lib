@@ -11,7 +11,7 @@
 import { readFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { checkSource } from "./doctrine-rules.mjs"
+import { NOT_CHECKED, allowsIn, checkSource } from "./doctrine-rules.mjs"
 
 const VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 const SKILLS = {
@@ -99,13 +99,13 @@ const TOOLS = [
   {
     name: "check_code",
     description:
-      "Check code against AiMY's doctrine rules before showing it to anyone: no transition-all, no coloured left stripes, no native <select>, no muted or faint text, spacing on the 4px scale, no gradient text, motion and colour only from tokens. Returns each break with its file, line, rule and why. Run it on every file you wrote or changed; fix what it finds, or mark a deliberate exception with // aimy-allow <rule>: <why>.",
+      "Check code against AiMY's doctrine before showing it to anyone. Catches tokens and scales (raw colours, off-scale or made-up sizes, raw motion), the Never list (native <select>, stripes, gradient text, pulsing dots, sparkles, other icon sets, HTML strings), accessibility (muted or faint text), right to left (left/right classes), writing (vague button words, long toasts, \"Are you sure?\") and hand-built controls, overlays or AI in a side sheet. Each break comes with what to use instead. Run it on every file you wrote or changed, fix every break and run it again; mark a deliberate exception with // aimy-allow <rule>: <why>. Clean means these patterns are absent, not that the screen is right: it says what it can't see.",
     inputSchema: {
       type: "object",
       properties: {
         files: {
           type: "array",
-          description: "The files to check (at most 20, 200 KB each).",
+          description: "The files to check (at most 20, 200 KB each). Files copied in from the library (components/button.tsx) are read as library code.",
           items: {
             type: "object",
             properties: {
@@ -118,6 +118,39 @@ const TOOLS = [
       },
       required: ["files"],
     },
+    outputSchema: {
+      type: "object",
+      properties: {
+        clean: { type: "boolean", description: "No break found." },
+        files: { type: "number" },
+        breaks: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: {
+              file: { type: "string" },
+              line: { type: "number" },
+              column: { type: "number" },
+              rule: { type: "string" },
+              why: { type: "string" },
+              use: { type: "string", description: "What to use instead." },
+              ref: { type: "string", description: "The section of the rules it enforces." },
+              code: { type: "string" },
+            },
+            required: ["file", "line", "rule", "why", "use"],
+          },
+        },
+        more: { type: "number", description: "Breaks beyond the first 25, not listed." },
+        exceptions: {
+          type: "array",
+          description: "Each // aimy-allow mark, for a reviewer to judge.",
+          items: { type: "object", properties: { file: { type: "string" }, line: { type: "number" }, rule: { type: "string" }, reason: { type: "string" } } },
+        },
+        notChecked: { type: "array", items: { type: "string" }, description: "What no pattern check can see." },
+      },
+      required: ["clean", "files", "breaks", "notChecked"],
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
     name: "get_skill",
@@ -244,25 +277,45 @@ async function getComponent(ctx, { name, source = false } = {}) {
   return text(parts.filter(Boolean).join("\n\n"))
 }
 
-function checkCode({ files }) {
+function checkCode({ files } = {}) {
   if (!Array.isArray(files) || !files.length) return fail("Give files: [{ path, content }], at least one.")
   if (files.length > 20) return fail("Check at most 20 files at a time.")
   const problems = []
+  const exceptions = []
   for (const f of files) {
     if (!f || typeof f.content !== "string") return fail("Each file needs a path and its content as text.")
     if (f.content.length > 200_000) return fail(`${f.path} is over 200 KB; check it in parts.`)
-    problems.push(...checkSource(f.content, String(f.path ?? "code").slice(0, 300)))
+    const path = String(f.path ?? "code").slice(0, 300)
+    problems.push(...checkSource(f.content, path))
+    exceptions.push(...allowsIn(f.content).map((a) => ({ file: path, ...a })))
   }
   const CAP = 25
-  const list = problems.slice(0, CAP).map((p) => `- ${p.file}:${p.line} [${p.rule}] ${p.why}\n  ${p.code.slice(0, 200)}`)
-  if (problems.length > CAP) list.push(`- ${problems.length - CAP} more: fix these, then check again, or check fewer files.`)
+  const breaks = problems.slice(0, CAP).map((p) => ({ ...p, code: p.code.slice(0, 200) }))
   const n = (k, word) => `${k} ${word}${k === 1 ? "" : "s"}`
-  return text(
-    (problems.length
-      ? `${n(problems.length, "break")} of AiMY's rules in ${n(files.length, "file")}:\n\n${list.join("\n")}`
-      : `No pattern breaks in ${n(files.length, "file")}.`) +
-      "\n\nThis checks patterns only. It can't see the rendered screen or judge the words: run aimy-ui-review for the rules a person reads, and aimy-ui-visual-review for how it looks."
-  )
+  const list = breaks.map((p) => `- ${p.file}:${p.line} [${p.rule}] ${p.why}\n  Use: ${p.use}\n  ${p.code}`)
+  if (problems.length > CAP) list.push(`- ${problems.length - CAP} more: fix these, then check again, or check fewer files.`)
+  const marked = exceptions.length
+    ? `\n\n${n(exceptions.length, "exception")} marked, for a reviewer to judge:\n${exceptions.map((e) => `- ${e.file}:${e.line} ${e.rule}: ${e.reason}`).join("\n")}`
+    : ""
+  const head = problems.length
+    ? `${n(problems.length, "break")} of AiMY's rules in ${n(files.length, "file")}. Fix each, then run check_code again:\n\n${list.join("\n")}`
+    : `None of the patterns check_code knows are in ${n(files.length, "file")}.`
+  return {
+    content: [
+      {
+        type: "text",
+        text: `${head}${marked}\n\nNot checked, because no pattern can see it:\n${NOT_CHECKED.map((x) => `- ${x}`).join("\n")}`,
+      },
+    ],
+    structuredContent: {
+      clean: problems.length === 0,
+      files: files.length,
+      breaks,
+      ...(problems.length > CAP ? { more: problems.length - CAP } : {}),
+      exceptions,
+      notChecked: NOT_CHECKED,
+    },
+  }
 }
 
 async function getRules(ctx, { topic } = {}) {

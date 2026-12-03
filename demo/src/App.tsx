@@ -449,6 +449,7 @@ export function App() {
           </div>
         </Page>
       </AppShell>
+      {/* aimy-allow physical-side: the safe-area insets are physical sides (a notch is on the left or right whatever the language) */}
       <div className="pointer-events-none fixed right-[calc(1.25rem+var(--safe-right,0px))] bottom-[calc(0.875rem+var(--safe-bottom,0px))] left-[calc(1.25rem+var(--safe-left,0px))] z-(--z-float) flex justify-center">
         {/* The dock: a quick answer rises out of the bar; the canvas holds the whole thread. */}
         <div className="pointer-events-auto relative w-full max-w-[47.5rem]">

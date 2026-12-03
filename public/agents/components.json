@@ -833,6 +833,13 @@
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/action-autonomy/"
   },
   {
+    "name": "agent-bridge",
+    "title": "Agent bridge",
+    "group": "AI: actions",
+    "description": "AgentProvider lets AiMY see and work the parts on a page that have an agent id (Combobox, Select, InlineEdit, Tree, SortableList): bridge.tools() hands their actions to a model as tools, bridge.act runs the calls. ask puts a card in AgentAsks until the person says Go ahead; tell acts and toasts with Undo; log acts and records it in AgentLog. What AiMY touches lights up in the AI ink while it works. webmcp offers the same tools to the browser's agent.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-bridge/"
+  },
+  {
     "name": "tool-results",
     "title": "Tool results",
     "group": "AI: actions",
@@ -943,13 +950,6 @@
     "group": "AI: memory",
     "description": "How much AiMY may do without asking, per kind of work, with the evidence it has earned it: Ask me first / Do it, then tell me / Do it, keep a log. AskPolicy sets Always ask or Just do it per category; governed categories are locked and say why. Every change toasts with Undo; anything irreversible or touching scoring always asks.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/autonomy/"
-  },
-  {
-    "name": "agent-bridge",
-    "title": "Agent bridge",
-    "group": "AI: memory",
-    "description": "AgentProvider lets AiMY see and work the parts on a page that have an agent id (Combobox, Select, InlineEdit, Tree, SortableList): bridge.tools() hands their actions to a model as tools, bridge.act runs the calls. ask puts a card in AgentAsks until the person says Go ahead; tell acts and toasts with Undo; log acts and records it in AgentLog. What AiMY touches lights up in the AI ink while it works. webmcp offers the same tools to the browser's agent.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-bridge/"
   },
   {
     "name": "usage",

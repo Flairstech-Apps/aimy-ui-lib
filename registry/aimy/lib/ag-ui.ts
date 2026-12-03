@@ -13,7 +13,7 @@ import type { ToolCallLike } from "./agent-run"
 // CUSTOM events: pass them to useA2ui.
 //
 //   const run = useAgUiRun()
-//   agent.subscribe((event) => run.apply(event))
+//   agent.subscribe({ onEvent: ({ event }) => run.apply(event) })   // @ag-ui/client's AgentSubscriber
 //   <AgentPlan items={planFromTodos(run.state.state.todos)} planning={run.state.status === "running"} />
 //   <ToolResults calls={run.state.toolCalls} />
 

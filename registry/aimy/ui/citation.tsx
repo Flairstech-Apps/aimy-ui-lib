@@ -99,6 +99,7 @@ export function Citation({ n, source, onFlag }: CitationProps) {
                 onClick={() => {
                   setOpen(false)
                   onFlag(source)
+                  // aimy-allow long-toast: Knowledge's own toast, word for word (knowledge.js), which the library documents
                   toast("Flagged — opened the source so it can be corrected", {
                     sub: "Feedback is captured per citation, not per answer",
                   })

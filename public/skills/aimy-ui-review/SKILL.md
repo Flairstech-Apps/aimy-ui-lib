@@ -42,7 +42,7 @@ Find every place the work breaks an AiMY rule, say what a person would notice, a
 - Flag raw chain-of-thought, encrypted reasoning or token counts reaching the screen or the browser; only the provider's summary is shown.
 - Flag an answer that claims an action without a tool result, and a length-limited or refused turn shown as an error instead of `status="cut"` or `"refused"`.
 - Flag a composer that blocks typing during a run (use `QueuedMessages`), a plan people can't change, a retry that replaces the earlier answer (use `AnswerVersions`), background knowledge not labelled (`AnswerPart origin="knowledge"`), and a tool result shown as raw JSON (use `ToolResults`).
-- If the AiMY UI MCP server is connected, run `check_code` on the files under review and include what it finds.
+- Run `check_code` (the AiMY UI MCP server) or the ESLint plugin (`@flairstech-aimy/eslint-plugin`) on the files under review and include what it finds. List every `// aimy-allow` mark with its reason, and flag any whose reason doesn't hold.
 
 ### Controls and layout
 

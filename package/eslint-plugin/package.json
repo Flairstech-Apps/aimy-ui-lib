@@ -1,0 +1,34 @@
+{
+  "name": "@flairstech-aimy/eslint-plugin",
+  "version": "1.0.0",
+  "description": "AiMY's doctrine as ESLint rules: the same checks as the AiMY UI MCP server's check_code, in the editor, the terminal and CI. Internal to FlairsTech; served from the AiMY UI registry.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "doctrine-rules.mjs",
+    "library-files.mjs",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "eslint": ">=9"
+  },
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "aimy"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Flairstech-Apps/aimy-ui-lib.git",
+    "directory": "package/eslint-plugin"
+  },
+  "types": "./index.d.ts"
+}

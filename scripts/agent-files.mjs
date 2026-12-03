@@ -257,6 +257,19 @@ for (const [f, text] of Object.entries(refFiles)) {
   out[`package/ui/agents/reference/${f}`] = text
 }
 out["public/agents/components.json"] = JSON.stringify(components, null, 2) + "\n"
+// The library's own file names, so the doctrine checks read a copied-in component as library code.
+{
+  const names = new Set()
+  for (const i of registry.items) for (const f of i.files ?? []) if (/\.(tsx?|css)$/.test(f.path)) names.add(f.path.split("/").pop())
+  out["server/library-files.mjs"] = `// Written by scripts/agent-files.mjs from registry.json. Every file name the library ships, so the
+// doctrine checks read a copy of one (components/button.tsx in an app) as library code.
+export const LIBRARY_FILES = new Set(${JSON.stringify([...names].sort(), null, 2)})
+`
+  // The ESLint plugin carries the same checks: copies, so it installs without this repo.
+  out["package/eslint-plugin/library-files.mjs"] = out["server/library-files.mjs"]
+  out["package/eslint-plugin/doctrine-rules.mjs"] =
+    "// Copied by scripts/agent-files.mjs from server/doctrine-rules.mjs. Edit that, not this.\n" + read("server/doctrine-rules.mjs")
+}
 // The visual audit as one script any browser can run: an agent's browser tool fetches it, evaluates it,
 // then calls aimyVisualAudit.visualProblems(). Built from registry/aimy/lib/visual-audit.ts.
 {

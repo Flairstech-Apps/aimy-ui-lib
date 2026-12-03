@@ -5,7 +5,7 @@
 // writes the catalogue as a prompt and as a tool for the model. No code
 // from the model ever runs: unknown parts and props are dropped and named,
 // so the reply can be corrected. Plain TypeScript; the renderer is
-// GenerativeUI in generative-ui-view.tsx.
+// GenerativeUI in registry/aimy/ui/generative-ui.tsx (@/components/generative-ui).
 
 export type UiField =
   | { type: "string" | "number" | "boolean"; description: string; enum?: readonly (string | number)[]; optional?: boolean }

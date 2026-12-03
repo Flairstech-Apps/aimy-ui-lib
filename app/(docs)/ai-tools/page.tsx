@@ -104,9 +104,11 @@ export default function AiTools() {
             <Code>rules-phones</Code> or <Code>components-forms</Code>) only when the task needs it.
           </li>
           <li>
-            <Code>check_code</Code>: checks the files an agent wrote against the rules (motion and colour from tokens,
-            spacing on the scale, no muted text, no native select) and lists each break with its line, before anyone
-            sees the screen.
+            <Code>check_code</Code>: checks the files an agent wrote against 23 rules (tokens and scales, the Never list,
+            muted text, left and right in a right-to-left page, vague button words, long toasts, hand-built controls,
+            AI in a side sheet) and lists each break with its line and what to use instead, before anyone sees the
+            screen. A clean answer also says what no pattern can see. The same rules run in ESLint:{" "}
+            <Code>@flairstech-aimy/eslint-plugin</Code>.
           </li>
           <li>
             <Code>show_component</Code>: shows a part to you in AiMY&apos;s look, in the conversation, in hosts that

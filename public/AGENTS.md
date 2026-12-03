@@ -28,7 +28,8 @@ Installing needs no token. The shadcn commands take everything from the site, in
 
 ## Tools for agents
 
-- The AiMY UI MCP server, at `https://aimy-ui-lib.aimy.flairstech.com/mcp` (Streamable HTTP, no sign-in). It finds components (a page at a time), says how to install one (its source only when asked), gives these rules by topic, and checks code against them (`check_code`: run it on every file you wrote before showing it; mark a deliberate exception with `// aimy-allow <rule>: <why>`). In hosts with MCP Apps (Claude, ChatGPT, VS Code, Goose), `show_component` shows the person a part in AiMY's look before you build with it.
+- The AiMY UI MCP server, at `https://aimy-ui-lib.aimy.flairstech.com/mcp` (Streamable HTTP; no sign-in while the docs site is public; when it is private, send the library token as a Bearer header). It finds components (a page at a time), says how to install one (its source only when asked), gives these rules by topic, and checks code against them (`check_code`: each break says what to use instead). In hosts with MCP Apps (Claude, ChatGPT, VS Code, Goose), `show_component` shows the person a part in AiMY's look before you build with it.
+- The same checks run without MCP as ESLint rules: `@flairstech-aimy/eslint-plugin` (`import aimy from "@flairstech-aimy/eslint-plugin"`, then `export default [aimy.configs.recommended]` in `eslint.config.js`). Mark a deliberate exception on its line with `// aimy-allow <rule>: <why>`; a mark without a reason is reported itself.
 - Every docs page is also Markdown (add `.md` to its address), and each docs section has its own index at `/llms/<section>.txt`. Connect it in whichever agent the project uses:
   - Claude Code: `claude mcp add --transport http aimy-ui https://aimy-ui-lib.aimy.flairstech.com/mcp`
   - Codex: `codex mcp add aimy-ui --url https://aimy-ui-lib.aimy.flairstech.com/mcp`
@@ -37,7 +38,7 @@ Installing needs no token. The shadcn commands take everything from the site, in
   - Cursor: `.cursor/mcp.json` with `{ "mcpServers": { "aimy-ui": { "url": "https://aimy-ui-lib.aimy.flairstech.com/mcp" } } }`
   - Windsurf: `mcp_config.json` with `{ "mcpServers": { "aimy-ui": { "serverUrl": "https://aimy-ui-lib.aimy.flairstech.com/mcp" } } }`
 - The rules reach every agent from one command, `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/init.json`: `AGENTS.md` (Codex, Copilot, Cursor, Windsurf), `GEMINI.md` (Gemini CLI, importing AGENTS.md), `.github/instructions/aimy-ui.instructions.md` (Copilot, including its code review), and the skills in `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex, Gemini CLI, Cursor, Windsurf).
-- The skills, installed with the rules: `aimy-ui` (these rules and the component index), `aimy-ui-build` (build a screen from a brief), `aimy-ui-review` (check a screen's code against these rules), `aimy-ui-visual-review` (check how a screen looks, rendered: alignment, spacing, overflow, contrast, both themes, desk and phone widths, measured with `https://aimy-ui-lib.aimy.flairstech.com/agents/visual-audit.js`) and `aimy-ui-upgrade` (take a new release without losing the app's edits).
+- The skills, installed with the rules: `aimy-ui` (these rules and the component index), `aimy-ui-build` (build a screen from a brief), `aimy-ui-review` (check a screen's code against these rules), `aimy-ui-visual-review` (check how a screen looks, rendered: alignment, spacing, overflow, contrast, both themes, desk and phone widths, measured with `https://aimy-ui-lib.aimy.flairstech.com/agents/visual-audit.js`), `aimy-ui-presentations` (make a deck from a brief) and `aimy-ui-upgrade` (take a new release without losing the app's edits).
 
 ## The rules every screen follows
 
@@ -52,6 +53,7 @@ Doctrine, from the AiMY Knowledge-to-Action doctrine and the products:
 - When space runs out, change a component's form (a drawer, a menu, its own line). Never hide it, and never shrink it past use.
 - Mark AI with the AiMY mark (`AimyMark`), never with sparkles.
 - Line things up as the eye sees them, not as the boxes say. Fields side by side go in a `FieldRow`, so every box on a line starts at one height and a label or help that wraps never drops its box below its neighbours'; keep labels to one line and put the unit or the rule in help. An icon beside text sits on the first line's capitals; pills and buttons in a row share a height.
+- Work is done when `check_code` (or the ESLint plugin) finds nothing in every file you wrote or changed: run it, fix every break, run it again. A clean check means those patterns are absent, not that the screen is right.
 - Run the `aimy-ui-visual-review` skill after every pass on anything you can see: a new screen or part, a fix, a restyle, a copy change, a stress test's fixes. Fix what it finds and run it again; work is not done, and is never shown to anyone, until a pass comes back clean or every finding left has a reason.
 - A toast is a receipt: a title of a few words (40 characters at most) and, only if needed, one short line (60 at most); never two sentences or what the screen already shows. Its tone says the moment: none for done as asked, `celebrate` when a target someone set is reached, `warn` when it's done but something needs a look (with the action that fixes it), `err` when it failed.
 
@@ -106,8 +108,8 @@ Which component (one file per family; with the AiMY UI MCP server, `search_compo
 - Chat widgets (15) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-chat-widgets.md`
 - AI: conversation (14) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-ai-conversation.md`
 - AI: trust (6) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-ai-trust.md`
-- AI: actions (20) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-ai-actions.md`
-- AI: memory (9) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-ai-memory.md`
+- AI: actions (21) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-ai-actions.md`
+- AI: memory (8) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-ai-memory.md`
 - AI: voice (5) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-ai-voice.md`
 - AI: standards (2) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-ai-standards.md`
 - Also in the registry (18) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-also-in-the-registry.md`

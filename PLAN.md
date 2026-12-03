@@ -82,7 +82,7 @@ You have never shipped a UI library, so here is the whole route. The library is 
 
    The CLI downloads the JSON, writes `components/ui/button.tsx` into their project, installs any npm packages it needs (Radix, lucide-react) and pulls in anything it depends on (the button needs `cn`, the composer needs the button). They own that code from then on.
 6. **Updates.** When we change a component, we push to `main` and it's live. Developers see what changed with `npx shadcn@latest diff` and take it with `add --overwrite`. A changelog page lists every change.
-7. **AI agents can install it too.** shadcn's MCP server works with any registry, including a private one with a token, so a developer's Claude or Copilot can search AiMY components and add them by name.
+7. **AI agents can install it too.** The AiMY UI MCP server (`/mcp` on the docs site) finds components, says how to install them, gives the rules and checks code against them, so a developer's Claude, Codex or Copilot can search AiMY components and add them by name. (Superseded: this first said shadcn's MCP server.)
 
 ### Installs anywhere: three doors, one source
 
@@ -323,7 +323,7 @@ The library itself is used by AI coding agents as much as by people, so it ships
 - **AGENTS.md** in the repo and a packaged **SKILL.md** that teams drop into their own repos. It holds the rules in a form an agent follows: use tokens only, Lucide only, no muted text, classify every action's entry mode, never apply AI changes silently, every insight gets a next step, toast with undo instead of confirm dialogs, plain English copy, never a left border stripe.
 - **Every registry item has a written description** aimed at a model: what it's for, when not to use it, which doctrine rule it serves.
 - **`llms.txt`** on the docs site, and a "Copy for AI" button on every component page that copies the page as markdown.
-- **The shadcn MCP server** works against our registry, so an agent can find and install AiMY components by name.
+- **The AiMY UI MCP server** (`server/mcp.mjs`, at `/mcp`) finds and installs AiMY components by name, serves the rules and skills, and checks code (`check_code`). It replaced the first plan of using shadcn's MCP server.
 - **Later, if wanted:** Figma Code Connect, so designers in Figma see the real React component for each Figma component.
 
 ## 12. Decisions

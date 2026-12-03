@@ -16,7 +16,7 @@ export default function Page() {
       </Section>
       <Install name="ag-ui" exports="useAgUiRun, agUiReducer, agUiAnswer, applyJsonPatch, AG_UI_START" />
       <Section title="Use it">
-        <CodeBlock>{"const run = useAgUiRun()\nagent.subscribe({ next: (event) => run.apply(event) })   // @ag-ui/client, CopilotKit, any AG-UI agent\nconst { text, reasoning } = agUiAnswer(run.state)\n<Message speaker=\"aimy\" status={run.state.status === \"running\" ? \"streaming\" : \"done\"}\n  before={<><AgentPlan items={planFromTodos(run.state.state.todos)} /><Reasoning text={reasoning} streaming={run.state.status === \"running\"} /><ToolResults calls={run.state.toolCalls} /></>}>\n  <StreamingText text={text} />\n</Message>"}</CodeBlock>
+        <CodeBlock>{"const run = useAgUiRun()\nagent.subscribe({ onEvent: ({ event }) => run.apply(event) })   // @ag-ui/client's AgentSubscriber; CopilotKit, any AG-UI agent\nconst { text, reasoning } = agUiAnswer(run.state)\n<Message speaker=\"aimy\" status={run.state.status === \"running\" ? \"streaming\" : \"done\"}\n  before={<><AgentPlan items={planFromTodos(run.state.state.todos)} /><Reasoning text={reasoning} streaming={run.state.status === \"running\"} /><ToolResults calls={run.state.toolCalls} /></>}>\n  <StreamingText text={text} />\n</Message>"}</CodeBlock>
       </Section>
       <Section title="Rules">
         <div className="flex flex-col gap-3">

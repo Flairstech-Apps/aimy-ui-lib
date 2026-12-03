@@ -14,6 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         {/* AiMY: apply the saved theme before first paint, so the page never flashes the wrong one. */}
+        {/* aimy-allow raw-html: the library's own fixed theme script (theme-script), never model or source text */}
         <Script id="aimy-theme" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>{children}</body>

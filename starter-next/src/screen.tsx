@@ -88,6 +88,7 @@ export function App() {
         }
       >
         <Page>
+          {/* aimy-allow off-scale-space: room under the last card for the floating composer bar, which is 96px tall */}
           <div className="flex flex-col gap-6 pb-24">
             <PageHead title={`Good morning, ${ME.split(" ")[0]}`} stamp="Read just now" />
             <DayBrief
@@ -132,6 +133,7 @@ export function App() {
         </Page>
       </AppShell>
 
+      {/* aimy-allow physical-side: the safe-area insets are physical sides (a notch is on the left or right whatever the language) */}
       <div className="pointer-events-none fixed right-[calc(1.25rem+var(--safe-right,0px))] bottom-[calc(0.875rem+var(--safe-bottom,0px))] left-[calc(1.25rem+var(--safe-left,0px))] z-(--z-float) flex justify-center">
         <div className="pointer-events-auto w-full max-w-[47.5rem]">
           <Composer

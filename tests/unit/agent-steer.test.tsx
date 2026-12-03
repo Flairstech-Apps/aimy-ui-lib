@@ -272,9 +272,10 @@ describe("check_code", () => {
       ].join("\n"),
       "App.tsx"
     )
+    // In reading order: line, then column.
     expect(found.map((p: { line: number; rule: string }) => `${p.line}:${p.rule}`)).toEqual([
-      "1:muted-text",
       "1:off-scale-space",
+      "1:muted-text",
       "4:raw-motion",
     ])
   })

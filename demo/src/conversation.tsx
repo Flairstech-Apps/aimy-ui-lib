@@ -87,11 +87,11 @@ export function AimyCanvas({ open, onOpenChange, basis, me, conversation }: Aimy
       chats={
         <nav aria-label="Earlier chats" className="flex flex-col gap-1 text-xs">
           {["Who is due today?", "Pricing for Kestrel", "Calls that went to voicemail"].map((c) => (
-            <button
+            <button // aimy-allow raw-control: a past chat in the canvas's chat list, drawn as a row as Knowledge draws it
               key={c}
               type="button"
               onClick={() => ask(c)}
-              className="rounded-md px-2 py-1.5 text-left text-ink-secondary transition-[background-color,color] duration-(--t-fast) ease-out hover:bg-w05 hover:text-ink"
+              className="rounded-md px-2 py-1.5 text-start text-ink-secondary transition-[background-color,color] duration-(--t-fast) ease-out hover:bg-w05 hover:text-ink"
             >
               {c}
             </button>

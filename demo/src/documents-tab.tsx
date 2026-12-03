@@ -93,7 +93,11 @@ const columns = (open: (d: Doc) => void): Column<Doc>[] => [
     key: "title",
     header: "Document",
     cell: (d) => (
-      <button type="button" className="doc-by-ent text-left font-semibold text-ink" onClick={() => open(d)}>
+      <button // aimy-allow raw-control: the title cell opens the document, drawn as the products draw it (doc-by-ent)
+        type="button"
+        className="doc-by-ent text-start font-semibold text-ink"
+        onClick={() => open(d)}
+      >
         {d.title}
       </button>
     ),
