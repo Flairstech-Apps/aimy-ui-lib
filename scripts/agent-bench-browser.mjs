@@ -70,8 +70,9 @@ else window.__failed = "No Screen.tsx for " + task
     configFile: false,
     logLevel: "error",
     plugins: [answerPaths],
-    // node_modules may be a link (a worktree sharing the main checkout's): allow where it really is, or the fonts are refused.
-    server: { port: 0, fs: { allow: [ROOT, realpathSync(path.join(ROOT, "node_modules"))] } },
+    // node_modules may be a link (a worktree sharing the main checkout's, whose workspace packages point back into
+    // it): allow that checkout too, or the fonts are refused.
+    server: { port: 0, fs: { allow: [ROOT, path.dirname(realpathSync(path.join(ROOT, "node_modules")))] } },
   })
   await server.listen()
   const origin = server.resolvedUrls.local[0].replace(/\/$/, "")
