@@ -62,6 +62,16 @@ const labelOf = (a: AgentActivity) => {
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
 
+/**
+ * A toast is a receipt (a title of 40 characters at most, one short line): "AiMY changed Company", with
+ * what it did as the line. The actor is the sentence's first word, so a bridge given another name keeps it.
+ */
+const receipt = (a: AgentActivity) => {
+  const actor = a.sentence.split(" ")[0] || "AiMY"
+  const title = `${actor} changed ${a.label}`
+  return { title: title.length <= 40 ? title : `${actor} made a change`, sub: a.sentence.replace(/\.$/, "") }
+}
+
 export function AgentProvider({ children, rules, levelFor, webmcp, bridge: given, history: givenHistory, undoShortcut = true }: AgentProviderProps) {
   const latest = useLatest({ levelFor, rules })
   const [owner] = useState(() => ({}))
@@ -74,7 +84,9 @@ export function AgentProvider({ children, rules, levelFor, webmcp, bridge: given
         levelFor: (s, a, p) => latest.current.levelFor?.(s.id, a, p) ?? (latest.current.rules ? levelFromRules(latest.current.rules)(s, a, p) : undefined),
         approve: (req) => new Promise<AgentApproval>((resolve) => setPending([...pending, { ...req, id: ++pendingId, resolve, owner }])),
         onActivity: (e: AgentActivity) => {
-          if (e.status === "done" && e.level === "tell") toast(e.sentence, e.undo ? { onUndo: () => void e.undo?.() } : {})
+          if (e.status !== "done" || e.level !== "tell") return
+          const { title, sub } = receipt(e)
+          toast(title, { sub, ...(e.undo ? { onUndo: () => void e.undo?.() } : {}) })
         },
       })
   )
@@ -113,7 +125,7 @@ export function AgentProvider({ children, rules, levelFor, webmcp, bridge: given
       const t = e.target as HTMLElement | null
       if (t?.closest("input,textarea,select,[contenteditable]:not([contenteditable=false])")) return
       e.preventDefault()
-      void bridge.undoLast().then((done) => done && toast(`Took back: ${done.sentence.replace(/\.$/, "")}`))
+      void bridge.undoLast().then((done) => done && toast("Taken back", { sub: done.sentence.replace(/\.$/, "") }))
     }
     document.addEventListener("keydown", onKey)
     return () => document.removeEventListener("keydown", onKey)
