@@ -146,7 +146,8 @@ function reviewOf(p: Pending): ReviewAction {
     title,
     ...(action?.verb ? { verb: action.verb } : {}),
     args: values,
-    labels: Object.fromEntries(Object.keys(values).map((k) => [k, params[k]?.description ?? actionWords(k)])),
+    // One value is labelled with the part's own name ("Company"); several with what each param is.
+    labels: Object.fromEntries(Object.keys(values).map((k, _i, all) => [k, all.length === 1 ? p.surface.label : (params[k]?.description ?? actionWords(k))])),
     allowed: editable ? ["approve", "edit", "reject"] : ["approve", "reject"],
   }
 }

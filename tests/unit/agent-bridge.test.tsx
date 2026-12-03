@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react"
+import { act, render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { useState } from "react"
 import { describe, expect, it, vi } from "vitest"
@@ -151,6 +151,8 @@ describe("parts on the bridge", () => {
     // The ask is an ActionReview card: the question, the value, and a no that says what to do instead.
     const card = await screen.findByRole("group", { name: "Choose Kestrel Logistics in Company?" })
     expect(card).toHaveTextContent("Kestrel Logistics")
+    // One value is labelled with the part's own name.
+    expect(within(card).getByText("Company")).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Don't do it" })).toBeInTheDocument()
     await userEvent.click(screen.getByRole("button", { name: "Go ahead" }))
     await act(async () => void (await result))
