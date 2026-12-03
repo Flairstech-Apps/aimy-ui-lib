@@ -10,7 +10,7 @@ import { useEffect } from "react"
 // person is typing in a field unless it uses a modifier.
 //
 //   <Kbd>{formatShortcut("mod+k")}</Kbd>
-//   <button aria-keyshortcuts={ariaKeyshortcuts("mod+k")}>Search</button>
+//   <Button aria-keyshortcuts={ariaKeyshortcuts("mod+k")}>Search</Button>
 //   useShortcut("mod+k", () => setOpen(true))
 
 const isMac = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)

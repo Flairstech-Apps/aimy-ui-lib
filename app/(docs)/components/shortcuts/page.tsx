@@ -16,7 +16,7 @@ export default function Page() {
       </Section>
       <Install name="shortcuts" exports="formatShortcut, ariaKeyshortcuts, matchesShortcut, useShortcut, useAvoidKeyboard" />
       <Section title="Use it">
-        <CodeBlock>{"useShortcut(\"mod+k\", () => setOpen(true))\n<button aria-keyshortcuts={ariaKeyshortcuts(\"mod+k\")}>Search <Kbd keys={formatShortcut(\"mod+k\").split(\" \")} /></button>\nuseAvoidKeyboard()   // then: bottom: calc(1rem + var(--safe-bottom) + var(--keyboard-inset, 0px))"}</CodeBlock>
+        <CodeBlock>{"useShortcut(\"mod+k\", () => setOpen(true))\n<Button aria-keyshortcuts={ariaKeyshortcuts(\"mod+k\")}>Search <Kbd keys={formatShortcut(\"mod+k\").split(\" \")} /></Button>\nuseAvoidKeyboard()   // then: bottom: calc(1rem + var(--safe-bottom) + var(--keyboard-inset, 0px))"}</CodeBlock>
       </Section>
       <Section title="Rules">
         <div className="flex flex-col gap-3">

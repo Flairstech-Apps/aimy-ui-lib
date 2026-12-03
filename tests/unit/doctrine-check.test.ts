@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs"
+import { readdirSync, readFileSync } from "node:fs"
 import { Linter } from "eslint"
 import { describe, expect, it } from "vitest"
 import aimy from "@/package/eslint-plugin/index.js"
@@ -164,5 +164,19 @@ describe("check_code's rules", () => {
     const messages = linter.verify(`export const A = () => <select><option>One</option></select>\n// aimy-allow pulse\n`, [...aimy.configs.recommended], "App.jsx")
     expect(messages.map((m) => m.ruleId).sort()).toEqual(["aimy/bad-allow", "aimy/native-select"])
     expect(messages.find((m) => m.ruleId === "aimy/native-select")?.message).toMatch(/Use: Select/)
+  })
+})
+
+describe("the examples agents are given", () => {
+  it("every manifest example passes check_code, so a bad example can't teach a break", () => {
+    const dir = "public/agents/manifest"
+    const found: string[] = []
+    for (const f of readdirSync(dir)) {
+      const m = JSON.parse(readFileSync(`${dir}/${f}`, "utf8")) as { name: string; examples?: string[] }
+      ;(m.examples ?? []).forEach((ex, i) => {
+        for (const p of checkSource(ex, "Example.tsx")) found.push(`${m.name} example ${i + 1}, line ${p.line}: [${p.rule}] ${p.code}`)
+      })
+    }
+    expect(found).toEqual([])
   })
 })

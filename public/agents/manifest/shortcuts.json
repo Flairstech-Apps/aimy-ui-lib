@@ -40,7 +40,7 @@
     }
   ],
   "examples": [
-    "useShortcut(\"mod+k\", () => setOpen(true))\n<button aria-keyshortcuts={ariaKeyshortcuts(\"mod+k\")}>Search <Kbd keys={formatShortcut(\"mod+k\").split(\" \")} /></button>\nuseAvoidKeyboard()   // then: bottom: calc(1rem + var(--safe-bottom) + var(--keyboard-inset, 0px))"
+    "useShortcut(\"mod+k\", () => setOpen(true))\n<Button aria-keyshortcuts={ariaKeyshortcuts(\"mod+k\")}>Search <Kbd keys={formatShortcut(\"mod+k\").split(\" \")} /></Button>\nuseAvoidKeyboard()   // then: bottom: calc(1rem + var(--safe-bottom) + var(--keyboard-inset, 0px))"
   ],
   "do": [
     "Write mod for Command or Ctrl, once."
