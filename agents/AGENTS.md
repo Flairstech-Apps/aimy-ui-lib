@@ -37,7 +37,7 @@ Installing needs no token. The shadcn commands take everything from the site, in
   - VS Code with Copilot: `.vscode/mcp.json` with `{ "servers": { "aimy-ui": { "type": "http", "url": "https://aimy-ui-lib.aimy.flairstech.com/mcp" } } }`
   - Cursor: `.cursor/mcp.json` with `{ "mcpServers": { "aimy-ui": { "url": "https://aimy-ui-lib.aimy.flairstech.com/mcp" } } }`
   - Windsurf: `mcp_config.json` with `{ "mcpServers": { "aimy-ui": { "serverUrl": "https://aimy-ui-lib.aimy.flairstech.com/mcp" } } }`
-- The rules reach every agent from one command, `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/init.json`: `AGENTS.md` (Codex, Copilot, Cursor, Windsurf), `CLAUDE.md` (Claude Code, importing AGENTS.md), `GEMINI.md` (Gemini CLI, importing AGENTS.md), `.github/instructions/aimy-ui.instructions.md` (Copilot, including its code review), and the skills in `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex, Gemini CLI, Cursor, Windsurf).
+- The rules reach every agent from one command, `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/init.json`: `AGENTS.md` (read as it is by Codex, Copilot, Cursor, Windsurf, Cline, Roo, Kilo, Kiro, Junie, Amp, Factory, opencode, Warp, Devin and Zed), `CLAUDE.md` (Claude Code, which skips AGENTS.md whenever any CLAUDE.md exists; it imports AGENTS.md), `GEMINI.md` (Gemini CLI, importing it), `.aider.conf.yml` (Aider reads what it names), `.continue/rules/aimy-ui.md` (Continue), `.github/instructions/aimy-ui.instructions.md` (Copilot, including its code review), and the skills in `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex, Gemini CLI, Cursor, Windsurf). A project with its own `CLAUDE.md`, `GEMINI.md` or `.aider.conf.yml` keeps it: add `@AGENTS.md` (Claude, Gemini) or `read: [AGENTS.md]` (Aider) to it instead of replacing it. Don't add a `.rules` file or `.github/copilot-instructions.md`: Zed reads only the first rules file it finds, and either would hide AGENTS.md.
 - The skills, installed with the rules: `aimy-ui` (these rules and the component index), `aimy-ui-build` (build a screen from a brief), `aimy-ui-review` (check a screen's code against these rules), `aimy-ui-visual-review` (check how a screen looks, rendered: alignment, spacing, overflow, contrast, both themes, desk and phone widths, measured with `https://aimy-ui-lib.aimy.flairstech.com/agents/visual-audit.js`), `aimy-ui-presentations` (make a deck from a brief) and `aimy-ui-upgrade` (take a new release without losing the app's edits).
 
 ## The rules every screen follows
@@ -85,7 +85,7 @@ Icons are Lucide only, on the 24 grid at stroke 2.
 These rules are the core. Before working on anything below, read its file; each is short, and the rest stays out of your context. If the folder isn't in the project, the same files are at https://aimy-ui-lib.aimy.flairstech.com/agents/reference/.
 
 Topics:
-- Showing data:  → `.agents/skills/aimy-ui/reference/rules-showing-data.md`
+- Showing data: Every number says what it is against: a target, band or limit someone actually set, the last period, or a usual day. → `.agents/skills/aimy-ui/reference/rules-showing-data.md`
 - Moving between pages: which side navigation for a few pages or many, right to left, the products' background → `.agents/skills/aimy-ui/reference/rules-moving-between-pages.md`
 - Phones: safe areas, and bars fixed to a phone's edges → `.agents/skills/aimy-ui/reference/rules-phones.md`
 - Conversations: AiMY's turns and the person's in a thread → `.agents/skills/aimy-ui/reference/rules-conversations.md`
@@ -94,7 +94,7 @@ Topics:
 - Errors and recovery: a failed request: classify it once, show the matching recovery → `.agents/skills/aimy-ui/reference/rules-errors-and-recovery.md`
 - Presentations: decks: which template, how to write them → `.agents/skills/aimy-ui/reference/rules-presentations.md`
 - Behaviours: building a part the library doesn't have, from the behaviours → `.agents/skills/aimy-ui/reference/rules-behaviours.md`
-- Pets:  → `.agents/skills/aimy-ui/reference/rules-pets.md`
+- Pets: Each product has its own pet (`PET_FOR_PRODUCT`: Sales Lilac, Knowledge Wisp, Talent Indigo, QA Pixel, Voice Orb), in the product's chosen look (pixel, sticker or glossy), drawn with `AimyPet`. → `.agents/skills/aimy-ui/reference/rules-pets.md`
 
 Which component (one file per family; with the AiMY UI MCP server, `search_components` finds a part by what the screen needs):
 - Components (14) → `.agents/skills/aimy-ui/reference/components-components.md`

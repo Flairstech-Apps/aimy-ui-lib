@@ -160,6 +160,13 @@ const TOPIC_SAYS = {
   behaviours: "building a part the library doesn't have, from the behaviours",
 }
 const firstSentence2 = (t) => (t.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? t).trim()
+/** What a topic covers, for the router: its own words, or the first sentence of its first rule. Never empty. */
+const topicSays = (t) => {
+  const first = t.lines.slice(1).find((l) => l.trim())
+  const says = TOPIC_SAYS[t.slug] ?? firstSentence2((first ?? "").replace(/^- /, ""))
+  if (!says) throw new Error(`agents/rules.md: the topic "${t.title}" has no rule under it to describe it; add one, or a line to TOPIC_SAYS.`)
+  return says
+}
 
 // The component index by family.
 const families = []
@@ -201,7 +208,7 @@ const router = (dir, note) => `## Read only what the task needs
 These rules are the core. Before working on anything below, read its file; each is short, and the rest stays out of your context.${note ? ` ${note}` : ""}
 
 Topics:
-${topics.map((t) => `- ${t.title}: ${TOPIC_SAYS[t.slug] ?? firstSentence2(t.lines[1]?.replace(/^- /, "") ?? "")} → \`${dir}rules-${t.slug}.md\``).join("\n")}
+${topics.map((t) => `- ${t.title}: ${topicSays(t)} → \`${dir}rules-${t.slug}.md\``).join("\n")}
 
 Which component (one file per family; with the AiMY UI MCP server, \`search_components\` finds a part by what the screen needs):
 ${families.map((f) => `- ${f.title} (${f.count}) → \`${dir}components-${f.slug}.md\``).join("\n")}
@@ -330,6 +337,24 @@ const claudeMd = `<!-- Written by scripts/agent-files.mjs. Claude Code reads thi
 
 @AGENTS.md
 `
+// Every other agent reads AGENTS.md as it is (Codex, Copilot, Cursor, Windsurf/Devin, Cline, Roo, Kilo, Kiro,
+// Junie, Amp, Factory, opencode, Warp, Devin, Jules; checked 3 Dec 2026), except two that need their own file:
+// Aider reads only what its config names, and Continue only its rules folder (no imports, so the rules go in whole).
+const aider = `# Written by scripts/agent-files.mjs. Aider reads only the files named here; AiMY UI's rules are in AGENTS.md.
+read:
+  - AGENTS.md
+`
+const continueRule = () => `---
+name: AiMY UI
+description: AiMY UI's rules for every screen in an AiMY product.
+alwaysApply: true
+---
+
+${header}
+
+${core}
+
+${router(LOCAL, `If the folder isn't in the project, the same files are at ${SITE}/agents/reference/.`)}`
 const copilot = `---
 applyTo: "**"
 description: AiMY UI's rules for every screen in an AiMY product.
@@ -345,6 +370,8 @@ const STARTERS = ["starter", "starter-next"]
 for (const s of STARTERS) {
   out[`${s}/GEMINI.md`] = gemini
   out[`${s}/CLAUDE.md`] = claudeMd
+  out[`${s}/.aider.conf.yml`] = aider
+  out[`${s}/.continue/rules/aimy-ui.md`] = continueRule()
   out[`${s}/.github/instructions/aimy-ui.instructions.md`] = copilot
   for (const d of SKILL_DIRS) {
     out[`${s}/${d}/aimy-ui/SKILL.md`] = skill
@@ -366,6 +393,8 @@ for (const k of SKILLS)
     { path: "agents/AGENTS.md", type: "registry:file", target: "~/AGENTS.md" },
     { path: "starter/GEMINI.md", type: "registry:file", target: "~/GEMINI.md" },
     { path: "starter/CLAUDE.md", type: "registry:file", target: "~/CLAUDE.md" },
+    { path: "starter/.aider.conf.yml", type: "registry:file", target: "~/.aider.conf.yml" },
+    { path: "starter/.continue/rules/aimy-ui.md", type: "registry:file", target: "~/.continue/rules/aimy-ui.md" },
     {
       path: "starter/.github/instructions/aimy-ui.instructions.md",
       type: "registry:file",

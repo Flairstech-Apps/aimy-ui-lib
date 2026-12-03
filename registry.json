@@ -59,6 +59,16 @@
           "target": "~/CLAUDE.md"
         },
         {
+          "path": "starter/.aider.conf.yml",
+          "type": "registry:file",
+          "target": "~/.aider.conf.yml"
+        },
+        {
+          "path": "starter/.continue/rules/aimy-ui.md",
+          "type": "registry:file",
+          "target": "~/.continue/rules/aimy-ui.md"
+        },
+        {
           "path": "starter/.github/instructions/aimy-ui.instructions.md",
           "type": "registry:file",
           "target": "~/.github/instructions/aimy-ui.instructions.md"

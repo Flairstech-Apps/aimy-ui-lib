@@ -25,7 +25,8 @@
     "starter/.claude/skills/aimy-ui-visual-review/SKILL.md": 8,
     "starter/.claude/skills/aimy-ui-upgrade/SKILL.md": 6,
     "starter/.github/instructions/aimy-ui.instructions.md": 14,
-    "public/llms.txt": 4
+    "public/llms.txt": 4,
+    "starter/.continue/rules/aimy-ui.md": 15
   },
   "reference": 14,
   "mcp": {

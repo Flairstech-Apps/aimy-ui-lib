@@ -63,8 +63,11 @@ const MCP: [string, string][] = [
 ]
 
 const RULES: [string, string][] = [
-  ["AGENTS.md", "Codex, Copilot, Cursor and Windsurf read it as it is."],
-  ["GEMINI.md", "Gemini CLI reads it; it imports AGENTS.md, so the rules live in one place."],
+  ["AGENTS.md", "Codex, Copilot, Cursor, Windsurf, Cline, Roo, Kilo, Kiro, Junie, Amp, Factory, opencode, Warp, Devin and Zed read it as it is."],
+  ["CLAUDE.md", "Claude Code reads it, and skips AGENTS.md whenever any CLAUDE.md exists; it imports AGENTS.md, so the rules live in one place."],
+  ["GEMINI.md", "Gemini CLI reads it; it imports AGENTS.md."],
+  [".aider.conf.yml", "Aider reads only the files it names: AGENTS.md."],
+  [".continue/rules/aimy-ui.md", "Continue reads only its rules folder; the rules in full, always on."],
   [".github/instructions/aimy-ui.instructions.md", "Copilot, including its code review on pull requests."],
   [".claude/skills/", "the skills for Claude Code."],
   [".agents/skills/", "the same skills for Codex, Gemini CLI, Cursor and Windsurf."],
