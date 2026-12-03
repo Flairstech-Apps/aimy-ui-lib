@@ -262,7 +262,7 @@ export function AgentLog({ className, limit = 8, everyone }: { className?: strin
             {WORDS[a.status]}
           </span>
           {a.status === "done" && a.undo ? (
-            <Button size="sm" variant="text" onClick={() => void a.undo?.()} className="shrink-0">
+            <Button size="sm" variant="text" aria-label={`Undo: ${labelOf(a)}`} onClick={() => void a.undo?.()} className="shrink-0">
               <Undo2 aria-hidden="true" strokeWidth={2} />
               Undo
             </Button>

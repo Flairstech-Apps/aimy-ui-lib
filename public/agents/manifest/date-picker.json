@@ -12,7 +12,7 @@
       "name": "formatRange",
       "kind": "function",
       "signature": "formatRange(r?: DateRange | undefined): string | undefined",
-      "description": "Knowledge's date filter (.k-date): a pill that opens a panel with quick choices and the calendar. Choosing a quick option or the second day of a range closes it. The pill looks like Select's, with a brand ring while open."
+      "description": "Knowledge's date filter (.k-date): a pill that opens a panel with quick choices and the calendar. Choosing a quick option or the second day of a range closes it. The pill looks like Select's, with a brand ring while open. Under the calendar, From and To take typed dates (14/03/2026, 14 Mar 2026, 20…"
     },
     {
       "name": "DatePicker",
@@ -64,6 +64,12 @@
           "description": "Shows this to AiMY under this id (inside an AgentProvider), so it can read the dates and set them."
         }
       ]
+    },
+    {
+      "name": "parseDay",
+      "kind": "function",
+      "signature": "parseDay(text: string): Date | null",
+      "description": "A typed day: 14/03/2026 (day first, as en-GB), 14-03-2026, 14.03.2026, 2026-03-14, 14 Mar 2026 or 14 March 2026."
     }
   ],
   "types": [
@@ -95,6 +101,9 @@
     "calendar",
     "popover",
     "behaviors",
-    "behaviors-agent"
+    "behaviors-agent",
+    "button",
+    "field",
+    "input"
   ]
 }

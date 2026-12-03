@@ -37,6 +37,12 @@
           "description": "Rows drawn beyond the view at each end."
         },
         {
+          "name": "rowEstimate",
+          "type": "number",
+          "optional": true,
+          "description": "A row's height before one is measured, in px, so the list takes its height at once and nothing below it jumps. Default 44."
+        },
+        {
           "name": "cursor",
           "type": "number",
           "optional": true,
@@ -53,6 +59,18 @@
           "type": "string",
           "optional": true,
           "description": "Extra classes for its outer element."
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "optional": true,
+          "description": "Shows the list to AiMY under this id (inside an AgentProvider): how many rows there are, and the first 60 in words from rowText, though only about thirty are drawn. read_screen and find read it."
+        },
+        {
+          "name": "rowText",
+          "type": "(item: T) => string",
+          "optional": true,
+          "description": "A row in words, for AiMY: \"Dana Whitfield, Kestrel Logistics, renewal due\". Default: its key."
         }
       ]
     }
@@ -75,6 +93,7 @@
   ],
   "dependsOn": [
     "theme",
-    "utils"
+    "utils",
+    "behaviors-agent"
   ]
 }

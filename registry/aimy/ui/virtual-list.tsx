@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useAgentSurface } from "@/lib/behaviors-agent-react"
 import { cn } from "@/lib/utils"
 
 // Sales' windowed list (.b-vlist, bdr.js 24698-24905): the host is as tall as
@@ -23,11 +24,20 @@ type VirtualListProps<T> = {
   label: string
   /** Rows drawn beyond the view at each end. */
   overscan?: number
+  /** A row's height before one is measured, in px, so the list takes its height at once and nothing below it jumps. Default 44. */
+  rowEstimate?: number
   /** The index of the row the keyboard is on. */
   cursor?: number
   /** Shown when there are no items. */
   empty?: React.ReactNode
   className?: string
+  /**
+   * Shows the list to AiMY under this id (inside an AgentProvider): how many rows there are, and the first 60
+   * in words from rowText, though only about thirty are drawn. read_screen and find read it.
+   */
+  agent?: string
+  /** A row in words, for AiMY: "Dana Whitfield, Kestrel Logistics, renewal due". Default: its key. */
+  rowText?: (item: T) => string
 }
 
 const scrollerOf = (el: HTMLElement | null): HTMLElement | null => {
@@ -44,11 +54,31 @@ export function VirtualList<T>({
   renderRow,
   label,
   overscan = 8,
+  rowEstimate = 44,
   cursor,
   empty,
   className,
+  agent,
+  rowText,
 }: VirtualListProps<T>) {
   const host = useRef<HTMLDivElement>(null)
+  const [hostEl, setHostEl] = useState<HTMLDivElement | null>(null)
+  // A tree reader sees only the rows drawn; the total is in the list's name, and AiMY reads the total and the first rows.
+  useAgentSurface(
+    agent,
+    {
+      kind: "list",
+      label,
+      // The total, and the first rows in words: a part's state is capped, so a long list says how many more.
+      state: () => ({
+        total: items.length,
+        rows: items.slice(0, 60).map((it) => (rowText ? rowText(it) : rowKey(it))),
+        ...(items.length > 60 ? { more: items.length - 60 } : {}),
+      }),
+      actions: {},
+    },
+    hostEl
+  )
   const probe = useRef<HTMLDivElement>(null)
   const [rowH, setRowH] = useState(0)
   const [range, setRange] = useState<[number, number]>([0, 30])
@@ -111,11 +141,14 @@ export function VirtualList<T>({
   const [first, last] = range
   return (
     <div
-      ref={host}
+      ref={(node) => {
+        host.current = node
+        setHostEl(node)
+      }}
       className={cn("b-vlist", className)}
-      style={{ height: rowH ? items.length * rowH : undefined }}
+      style={{ height: items.length * (rowH || rowEstimate) }}
       role="list"
-      aria-label={label}
+      aria-label={`${label}, ${items.length.toLocaleString("en-GB")} ${items.length === 1 ? "row" : "rows"}`}
       data-slot="virtual-list"
     >
       {/* One row laid out out of sight: its height is every row's height. */}

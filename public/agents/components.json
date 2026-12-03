@@ -476,7 +476,8 @@
       "date input",
       "date range",
       "formatRange",
-      "DatePicker"
+      "DatePicker",
+      "parseDay"
     ],
     "use": [
       "Offer the common ranges as quick choices."

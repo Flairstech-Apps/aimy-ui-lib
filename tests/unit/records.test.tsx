@@ -175,7 +175,7 @@ describe("VirtualList", () => {
     vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(40)
     const items = Array.from({ length: 5000 }, (_, i) => ({ id: `r${i}`, name: `Row ${i + 1}` }))
     render(<VirtualList label="Queue" items={items} rowKey={(r) => r.id} renderRow={(r) => r.name} cursor={0} />)
-    const list = screen.getByRole("list", { name: "Queue" })
+    const list = screen.getByRole("list", { name: "Queue, 5,000 rows" })
     const rows = within(list).getAllByRole("listitem")
     expect(rows.length).toBeGreaterThan(0)
     expect(rows.length).toBeLessThan(60)

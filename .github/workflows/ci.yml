@@ -36,6 +36,14 @@ jobs:
           pnpm install --ignore-workspace --frozen-lockfile
           pnpm build
 
+      # Lighthouse's Agentic Browsing (Chrome 150+): element names from the accessibility tree,
+      # layout shift and WebMCP, on the pages of the parts browser agents find hardest.
+      - name: Agentic Browsing
+        run: |
+          npx --yes http-server@14.1.1 out -p 4100 --silent &
+          sleep 2
+          node scripts/agentic-lighthouse.mjs http://localhost:4100
+
       # Install every item from the registry just built into a copy of the
       # demo app, the way a product team would, then build the demo. A broken
       # registry item fails here, before anything deploys.

@@ -1,7 +1,10 @@
 // From AiMY UI (@aimy/date-picker). To update: npx shadcn@latest add @aimy/date-picker --overwrite
 import { CalendarDays, ChevronDown } from "lucide-react"
 import { useState } from "react"
+import { Button } from "@/components/button"
 import { Calendar, type DateRange } from "@/components/calendar"
+import { Field, FieldRow } from "@/components/field"
+import { Input } from "@/components/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/popover"
 import { useAgentSurface } from "@/lib/behaviors-agent-react"
 import { cn } from "@/lib/utils"
@@ -9,6 +12,9 @@ import { cn } from "@/lib/utils"
 // Knowledge's date filter (.k-date): a pill that opens a panel with quick
 // choices and the calendar. Choosing a quick option or the second day of a
 // range closes it. The pill looks like Select's, with a brand ring while open.
+// Under the calendar, From and To take typed dates (14/03/2026, 14 Mar 2026,
+// 2026-03-14), so a keyboard, a screen reader or a browser's agent never has to
+// click through months; a range half chosen stays when the panel closes.
 type Preset = { label: string; range: DateRange }
 
 type DatePickerProps = {
@@ -42,7 +48,7 @@ export function DatePicker(props: DatePickerProps) {
   const [own, setOwn] = useState<DateRange | undefined>(undefined)
   const value = controlled ? props.value : own
   // A range in the making: the parent hears about it only once both ends are chosen, so a list never
-  // filters on half a range; closing the panel drops it.
+  // filters on half a range. It stays when the panel closes, so a person (or an agent) coming back finds it.
   const [draft, setDraft] = useState<DateRange | undefined>(undefined)
   const commit = (r: DateRange | undefined) => {
     if (!controlled) setOwn(r)
@@ -116,7 +122,6 @@ export function DatePicker(props: DatePickerProps) {
 
   const setOpen = (o: boolean) => {
     setOpenState(o)
-    if (!o) setDraft(undefined)
   }
   const shown = formatRange(value)
   return (
@@ -168,17 +173,98 @@ export function DatePicker(props: DatePickerProps) {
             ) : null}
           </ul>
         ) : null}
-        <Calendar
-          mode="range"
-          value={draft ?? value}
-          disableFuture={disableFuture}
-          onValueChange={(r) => {
-            if (!r.to) return setDraft(r)
-            commit(r)
-            setOpen(false)
-          }}
-        />
+        <div className="flex flex-col gap-3">
+          <Calendar
+            mode="range"
+            value={draft ?? value}
+            disableFuture={disableFuture}
+            onValueChange={(r) => {
+              if (!r.to) return setDraft(r)
+              commit(r)
+              setOpen(false)
+            }}
+          />
+          <TypedRange
+            value={draft ?? value}
+            disableFuture={disableFuture}
+            onRange={(r) => {
+              commit(r)
+              setOpen(false)
+            }}
+          />
+        </div>
       </PopoverContent>
     </Popover>
+  )
+}
+
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+
+/** A typed day: 14/03/2026 (day first, as en-GB), 14-03-2026, 14.03.2026, 2026-03-14, 14 Mar 2026 or 14 March 2026. */
+export function parseDay(text: string): Date | null {
+  const t = text.trim().toLowerCase()
+  let y: number
+  let m: number
+  let d: number
+  let hit = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t)
+  if (hit) [y, m, d] = [Number(hit[1]), Number(hit[2]), Number(hit[3])]
+  else if ((hit = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/.exec(t))) [d, m, y] = [Number(hit[1]), Number(hit[2]), Number(hit[3])]
+  else if ((hit = /^(\d{1,2})\s+([a-z]{3,9})\.?\s+(\d{4})$/.exec(t)) && MONTHS.includes(hit[2]!.slice(0, 3))) [d, m, y] = [Number(hit[1]), MONTHS.indexOf(hit[2]!.slice(0, 3)) + 1, Number(hit[3])]
+  else return null
+  const date = new Date(y, m - 1, d)
+  // 31/02 rolls into March: not a real day.
+  return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d ? date : null
+}
+
+const typed = (d?: Date) => (d ? d.toLocaleDateString("en-GB") : "")
+
+/** From and To as typed dates. Enter, or Use these dates, sets the range; a wrong date says what's wrong on its field. */
+function TypedRange({ value, disableFuture, onRange }: { value?: DateRange; disableFuture: boolean; onRange: (r: DateRange) => void }) {
+  const [from, setFrom] = useState(typed(value?.from))
+  const [to, setTo] = useState(typed(value?.to))
+  const [errors, setErrors] = useState<{ from?: string; to?: string }>({})
+  // Days picked on the calendar fill the fields (adjusting state when the value changes, not in an effect).
+  const key = `${value?.from?.getTime() ?? ""}-${value?.to?.getTime() ?? ""}`
+  const [seen, setSeen] = useState(key)
+  if (seen !== key) {
+    setSeen(key)
+    setFrom(typed(value?.from))
+    setTo(typed(value?.to))
+    setErrors({})
+  }
+  const apply = () => {
+    const today = new Date()
+    today.setHours(23, 59, 59, 999)
+    const a = parseDay(from)
+    const b = to.trim() ? parseDay(to) : a
+    const next: { from?: string; to?: string } = {}
+    if (!a) next.from = "Type a day, such as 14/03/2026."
+    if (!b) next.to = "Type a day, such as 21/03/2026."
+    if (a && b && b < a) next.to = "This is before the first day."
+    if (disableFuture && a && a > today) next.from = "Pick a day up to today."
+    else if (disableFuture && b && b > today) next.to = "Pick a day up to today."
+    setErrors(next)
+    if (a && b && !next.from && !next.to) onRange({ from: a, to: b })
+  }
+  return (
+    <form
+      className="flex flex-col gap-2 border-t border-hairline pt-3"
+      onSubmit={(e) => {
+        e.preventDefault()
+        apply()
+      }}
+    >
+      <FieldRow>
+        <Field label="From" error={errors.from}>
+          <Input value={from} onChange={(e) => setFrom(e.target.value)} placeholder="DD/MM/YYYY" autoComplete="off" />
+        </Field>
+        <Field label="To" error={errors.to}>
+          <Input value={to} onChange={(e) => setTo(e.target.value)} placeholder="DD/MM/YYYY" autoComplete="off" />
+        </Field>
+      </FieldRow>
+      <Button size="sm" type="submit" className="self-start">
+        Use these dates
+      </Button>
+    </form>
   )
 }

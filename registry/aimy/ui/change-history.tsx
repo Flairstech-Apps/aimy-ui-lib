@@ -143,7 +143,8 @@ export function ChangeHistory({ history: given, className }: { history?: ChangeH
               {c.undone ? (
                 <span className="font-semibold text-ink-secondary">Taken back</span>
               ) : c.undo ? (
-                <Button size="sm" variant="text" onClick={() => history.undo(c.id)}>
+                // Each Undo is named by its change (it starts with the word it shows), so twenty rows don't read as twenty "Undo".
+                <Button size="sm" variant="text" aria-label={`Undo: ${c.label}`} onClick={() => history.undo(c.id)}>
                   Undo
                 </Button>
               ) : null}
