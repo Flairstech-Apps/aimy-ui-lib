@@ -19,7 +19,9 @@
       "description": "Join class names and let later Tailwind utilities override earlier ones."
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { cn } from \"@/lib/utils\"\n\n// cn joins class names, and a later Tailwind class wins over an earlier one: put the app's className last.\nexport function Panel({ className, children }: { className?: string; children: React.ReactNode }) {\n  return <section className={cn(\"rounded-lg border border-edge bg-card p-4\", className)}>{children}</section>\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [],

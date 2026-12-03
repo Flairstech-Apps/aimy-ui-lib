@@ -4,6 +4,7 @@
   "group": "Libraries and hooks",
   "kind": "lib",
   "description": "What lets AiMY see and work the screen: parts register as surfaces (state and actions), the bridge lists them as tools for a model's tool use and WebMCP, runs tool calls through the confirmation ladder (ask, tell, log; what can't be undone always asks), lights up the part it acts on, announces it, and keeps an activity list with Undo. useAgentSurface shows a part to it. beforeAct cancels any change with a sentence; noteEdit tells AiMY what the person changed by hand, shown in read_screen, and AiMY asks before changing that part again.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-bridge/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/behaviors-agent.json",
   "exports": [
     {
@@ -124,7 +125,9 @@
       "description": "One part as read_screen shows it; a last { id: \"more\", kind: \"note\" } says how many were left out."
     }
   ],
-  "examples": [],
+  "examples": [
+    "import type { ActionRule } from \"@/lib/ai-types\"\nimport { createAgentBridge, levelFromRules } from \"@/lib/behaviors-agent\"\n\n// The page's parts, offered to AiMY as tools. The person's rules set how freely it may act; an action\n// no rule covers, and that sets no level of its own, asks first.\nconst rules: ActionRule[] = [{ name: \"deal__stage\", label: \"Move a deal\", level: \"tell\" }]\nexport const bridge = createAgentBridge({ levelFor: levelFromRules(rules) })\n\nlet stage = \"Proposal\"\nbridge.register({\n  id: \"deal\",\n  kind: \"form\",\n  label: \"Deal\",\n  state: () => ({ stage }),\n  actions: {\n    stage: {\n      description: \"Move the deal to a stage\",\n      params: { to: { type: \"string\", description: \"The stage\", enum: [\"Proposal\", \"Negotiation\", \"Won\"] } },\n      run: (p) => {\n        const before = stage\n        stage = String(p.to)\n        return () => void (stage = before)\n      },\n    },\n  },\n})\n// A model's tool call: await bridge.act(\"deal__stage\", { to: \"Negotiation\" })"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [

@@ -13,7 +13,9 @@
       "description": "Whether an element is worth animating: on screen (or within `margin` of it) and in a tab the person can see. Canvas and frame loops (the voice orb, the think-mark, the pets) stop when it turns false, so a long thread of finished answers, or a page left in a background tab, costs no frames. Starts t…"
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { useRef } from \"react\"\nimport { useOnScreen } from \"@/lib/use-on-screen\"\n\n// Whether an element is on screen: start a chart's entrance, or load a section, only once it's seen.\nexport function Section({ children }: { children: React.ReactNode }) {\n  const ref = useRef<HTMLDivElement>(null)\n  const seen = useOnScreen(ref, \"0px 0px -20% 0px\")\n  return <div ref={ref}>{seen ? children : null}</div>\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [],

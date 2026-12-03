@@ -309,7 +309,9 @@
       "description": "A number that earns its place: the value, and what it means. It counts up when its slide arrives, keeping the value's decimals (92.5 stays 92.5) and grouping thousands (1,240)."
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { formatFigure } from \"@/components/deck\"\n\n// The engine HorizonDeck and LanesDeck share: build a deck with one of those. From the engine itself,\n// formatFigure writes a slide's number the way every deck does.\nexport const revenue = formatFigure(1_240_000)"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [

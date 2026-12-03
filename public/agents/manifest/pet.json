@@ -35,7 +35,9 @@
       "type": "readonly [\"idle\", \"walking\", \"listening\", \"thinking\", \"speaking\", \"coding\", \"happy\", \"completed\", \"error\", \"sleeping\", …"
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { PET_FOR_PRODUCT, petDrawing } from \"@/lib/pet\"\n\n// Each product has its own pet, in the look the product chose. AimyPet draws it; this gives the drawing itself.\nexport const salesPet = petDrawing(PET_FOR_PRODUCT.sales, \"sticker\")"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [],

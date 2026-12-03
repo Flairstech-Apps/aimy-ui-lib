@@ -231,27 +231,23 @@ export async function buildManifest({ registry, nav, synonyms, site }) {
   const types = await readTypes(registry)
   const names = new Set(registry.items.map((i) => i.name))
   const manifest = []
-  // A part with no page of its own is documented where it is used most: the page that names its exports
-  // (Input on the Field page) or its install name most often.
-  const sources = new Map(pages.map((p) => [p.dir, p.src]))
-  const hostPage = (item) => {
-    const words = (types.get(item.name) ?? []).slice(0, 3).map((e) => e.name)
-    let best = null
-    let bestScore = 0
-    for (const p of pages) {
-      const src = sources.get(p.dir)
-      let s = (src.split(`@aimy/${item.name}`).length - 1) * 3 + (src.split(`/${item.name}"`).length - 1) * 2
-      for (const w of words) s += src.match(new RegExp(`\\b${w}\\b`, "g"))?.length ?? 0
-      if (s > bestScore) {
-        best = p
-        bestScore = s
-      }
+  // A part with no page of its own names the page that documents it in registry.json (meta.docs: Input on
+  // the Field page). Said, not guessed: a guess once sent announce to the recovery page.
+  const pageAt = (href) => pages.find((p) => p.href === href)
+  // An example written for an item whose docs have none (agents/examples/<name>.tsx, .css or .sh), type-checked
+  // by tests/unit/examples.test.ts.
+  const ownExample = (name) => {
+    for (const ext of ["tsx", "css", "sh"]) {
+      const file = path.join(ROOT, "agents/examples", `${name}.${ext}`)
+      if (existsSync(file)) return readFileSync(file, "utf8").replace(/\r\n/g, "\n").trim()
     }
-    return best
+    return undefined
   }
   for (const item of registry.items) {
     const n = nav.get(item.name)
-    const found = pageFor.get(item.name) ?? (item.type === "registry:style" || item.name === "init" ? undefined : ((p) => (p ? { page: p, exports: [], host: true } : undefined))(hostPage(item)))
+    const hosted = item.meta?.docs ? pageAt(item.meta.docs) : undefined
+    if (item.meta?.docs && !hosted) throw new Error(`registry.json: ${item.name}'s meta.docs, ${item.meta.docs}, is no docs page.`)
+    const found = pageFor.get(item.name) ?? (hosted ? { page: hosted, exports: [], host: true } : undefined)
     const page = found?.page
     const href = n?.href ?? page?.href
     let exports = types.get(item.name) ?? []
@@ -293,10 +289,12 @@ export async function buildManifest({ registry, nav, synonyms, site }) {
       exports: exports.slice(0, 40),
       ...(typeList.length ? { types: typeList } : {}),
       // On a host page, only the examples that use this part.
-      examples: (found?.host
-        ? (page?.examples ?? []).filter((x) => exports.slice(0, 3).some((e) => new RegExp(`\\b${e.name}\\b`).test(x)))
-        : (page?.examples ?? [])
-      ).slice(0, 2),
+      examples: [
+        ...(found?.host
+          ? (page?.examples ?? []).filter((x) => exports.slice(0, 3).some((e) => new RegExp(`\\b${e.name}\\b`).test(x)))
+          : (page?.examples ?? [])),
+        ...(ownExample(item.name) ? [ownExample(item.name)] : []),
+      ].slice(0, 2),
       do: rules.map((r) => r.do).filter(Boolean),
       dont: rules.map((r) => r.dont).filter(Boolean),
       synonyms: synonyms[item.name] ?? [],

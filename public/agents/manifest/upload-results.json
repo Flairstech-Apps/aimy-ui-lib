@@ -43,7 +43,9 @@
       "definition": "type UploadItem = {\n  id: string\n  /** The candidate read from the file, or the file name when none was read. */\n  name: string\n  file: string\n  status: UploadStatus\n  /** What went wrong, or the warning. */\n  message?: string\n}"
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { UploadResults } from \"@/components/upload-results\"\n\n// What happened to each file: added, added with warnings, or failed, with the one action that fixes it.\nexport function CvUploads({ retry }: { retry: (id: string) => void }) {\n  return (\n    <UploadResults\n      label=\"CVs uploaded\"\n      items={[\n        { id: \"1\", name: \"Lina Haddad\", file: \"lina-haddad.pdf\", status: \"added\" },\n        { id: \"2\", name: \"scan-0412.pdf\", file: \"scan-0412.pdf\", status: \"failed\", message: \"The file is a scan with no text to read.\" },\n      ]}\n      onAction={(item) => retry(item.id)}\n    />\n  )\n}"
+  ],
   "do": [
     "Count first, then open on what needs a person.",
     "Say each status in words with its icon."

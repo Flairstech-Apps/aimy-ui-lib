@@ -4,6 +4,7 @@
   "group": "Libraries and hooks",
   "kind": "hook",
   "description": "Reads and sets the AiMY theme (dark or light) on <html data-theme>, saved under the localStorage key aimy-ds-theme that every AiMY product uses. Pauses colour transitions for the swap. Also exports themeScript for the pre-paint script.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/app-shell/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/use-theme.json",
   "exports": [
     {
@@ -32,7 +33,9 @@
       "definition": "type Theme = \"dark\" | \"light\""
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { Button } from \"@/components/button\"\nimport { useTheme } from \"@/hooks/use-theme\"\n\n// Dark by default, light one toggle away, remembered for the next visit.\nexport function ThemeWord() {\n  const { theme, toggle } = useTheme()\n  return <Button onClick={toggle}>{theme === \"dark\" ? \"Use the light theme\" : \"Use the dark theme\"}</Button>\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [

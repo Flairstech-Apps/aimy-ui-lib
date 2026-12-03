@@ -2947,6 +2947,7 @@
     "group": "Libraries and hooks",
     "kind": "lib",
     "description": "What lets AiMY see and work the screen: parts register as surfaces (state and actions), the bridge lists them as tools for a model's tool use and WebMCP, runs tool calls through the confirmation ladder (ask, tell, log; what can't be undone always asks), lights up the part it acts on, announces it, and keeps an activity list with Undo. useAgentSurface shows a part to it. beforeAct cancels any change with a sentence; noteEdit tells AiMY what the person changed by hand, shown in read_screen, and AiMY asks before changing that part again.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-bridge/",
     "words": [
       "agent bridge",
       "frontend tools",
@@ -2987,6 +2988,7 @@
     "group": "Libraries and hooks",
     "kind": "lib",
     "description": "The floating panel the popup parts sit in: placed beside its control, flipped and shifted to stay on screen, with --available-height, --anchor-width and --transform-origin for the panel and data-side and data-align for its transition.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tooltip/",
     "words": [
       "positioning",
       "floating position",
@@ -2999,6 +3001,7 @@
     "group": "Libraries and hooks",
     "kind": "lib",
     "description": "Root, Trigger, Portal, Overlay, Content, Title, Description and Close for a modal: focus moves in and is trapped, Escape or a press outside closes, focus returns, the page behind can't scroll and is hidden from screen readers, and the panel stays until its close animation ends. Dialog, Sheet, Canvas and VoiceStage are built on it.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/dialog/",
     "words": [
       "modal primitive",
       "build a dialog",
@@ -3018,6 +3021,7 @@
     "group": "Libraries and hooks",
     "kind": "lib",
     "description": "Root, Anchor, Trigger, Portal, Content and Close for a panel tied to a control: opens beside it, focus moves in and returns, Escape, a press outside or focus leaving closes it.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tooltip/",
     "words": [
       "floating",
       "build a popover",
@@ -3035,6 +3039,7 @@
     "group": "Libraries and hooks",
     "kind": "lib",
     "description": "Provider, Root, Trigger, Portal and Content for a hint on hover (after a delay) or keyboard focus (at once); moving between tooltips skips the delay.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tooltip/",
     "words": [
       "build a tooltip",
       "Provider",
@@ -3050,6 +3055,7 @@
     "group": "Libraries and hooks",
     "kind": "lib",
     "description": "Root, Trigger, Portal, Content, Item, CheckboxItem, RadioGroup, RadioItem, ItemIndicator, Label, Separator and Group for a menu button's menu: arrows, Home, End, typeahead, Enter or Space to choose; Escape, Tab or a press outside closes and focus returns.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/menu/",
     "words": [
       "build a menu",
       "Root",
@@ -3072,6 +3078,7 @@
     "group": "Libraries and hooks",
     "kind": "lib",
     "description": "Root, Trigger, Value, Icon, Portal, Content, Viewport, Item and ItemText for a select: opens by press or keys, arrows and typeahead inside, the chosen option shows on the trigger.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/select/",
     "words": [
       "build a select",
       "Root",
@@ -3092,6 +3099,7 @@
     "group": "Libraries and hooks",
     "kind": "lib",
     "description": "THEME_KEY (aimy-ds-theme) and themeScript, the pre-paint script, in a plain module so a Next.js server component can render it in <head>.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/app-shell/",
     "words": [
       "THEME_KEY",
       "themeScript"
@@ -3103,6 +3111,7 @@
     "group": "Libraries and hooks",
     "kind": "hook",
     "description": "Reads and sets the AiMY theme (dark or light) on <html data-theme>, saved under the localStorage key aimy-ds-theme that every AiMY product uses. Pauses colour transitions for the swap. Also exports themeScript for the pre-paint script.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/app-shell/",
     "words": [
       "dark mode",
       "theme",
@@ -3117,6 +3126,7 @@
     "group": "Also in the registry",
     "kind": "component",
     "description": "Put inside <head>. Applies the saved theme before first paint so a light-theme user never sees a dark flash.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/app-shell/",
     "words": [
       "ThemeScript"
     ]
@@ -3246,6 +3256,7 @@
     "group": "Libraries and hooks",
     "kind": "lib",
     "description": "The shapes every AI component reads: Turn (speaker, text, status: thinking, streaming, done, stopped, failed), Person, Basis, Attachment, ReasoningStep, Rating. Map your stream (SignalR, the Vercel AI SDK) to these once.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-run/",
     "words": [
       "types",
       "turn",
@@ -3260,7 +3271,6 @@
     "group": "Libraries and hooks",
     "kind": "lib",
     "description": "One polite and one assertive live region for the whole page, shared with the behaviours: announce(message) says AiMY's status to screen readers once, in one place, without showing anything or moving focus. Never the words of an answer as they stream; Message says aria-busy while it streams.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/recovery/",
     "words": [
       "announce"
     ]
@@ -3363,6 +3373,7 @@
     "group": "Libraries and hooks",
     "kind": "lib",
     "description": "The pets showcase engine, verbatim (aimy-pet-states, 27 Nov 2026): the state machine, every pet's drawing code, the cast, the speech bubble and movement, run once in a private scope. Loaded on demand by AimyPet.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/aimy-pet/",
     "words": [
       "petEngine"
     ]

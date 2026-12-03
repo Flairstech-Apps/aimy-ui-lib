@@ -1,0 +1,6 @@
+/* app/globals.css: the tokens, Poppins and JetBrains Mono, mapped to Tailwind v4 (bg-card, text-ink, text-meta). */
+/* Install first: npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/theme.json */
+@import "tailwindcss";
+@import "@flairstech-aimy/tokens/tailwind.css";
+
+/* Dark is the default; light is <html data-theme="light">. */

@@ -91,7 +91,9 @@
       "definition": "type BandFitResult = {\n  state: BandFitState\n  /** How far outside, as a share of the edge it passed: 0.05 for 5%. 0 in band; null without a band or when the edge is 0. */\n  share: number | null\n  /** The edge it passed (the top when above, the bottom when below). */\n  edge?: number\n  /** How far past that edge, in the value's own unit. */\n  gap?: number\n}"
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { BandFit } from \"@/components/band-fit\"\n\n// How far a value sits from a band someone set: within it, or how far under or over, in words and colour.\nexport function MarginFit() {\n  return <BandFit label=\"Margin\" value={0.31} min={0.25} max={0.4} format={(n) => `${Math.round(n * 100)}%`} />\n}"
+  ],
   "do": [
     "Say how far and which way: ↑ 5% above band. The arrow and the words agree, and the colour says whether that side is a problem.",
     "Measure against a band someone actually set: the role's salary band, an agreed range. With none, it says No band set.",

@@ -4,6 +4,7 @@
   "group": "Libraries and hooks",
   "kind": "lib",
   "description": "The floating panel the popup parts sit in: placed beside its control, flipped and shifted to stay on screen, with --available-height, --anchor-width and --transform-origin for the panel and data-side and data-align for its transition.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tooltip/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/popper-primitive.json",
   "exports": [
     {
@@ -94,7 +95,9 @@
       "definition": "type Align = \"start\" | \"center\" | \"end\""
     }
   ],
-  "examples": [],
+  "examples": [
+    "// The popper places a floating panel beside its anchor and flips it when there's no room. It is the\n// placement inside the popover, tooltip, menu and select primitives: use one of those (or the parts built\n// on them: Popover, Tooltip, Menu, Select), not the popper on its own.\nimport * as Popover from \"@/lib/popover-primitive\"\n\nexport function Placed({ children }: { children: React.ReactNode }) {\n  return (\n    <Popover.Root>\n      <Popover.Trigger>Details</Popover.Trigger>\n      <Popover.Portal>\n        <Popover.Content side=\"right\" align=\"center\" collisionPadding={8}>\n          {children}\n        </Popover.Content>\n      </Popover.Portal>\n    </Popover.Root>\n  )\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [

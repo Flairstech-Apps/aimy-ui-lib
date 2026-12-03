@@ -4,6 +4,7 @@
   "group": "Libraries and hooks",
   "kind": "lib",
   "description": "The shapes every AI component reads: Turn (speaker, text, status: thinking, streaming, done, stopped, failed), Person, Basis, Attachment, ReasoningStep, Rating. Map your stream (SignalR, the Vercel AI SDK) to these once.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-run/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/ai-types.json",
   "exports": [
     {
@@ -21,7 +22,9 @@
       "description": "Where one tool call is in its life: one scale for every backend, which the adapters map onto (AI SDK tool parts, AG-UI events, LangGraph's tool calls, MCP Apps' notifications), so every part reads the same thing. - input-streaming: its arg…"
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { toolCallEnded, type ToolCall } from \"@/lib/ai-types\"\n\n// One lifecycle for every tool call, whatever the agent framework: input-streaming, running,\n// awaiting-approval, approved, output, error, denied, cancelled.\nexport function stillRunning(calls: ToolCall[]) {\n  return calls.filter((c) => !toolCallEnded(c.state))\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [

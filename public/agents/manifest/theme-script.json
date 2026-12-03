@@ -4,6 +4,7 @@
   "group": "Also in the registry",
   "kind": "component",
   "description": "Put inside <head>. Applies the saved theme before first paint so a light-theme user never sees a dark flash.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/app-shell/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/theme-script.json",
   "exports": [
     {
@@ -13,7 +14,9 @@
       "props": []
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { ThemeScript } from \"@/components/theme-script\"\n\n// In the document's head, before anything paints, so the page opens in the person's theme and never flashes the other.\nexport function Head() {\n  return (\n    <head>\n      <ThemeScript />\n    </head>\n  )\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [],

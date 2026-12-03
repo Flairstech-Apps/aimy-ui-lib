@@ -280,7 +280,9 @@
       "definition": "type Direction = \"up\" | \"down\" | \"left\" | \"right\""
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { createStore, reducedMotion, tokenMs } from \"@/lib/behaviors\"\n\n// The plain-TypeScript core the parts are built on: a tiny store, and the motion tokens read from CSS.\nconst store = createStore({ open: false })\nexport function toggle() {\n  store.set({ open: !store.get().open })\n}\nexport const fadeMs = () => (reducedMotion() ? 0 : tokenMs(\"--t-base\", 200))"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [

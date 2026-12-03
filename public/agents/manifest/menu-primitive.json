@@ -4,6 +4,7 @@
   "group": "Libraries and hooks",
   "kind": "lib",
   "description": "Root, Trigger, Portal, Content, Item, CheckboxItem, RadioGroup, RadioItem, ItemIndicator, Label, Separator and Group for a menu button's menu: arrows, Home, End, typeahead, Enter or Space to choose; Escape, Tab or a press outside closes and focus returns.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/menu/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/menu-primitive.json",
   "exports": [
     {
@@ -362,7 +363,9 @@
       "description": "The event an outside press or outside focus hands to its handler; preventDefault() keeps the layer open."
     }
   ],
-  "examples": [],
+  "examples": [
+    "import * as Primitive from \"@/lib/menu-primitive\"\n\n// Use Menu (@aimy/menu) for a menu. The primitive is for a part the library doesn't have that must\n// behave like one: arrow keys, Home and End, typeahead, Escape, focus back on the trigger.\nexport function RowMenu({ onArchive, onRename }: { onArchive: () => void; onRename: () => void }) {\n  return (\n    <Primitive.Root>\n      <Primitive.Trigger aria-label=\"More for Kestrel Logistics\">More</Primitive.Trigger>\n      <Primitive.Portal>\n        <Primitive.Content align=\"end\" className=\"rounded-md bg-card p-1\">\n          <Primitive.Item onSelect={onRename}>Rename Kestrel Logistics</Primitive.Item>\n          <Primitive.Separator />\n          <Primitive.Item onSelect={onArchive}>Archive Kestrel Logistics</Primitive.Item>\n        </Primitive.Content>\n      </Primitive.Portal>\n    </Primitive.Root>\n  )\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [

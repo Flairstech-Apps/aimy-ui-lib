@@ -524,7 +524,10 @@
       ],
       "registryDependencies": [
         "@aimy/theme-constants"
-      ]
+      ],
+      "meta": {
+        "docs": "/foundations/behaviors/"
+      }
     },
     {
       "name": "behaviors-testing",
@@ -543,7 +546,10 @@
       ],
       "registryDependencies": [
         "@aimy/behaviors"
-      ]
+      ],
+      "meta": {
+        "docs": "/foundations/behaviors/"
+      }
     },
     {
       "name": "behaviors-agent",
@@ -563,7 +569,10 @@
       "registryDependencies": [
         "@aimy/behaviors",
         "@aimy/ai-types"
-      ]
+      ],
+      "meta": {
+        "docs": "/components/agent-bridge/"
+      }
     },
     {
       "name": "generative-ui-core",
@@ -575,7 +584,10 @@
           "path": "registry/aimy/lib/generative-ui.ts",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/generative-ui/"
+      }
     },
     {
       "name": "popper-primitive",
@@ -590,7 +602,10 @@
       ],
       "registryDependencies": [
         "@aimy/behaviors"
-      ]
+      ],
+      "meta": {
+        "docs": "/components/tooltip/"
+      }
     },
     {
       "name": "dialog-primitive",
@@ -605,7 +620,10 @@
       ],
       "registryDependencies": [
         "@aimy/behaviors"
-      ]
+      ],
+      "meta": {
+        "docs": "/components/dialog/"
+      }
     },
     {
       "name": "popover-primitive",
@@ -621,7 +639,10 @@
       "registryDependencies": [
         "@aimy/behaviors",
         "@aimy/popper-primitive"
-      ]
+      ],
+      "meta": {
+        "docs": "/components/tooltip/"
+      }
     },
     {
       "name": "tooltip-primitive",
@@ -637,7 +658,10 @@
       "registryDependencies": [
         "@aimy/behaviors",
         "@aimy/popper-primitive"
-      ]
+      ],
+      "meta": {
+        "docs": "/components/tooltip/"
+      }
     },
     {
       "name": "menu-primitive",
@@ -653,7 +677,10 @@
       "registryDependencies": [
         "@aimy/behaviors",
         "@aimy/popper-primitive"
-      ]
+      ],
+      "meta": {
+        "docs": "/components/menu/"
+      }
     },
     {
       "name": "select-primitive",
@@ -669,7 +696,10 @@
       "registryDependencies": [
         "@aimy/behaviors",
         "@aimy/popper-primitive"
-      ]
+      ],
+      "meta": {
+        "docs": "/components/select/"
+      }
     },
     {
       "name": "theme-constants",
@@ -681,7 +711,10 @@
           "path": "registry/aimy/lib/theme.ts",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/app-shell/"
+      }
     },
     {
       "name": "use-theme",
@@ -696,7 +729,10 @@
       ],
       "registryDependencies": [
         "@aimy/theme-constants"
-      ]
+      ],
+      "meta": {
+        "docs": "/components/app-shell/"
+      }
     },
     {
       "name": "theme-script",
@@ -712,7 +748,10 @@
           "path": "registry/aimy/ui/theme-script.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/app-shell/"
+      }
     },
     {
       "name": "theme-toggle",
@@ -733,7 +772,10 @@
           "path": "registry/aimy/ui/theme-toggle.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/app-shell/"
+      }
     },
     {
       "name": "icon",
@@ -751,7 +793,10 @@
           "path": "registry/aimy/ui/icon.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/foundations/icons/"
+      }
     },
     {
       "name": "aimy-mark",
@@ -766,7 +811,10 @@
           "path": "registry/aimy/brand/aimy-mark.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/foundations/logo/"
+      }
     },
     {
       "name": "button",
@@ -1027,7 +1075,10 @@
           "path": "registry/aimy/ui/input.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/field/"
+      }
     },
     {
       "name": "textarea",
@@ -1047,7 +1098,10 @@
           "path": "registry/aimy/ui/textarea.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/field/"
+      }
     },
     {
       "name": "search-field",
@@ -1260,7 +1314,10 @@
           "path": "registry/aimy/ui/password-field.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/field/"
+      }
     },
     {
       "name": "copy-button",
@@ -1471,7 +1528,10 @@
           "path": "registry/aimy/ui/popover.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/tooltip/"
+      }
     },
     {
       "name": "calendar",
@@ -1490,7 +1550,10 @@
           "path": "registry/aimy/ui/calendar.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/date-picker/"
+      }
     },
     {
       "name": "date-picker",
@@ -1707,7 +1770,10 @@
           "path": "registry/aimy/lib/ai-types.ts",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/agent-run/"
+      }
     },
     {
       "name": "announce",
@@ -1750,7 +1816,10 @@
           "path": "registry/aimy/lib/agent-mock.ts",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/agent-run/"
+      }
     },
     {
       "name": "a2ui",
@@ -1766,7 +1835,10 @@
           "path": "registry/aimy/lib/a2ui.ts",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/a2ui-surface/"
+      }
     },
     {
       "name": "ag-ui",
@@ -1800,7 +1872,10 @@
           "path": "registry/aimy/lib/ai-sdk.ts",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/agent-run/"
+      }
     },
     {
       "name": "text-match",
@@ -1814,7 +1889,10 @@
           "path": "registry/aimy/lib/text-match.ts",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/highlight/"
+      }
     },
     {
       "name": "shortcuts",
@@ -2065,7 +2143,10 @@
           "path": "registry/aimy/hooks/use-voice.ts",
           "type": "registry:hook"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/voice-mode/"
+      }
     },
     {
       "name": "orb",
@@ -2097,7 +2178,10 @@
           "path": "registry/aimy/lib/pet-engine.ts",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/aimy-pet/"
+      }
     },
     {
       "name": "pet",
@@ -2111,7 +2195,10 @@
           "path": "registry/aimy/lib/pet.ts",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/aimy-pet/"
+      }
     },
     {
       "name": "aimy-pet",
@@ -2154,7 +2241,10 @@
           "path": "registry/aimy/ui/voice-stage.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/voice-mode/"
+      }
     },
     {
       "name": "note-taker",
@@ -2241,7 +2331,10 @@
           "path": "registry/aimy/ui/source-list.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/citation/"
+      }
     },
     {
       "name": "trust-disclosure",
@@ -2297,7 +2390,10 @@
           "path": "registry/aimy/ui/score.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/confidence/"
+      }
     },
     {
       "name": "source-line",
@@ -2314,7 +2410,10 @@
           "path": "registry/aimy/ui/source-line.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/citation/"
+      }
     },
     {
       "name": "work-state",
@@ -2958,7 +3057,10 @@
           "path": "registry/aimy/ui/conflict-pair.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/change-review/"
+      }
     },
     {
       "name": "version-list",
@@ -3111,7 +3213,10 @@
           "path": "registry/aimy/ui/memory-panel.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/memory/"
+      }
     },
     {
       "name": "aimy-note",
@@ -3257,7 +3362,10 @@
           "path": "registry/aimy/ui/memory-list.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/memory/"
+      }
     },
     {
       "name": "notification-bell",
@@ -3967,7 +4075,10 @@
           "path": "registry/aimy/ui/rail.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/rail-door/"
+      }
     },
     {
       "name": "notification-center",
@@ -4075,7 +4186,10 @@
           "path": "registry/aimy/ui/deck.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "meta": {
+        "docs": "/components/horizon-deck/"
+      }
     },
     {
       "name": "horizon-deck",

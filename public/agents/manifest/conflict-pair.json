@@ -30,7 +30,9 @@
       "definition": "type Side = \"top\" | \"right\" | \"bottom\" | \"left\""
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { ConflictPair } from \"@/components/conflict-pair\"\n\n// Two sources that disagree, side by side, so the person picks the one that's right.\nexport function RefundConflict({ review }: { review: (title: string) => void }) {\n  return (\n    <ConflictPair\n      sides={[\n        { source: { id: \"a\", title: \"Refund policy 2025\", status: \"outdated\" }, says: \"Refunds within 14 days.\", meta: \"Confluence · used 14 times in 90 days\" },\n        { source: { id: \"b\", title: \"Refund policy 2026\", status: \"current\" }, says: \"Refunds within 30 days.\", meta: \"Zendesk · used twice\" },\n      ]}\n      onPick={(side) => review(side.source.title)}\n    />\n  )\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [],

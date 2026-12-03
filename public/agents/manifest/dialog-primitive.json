@@ -4,6 +4,7 @@
   "group": "Libraries and hooks",
   "kind": "lib",
   "description": "Root, Trigger, Portal, Overlay, Content, Title, Description and Close for a modal: focus moves in and is trapped, Escape or a press outside closes, focus returns, the page behind can't scroll and is hidden from screen readers, and the panel stays until its close animation ends. Dialog, Sheet, Canvas and VoiceStage are built on it.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/dialog/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/dialog-primitive.json",
   "exports": [
     {
@@ -191,7 +192,9 @@
       "description": "The event an outside press or outside focus hands to its handler; preventDefault() keeps the layer open."
     }
   ],
-  "examples": [],
+  "examples": [
+    "import * as Primitive from \"@/lib/dialog-primitive\"\n\n// Use Dialog (@aimy/dialog) for a dialog. The primitive is for a part the library doesn't have that must\n// behave like one: focus moves in and is trapped, Escape closes, focus returns, the page behind is inert.\nexport function ShortcutsSheet({ children }: { children: React.ReactNode }) {\n  return (\n    <Primitive.Root>\n      <Primitive.Trigger>Keyboard shortcuts</Primitive.Trigger>\n      <Primitive.Portal>\n        <Primitive.Overlay className=\"fixed inset-0 bg-scrim\" />\n        <Primitive.Content className=\"fixed inset-x-4 top-20 rounded-lg bg-card p-6\">\n          <Primitive.Title className=\"text-sm font-semibold text-ink\">Keyboard shortcuts</Primitive.Title>\n          <Primitive.Description className=\"text-xs text-ink-secondary\">Every shortcut on this page.</Primitive.Description>\n          {children}\n          <Primitive.Close>Close</Primitive.Close>\n        </Primitive.Content>\n      </Primitive.Portal>\n    </Primitive.Root>\n  )\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [

@@ -6,7 +6,9 @@
   "description": "Starts AiMY UI in an existing React app in one command: the theme and fonts, cn, the theme toggle, toast with undo, and the rules for AI agents, for every agent and not only Claude: AGENTS.md (Codex, Copilot, Cursor, Windsurf), GEMINI.md (Gemini CLI), Copilot's instructions file, and the aimy-ui, build, review, visual review, presentations and upgrade skills in .claude/skills and .agents/skills, so the first screen any agent builds already follows AiMY's doctrine.",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/init.json",
   "exports": [],
-  "examples": [],
+  "examples": [
+    "# Every agent's rules, the skills, the ESLint config and the MCP server, in one command:\nnpx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/init.json"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [

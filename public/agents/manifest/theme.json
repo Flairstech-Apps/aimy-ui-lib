@@ -6,7 +6,9 @@
   "description": "Install first. Adds the AiMY tokens (colour, type, spacing, radius, shadow, motion, layers), Poppins and JetBrains Mono, the transitions.dev snippets and base styles, and maps them to Tailwind v4 so classes read in AiMY's words (bg-card, text-ink, text-meta). Switches off Tailwind's own palette and type scale, so off-system values fail to build. Dark is the default; light is data-theme=\"light\". Installs the tokens package straight from this site, so it needs no .npmrc line.",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/theme.json",
   "exports": [],
-  "examples": [],
+  "examples": [
+    "/* app/globals.css: the tokens, Poppins and JetBrains Mono, mapped to Tailwind v4 (bg-card, text-ink, text-meta). */\n/* Install first: npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/theme.json */\n@import \"tailwindcss\";\n@import \"@flairstech-aimy/tokens/tailwind.css\";\n\n/* Dark is the default; light is <html data-theme=\"light\">. */"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [],

@@ -38,7 +38,9 @@
       ]
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { CalendarClock } from \"lucide-react\"\nimport { Icon } from \"@/components/icon\"\n\n// A Lucide icon on the type's sizes and stroke. With a label it is said; without one it is hidden from screen readers.\nexport function Due() {\n  return <Icon icon={CalendarClock} size=\"sm\" label=\"Due date\" />\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [],

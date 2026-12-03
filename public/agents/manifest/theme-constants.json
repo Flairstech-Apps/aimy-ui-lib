@@ -4,6 +4,7 @@
   "group": "Libraries and hooks",
   "kind": "lib",
   "description": "THEME_KEY (aimy-ds-theme) and themeScript, the pre-paint script, in a plain module so a Next.js server component can render it in <head>.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/app-shell/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/theme-constants.json",
   "exports": [
     {
@@ -19,7 +20,9 @@
       "description": "Runs before first paint (put it in <head>) so a saved light theme never flashes dark. Dark is the default; light is <html data-theme=\"light\">."
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { THEME_KEY, themeScript } from \"@/lib/theme\"\n\n// The key the theme is stored under, and the script that applies it before paint (ThemeScript renders it).\nexport const storedTheme = () => localStorage.getItem(THEME_KEY)\nexport const inlineScript = themeScript"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [],

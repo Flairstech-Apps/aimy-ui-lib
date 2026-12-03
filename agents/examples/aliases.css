@@ -1,0 +1,4 @@
+/* For Sales and Knowledge only: old names (--qa-accent, --hairline, --ai-text) mapped to the library's, */
+/* so a product adopts components without renaming. A new product never needs it. */
+@import "@flairstech-aimy/tokens/tailwind.css";
+@import "@flairstech-aimy/tokens/aliases.css";

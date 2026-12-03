@@ -4,6 +4,7 @@
   "group": "Libraries and hooks",
   "kind": "lib",
   "description": "Root, Trigger, Value, Icon, Portal, Content, Viewport, Item and ItemText for a select: opens by press or keys, arrows and typeahead inside, the chosen option shows on the trigger.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/select/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/select-primitive.json",
   "exports": [
     {
@@ -283,7 +284,9 @@
       "description": "The event an outside press or outside focus hands to its handler; preventDefault() keeps the layer open."
     }
   ],
-  "examples": [],
+  "examples": [
+    "import * as Primitive from \"@/lib/select-primitive\"\n\n// Use Select (@aimy/select) for a choice from a list. The primitive is for a part the library doesn't have\n// that must behave like one: a listbox with arrow keys, typeahead and the chosen option said.\nexport function StagePicker({ value, onValueChange }: { value: string; onValueChange: (v: string) => void }) {\n  return (\n    <Primitive.Root value={value} onValueChange={onValueChange}>\n      <Primitive.Trigger aria-label=\"Stage\">\n        <Primitive.Value />\n      </Primitive.Trigger>\n      <Primitive.Portal>\n        <Primitive.Content className=\"rounded-md bg-card p-1\">\n          <Primitive.Viewport>\n            {[\"Proposal\", \"Negotiation\", \"Won\"].map((s) => (\n              <Primitive.Item key={s} value={s}>\n                <Primitive.ItemText>{s}</Primitive.ItemText>\n              </Primitive.Item>\n            ))}\n          </Primitive.Viewport>\n        </Primitive.Content>\n      </Primitive.Portal>\n    </Primitive.Root>\n  )\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [

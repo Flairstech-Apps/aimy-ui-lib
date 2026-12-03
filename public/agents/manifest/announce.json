@@ -4,7 +4,6 @@
   "group": "Libraries and hooks",
   "kind": "lib",
   "description": "One polite and one assertive live region for the whole page, shared with the behaviours: announce(message) says AiMY's status to screen readers once, in one place, without showing anything or moving focus. Never the words of an answer as they stream; Message says aria-busy while it streams.",
-  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/recovery/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/announce.json",
   "exports": [
     {
@@ -14,7 +13,9 @@
       "description": "Says a message to screen readers without moving focus or showing anything."
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { announce } from \"@/lib/announce\"\n\n// One live region for the whole page: say what changed, politely; assertive only for a run that failed.\nexport function saved(count: number) {\n  announce(`${count} contacts saved`)\n}\nexport function runFailed() {\n  announce(\"AiMY couldn't finish the renewal\", \"assertive\")\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [],

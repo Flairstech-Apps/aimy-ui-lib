@@ -4,6 +4,7 @@
   "group": "Libraries and hooks",
   "kind": "lib",
   "description": "The pets showcase engine, verbatim (aimy-pet-states, 27 Nov 2026): the state machine, every pet's drawing code, the cast, the speech bubble and movement, run once in a private scope. Loaded on demand by AimyPet.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/aimy-pet/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/pet-engine.json",
   "exports": [
     {
@@ -13,7 +14,9 @@
       "description": "Runs the pet scripts once and returns their APIs. Browser only."
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { AimyPet } from \"@/components/aimy-pet\"\n\n// The pets' engine runs inside AimyPet, once, in the browser: draw a pet with AimyPet, never the engine.\nexport function SalesPet() {\n  return <AimyPet character=\"lilac\" look=\"sticker\" state=\"idle\" />\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [],

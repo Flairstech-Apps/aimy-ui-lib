@@ -42,7 +42,9 @@
       "definition": "type MockToolCall = {\n  name: string\n  callId: string\n  id: string\n  input: Record<string, unknown>\n  args: Record<string, unknown>\n  output: unknown\n  status: \"running\" | \"finished\" | \"error\"\n  error?: string\n}"
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { AgentPlan } from \"@/components/agent-plan\"\nimport { Button } from \"@/components/button\"\nimport { Message } from \"@/components/message\"\nimport { streamWords, useMockStream } from \"@/lib/agent-mock\"\nimport { planFromTodos } from \"@/lib/agent-run\"\n\n// A scripted run, shaped like LangChain's useStream: build and demo the screen with no backend, then\n// swap this one line for useStream({ apiUrl, assistantId }).\nconst SCRIPT = [\n  { todos: [{ content: \"Find Kestrel's contract\", status: \"in_progress\" as const }] },\n  { after: 400, todos: [{ content: \"Find Kestrel's contract\", status: \"completed\" as const }] },\n  ...streamWords(\"The contract renews on 31 January.\"),\n]\n\nexport function RenewalRun() {\n  const stream = useMockStream(SCRIPT)\n  const answer = stream.messages.at(-1)\n  return (\n    <>\n      <AgentPlan items={planFromTodos(stream.values.todos)} />\n      {answer ? <Message speaker=\"aimy\">{answer.content}</Message> : null}\n      <Button onClick={() => stream.submit({ messages: [{ type: \"human\", content: \"When does Kestrel renew?\" }] })}>Ask AiMY</Button>\n    </>\n  )\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [

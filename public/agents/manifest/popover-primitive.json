@@ -4,6 +4,7 @@
   "group": "Libraries and hooks",
   "kind": "lib",
   "description": "Root, Anchor, Trigger, Portal, Content and Close for a panel tied to a control: opens beside it, focus moves in and returns, Escape, a press outside or focus leaving closes it.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tooltip/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/popover-primitive.json",
   "exports": [
     {
@@ -216,7 +217,9 @@
       "description": "The event an outside press or outside focus hands to its handler; preventDefault() keeps the layer open."
     }
   ],
-  "examples": [],
+  "examples": [
+    "import * as Primitive from \"@/lib/popover-primitive\"\n\n// Use Popover (@aimy/popover) for a popover. The primitive is for a part the library doesn't have that\n// opens a small panel you can click into, placed beside its trigger and flipped when there's no room.\nexport function FilterPanel({ children }: { children: React.ReactNode }) {\n  return (\n    <Primitive.Root>\n      <Primitive.Trigger>Filters</Primitive.Trigger>\n      <Primitive.Portal>\n        <Primitive.Content side=\"bottom\" align=\"start\" sideOffset={6} className=\"rounded-md bg-card p-3\">\n          {children}\n          <Primitive.Close>Done</Primitive.Close>\n        </Primitive.Content>\n      </Primitive.Portal>\n    </Primitive.Root>\n  )\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [

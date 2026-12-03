@@ -4,6 +4,7 @@
   "group": "Libraries and hooks",
   "kind": "lib",
   "description": "Provider, Root, Trigger, Portal and Content for a hint on hover (after a delay) or keyboard focus (at once); moving between tooltips skips the delay.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tooltip/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/tooltip-primitive.json",
   "exports": [
     {
@@ -175,7 +176,9 @@
       "description": "The event an outside press or outside focus hands to its handler; preventDefault() keeps the layer open."
     }
   ],
-  "examples": [],
+  "examples": [
+    "import * as Primitive from \"@/lib/tooltip-primitive\"\n\n// Use Tooltip (@aimy/tooltip) for a tooltip. The primitive is for a part the library doesn't have that\n// needs a short hint on hover and focus, never something you click into.\nexport function Hint({ label, children }: { label: string; children: React.ReactElement }) {\n  return (\n    <Primitive.Provider>\n      <Primitive.Root>\n        <Primitive.Trigger asChild>{children}</Primitive.Trigger>\n        <Primitive.Portal>\n          <Primitive.Content side=\"top\" sideOffset={6} className=\"rounded-sm bg-raised px-2 py-1 text-2xs text-ink\">\n            {label}\n          </Primitive.Content>\n        </Primitive.Portal>\n      </Primitive.Root>\n    </Primitive.Provider>\n  )\n}"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [

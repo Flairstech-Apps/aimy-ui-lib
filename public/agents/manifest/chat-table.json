@@ -108,7 +108,9 @@
       "definition": "type SortState = { key: string; dir: SortDir } | null"
     }
   ],
-  "examples": [],
+  "examples": [
+    "import { ChatTable } from \"@/components/chat-table\"\n\ntype Deal = { id: string; company: string; value: number }\nconst rows: Deal[] = [\n  { id: \"1\", company: \"Kestrel Logistics\", value: 48000 },\n  { id: \"2\", company: \"Atlas Energy\", value: 31000 },\n]\n\n// A table inside AiMY's reply: it sorts, and in a narrow reply it turns into rows instead of scrolling.\nexport function DealsInReply() {\n  return (\n    <ChatTable<Deal>\n      label=\"Deals due this month\"\n      rows={rows}\n      rowKey={(r) => r.id}\n      columns={[\n        { key: \"company\", header: \"Company\", cell: (r) => r.company, sort: (a, b) => a.company.localeCompare(b.company) },\n        { key: \"value\", header: \"Value\", cell: (r) => `£${r.value.toLocaleString(\"en-GB\")}`, sort: (a, b) => a.value - b.value },\n      ]}\n    />\n  )\n}"
+  ],
   "do": [
     "Wrap long text with wrapCell.",
     "Use the Ranked list when each row needs its reason read."
