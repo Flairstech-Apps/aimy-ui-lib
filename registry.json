@@ -54,6 +54,11 @@
           "target": "~/GEMINI.md"
         },
         {
+          "path": "starter/CLAUDE.md",
+          "type": "registry:file",
+          "target": "~/CLAUDE.md"
+        },
+        {
           "path": "starter/.github/instructions/aimy-ui.instructions.md",
           "type": "registry:file",
           "target": "~/.github/instructions/aimy-ui.instructions.md"

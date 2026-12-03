@@ -11,6 +11,7 @@
 //   …/.claude/skills/aimy-ui-*/SKILL.md       the task skills (agents/skills/*.md), in both starters
 //   …/.agents/skills/aimy-ui*/SKILL.md        the same skills for Codex, Gemini CLI, Cursor and Windsurf
 //   …/GEMINI.md                               Gemini CLI's rules file, importing AGENTS.md
+//   …/CLAUDE.md                               Claude Code's, importing AGENTS.md (it doesn't read AGENTS.md itself)
 //   …/.github/instructions/aimy-ui.instructions.md  the rules for Copilot (its code review reads only these)
 //   registry.json, the init item's files      so `add …/r/init.json` installs all of the above
 //   public/skills/<name>/SKILL.md             every skill, served for init and the MCP server
@@ -323,6 +324,12 @@ const gemini = `<!-- Written by scripts/agent-files.mjs. Gemini CLI reads this f
 
 @./AGENTS.md
 `
+// Claude Code reads CLAUDE.md, not AGENTS.md (found by the agent bench, 3 Dec 2026): without this, a Claude
+// Code session in an AiMY project never sees the rules unless a skill fires.
+const claudeMd = `<!-- Written by scripts/agent-files.mjs. Claude Code reads this file; the rules live in AGENTS.md. -->
+
+@AGENTS.md
+`
 const copilot = `---
 applyTo: "**"
 description: AiMY UI's rules for every screen in an AiMY product.
@@ -337,6 +344,7 @@ const SKILL_DIRS = [".claude/skills", ".agents/skills"]
 const STARTERS = ["starter", "starter-next"]
 for (const s of STARTERS) {
   out[`${s}/GEMINI.md`] = gemini
+  out[`${s}/CLAUDE.md`] = claudeMd
   out[`${s}/.github/instructions/aimy-ui.instructions.md`] = copilot
   for (const d of SKILL_DIRS) {
     out[`${s}/${d}/aimy-ui/SKILL.md`] = skill
@@ -357,6 +365,7 @@ for (const k of SKILLS)
   const files = [
     { path: "agents/AGENTS.md", type: "registry:file", target: "~/AGENTS.md" },
     { path: "starter/GEMINI.md", type: "registry:file", target: "~/GEMINI.md" },
+    { path: "starter/CLAUDE.md", type: "registry:file", target: "~/CLAUDE.md" },
     {
       path: "starter/.github/instructions/aimy-ui.instructions.md",
       type: "registry:file",
