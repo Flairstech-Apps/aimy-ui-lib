@@ -12,6 +12,8 @@
 //   rules   AGENTS.md (CLAUDE.md imports it) and the skills, as init installs them; no MCP
 //   mcp     rules and the AiMY UI MCP server
 //   loop    mcp, and the brief asks it to run check_code until it finds nothing
+//   review  loop, and look_at_screen (bench/agent/look-mcp.mjs): the screen drawn in Chrome and audited,
+//           fixed and looked at again, three looks at most
 // Harnesses: claude (Claude Code, `claude -p`, project settings only, only the bench's MCP server),
 // codex (`codex exec`; not tried here). Claude Code still reads the user's own ~/.claude/CLAUDE.md;
 // every condition sees the same one. Answers land in answers/<harness>/<condition>/<n>/<task>/, with
@@ -36,8 +38,10 @@ const parallel = Math.max(1, Number(arg("parallel", "1")))
 const model = arg("model")
 const mcpUrl = arg("mcp-url", "https://aimy-ui-lib.aimy.flairstech.com/mcp")
 const only = arg("tasks")?.split(",")
-if (!["bare", "rules", "mcp", "loop"].includes(condition)) throw new Error(`Unknown condition ${condition}`)
-const withMcp = condition === "mcp" || condition === "loop"
+if (!["bare", "rules", "mcp", "loop", "review"].includes(condition)) throw new Error(`Unknown condition ${condition}`)
+const withMcp = condition === "mcp" || condition === "loop" || condition === "review"
+// review: loop, and a local tool that draws the screen in Chrome and runs the visual audit (bench/agent/look-mcp.mjs).
+const REVIEW = "\n\nThen call look_at_screen to see the screen drawn and audited. Fix what it finds, and look again: three looks at most. Keep the best version."
 
 const brief = readFileSync(path.join(ROOT, "bench/agent/BRIEF.md"), "utf8").trim()
 const LOOP = "\n\nBefore you stop, run the AiMY UI MCP server's check_code on every file in answer/, fix every break, and run it again until it finds nothing."
@@ -59,7 +63,11 @@ function project(task) {
       if (existsSync(path.join(ROOT, from))) cpSync(path.join(ROOT, from), path.join(dir, to), { recursive: true })
   if (condition === "bare")
     for (const f of ["AGENTS.md", "CLAUDE.md", "GEMINI.md", ".claude/skills", ".agents/skills", ".github/instructions"]) rmSync(path.join(dir, f), { recursive: true, force: true })
-  if (withMcp) writeFileSync(path.join(dir, ".mcp.json"), JSON.stringify({ mcpServers: { "aimy-ui": { type: "http", url: mcpUrl } } }, null, 2))
+  if (withMcp) {
+    const servers = { "aimy-ui": { type: "http", url: mcpUrl } }
+    if (condition === "review") servers["aimy-look"] = { type: "stdio", command: process.execPath, args: [path.join(ROOT, "bench/agent/look-mcp.mjs"), "--task", task.id] }
+    writeFileSync(path.join(dir, ".mcp.json"), JSON.stringify({ mcpServers: servers }, null, 2))
+  }
   mkdirSync(path.join(dir, "answer"), { recursive: true })
   if (task.start) cpSync(path.join(ROOT, "bench/agent", task.start), path.join(dir, "answer"), { recursive: true })
   return dir
@@ -85,11 +93,11 @@ const quoted = (s) => (process.platform === "win32" ? `"${s.replace(/"/g, '\\"')
 
 async function run(task, dir) {
   const head = task.parts === "starter" ? brief.replace("every AiMY UI part is already there, so there is nothing to install", "only the starter's own parts are there, and nothing can be installed") : brief
-  const prompt = `${head}\n\n## The task\n\n${task.brief}${condition === "loop" ? LOOP : ""}`
+  const prompt = `${head}\n\n## The task\n\n${task.brief}${condition === "loop" || condition === "review" ? LOOP : ""}${condition === "review" ? REVIEW : ""}`
   const started = Date.now()
   if (harness === "claude") {
     const args = ["-p", quoted(prompt), "--output-format", "json", "--permission-mode", "acceptEdits", "--max-turns", "80", "--setting-sources", "project,local", "--strict-mcp-config"]
-    if (withMcp) args.push("--mcp-config", ".mcp.json", "--allowedTools", "mcp__aimy-ui")
+    if (withMcp) args.push("--mcp-config", ".mcp.json", "--allowedTools", condition === "review" ? "mcp__aimy-ui,mcp__aimy-look" : "mcp__aimy-ui")
     if (model) args.push("--model", model)
     const r = await exec("claude", args, dir)
     let out

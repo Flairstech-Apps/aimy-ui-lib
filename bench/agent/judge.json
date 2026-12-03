@@ -1,0 +1,14 @@
+{
+  "$comment": "The model judge's checklist: yes-or-no questions about things visible in one screenshot, asked one per call, each with Unknown allowed. Never a 1-7 score: absolute UI scores match people only 35-38% of the time. Use a judge from a different model family from the agent being judged. Calibrate on 30 to 50 screenshots a person has labelled (scripts/agent-bench-judge.mjs calibrate), and drop any item whose agreement (Cohen's kappa) is under 0.6. Sub-2px alignment belongs to the visual audit's numbers, not to a judge. 'bad' is the answer that means a break.",
+  "items": [
+    { "id": "one-filled-button", "question": "Is there more than one filled (solid colour) button visible at once?", "bad": "yes" },
+    { "id": "number-alone", "question": "Is there a number on the screen with nothing beside it saying what it is compared with (a target, a limit, last period, a usual day) and no action next to it?", "bad": "yes" },
+    { "id": "faded-text", "question": "Is any text shown faded or greyed out to say it is disabled, old or less important?", "bad": "yes" },
+    { "id": "sparkles", "question": "Is anything marked with a sparkle or star icon to say it is AI?", "bad": "yes" },
+    { "id": "cut-off", "question": "Is any text cut off with an ellipsis (…) or clipped at an edge, so a word or number can't be read in full?", "bad": "yes" },
+    { "id": "overlap", "question": "Do any two things overlap, or does anything run past the edge of the screen?", "bad": "yes" },
+    { "id": "side-stripe", "question": "Does any card or row have a coloured stripe down its left or right edge?", "bad": "yes" },
+    { "id": "vague-button", "question": "Does any button say only OK, Submit, Yes, Go, Approve or Learn more, instead of naming what it does?", "bad": "yes" },
+    { "id": "state-by-colour", "question": "Is any state (done, late, at risk, failed) shown by colour alone, with no word or icon?", "bad": "yes" }
+  ]
+}
