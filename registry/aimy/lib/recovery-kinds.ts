@@ -87,7 +87,8 @@ export const RECOVERY_COPY: Record<RecoveryKind, RecoveryCopy> = {
   },
   timeout: {
     title: "This is taking longer than expected",
-    message: "The request timed out. Check your connection and try again.",
+    // A slow server, not a lost connection: that is the connection state, said only when the browser confirms it.
+    message: "The service didn't answer in time. It may just be busy, so try again in a moment.",
     action: "Try again",
     tone: "err",
   },

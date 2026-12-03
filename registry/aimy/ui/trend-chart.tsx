@@ -40,6 +40,8 @@ export type TrendRange = {
 type TrendChartProps = {
   ranges: TrendRange[]
   title?: React.ReactNode
+  /** The title's heading level, to fit the page's outline (an h2 under the page's h1). Default 3. */
+  titleLevel?: 2 | 3 | 4
   goal?: { value: number; label: string }
   /** The scale; fitted to the data if left out. QA's was 0 to 100. */
   domain?: [number, number]
@@ -62,6 +64,7 @@ const r2 = (v: number) => Math.round(v * 100) / 100
 export function TrendChart({
   ranges,
   title,
+  titleLevel = 3,
   goal,
   domain,
   tick: tickProp,
@@ -137,7 +140,7 @@ export function TrendChart({
     return (
       <div className={cn("qa-trend", className)} data-slot="trend-chart">
         <div className="qa-trend-top">
-          {title ? <h3 className="text-meta font-bold text-d50">{title}</h3> : <span />}
+          {title ? <TitleTag level={titleLevel}>{title}</TitleTag> : <span />}
           {controls}
         </div>
         <div className="qa-trend-empty">No scores in this range yet.</div>
@@ -201,7 +204,7 @@ export function TrendChart({
   return (
     <div className={cn("qa-trend", arriving && "is-arriving", className)} data-slot="trend-chart">
       <div className="qa-trend-top">
-        {title ? <h3 className="text-meta font-bold text-d50">{title}</h3> : <span />}
+        {title ? <TitleTag level={titleLevel}>{title}</TitleTag> : <span />}
         {controls}
       </div>
       <div className="qa-trend-stats">
@@ -385,4 +388,10 @@ export function TrendChart({
       </span>
     </div>
   )
+}
+
+/** The chart's title at the level the page needs; it looks the same at every level. */
+function TitleTag({ level, children }: { level: 2 | 3 | 4; children: React.ReactNode }) {
+  const H = `h${level}` as const
+  return <H className="text-meta font-bold text-d50">{children}</H>
 }

@@ -45,12 +45,28 @@ type CardTitleProps = React.ComponentProps<"button"> & {
   asChild?: boolean
   /** Heading level for the title's wrapper. */
   level?: 2 | 3 | 4
+  /**
+   * A title that opens nothing: plain words, no stretched hit area, no hover. On by itself when the
+   * title has no onClick and no link (asChild), so a card that is only a section never draws a button
+   * that does nothing.
+   */
+  plain?: boolean
 }
 
-/** Opens the record. Its hit area covers the whole card. */
-export function CardTitle({ asChild = false, level = 3, className, ...props }: CardTitleProps) {
-  const Comp = asChild ? Slot.Root : "button"
+/** Opens the record. Its hit area covers the whole card. With nothing to open, it is the card's plain heading. */
+export function CardTitle({ asChild = false, level = 3, plain, className, ...props }: CardTitleProps) {
   const Heading = `h${level}` as const
+  if (plain ?? (!asChild && !props.onClick && props.type !== "submit")) {
+    const { children } = props
+    return (
+      <Heading className="px-4 pt-1.5">
+        <span data-slot="card-heading" className={cn("text-lg leading-tight font-bold text-ink [overflow-wrap:anywhere]", className)}>
+          {children}
+        </span>
+      </Heading>
+    )
+  }
+  const Comp = asChild ? Slot.Root : "button"
   return (
     <Heading className="px-4 pt-1.5">
       <Comp

@@ -22,6 +22,12 @@
           "optional": true
         },
         {
+          "name": "titleLevel",
+          "type": "2 | 3 | 4",
+          "optional": true,
+          "description": "The title's heading level, to fit the page's outline (an h2 under the page's h1). Default 3."
+        },
+        {
           "name": "goal",
           "type": "{ value: number; label: string; }",
           "optional": true

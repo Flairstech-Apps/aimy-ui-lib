@@ -37,7 +37,7 @@
     {
       "name": "CardTitle",
       "kind": "component",
-      "description": "Opens the record. Its hit area covers the whole card.",
+      "description": "Opens the record. Its hit area covers the whole card. With nothing to open, it is the card's plain heading.",
       "props": [
         {
           "name": "asChild",
@@ -50,6 +50,12 @@
           "type": "2 | 3 | 4",
           "optional": true,
           "description": "Heading level for the title's wrapper."
+        },
+        {
+          "name": "plain",
+          "type": "boolean",
+          "optional": true,
+          "description": "A title that opens nothing: plain words, no stretched hit area, no hover. On by itself when the title has no onClick and no link (asChild), so a card that is only a section never draws a button that does nothing."
         }
       ],
       "inherits": 290
@@ -87,11 +93,13 @@
   ],
   "do": [
     "Make the title the way in, and put one or two actions in the foot.",
-    "Say the state with a Tag and tint the edge for warn and err."
+    "Say the state with a Tag and tint the edge for warn and err.",
+    "Leave out onClick when the card opens nothing: the title is then its plain heading, with no hover and no button (or pass plain)."
   ],
   "dont": [
     "Make the whole card a div with an onClick: it can't be reached by keyboard.",
-    "Draw a coloured stripe down the card's left edge."
+    "Draw a coloured stripe down the card's left edge.",
+    "Leave a title button that does nothing stretched over the card."
   ],
   "synonyms": [
     "panel",

@@ -22,6 +22,7 @@ export default function Page() {
         <div className="flex flex-col gap-3">
           <DoDont doText="Make the title the way in, and put one or two actions in the foot." dontText="Make the whole card a div with an onClick: it can't be reached by keyboard." />
           <DoDont doText="Say the state with a Tag and tint the edge for warn and err." dontText="Draw a coloured stripe down the card's left edge." />
+          <DoDont doText="Leave out onClick when the card opens nothing: the title is then its plain heading, with no hover and no button (or pass plain)." dontText="Leave a title button that does nothing stretched over the card." />
         </div>
       </Section>
       <Source>
