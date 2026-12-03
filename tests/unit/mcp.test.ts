@@ -53,6 +53,28 @@ describe("the MCP server", () => {
     expect((await tool("get_component", { name: "buton" })).isError).toBe(true)
   })
 
+  it("takes a part by the names the rules use: export names, spaces, @aimy/, and topic titles", async () => {
+    for (const name of ["ActionReview", "action review", "@aimy/action-review", "action-review.tsx"]) {
+      const r = await tool("get_component", { name })
+      expect(r.isError, name).toBeFalsy()
+      expect(r.content[0]!.text, name).toMatch(/^# .*\(`action-review`\)/)
+    }
+    expect((await tool("get_component", { name: "ActionReview" })).content[0]!.text).not.toMatch(/is part of/)
+    const shown = await tool("show_component", { name: "@aimy/Button" })
+    expect(shown.structuredContent?.name).toBe("button")
+    expect(shown.structuredContent?.docs).toMatch(/\/components\/button\//)
+    const lib = await tool("show_component", { name: "useMockStream" })
+    expect(lib.structuredContent?.name).toBe("agent-mock")
+    expect(lib.structuredContent).not.toHaveProperty("docs", `https://example.test/components/agent-mock/`)
+    expect((await tool("get_rules", { topic: "An agent at work" })).content[0]!.text).toMatch(/agent/i)
+    expect((await tool("get_rules", { topic: "AI: actions" })).isError).toBeFalsy()
+    expect((await tool("get_rules", { topic: "Containers & navigation" })).isError).toBeFalsy()
+    expect((await tool("get_rules", { topic: "rules-phones" })).isError).toBeFalsy()
+    const none = await tool("get_rules", { topic: "unicorns" })
+    expect(none.isError).toBe(true)
+    expect(none.content[0]!.text).toMatch(/The topics: .*rules-phones/)
+  })
+
   it("checks code with what to use instead, and says what it can't see when clean", async () => {
     const bad = await tool("check_code", { files: [{ path: "App.tsx", content: '<select name="x" />' }] })
     expect(bad.structuredContent).toMatchObject({ clean: false, breaks: [{ rule: "native-select" }] })

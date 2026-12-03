@@ -59,7 +59,7 @@ const TOOLS = [
       "Show one AiMY UI component to the person, drawn in AiMY's look in both themes, with its docs and install command. Use it when the person wants to see a part before choosing it, or to show what you are about to build with.",
     inputSchema: {
       type: "object",
-      properties: { name: { type: "string", description: 'The component\'s name, as search_components returns it, e.g. "action-review".' } },
+      properties: { name: { type: "string", description: 'The component\'s name as search_components returns it ("action-review"), or one of its exports as the rules name them ("ActionReview").' } },
       required: ["name"],
     },
     annotations: { readOnlyHint: true, openWorldHint: false },
@@ -87,7 +87,7 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        name: { type: "string", description: 'The component\'s name, as search_components returns it, e.g. "button".' },
+        name: { type: "string", description: 'The component\'s name as search_components returns it ("button"), or one of its exports as the rules name them ("ActionReview", "FieldRow", "useMockStream").' },
         detail: { type: "string", enum: ["concise", "detailed"], description: "concise (default): the main exports, their props and one example. detailed: every export, prop, example and rule." },
         source: { type: "boolean", description: "Also return its source, whole files up to about 60,000 characters. Off by default: installing it copies the code for you." },
         file: { type: "string", description: "Just this one source file, by its name (e.g. \"behaviors-focus.ts\"), when source: true named it as not shown." },
@@ -102,7 +102,7 @@ const TOOLS = [
       "Get AiMY UI's rules. With no topic: the core every screen follows (doctrine, accessibility, writing, what never to do) and the list of topics and component families. With a topic: just that one, such as \"rules-an-agent-at-work\" or \"components-forms\". Read the core before building or reviewing AiMY UI.",
     inputSchema: {
       type: "object",
-      properties: { topic: { type: "string", description: "A topic or family from the core's list, without .md." } },
+      properties: { topic: { type: "string", description: 'A topic or family from the core\'s list: its title ("An agent at work", "AI: actions") or its file name without .md ("rules-phones").' } },
     },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
@@ -296,30 +296,64 @@ async function searchComponents(ctx, { query = "", limit = 10, offset = 0, detai
   )
 }
 
+/** A name as people and the rules write it, squashed: "FieldRow", "field row" and "field-row" all read "fieldrow". */
+const squash = (s) =>
+  String(s ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/^@aimy\//, "")
+    .replace(/\.(json|tsx?)$/, "")
+    .replace(/[^a-z0-9]/g, "")
+
+/**
+ * The item a name means: its slug ("action-review", "@aimy/action-review"), one of its exports as the rules
+ * name them ("ActionReview", "RunBanner", "useMockStream", "FieldRow"), or its title ("Action review").
+ */
+async function resolveItem(ctx, name) {
+  const want = squash(name)
+  if (!want) return undefined
+  const all = await components(ctx)
+  return (
+    all.find((c) => squash(c.name) === want) ??
+    all.find((c) => (c.words ?? []).some((w) => /^[A-Za-z][A-Za-z0-9]*$/.test(w) && squash(w) === want)) ??
+    all.find((c) => squash(c.title) === want)
+  )
+}
+
+/** The nearest few names, for a name that matched nothing. */
+async function nearest(ctx, name) {
+  const all = await components(ctx)
+  const words = String(name ?? "")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/[-_]/g, " ")
+  return all
+    .map((c) => ({ c, s: score(c, words) }))
+    .filter((h) => h.s > 0)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, 3)
+    .map((h) => h.c.name)
+}
+
 // What one answer may carry: well under Claude Code's 25,000-token default for a tool's answer.
 const SOURCE_CAP = 60_000
 
 async function getComponent(ctx, { name, detail = "concise", source = false, file } = {}) {
-  const slug = String(name ?? "")
-    .trim()
-    .toLowerCase()
-    .replace(/^@aimy\//, "")
-  if (!/^[a-z0-9-]+$/.test(slug)) return fail('Give a component name, e.g. "button".')
+  if (!String(name ?? "").trim()) return fail('Give a component name, e.g. "button" or "ActionReview".')
+  const found = await resolveItem(ctx, name)
   let item
   let m
   try {
-    item = JSON.parse(await load(ctx, `r/${slug}.json`))
-    m = await manifestOf(ctx, slug)
+    if (!found) throw new Error("none")
+    item = JSON.parse(await load(ctx, `r/${found.name}.json`))
+    m = await manifestOf(ctx, found.name)
   } catch {
-    const all = await components(ctx)
-    const near = all
-      .map((c) => ({ c, s: score(c, slug.replace(/-/g, " ")) }))
-      .filter((h) => h.s > 0)
-      .sort((a, b) => b.s - a.s)
-      .slice(0, 3)
-      .map((h) => h.c.name)
-    return fail(`There is no component called "${slug}".${near.length ? ` Did you mean ${near.join(", ")}?` : " Find it with search_components."}`)
+    const near = await nearest(ctx, name)
+    return fail(`There is no component called "${name}".${near.length ? ` Did you mean ${near.join(", ")}?` : " Find it with search_components."}`)
   }
+  const slug = found.name
+  // Asked for by an export's name: say which item holds it, so the install line makes sense.
+  const asked = String(name).trim()
+  const via = squash(asked) !== squash(slug) && squash(asked) !== squash(found.title) ? `\`${asked}\` is part of \`${slug}\`.` : ""
   const files = item.files ?? []
   if (file !== undefined) {
     const f = files.find((x) => x.path === file || x.target === file || x.path.endsWith(`/${file}`))
@@ -332,6 +366,7 @@ async function getComponent(ctx, { name, detail = "concise", source = false, fil
   const deps = m.dependsOn ?? []
   const parts = [
     `# ${m.title} (\`${slug}\`)`,
+    via,
     m.deprecated ? `**Deprecated:** ${m.deprecated}${m.replacedBy ? ` Use ${m.replacedBy}.` : ""}` : "",
     detailed ? m.description : firstOf(m.description) + (m.description.length > firstOf(m.description).length ? " …" : ""),
     m.docs ? `Docs, with previews and rules: ${m.docs}` : "",
@@ -413,24 +448,38 @@ function checkCode({ files } = {}) {
 
 async function getRules(ctx, { topic } = {}) {
   if (!topic) return text(await load(ctx, "AGENTS.md"))
-  const t = String(topic).trim().toLowerCase().replace(/\.md$/, "")
-  if (!/^(rules|components)-[a-z0-9-]+$/.test(t)) return fail('Give a topic from the core\'s list, such as "rules-phones" or "components-forms".')
-  try {
-    return text(await load(ctx, `agents/reference/${t}.md`))
-  } catch {
-    return fail(`There is no topic "${t}". Call get_rules with no topic for the list.`)
+  // A file name ("rules-phones"), its address, or the title the core's list gives it ("An agent at work", "AI: actions").
+  const t = String(topic)
+    .trim()
+    .toLowerCase()
+    .replace(/^.*\/reference\//, "")
+    .replace(/\.md$/, "")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+  if (!t) return fail('Give a topic from the core\'s list, such as "Phones", "rules-phones" or "components-forms".')
+  for (const name of /^(rules|components)-/.test(t) ? [t] : [`rules-${t}`, `components-${t}`]) {
+    try {
+      return text(await load(ctx, `agents/reference/${name}.md`))
+    } catch {
+      // Not this family; try the next.
+    }
   }
+  const names = await topics(ctx).catch(() => [])
+  return fail(`There is no topic "${topic}".${names.length ? ` The topics: ${names.join(", ")}.` : " Call get_rules with no topic for the list."}`)
 }
 
 async function showComponent(ctx, { name }) {
-  const list = await components(ctx)
-  const c = list.find((x) => x.name === String(name ?? "").trim().toLowerCase())
-  if (!c) return fail(`There is no component called ${name}. Find one with search_components.`)
+  const c = await resolveItem(ctx, name)
+  if (!c) {
+    const near = await nearest(ctx, name)
+    return fail(`There is no component called "${name}".${near.length ? ` Did you mean ${near.join(", ")}?` : " Find one with search_components."}`)
+  }
   const summary = (c.description ?? "").split(/(?<=[.!?])\s/)[0]
   const install = `npx shadcn@latest add ${ctx.origin}/r/${c.name}.json`
   return {
     content: [{ type: "text", text: `${c.title}: ${summary}\nDocs: ${c.docs ?? ctx.origin}\nInstall: ${install}` }],
-    structuredContent: { name: c.name, title: c.title, summary, docs: c.docs ?? `${ctx.origin}/components/${c.name}/`, install },
+    structuredContent: { name: c.name, title: c.title, summary, ...(c.docs ? { docs: c.docs } : {}), install },
   }
 }
 
