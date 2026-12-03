@@ -582,6 +582,9 @@ async function showComponent(ctx, { name }) {
   }
 }
 
+// ChatGPT moves MCP App views to origins generated from the server URL (from 15 Dec 2026), and _meta.ui.domain
+// no longer picks one. Nothing here depends on the view's own origin: it sets no domain, and it only fetches this
+// server, whose CSP entries below allow it and which answers any origin (CORS *) while the library is public.
 async function previewResource(ctx) {
   const html = (await readFile(PREVIEW_HTML, "utf8")).replaceAll("{{ORIGIN}}", ctx.origin)
   return {

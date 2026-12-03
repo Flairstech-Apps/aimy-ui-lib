@@ -35,6 +35,56 @@
         let theme = "dark"
         let shown = null
 
+        // The host's theme (MCP Apps hostContext.styles.variables: ChatGPT and Claude send them). In this preview
+        // only, AiMY's neutral, status, type and radius tokens take the host's value where the host gives one, and
+        // keep AiMY's own where it doesn't; spacing, motion and the brand accent stay AiMY's. The library's parts
+        // read these variables, so nothing in them changes.
+        const FROM_HOST = {
+          "--color-background-primary": "--body-bg",
+          "--color-background-secondary": "--card-bg",
+          "--color-background-tertiary": "--card-bg-raised",
+          "--color-text-primary": "--ink-primary",
+          "--color-text-secondary": "--ink-secondary",
+          "--color-text-tertiary": "--ink-quiet",
+          "--color-border-primary": "--card-border",
+          "--color-text-danger": "--err-text",
+          "--color-background-danger": "--err-bg",
+          "--color-text-success": "--ok-text",
+          "--color-background-success": "--ok-bg",
+          "--color-text-warning": "--warn-text",
+          "--color-background-warning": "--warn-bg",
+          "--color-text-info": "--info-text",
+          "--color-background-info": "--info-bg",
+          "--font-sans": "--font-sans",
+          "--font-mono": "--font-mono",
+          "--border-radius-xs": "--r-xs",
+          "--border-radius-sm": "--r-sm",
+          "--border-radius-md": "--r-md",
+          "--border-radius-lg": "--r-lg",
+          "--border-radius-xl": "--r-xl",
+        }
+        const hostVars = {}
+        const applyHostStyles = (styles) => {
+          const vars = styles?.variables
+          if (!vars || typeof vars !== "object") return
+          Object.assign(hostVars, vars)
+          let css = ""
+          for (const [host, aimy] of Object.entries(FROM_HOST)) {
+            const v = hostVars[host]
+            // A value from the host, never markup: one CSS value, no braces or semicolons.
+            if (typeof v === "string" && v && !/[{};<>]/.test(v)) css += `${aimy}: ${v}; `
+          }
+          let el = document.getElementById("host-theme")
+          if (!el) {
+            el = document.createElement("style")
+            el.id = "host-theme"
+            document.head.appendChild(el)
+          }
+          // After the site's sheets and more specific than their theme blocks, so the host's values win here.
+          el.textContent = css ? `html [data-theme].aimy-host { ${css}}` : ""
+          for (const [host, v] of Object.entries(hostVars)) if (typeof v === "string" && !/[{};<>]/.test(v)) document.documentElement.style.setProperty(host, v)
+        }
+
         const send = (msg) => window.parent.postMessage({ jsonrpc: "2.0", ...msg }, "*")
         const request = (method, params) =>
           new Promise((resolve, reject) => {
@@ -72,7 +122,7 @@
                 l.rel = "stylesheet"
                 l.href = href
                 l.onload = reportSize
-                document.head.appendChild(l)
+                document.head.insertBefore(l, document.getElementById("host-theme"))
               }
             }
             const frame = doc.querySelector(`[data-theme="${theme}"] .docs-stage`) || doc.querySelector(".docs-stage")
@@ -82,7 +132,7 @@
             for (const el of frame.querySelectorAll("a[href]")) el.setAttribute("href", new URL(el.getAttribute("href"), ORIGIN).href)
             for (const el of frame.querySelectorAll("script")) el.remove()
             say(`
-              <div data-theme="${theme}" class="bg-body text-ink" style="border-radius:12px;padding:14px">
+              <div data-theme="${theme}" class="aimy-host bg-body text-ink" style="border-radius:12px;padding:14px">
                 <div class="head">
                   <div><h1>${esc(info.title)}</h1><p class="text-ink-secondary">${esc(info.summary)}</p></div>
                   <div class="acts">
@@ -130,6 +180,7 @@
               say(`<p>Cancelled.</p>`)
               break
             case "ui/notifications/host-context-changed":
+              if (m.params?.styles) applyHostStyles(m.params.styles)
               if (m.params?.theme && m.params.theme !== theme) {
                 theme = m.params.theme
                 if (shown) draw(shown)
@@ -151,6 +202,7 @@
         })
           .then((r) => {
             if (r?.hostContext?.theme) theme = r.hostContext.theme
+            if (r?.hostContext?.styles) applyHostStyles(r.hostContext.styles)
             notify("ui/notifications/initialized", {})
           })
           .catch(() => notify("ui/notifications/initialized", {}))
