@@ -21,6 +21,12 @@
           "type": "(rules: ActionRule[]) => void"
         },
         {
+          "name": "levels",
+          "type": "ActionLevel[]",
+          "optional": true,
+          "description": "Which answers each row offers. Default ask, over (where a rule has a limit) and tell; add \"log\" to offer Do it, keep a log."
+        },
+        {
           "name": "className",
           "type": "string",
           "optional": true

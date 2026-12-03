@@ -10,7 +10,7 @@
 //   raw chain-of-thought, encrypted reasoning or token counts
 // - how it ended: finished, stopped, cut off, refused or failed
 
-import type { TurnStatus } from "./ai-types"
+import type { ActionRule, TurnStatus } from "./ai-types"
 
 /* ---------- The plan ---------- */
 
@@ -356,41 +356,73 @@ export function helpersFrom(subagents: unknown): Helper[] {
 
 /* ---------- Autonomy per action ---------- */
 
-/** How free AiMY is with one tool: always ask, ask over a limit, or act and then tell. */
-export type ActionLevel = "ask" | "over" | "tell"
-
-export type ActionRule = {
-  /** The tool's name, as the agent calls it. */
-  name: string
-  /** The kind of action in words: "Send an email outside the company". */
-  label: string
-  level: ActionLevel
-  /** For "over": which value is compared, and the limit. AiMY asks when the value is above it. */
-  limit?: { arg: string; over: number; unit?: string }
-  /** Why this one always asks, whatever is set: "Can't be undone". */
-  locked?: string
-}
+// One scale for the bridge on the page and for an agent backend (ai-types): ask, over a limit, tell, log.
+export type { ActionLevel, ActionRule, AutonomyLevel } from "./ai-types"
 
 /** Whether AiMY must ask before this call. Unknown tools and locked rules always ask. */
 export function shouldAsk(rules: ActionRule[], name: string, args: Record<string, unknown> = {}): boolean {
   const r = rules.find((x) => x.name === name)
   if (!r || r.locked || r.level === "ask") return true
-  if (r.level === "tell") return false
+  if (r.level === "tell" || r.level === "log") return false
   const v = Number(args[r.limit?.arg ?? ""])
   return !r.limit || !Number.isFinite(v) || v > r.limit.over
 }
 
 /**
+ * "Do it and stop asking for this kind": the rules with this action set to
+ * act and tell (or log). A locked rule is left as it is; an action with no
+ * rule gets one, named in words.
+ */
+export function stopAsking(rules: ActionRule[], name: string, level: "tell" | "log" = "tell"): ActionRule[] {
+  const r = rules.find((x) => x.name === name)
+  if (r?.locked) return rules
+  if (!r) return [...rules, { name, label: actionWords(name), level }]
+  return rules.map((x) => (x.name === name ? { ...x, level } : x))
+}
+
+/** One answer a person gave, for counting how far they trust an action. */
+export type Answered = { name: string; decision: ReviewDecisionType }
+
+/**
+ * How many times in a row, newest first, the person said go ahead to this
+ * action with nothing changed. ActionReview offers to stop asking once it is
+ * 5 or more, saying the count.
+ */
+export function approvedInARow(answered: Answered[], name: string): number {
+  let n = 0
+  for (let i = answered.length - 1; i >= 0; i--) {
+    const a = answered[i]!
+    if (a.name !== name) continue
+    if (a.decision !== "approve") break
+    n++
+  }
+  return n
+}
+
+// A go-ahead must come from a person's own click or key, never from script on the page (a prompt
+// injection once had an agent approve its own actions through the page: Magentic-UI, 2025). Tests,
+// which click from script, turn this off with allowScriptedApprovals().
+let scripted = false
+/** For tests only: accept approvals clicked from script. */
+export function allowScriptedApprovals(on = true) {
+  scripted = on
+}
+/** Whether an event came from the person (the browser's isTrusted), not from script. */
+export function isPersonsAct(e: { isTrusted?: boolean; nativeEvent?: { isTrusted?: boolean } }): boolean {
+  return scripted || (e.nativeEvent?.isTrusted ?? e.isTrusted) === true
+}
+
+/**
  * The rules as LangChain's `interrupt_on` (HumanInTheLoopMiddleware, Deep
- * Agents): "tell" tools don't interrupt; the rest allow approve, edit and
- * reject (locked ones approve and reject only). Rules with a limit carry it
- * as `limit`, for the backend's `when` predicate: ask only when
+ * Agents): "tell" and "log" tools don't interrupt; the rest allow approve,
+ * edit and reject (locked ones approve and reject only). Rules with a limit
+ * carry it as `limit`, for the backend's `when` predicate: ask only when
  * `args[limit.arg] > limit.over`.
  */
 export function toInterruptOn(rules: ActionRule[]) {
   const out: Record<string, false | { allowed_decisions: ReviewDecisionType[]; limit?: { arg: string; over: number } }> = {}
   for (const r of rules) {
-    if (r.level === "tell" && !r.locked) {
+    if ((r.level === "tell" || r.level === "log") && !r.locked) {
       out[r.name] = false
       continue
     }

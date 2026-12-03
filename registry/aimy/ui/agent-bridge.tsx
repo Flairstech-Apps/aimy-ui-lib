@@ -2,10 +2,21 @@
 
 import { Undo2 } from "lucide-react"
 import { useEffect, useState } from "react"
-import { AimyMark } from "@/components/aimy-mark"
+import { ActionReview } from "@/components/action-review"
 import { Button } from "@/components/button"
+import { ChangeHistoryContext, type ChangeHistoryStore, createChangeHistory, useAgentHistory } from "@/components/change-history"
 import { toast } from "@/components/toast"
-import { type AgentActivity, type AgentBridge, type AgentRequest, type AutonomyLevel, createAgentBridge } from "@/lib/behaviors-agent"
+import { actionWords, type ReviewAction, type ReviewDecision } from "@/lib/agent-run"
+import {
+  type ActionRule,
+  type AgentActivity,
+  type AgentApproval,
+  type AgentBridge,
+  type AgentRequest,
+  type AutonomyLevel,
+  createAgentBridge,
+  levelFromRules,
+} from "@/lib/behaviors-agent"
 import { AgentContext, useAgent, useAgentActivity } from "@/lib/behaviors-agent-react"
 import { useFlip, useLatest, useLeaving } from "@/lib/behaviors-react"
 import { cn } from "@/lib/utils"
@@ -13,24 +24,30 @@ import { cn } from "@/lib/utils"
 // Lets AiMY see and work the screen. Wrap a page in AgentProvider; parts
 // given an agent id (Combobox, Select, InlineEdit, Tree, SortableList)
 // become surfaces AiMY can read and act on, and bridge.tools() hands their
-// actions to a model as tools. The confirmation ladder decides what happens:
-// ask puts a card in AgentAsks until the person accepts, tell acts and
-// toasts with Undo, log acts and records it in AgentLog. Whatever AiMY
-// touches lights up while it works, so its actions are never invisible.
+// actions to a model as tools. The person's rules decide what happens, on the
+// same scale as an agent backend's (ActionAutonomy's rules, or levelFor):
+// ask puts an ActionReview card in AgentAsks until the person answers, tell
+// acts and toasts with Undo, log acts quietly. Every change lands in one
+// history (ChangeHistory, with no props, shows it). Whatever AiMY touches
+// lights up while it works, so its actions are never invisible.
 
 type AgentProviderProps = {
   children: React.ReactNode
-  /** The person's autonomy setting per surface and action (the Autonomy part's value). */
-  levelFor?: (surfaceId: string, action: string) => AutonomyLevel | undefined
+  /** The person's rules per action (ActionAutonomy's value): "surface__action", "surface.action" or the action's name. */
+  rules?: ActionRule[]
+  /** Or the level per surface and action, with the call's values; it wins over rules. */
+  levelFor?: (surfaceId: string, action: string, params: Record<string, unknown>) => AutonomyLevel | undefined
   /** Offer the actions to the browser's own agent too (WebMCP), where supported. */
   webmcp?: boolean
   /** Use your own bridge (to share it with a command bar or a test). */
   bridge?: AgentBridge
+  /** The page's change history; one is kept for you when it isn't given. */
+  history?: ChangeHistoryStore
   /** Ctrl+Z (Cmd+Z) outside a text field takes back the last change made through the bridge. Default true. */
   undoShortcut?: boolean
 }
 
-type Pending = AgentRequest & { id: number; resolve: (ok: boolean) => void; owner: object }
+type Pending = AgentRequest & { id: number; resolve: (answer: AgentApproval) => void; owner: object }
 let pendingId = 0
 const listeners = new Set<(p: Pending[]) => void>()
 let pending: Pending[] = []
@@ -39,20 +56,43 @@ const setPending = (next: Pending[]) => {
   listeners.forEach((l) => l(pending))
 }
 
-export function AgentProvider({ children, levelFor, webmcp, bridge: given, undoShortcut = true }: AgentProviderProps) {
-  const latest = useLatest({ levelFor })
+/** What a change says in the history: the sentence without who did it ("Chose Atlas Energy in Company"). */
+const labelOf = (a: AgentActivity) => {
+  const s = a.sentence.replace(/^\S+\s/, "").replace(/\.$/, "")
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}
+
+export function AgentProvider({ children, rules, levelFor, webmcp, bridge: given, history: givenHistory, undoShortcut = true }: AgentProviderProps) {
+  const latest = useLatest({ levelFor, rules })
   const [owner] = useState(() => ({}))
+  const [ownHistory] = useState(() => createChangeHistory())
+  const history = givenHistory ?? ownHistory
   const [bridge] = useState(
     () =>
       given ??
       createAgentBridge({
-        levelFor: (s, a) => latest.current.levelFor?.(s.id, a),
-        approve: (req) => new Promise<boolean>((resolve) => setPending([...pending, { ...req, id: ++pendingId, resolve, owner }])),
+        levelFor: (s, a, p) => latest.current.levelFor?.(s.id, a, p) ?? (latest.current.rules ? levelFromRules(latest.current.rules)(s, a, p) : undefined),
+        approve: (req) => new Promise<AgentApproval>((resolve) => setPending([...pending, { ...req, id: ++pendingId, resolve, owner }])),
         onActivity: (e: AgentActivity) => {
           if (e.status === "done" && e.level === "tell") toast(e.sentence, e.undo ? { onUndo: () => void e.undo?.() } : {})
         },
       })
   )
+  // Every change made through the bridge goes into the one history, with its Undo; one taken back
+  // anywhere (Ctrl+Z, AgentLog, the toast) shows as taken back there too, and is never undone twice.
+  useEffect(() => {
+    const seen = new Map<string, string>()
+    const sync = () => {
+      for (const a of [...bridge.get().activity].reverse()) {
+        if (a.status === "done" && !seen.has(a.id)) {
+          const undo = a.undo
+          seen.set(a.id, history.record({ by: a.by, label: labelOf(a), at: a.at, ...(undo ? { undo: () => undo() } : {}) }))
+        } else if (a.status === "undone" && seen.has(a.id)) history.settle(seen.get(a.id)!)
+      }
+    }
+    sync()
+    return bridge.subscribe(sync)
+  }, [bridge, history])
   useEffect(() => (webmcp ? bridge.registerWebMCP() : undefined), [bridge, webmcp])
   // Leaving the page answers its open asks with no, so they don't show up on the next page and the
   // model's call doesn't wait for ever.
@@ -78,12 +118,40 @@ export function AgentProvider({ children, levelFor, webmcp, bridge: given, undoS
     document.addEventListener("keydown", onKey)
     return () => document.removeEventListener("keydown", onKey)
   }, [bridge, undoShortcut])
-  return <AgentContext value={bridge}>{children}</AgentContext>
+  return (
+    <AgentContext value={bridge}>
+      <ChangeHistoryContext value={history}>{children}</ChangeHistoryContext>
+    </AgentContext>
+  )
 }
 
 const useLeavingAsks = (list: Pending[]) => useLeaving(list, (p) => String(p.id))
 
-/** What AiMY is waiting for the person to accept ("ask" actions), as cards with Accept and Not now. */
+/** One ask as the card ActionReview draws: the question, the exact values, the action's verb. */
+function reviewOf(p: Pending): ReviewAction {
+  const action = Object.hasOwn(p.surface.actions, p.action) ? p.surface.actions[p.action] : undefined
+  const params = action?.params ?? {}
+  const values = Object.fromEntries(Object.entries(p.params).filter(([, v]) => v !== undefined && v !== null && v !== ""))
+  // Values can be changed when the action can be undone; what can't be undone is go ahead or don't.
+  const editable = action?.undoable !== false && Object.keys(values).length > 0
+  return {
+    name: p.tool,
+    title: `${p.sentence.replace(/\.$/, "")}?`,
+    ...(action?.verb ? { verb: action.verb } : {}),
+    args: values,
+    labels: Object.fromEntries(Object.keys(values).map((k) => [k, params[k]?.description ?? actionWords(k)])),
+    allowed: editable ? ["approve", "edit", "reject"] : ["approve", "reject"],
+  }
+}
+
+const toApproval = (d: ReviewDecision): AgentApproval =>
+  d.type === "approve" ? true : d.type === "edit" ? { ok: true, params: d.args } : { ok: false, ...(d.type === "reject" && d.message ? { instead: d.message } : {}) }
+
+/**
+ * What AiMY is waiting for the person to answer ("ask" actions), each as an ActionReview card: the
+ * action's verb to go ahead, Change it where the action can be undone, or Don't do it with what to do
+ * instead, which goes back to AiMY.
+ */
 export function AgentAsks({ className }: { className?: string }) {
   const [list, setList] = useState<Pending[]>(pending)
   useEffect(() => {
@@ -92,8 +160,8 @@ export function AgentAsks({ className }: { className?: string }) {
   }, [])
   const shown = useLeavingAsks(list)
   if (!shown.length) return null
-  const answer = (p: Pending, ok: boolean) => {
-    p.resolve(ok)
+  const answer = (p: Pending, d: ReviewDecision) => {
+    p.resolve(toApproval(d))
     setPending(pending.filter((x) => x.id !== p.id))
   }
   return (
@@ -101,54 +169,18 @@ export function AgentAsks({ className }: { className?: string }) {
       {shown.map(({ item: p, leaving }) => (
         <li
           key={p.id}
-          role={leaving ? undefined : "group"}
           aria-hidden={leaving || undefined}
-          aria-label={leaving ? undefined : p.sentence}
           className={cn(
             "grid transition-[grid-template-rows,opacity,translate] duration-(--t-slow) ease-out starting:translate-y-1 starting:opacity-0",
             leaving ? "pointer-events-none grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]"
           )}
         >
           <div className="min-h-0 overflow-hidden">
-          <div className="flex items-start gap-3 rounded-lg border border-edge bg-brand-dim p-3">
-          <span className="flex h-[1lh] shrink-0 items-center text-meta">
-            <AimyMark title="" className="h-3.5 w-3" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="text-meta text-ink">{p.sentence.replace(/\.$/, "")}?</p>
-            <AskValues ask={p} />
-            <div className="mt-2 flex flex-wrap gap-2">
-              <Button size="sm" variant="brand" onClick={() => answer(p, true)}>
-                Go ahead
-              </Button>
-              <Button size="sm" onClick={() => answer(p, false)}>
-                Not now
-              </Button>
-            </div>
-          </div>
-          </div>
+            <ActionReview actions={[reviewOf(p)]} onSubmit={([d]) => d && answer(p, d)} />
           </div>
         </li>
       ))}
     </ul>
-  )
-}
-
-/** Exactly what AiMY will set, field by field, so the person says yes to the values, not only a sentence. */
-function AskValues({ ask }: { ask: Pending }) {
-  const declared = Object.hasOwn(ask.surface.actions, ask.action) ? ask.surface.actions[ask.action]?.params : undefined
-  const rows = Object.entries(ask.params).filter(([, v]) => v !== undefined && v !== null && v !== "")
-  if (!rows.length) return null
-  const show = (v: unknown) => (typeof v === "string" ? v : typeof v === "number" || typeof v === "boolean" ? String(v) : JSON.stringify(v))
-  return (
-    <dl className="mt-1.5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 text-xs">
-      {rows.map(([k, v]) => (
-        <div key={k} className="contents">
-          <dt className="text-ink-secondary">{declared?.[k]?.description ?? k}</dt>
-          <dd className="font-semibold text-ink [overflow-wrap:anywhere]">{show(v)}</dd>
-        </div>
-      ))}
-    </dl>
   )
 }
 
@@ -192,5 +224,5 @@ export function AgentLog({ className, limit = 8, everyone }: { className?: strin
   )
 }
 
-export { useAgent, useAgentActivity }
+export { useAgent, useAgentActivity, useAgentHistory }
 export { useAgentSurface, useCommand } from "@/lib/behaviors-agent-react"

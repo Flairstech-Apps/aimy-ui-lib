@@ -1,7 +1,7 @@
 "use client"
 
 import { Undo2 } from "lucide-react"
-import { useState, useSyncExternalStore } from "react"
+import { createContext, use, useState, useSyncExternalStore } from "react"
 import { Button } from "@/components/button"
 import { Segmented } from "@/components/segmented"
 import { toast } from "@/components/toast"
@@ -12,13 +12,12 @@ import { cn } from "@/lib/utils"
 // back AiMY's changes" undoes only AiMY's, newest first, and leaves the
 // person's own edits alone. The app records each change once, with how to
 // take it back; the agent bridge's actions and the person's edits go in the
-// same list.
+// same list. Inside an AgentProvider the bridge records into the provider's
+// history by itself, and ChangeHistory with no history prop shows that one.
 //
-//   const history = createChangeHistory()
+//   <AgentProvider>…<ChangeHistory /></AgentProvider>          // the bridge's changes, with Undo
+//   const history = useAgentHistory()                            // add the person's own edits to it
 //   history.record({ by: "person", label: "Stage set to Negotiation", undo: () => setStage(was) })
-//   <ChangeHistory history={history} />
-//   const bridge = createAgentBridge({ onActivity: (a) => a.status === "done" && a.by === "aimy" &&
-//     history.record({ by: "aimy", label: a.sentence, undo: a.undo }) })
 
 export type ChangeBy = "aimy" | "person"
 
@@ -60,6 +59,10 @@ export function createChangeHistory(limit = 100) {
       set(list.map((x) => (x.id === id ? { ...x, undone: true } : x)))
       return true
     },
+    /** Marks a change as taken back when it was undone somewhere else (Ctrl+Z, the bridge's log), without undoing it twice. */
+    settle(id: string) {
+      if (list.some((x) => x.id === id && !x.undone)) set(list.map((x) => (x.id === id ? { ...x, undone: true } : x)))
+    },
     /** Undoes everything one side did that can still be undone, newest first. Returns how many. */
     async undoAll(by: ChangeBy) {
       let n = 0
@@ -79,7 +82,20 @@ export function useChangeHistory(history: ChangeHistoryStore) {
 
 const time = (at: number) => new Date(at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })
 
-export function ChangeHistory({ history, className }: { history: ChangeHistoryStore; className?: string }) {
+/** The history an AgentProvider keeps (the bridge records into it), or null outside one. */
+export const ChangeHistoryContext = createContext<ChangeHistoryStore | null>(null)
+
+/** The page's history: the one an AgentProvider keeps, to record the person's own edits beside AiMY's. */
+export function useAgentHistory() {
+  return use(ChangeHistoryContext)
+}
+
+const EMPTY = createChangeHistory(0)
+
+/** Every change with who made it and its Undo. With no history, the AgentProvider's. */
+export function ChangeHistory({ history: given, className }: { history?: ChangeHistoryStore; className?: string }) {
+  const kept = useAgentHistory()
+  const history = given ?? kept ?? EMPTY
   const all = useChangeHistory(history)
   const [show, setShow] = useState<"all" | ChangeBy>("all")
   const list = show === "all" ? all : all.filter((c) => c.by === show)

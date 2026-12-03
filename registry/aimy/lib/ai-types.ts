@@ -78,3 +78,30 @@ export type WorkStateValue = "detected" | "recommended" | "drafted" | "staged" |
  * proposal to Accept, Edit or Reject, never applied silently.
  */
 export type EntryMode = "direct" | "investigate" | "prompt" | "review"
+
+/**
+ * How free AiMY is with one kind of action: the confirmation ladder (doctrine
+ * §3.1), one scale for the agent bridge on the page and for an agent backend.
+ * - ask: AiMY asks first; nothing happens until the person says go ahead
+ * - over: AiMY asks when a value is over the limit the person set (£500)
+ * - tell: AiMY does it, then tells the person with Undo
+ * - log: AiMY does it quietly; the change history records it with Undo
+ * Anything that can't be undone always asks, whatever is set.
+ */
+export type ActionLevel = "ask" | "over" | "tell" | "log"
+
+/** The level once a limit is applied to one call: what actually happens. */
+export type AutonomyLevel = Exclude<ActionLevel, "over">
+
+/** One kind of action and how free AiMY is with it: the person's setting, per tool. */
+export type ActionRule = {
+  /** The tool's name, as the agent calls it (for the bridge: "surface__action", or the action's own name). */
+  name: string
+  /** The kind of action in words: "Send an email outside the company". */
+  label: string
+  level: ActionLevel
+  /** For "over": which value is compared, and the limit. AiMY asks when the value is above it. */
+  limit?: { arg: string; over: number; unit?: string }
+  /** Why this one always asks, whatever is set: "Can't be undone". */
+  locked?: string
+}

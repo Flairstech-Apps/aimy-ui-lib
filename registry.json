@@ -526,7 +526,8 @@
         }
       ],
       "registryDependencies": [
-        "@aimy/behaviors"
+        "@aimy/behaviors",
+        "@aimy/ai-types"
       ]
     },
     {
@@ -2363,7 +2364,8 @@
         "@aimy/field",
         "@aimy/input",
         "@aimy/textarea",
-        "@aimy/agent-run"
+        "@aimy/agent-run",
+        "@aimy/toast"
       ],
       "files": [
         {
@@ -3064,7 +3066,8 @@
         "@aimy/theme",
         "@aimy/utils",
         "@aimy/segmented",
-        "@aimy/toast"
+        "@aimy/toast",
+        "@aimy/ai-types"
       ],
       "files": [
         {
@@ -3087,7 +3090,10 @@
         "@aimy/behaviors-agent",
         "@aimy/button",
         "@aimy/toast",
-        "@aimy/aimy-mark"
+        "@aimy/aimy-mark",
+        "@aimy/action-review",
+        "@aimy/change-history",
+        "@aimy/agent-run"
       ],
       "files": [
         {

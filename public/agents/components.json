@@ -2314,6 +2314,7 @@
       "useAgent",
       "useAgentSurface",
       "useAgentActivity",
+      "useAgentHistory",
       "useCommand"
     ],
     "use": [
@@ -2414,7 +2415,9 @@
       "who changed what",
       "ChangeHistory",
       "createChangeHistory",
-      "useChangeHistory"
+      "useChangeHistory",
+      "useAgentHistory",
+      "ChangeHistoryContext"
     ],
     "use": [
       "Take back AiMY's changes without touching the person's own."
@@ -2852,11 +2855,12 @@
     "group": "Libraries and hooks",
     "kind": "lib",
     "description": "What lets AiMY see and work the screen: parts register as surfaces (state and actions), the bridge lists them as tools for a model's tool use and WebMCP, runs tool calls through the confirmation ladder (ask, tell, log; what can't be undone always asks), lights up the part it acts on, announces it, and keeps an activity list with Undo. useAgentSurface shows a part to it. beforeAct cancels any change with a sentence; noteEdit tells AiMY what the person changed by hand, shown in read_screen, and AiMY asks before changing that part again.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-bridge/",
     "words": [
       "agent bridge",
       "frontend tools",
       "webmcp",
+      "levelFromRules",
+      "coerceParams",
       "checkParams",
       "createAgentBridge",
       "useAgent",

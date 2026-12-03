@@ -2,17 +2,20 @@
 // register as surfaces (what they are, the state they show, the actions they
 // can take); an agent reads the screen as plain data and calls those
 // actions as tools. Every action goes through the confirmation ladder the
-// Autonomy part sets (doctrine §3.1):
+// person's rules set (doctrine §3.1), on the same scale as an agent backend's
+// (ActionRule in ai-types; levelFromRules turns the rules into levelFor):
 //   ask   AiMY proposes; nothing happens until the person accepts
+//   over  AiMY asks when a value is over the limit the person set
 //   tell  AiMY acts, the part it touched lights up, and a toast offers Undo
-//   log   AiMY acts quietly; Activity records it with Undo
+//   log   AiMY acts quietly; the history records it with Undo
 // An action that can't be undone always asks, whatever the level. Plain
 // TypeScript: the same bridge serves a model's tool use, a command bar, a
 // test, and the browser's own agent through WebMCP.
 
+import type { ActionRule, AutonomyLevel } from "./ai-types"
 import { type Cleanup, announce, createStore, isBrowser, nextId, tokenMs } from "./behaviors-core"
 
-export type AutonomyLevel = "ask" | "tell" | "log"
+export type { ActionLevel, ActionRule, AutonomyLevel } from "./ai-types"
 
 export type AgentParam = {
   type: "string" | "number" | "boolean"
@@ -33,6 +36,8 @@ export type AgentAction = {
   params?: Record<string, AgentParam>
   /** The level this action asks for. The bridge's levelFor can lower or raise it. Default "tell". */
   level?: AutonomyLevel
+  /** The go-ahead button's words when AiMY asks: "Send the email". Default "Go ahead". */
+  verb?: string
   /** False when it can't be taken back (sending, deleting): then it always asks. */
   undoable?: boolean
   /** What happened, in past tense, for the person: "chose Kestrel Logistics". */
@@ -54,7 +59,20 @@ export type AgentSurface = {
   element?: () => Element | null
 }
 
-export type AgentRequest = { surface: AgentSurface; action: string; params: Record<string, unknown>; sentence: string }
+export type AgentRequest = {
+  surface: AgentSurface
+  action: string
+  /** The tool's name, as the model calls it ("deal-stage__set"). */
+  tool: string
+  params: Record<string, unknown>
+  sentence: string
+}
+
+/**
+ * The person's answer to an ask: true or false, or with the values they changed before saying go ahead,
+ * or a no with what AiMY should do instead (it goes back to AiMY, so it doesn't simply try again).
+ */
+export type AgentApproval = boolean | { ok: true; params?: Record<string, unknown> } | { ok: false; instead?: string }
 
 export type AgentStatus = "asked" | "done" | "refused" | "failed" | "undone"
 
@@ -96,9 +114,9 @@ export type AgentTool = {
 
 export type AgentBridgeOptions = {
   /** Asked for every "ask" action. Resolve true to go ahead. Without it, "ask" actions are refused and say so. */
-  approve?: (request: AgentRequest) => Promise<boolean> | boolean
-  /** The person's autonomy setting per surface and action (from the Autonomy part). */
-  levelFor?: (surface: AgentSurface, action: string) => AutonomyLevel | undefined
+  approve?: (request: AgentRequest) => Promise<AgentApproval> | AgentApproval
+  /** The person's setting per surface and action (levelFromRules(rules), or the Autonomy part's value), with the call's values. */
+  levelFor?: (surface: AgentSurface, action: string, params: Record<string, unknown>) => AutonomyLevel | undefined
   /** Every activity entry as it is added or changes (to show a toast for "tell"). */
   onActivity?: (entry: AgentActivity) => void
   /** Who is acting, in sentences. Default "AiMY". */
@@ -113,10 +131,58 @@ export type AgentBridgeOptions = {
   respectEditsFor?: number
 }
 
+/** One part as read_screen shows it; a last { id: "more", kind: "note" } says how many were left out. */
+export type ScreenPart = {
+  id: string
+  kind: string
+  label: string
+  state?: unknown
+  changedByPerson?: { field?: string; from?: unknown; to?: unknown }[]
+  actions?: Record<string, { description: string; params: Record<string, AgentParam> }>
+}
+
 /** A change a person made by hand, so AiMY knows and doesn't overwrite it. */
 export type PersonEdit = { surface: string; field?: string; from?: unknown; to?: unknown; at: number }
 
 const toolName = (surface: string, action: string) => `${surface}__${action}`.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64)
+
+/**
+ * The person's rules (ActionAutonomy's) as the bridge's levelFor. A rule names the tool ("deal-stage__set"),
+ * "surface.action", or just the action ("set"). "over" asks when the value is over the limit; a locked rule
+ * always asks; an action with no rule keeps its own level.
+ */
+export function levelFromRules(rules: ActionRule[]) {
+  return (surface: AgentSurface, action: string, params: Record<string, unknown> = {}): AutonomyLevel | undefined => {
+    const r =
+      rules.find((x) => x.name === toolName(surface.id, action)) ??
+      rules.find((x) => x.name === `${surface.id}.${action}`) ??
+      rules.find((x) => x.name === action)
+    if (!r) return undefined
+    if (r.locked || r.level === "ask") return "ask"
+    if (r.level !== "over") return r.level
+    const v = Number(params[r.limit?.arg ?? ""])
+    return !r.limit || !Number.isFinite(v) || v > r.limit.over ? "ask" : "tell"
+  }
+}
+
+/**
+ * A model's values in the types the action declared: "5" for a number is 5, "true" for a yes-or-no is
+ * true (as generative UI reads them). Anything that still doesn't fit is left for checkParams to name.
+ */
+export function coerceParams(params: Record<string, AgentParam> | undefined, input: Record<string, unknown>): Record<string, unknown> {
+  const out = { ...input }
+  for (const [key, p] of Object.entries(params ?? {})) {
+    const v = out[key]
+    if (p.type === "number" && typeof v === "string" && v.trim() !== "" && Number.isFinite(Number(v))) out[key] = Number(v)
+    else if (p.type === "boolean" && (v === "true" || v === "false")) out[key] = v === "true"
+    else if (p.type === "string" && typeof v === "number") out[key] = String(v)
+  }
+  return out
+}
+
+// What read_screen may carry: a surface's state, and the whole screen, in characters of JSON.
+const STATE_CAP = 4000
+const SCREEN_CAP = 40_000
 
 /** Checks a tool call's input against an action's params; returns a sentence when it doesn't fit. */
 export function checkParams(params: Record<string, AgentParam> | undefined, input: Record<string, unknown>): string | null {
@@ -181,20 +247,48 @@ export function createAgentBridge(options: AgentBridgeOptions = {}) {
     /** The person's own recent edits, newest first. */
     personEdits: (within = respectFor || 10 * 60_000) => edits.filter((e) => Date.now() - e.at <= within),
 
-    /** The screen as plain data: every surface, its state and what it can do. */
+    /**
+     * The screen as plain data: every surface, its state and what it can do. A state too big to send
+     * (a long list) is cut to its size and a note, and the screen stops at about 40,000 characters,
+     * saying how many parts it left out; find reaches what was cut.
+     */
     snapshot() {
-      return [...surfaces.values()].map((s) => ({
+      let used = 0
+      const all = [...surfaces.values()]
+      const out: ScreenPart[] = []
+      for (const s of all) {
+        const shot = bridge.surfaceShot(s)
+        const size = JSON.stringify(shot).length
+        if (used + size > SCREEN_CAP && out.length) {
+          out.push({ id: "more", kind: "note", label: `${all.length - out.length} more parts not shown, to keep this small. Use find to reach them.` })
+          break
+        }
+        used += size
+        out.push(shot)
+      }
+      return out
+    },
+
+    /** One surface as read_screen shows it. */
+    surfaceShot(s: AgentSurface): ScreenPart {
+      const raw = s.state()
+      const text = JSON.stringify(raw ?? null) ?? "null"
+      const state =
+        text.length > STATE_CAP
+          ? { cut: true, note: `This part's state is ${text.length.toLocaleString("en-GB")} characters, too much to send. Use find with words to look for something in it.`, start: text.slice(0, 600) }
+          : raw
+      return {
         id: s.id,
         kind: s.kind,
         label: s.label,
-        state: s.state(),
+        state,
         ...(editsOf(s.id, respectFor || 10 * 60_000).length
           ? { changedByPerson: editsOf(s.id, respectFor || 10 * 60_000).map(({ field, from, to }) => ({ field, from, to })) }
           : {}),
         actions: Object.fromEntries(
           Object.entries(s.actions).map(([name, a]) => [name, { description: a.description, params: a.params ?? {} }])
         ),
-      }))
+      }
     },
 
     /** Tool definitions for a model's tool use (and WebMCP): one per action, plus read_screen. */
@@ -295,6 +389,7 @@ export function createAgentBridge(options: AgentBridgeOptions = {}) {
       const action = surface && Object.hasOwn(surface.actions, actionName) ? surface.actions[actionName] : undefined
       if (!surface || !action) return { ok: false, message: `There is no ${typeof name === "string" ? name : `${name.surface}.${name.action}`} on the screen now. Read the screen again.` }
 
+      input = coerceParams(action.params, input)
       const problem = checkParams(action.params, input)
       if (problem) return { ok: false, message: problem }
       // Only the declared params reach the action: anything else the model sent is dropped.
@@ -308,30 +403,49 @@ export function createAgentBridge(options: AgentBridgeOptions = {}) {
       // fuzzy-matched command bar must not send or delete with nothing to take it back. Otherwise a
       // person running a command has already chosen: it acts, then tells with Undo.
       const level: AutonomyLevel =
-        action.undoable === false ? "ask" : person ? "tell" : (options.levelFor?.(surface, actionName) ?? action.level ?? "tell")
+        action.undoable === false ? "ask" : person ? "tell" : (options.levelFor?.(surface, actionName, input) ?? action.level ?? "tell")
+      const tool = toolName(surface.id, actionName)
       const entry: AgentActivity = { id: nextId("agent"), surface: surface.id, label: surface.label, sentence, by: person ? "person" : "aimy", level, status: "asked", at: Date.now() }
 
       // The app's own rules, change by change.
-      const veto = options.beforeAct?.({ surface, action: actionName, params: input, sentence, by: person ? "person" : "aimy" })
+      const veto = options.beforeAct?.({ surface, action: actionName, tool, params: input, sentence, by: person ? "person" : "aimy" })
       if (typeof veto === "string" && veto) {
         log({ ...entry, status: "refused" })
         return { ok: false, message: veto }
       }
+      // The person's answer, read once: go ahead (maybe with values they changed), or no (maybe with what to do instead).
+      const ask = async (): Promise<{ ok: boolean; instead?: string; reason?: string }> => {
+        const said = options.approve ? await options.approve({ surface, action: actionName, tool, params: input, sentence }) : false
+        if (said === true) return { ok: true }
+        if (!said) return { ok: false }
+        if (said.ok) {
+          if (said.params) {
+            const changed = coerceParams(action.params, { ...input, ...said.params })
+            const wrong = checkParams(action.params, changed)
+            if (wrong) return { ok: false, reason: `Nothing was done: the values the person changed don't fit. ${wrong}` }
+            input = Object.fromEntries(Object.entries(changed).filter(([k]) => Object.hasOwn(action.params ?? {}, k)))
+          }
+          return { ok: true }
+        }
+        return { ok: false, instead: said.instead }
+      }
+      const no = (instead?: string) =>
+        instead ? `The person said no, and to do this instead: "${instead}". Don't try the same again unless they ask.` : "The person said no. Don't try again unless they ask."
       // A part the person just changed by hand isn't changed again without asking.
       if (!person && level !== "ask" && respectFor > 0 && editsOf(surface.id).length) {
-        const ok = options.approve ? await options.approve({ surface, action: actionName, params: input, sentence }) : false
-        if (!ok) {
+        const said = await ask()
+        if (!said.ok) {
           log({ ...entry, status: "refused" })
-          return { ok: false, message: `The person changed ${surface.label} themselves a moment ago, so it was left as they set it. Ask them before changing it.` }
+          return { ok: false, message: said.reason ?? (said.instead ? no(said.instead) : `The person changed ${surface.label} themselves a moment ago, so it was left as they set it. Ask them before changing it.`) }
         }
       }
 
       if (level === "ask") {
         log(entry)
-        const ok = options.approve ? await options.approve({ surface, action: actionName, params: input, sentence }) : false
-        if (!ok) {
+        const said = await ask()
+        if (!said.ok) {
           log({ ...entry, status: "refused" })
-          return { ok: false, message: options.approve ? "The person said no. Don't try again unless they ask." : "This needs the person's approval, and there is no way to ask here." }
+          return { ok: false, message: said.reason ?? (options.approve ? no(said.instead) : "This needs the person's approval, and there is no way to ask here.") }
         }
         // The part may have left the screen while the person decided.
         if (!surfaces.has(surface.id)) {

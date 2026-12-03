@@ -17,10 +17,16 @@
           "type": "ReactNode"
         },
         {
-          "name": "levelFor",
-          "type": "(surfaceId: string, action: string) => AutonomyLevel",
+          "name": "rules",
+          "type": "ActionRule[]",
           "optional": true,
-          "description": "The person's autonomy setting per surface and action (the Autonomy part's value)."
+          "description": "The person's rules per action (ActionAutonomy's value): \"surface__action\", \"surface.action\" or the action's name."
+        },
+        {
+          "name": "levelFor",
+          "type": "(surfaceId: string, action: string, params: Record<string, unknown>) => AutonomyLevel",
+          "optional": true,
+          "description": "Or the level per surface and action, with the call's values; it wins over rules."
         },
         {
           "name": "webmcp",
@@ -35,6 +41,12 @@
           "description": "Use your own bridge (to share it with a command bar or a test)."
         },
         {
+          "name": "history",
+          "type": "{ subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: st…",
+          "optional": true,
+          "description": "The page's change history; one is kept for you when it isn't given."
+        },
+        {
           "name": "undoShortcut",
           "type": "boolean",
           "optional": true,
@@ -45,7 +57,7 @@
     {
       "name": "AgentAsks",
       "kind": "component",
-      "description": "What AiMY is waiting for the person to accept (\"ask\" actions), as cards with Accept and Not now.",
+      "description": "What AiMY is waiting for the person to answer (\"ask\" actions), each as an ActionReview card: the action's verb to go ahead, Change it where the action can be undone, or Don't do it with what to do instead, which goes back to AiMY.",
       "props": [
         {
           "name": "className",
@@ -79,7 +91,7 @@
     {
       "name": "useAgent",
       "kind": "function",
-      "signature": "useAgent(): { register(surface: AgentSurface): Cleanup; surfaces: () => AgentSurface[]; noteEdit(edit: Omit<PersonEdit, \"at\"> & { at?: number | undefined; }): void; personEdits: (within?: number) => PersonEdit[]; snapshot(): { actions: { [k: string]: { description: string; params: Record<string, Ag…",
+      "signature": "useAgent(): { register(surface: AgentSurface): Cleanup; surfaces: () => AgentSurface[]; noteEdit(edit: Omit<PersonEdit, \"at\"> & { at?: number | undefined; }): void; personEdits: (within?: number) => PersonEdit[]; snapshot(): ScreenPart[]; surfaceShot(s: AgentSurface): ScreenPart; tools(): AgentTool…",
       "description": "The bridge, or null outside an AgentProvider (parts then show nothing to an agent)."
     },
     {
@@ -93,6 +105,12 @@
       "kind": "function",
       "signature": "useAgentActivity(): { activity: AgentActivity[]; acting: string | null; surfaces: number; }",
       "description": "What AiMY has done, newest first, and what it is working on now."
+    },
+    {
+      "name": "useAgentHistory",
+      "kind": "function",
+      "signature": "useAgentHistory(): { subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: string): Promise<boolean>; settle(id: string): void; undoAll(by: ChangeBy): Promise<number>; } | null",
+      "description": "The page's history: the one an AgentProvider keeps, to record the person's own edits beside AiMY's."
     },
     {
       "name": "useCommand",
@@ -128,6 +146,9 @@
     "behaviors-agent",
     "button",
     "toast",
-    "aimy-mark"
+    "aimy-mark",
+    "action-review",
+    "change-history",
+    "agent-run"
   ]
 }

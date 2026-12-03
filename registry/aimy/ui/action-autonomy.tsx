@@ -17,14 +17,18 @@ import { cn } from "@/lib/utils"
 // toast with Undo.
 //
 // The rules drive the agent: toInterruptOn(rules) is LangChain's interrupt_on
-// (limits go to the backend's `when` check), and shouldAsk(rules, name, args)
-// answers the same question in a JavaScript backend.
+// (limits go to the backend's `when` check), shouldAsk(rules, name, args)
+// answers the same question in a JavaScript backend, and the same rules drive
+// the agent bridge on the page (<AgentProvider rules={rules}>). One setting,
+// whichever way AiMY acts.
 //
 //   <ActionAutonomy rules={rules} onChange={setRules} />
 
 type ActionAutonomyProps = {
   rules: ActionRule[]
   onChange: (rules: ActionRule[]) => void
+  /** Which answers each row offers. Default ask, over (where a rule has a limit) and tell; add "log" to offer Do it, keep a log. */
+  levels?: ActionLevel[]
   className?: string
 }
 
@@ -32,6 +36,7 @@ const OPTIONS: { value: ActionLevel; label: string }[] = [
   { value: "ask", label: "Always ask" },
   { value: "over", label: "Ask over a limit" },
   { value: "tell", label: "Do it, then tell me" },
+  { value: "log", label: "Do it, keep a log" },
 ]
 
 const said = (r: ActionRule) =>
@@ -39,9 +44,11 @@ const said = (r: ActionRule) =>
     ? `AiMY will always ask before: ${r.label.toLowerCase()}`
     : r.level === "tell"
       ? `AiMY will do it, then tell you: ${r.label.toLowerCase()}`
-      : `AiMY will ask over ${r.limit?.unit ?? ""}${r.limit?.over.toLocaleString("en-GB") ?? ""}: ${r.label.toLowerCase()}`
+      : r.level === "log"
+        ? `AiMY will do it and keep a log: ${r.label.toLowerCase()}`
+        : `AiMY will ask over ${r.limit?.unit ?? ""}${r.limit?.over.toLocaleString("en-GB") ?? ""}: ${r.label.toLowerCase()}`
 
-export function ActionAutonomy({ rules, onChange, className }: ActionAutonomyProps) {
+export function ActionAutonomy({ rules, onChange, levels = ["ask", "over", "tell"], className }: ActionAutonomyProps) {
   const set = (i: number, next: ActionRule) => {
     const was = rules
     onChange(rules.map((r, j) => (j === i ? next : r)))
@@ -54,13 +61,13 @@ export function ActionAutonomy({ rules, onChange, className }: ActionAutonomyPro
       className={cn("flex flex-col divide-y divide-hairline rounded-lg border border-edge bg-card", className)}
     >
       {rules.map((r, i) => (
-        <Row key={r.name} rule={r} onSet={(next) => set(i, next)} />
+        <Row key={r.name} rule={r} levels={levels} onSet={(next) => set(i, next)} />
       ))}
     </ul>
   )
 }
 
-function Row({ rule: r, onSet }: { rule: ActionRule; onSet: (r: ActionRule) => void }) {
+function Row({ rule: r, levels, onSet }: { rule: ActionRule; levels: ActionLevel[]; onSet: (r: ActionRule) => void }) {
   const limitId = useId()
   return (
     <li className="@container flex flex-col gap-2 px-4 py-3">
@@ -78,7 +85,7 @@ function Row({ rule: r, onSet }: { rule: ActionRule; onSet: (r: ActionRule) => v
           <Segmented
             className="@max-[26rem]:w-full @max-[26rem]:flex-col @max-[26rem]:items-stretch @max-[26rem]:rounded-lg"
             label={r.label}
-            options={OPTIONS.filter((o) => o.value !== "over" || r.limit)}
+            options={OPTIONS.filter((o) => (levels.includes(o.value) || o.value === r.level) && (o.value !== "over" || r.limit))}
             value={r.level}
             onValueChange={(v) => onSet({ ...r, level: v as ActionLevel })}
           />

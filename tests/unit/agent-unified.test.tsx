@@ -1,0 +1,147 @@
+import { act, render, screen } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
+import { useState } from "react"
+import { afterEach, describe, expect, it, vi } from "vitest"
+import { ActionReview } from "@/components/action-review"
+import { AgentAsks, AgentProvider, useAgent } from "@/components/agent-bridge"
+import { ChangeHistory } from "@/components/change-history"
+import { allowScriptedApprovals, approvedInARow, shouldAsk, stopAsking, toInterruptOn, type ActionRule, type ReviewAction } from "@/lib/agent-run"
+import { coerceParams, createAgentBridge, levelFromRules, type AgentSurface } from "@/registry/aimy/lib/behaviors-agent"
+
+const surface = (over: Partial<AgentSurface> = {}): AgentSurface => ({
+  id: "deal",
+  kind: "form",
+  label: "Deal",
+  state: () => ({}),
+  actions: {
+    discount: { description: "Give a discount", params: { amount: { type: "number", description: "Discount" } }, run: () => () => {} },
+  },
+  ...over,
+})
+
+describe("one scale for the bridge and the agent", () => {
+  const rules: ActionRule[] = [
+    { name: "deal__discount", label: "Give a discount", level: "over", limit: { arg: "amount", over: 500, unit: "£" } },
+    { name: "send_email", label: "Send an email", level: "log" },
+    { name: "delete_deal", label: "Delete a deal", level: "tell", locked: "Can't be undone" },
+  ]
+
+  it("reads the same rules on the page and in the backend", () => {
+    const levelFor = levelFromRules(rules)
+    expect(levelFor(surface(), "discount", { amount: 200 })).toBe("tell")
+    expect(levelFor(surface(), "discount", { amount: 900 })).toBe("ask")
+    expect(levelFor(surface(), "other", {})).toBeUndefined()
+    expect(shouldAsk(rules, "send_email")).toBe(false)
+    expect(shouldAsk(rules, "delete_deal")).toBe(true)
+    expect(toInterruptOn(rules).send_email).toBe(false)
+  })
+
+  it("stops asking for a kind of action, never a locked one", () => {
+    expect(stopAsking(rules, "deal__discount").find((r) => r.name === "deal__discount")?.level).toBe("tell")
+    expect(stopAsking(rules, "delete_deal")).toBe(rules)
+    expect(stopAsking([], "book_call")[0]).toMatchObject({ name: "book_call", label: "Book call", level: "tell" })
+  })
+
+  it("counts go-aheads in a row, newest first", () => {
+    const answered = [
+      { name: "send", decision: "edit" as const },
+      { name: "send", decision: "approve" as const },
+      { name: "book", decision: "reject" as const },
+      { name: "send", decision: "approve" as const },
+    ]
+    expect(approvedInARow(answered, "send")).toBe(2)
+    expect(approvedInARow(answered, "book")).toBe(0)
+  })
+
+  it("reads \"5\" for a number, as generative UI does", async () => {
+    expect(coerceParams({ n: { type: "number", description: "" }, b: { type: "boolean", description: "" } }, { n: "5", b: "true" })).toEqual({ n: 5, b: true })
+    let got: unknown
+    const bridge = createAgentBridge()
+    bridge.register(surface({ actions: { discount: { description: "Give a discount", params: { amount: { type: "number", description: "Discount" } }, run: (p) => void (got = p.amount) } } }))
+    const r = await bridge.act("deal__discount", { amount: "5" })
+    expect(r.ok).toBe(true)
+    expect(got).toBe(5)
+  })
+
+  it("goes ahead with the values the person changed, and passes on what to do instead", async () => {
+    let got: unknown
+    const answers: unknown[] = [{ ok: true, params: { amount: "120" } }, { ok: false, instead: "Offer free delivery" }]
+    const bridge = createAgentBridge({ levelFor: () => "ask", approve: () => answers.shift() as never })
+    bridge.register(surface({ actions: { discount: { description: "Give a discount", params: { amount: { type: "number", description: "Discount" } }, run: (p) => void (got = p.amount) } } }))
+    expect((await bridge.act("deal__discount", { amount: 300 })).ok).toBe(true)
+    expect(got).toBe(120)
+    const no = await bridge.act("deal__discount", { amount: 300 })
+    expect(no.ok).toBe(false)
+    expect(no.message).toContain("Offer free delivery")
+  })
+
+  it("keeps read_screen small: a huge state is cut with a note", () => {
+    const bridge = createAgentBridge()
+    bridge.register(surface({ id: "list", label: "List", state: () => ({ rows: Array.from({ length: 2000 }, (_, i) => `Row ${i}`) }) }))
+    const [part] = bridge.snapshot()
+    expect(JSON.stringify(part).length).toBeLessThan(2000)
+    expect(part?.state).toMatchObject({ cut: true })
+  })
+})
+
+describe("one approval card and one history", () => {
+  afterEach(() => allowScriptedApprovals(true))
+
+  const ask: ReviewAction[] = [{ name: "send_email", title: "Send the email?", verb: "Send it", args: { to: "Dana" }, allowed: ["approve", "edit", "reject"] }]
+
+  it("ignores a go-ahead clicked from script", async () => {
+    allowScriptedApprovals(false)
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+    const onSubmit = vi.fn()
+    render(<ActionReview actions={ask} onSubmit={onSubmit} />)
+    screen.getByRole("button", { name: "Send it" }).click()
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(warn).toHaveBeenCalled()
+    warn.mockRestore()
+  })
+
+  it("offers to stop asking after five go-aheads, and says the count", async () => {
+    const stop = vi.fn(() => () => {})
+    const onSubmit = vi.fn()
+    render(<ActionReview actions={ask} onSubmit={onSubmit} onStopAsking={stop} approvedInARow={() => 8} />)
+    expect(screen.getByText("You said go ahead to the last 8 of these with nothing changed.")).toBeInTheDocument()
+    await userEvent.click(screen.getByRole("button", { name: "Stop asking for these" }))
+    expect(stop).toHaveBeenCalledWith(ask[0])
+    expect(onSubmit).toHaveBeenCalledWith([{ type: "approve" }])
+  })
+
+  it("never offers to stop asking for what can't be changed", () => {
+    render(<ActionReview actions={[{ ...ask[0]!, allowed: ["approve", "reject"] }]} onSubmit={() => {}} onStopAsking={() => {}} />)
+    expect(screen.queryByRole("button", { name: "Do it and stop asking" })).toBeNull()
+  })
+
+  it("records the bridge's changes in the page's history, and settles an undo made elsewhere", async () => {
+    let bridge: ReturnType<typeof useAgent> = null
+    function Probe() {
+      bridge = useAgent()
+      return null
+    }
+    function Page() {
+      const [v, setV] = useState(0)
+      const s = surface({ actions: { discount: { description: "Give a discount", params: { amount: { type: "number", description: "Discount" } }, run: (p) => { const was = v; setV(p.amount as number); return () => setV(was) } } } })
+      return (
+        <AgentProvider>
+          <Probe />
+          <Register s={s} />
+          <AgentAsks />
+          <ChangeHistory />
+        </AgentProvider>
+      )
+    }
+    function Register({ s }: { s: AgentSurface }) {
+      const b = useAgent()
+      useState(() => b?.register(s))
+      return null
+    }
+    render(<Page />)
+    await act(async () => void (await bridge!.act("deal__discount", { amount: 50 })))
+    expect(screen.getByText(/Gave a discount|Give a discount/)).toBeInTheDocument()
+    await act(async () => void (await bridge!.undoLast()))
+    expect(screen.getByText("Taken back")).toBeInTheDocument()
+  })
+})

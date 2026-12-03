@@ -87,10 +87,34 @@
       "description": "Whether AiMY must ask before this call. Unknown tools and locked rules always ask."
     },
     {
+      "name": "stopAsking",
+      "kind": "function",
+      "signature": "stopAsking(rules: ActionRule[], name: string, level?: \"tell\" | \"log\"): ActionRule[]",
+      "description": "\"Do it and stop asking for this kind\": the rules with this action set to act and tell (or log). A locked rule is left as it is; an action with no rule gets one, named in words."
+    },
+    {
+      "name": "approvedInARow",
+      "kind": "function",
+      "signature": "approvedInARow(answered: Answered[], name: string): number",
+      "description": "How many times in a row, newest first, the person said go ahead to this action with nothing changed. ActionReview offers to stop asking once it is 5 or more, saying the count."
+    },
+    {
+      "name": "allowScriptedApprovals",
+      "kind": "function",
+      "signature": "allowScriptedApprovals(on?: boolean): void",
+      "description": "For tests only: accept approvals clicked from script."
+    },
+    {
+      "name": "isPersonsAct",
+      "kind": "function",
+      "signature": "isPersonsAct(e: { isTrusted?: boolean | undefined; nativeEvent?: { isTrusted?: boolean | undefined; } | undefined; }): boolean",
+      "description": "Whether an event came from the person (the browser's isTrusted), not from script."
+    },
+    {
       "name": "toInterruptOn",
       "kind": "function",
       "signature": "toInterruptOn(rules: ActionRule[]): Record<string, false | { allowed_decisions: ReviewDecisionType[]; limit?: { arg: string; over: number; } | undefined; }>",
-      "description": "The rules as LangChain's `interrupt_on` (HumanInTheLoopMiddleware, Deep Agents): \"tell\" tools don't interrupt; the rest allow approve, edit and reject (locked ones approve and reject only). Rules with a limit carry it as `limit`, for the backend's `when` predicate: ask only when `args[limit.arg] > …"
+      "description": "The rules as LangChain's `interrupt_on` (HumanInTheLoopMiddleware, Deep Agents): \"tell\" and \"log\" tools don't interrupt; the rest allow approve, edit and reject (locked ones approve and reject only). Rules with a limit carry it as `limit`, for the backend's `when` predicate: ask only when `args[lim…"
     },
     {
       "name": "since",

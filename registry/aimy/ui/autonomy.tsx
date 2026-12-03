@@ -3,6 +3,7 @@
 import { Lock, ShieldCheck } from "lucide-react"
 import { Segmented } from "@/components/segmented"
 import { toast } from "@/components/toast"
+import type { AutonomyLevel } from "@/lib/ai-types"
 import { cn } from "@/lib/utils"
 
 // How much AiMY may do without asking, and per kind of work. Neither product
@@ -22,7 +23,8 @@ import { cn } from "@/lib/utils"
 //     evidence="AiMY did this 38 times this month. You took back 1." />
 //   <AskPolicy items={items} onChange={(id, value) => save(id, value)} />
 
-export type AutonomyLevel = "ask" | "tell" | "log"
+// The same scale as the agent bridge and ActionAutonomy (ActionLevel in ai-types), without the limit.
+export type { AutonomyLevel } from "@/lib/ai-types"
 
 const LEVELS: { value: AutonomyLevel; label: string; means: string; toast: string }[] = [
   {

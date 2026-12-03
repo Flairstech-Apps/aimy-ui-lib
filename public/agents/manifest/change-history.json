@@ -11,10 +11,12 @@
     {
       "name": "ChangeHistory",
       "kind": "component",
+      "description": "Every change with who made it and its Undo. With no history, the AgentProvider's.",
       "props": [
         {
           "name": "history",
-          "type": "{ subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: st…"
+          "type": "{ subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: st…",
+          "optional": true
         },
         {
           "name": "className",
@@ -26,14 +28,27 @@
     {
       "name": "createChangeHistory",
       "kind": "function",
-      "signature": "createChangeHistory(limit?: number): { subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: string): Promise<boolean>; undoAll(by: ChangeBy): Promise<number>; }",
+      "signature": "createChangeHistory(limit?: number): { subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: string): Promise<boolean>; settle(id: string): void; undoAll(by: ChangeBy): Promise<number>; }",
       "description": "A store of changes, newest first; record, undo one, or undo everything one side did."
     },
     {
       "name": "useChangeHistory",
       "kind": "function",
-      "signature": "useChangeHistory(history: { subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: string): Promise<boolean>; undoAll(by: ChangeBy): Promise<number>; }): Change[]",
+      "signature": "useChangeHistory(history: { subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: string): Promise<boolean>; settle(id: string): void; undoAll(by: ChangeBy): Promise<number>; }): Change[]",
       "description": "The changes, live."
+    },
+    {
+      "name": "useAgentHistory",
+      "kind": "function",
+      "signature": "useAgentHistory(): { subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: string): Promise<boolean>; settle(id: string): void; undoAll(by: ChangeBy): Promise<number>; } | null",
+      "description": "The page's history: the one an AgentProvider keeps, to record the person's own edits beside AiMY's."
+    },
+    {
+      "name": "ChangeHistoryContext",
+      "kind": "component",
+      "description": "The history an AgentProvider keeps (the bridge records into it), or null outside one.",
+      "props": [],
+      "inherits": 2
     }
   ],
   "examples": [

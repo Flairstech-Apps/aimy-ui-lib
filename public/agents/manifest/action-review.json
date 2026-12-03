@@ -40,6 +40,18 @@
           "description": "When AiMY asked. After ten minutes the cards say how long AiMY has been waiting, since a run may sit paused for days."
         },
         {
+          "name": "onStopAsking",
+          "type": "(action: ReviewAction) => void | (() => void)",
+          "optional": true,
+          "description": "Offer \"Do it and stop asking\" on actions whose values can be changed: go ahead, and set this kind of action to act and tell (stopAsking(rules, action.name)). Return a function that puts the rule back, for the toast's Undo."
+        },
+        {
+          "name": "approvedInARow",
+          "type": "(action: ReviewAction) => number",
+          "optional": true,
+          "description": "How many times in a row the person said go ahead to this action unchanged (approvedInARow); from 5 the card offers to stop asking."
+        },
+        {
           "name": "className",
           "type": "string",
           "optional": true
@@ -78,6 +90,7 @@
     "field",
     "input",
     "textarea",
-    "agent-run"
+    "agent-run",
+    "toast"
   ]
 }

@@ -4,9 +4,20 @@
   "group": "Libraries and hooks",
   "kind": "lib",
   "description": "What lets AiMY see and work the screen: parts register as surfaces (state and actions), the bridge lists them as tools for a model's tool use and WebMCP, runs tool calls through the confirmation ladder (ask, tell, log; what can't be undone always asks), lights up the part it acts on, announces it, and keeps an activity list with Undo. useAgentSurface shows a part to it. beforeAct cancels any change with a sentence; noteEdit tells AiMY what the person changed by hand, shown in read_screen, and AiMY asks before changing that part again.",
-  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-bridge/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/behaviors-agent.json",
   "exports": [
+    {
+      "name": "levelFromRules",
+      "kind": "function",
+      "signature": "levelFromRules(rules: ActionRule[]): (surface: AgentSurface, action: string, params?: Record<string, unknown>) => AutonomyLevel | undefined",
+      "description": "The person's rules (ActionAutonomy's) as the bridge's levelFor. A rule names the tool (\"deal-stage__set\"), \"surface.action\", or just the action (\"set\"). \"over\" asks when the value is over the limit; a locked rule always asks; an action with no rule keeps its own level."
+    },
+    {
+      "name": "coerceParams",
+      "kind": "function",
+      "signature": "coerceParams(params: Record<string, AgentParam> | undefined, input: Record<string, unknown>): Record<string, unknown>",
+      "description": "A model's values in the types the action declared: \"5\" for a number is 5, \"true\" for a yes-or-no is true (as generative UI reads them). Anything that still doesn't fit is left for checkParams to name."
+    },
     {
       "name": "checkParams",
       "kind": "function",
@@ -16,12 +27,12 @@
     {
       "name": "createAgentBridge",
       "kind": "function",
-      "signature": "createAgentBridge(options?: AgentBridgeOptions): { register(surface: AgentSurface): Cleanup; surfaces: () => AgentSurface[]; noteEdit(edit: Omit<PersonEdit, \"at\"> & { at?: number | undefined; }): void; personEdits: (within?: number) => PersonEdit[]; snapshot(): { actions: { [k: string]: { descripti…"
+      "signature": "createAgentBridge(options?: AgentBridgeOptions): { register(surface: AgentSurface): Cleanup; surfaces: () => AgentSurface[]; noteEdit(edit: Omit<PersonEdit, \"at\"> & { at?: number | undefined; }): void; personEdits: (within?: number) => PersonEdit[]; snapshot(): ScreenPart[]; surfaceShot(s: AgentSur…"
     },
     {
       "name": "useAgent",
       "kind": "function",
-      "signature": "useAgent(): { register(surface: AgentSurface): Cleanup; surfaces: () => AgentSurface[]; noteEdit(edit: Omit<PersonEdit, \"at\"> & { at?: number | undefined; }): void; personEdits: (within?: number) => PersonEdit[]; snapshot(): { actions: { [k: string]: { description: string; params: Record<string, Ag…",
+      "signature": "useAgent(): { register(surface: AgentSurface): Cleanup; surfaces: () => AgentSurface[]; noteEdit(edit: Omit<PersonEdit, \"at\"> & { at?: number | undefined; }): void; personEdits: (within?: number) => PersonEdit[]; snapshot(): ScreenPart[]; surfaceShot(s: AgentSurface): ScreenPart; tools(): AgentTool…",
       "description": "The bridge, or null outside an AgentProvider (parts then show nothing to an agent)."
     },
     {
@@ -67,9 +78,7 @@
       "inherits": 2
     }
   ],
-  "examples": [
-    "const bridge = useAgent()\n\n// with the request to your model\ntools: bridge.tools()\n\n// for each tool call in its reply\nconst result = await bridge.act(call.name, call.input)\n// result: { ok: true, message: \"AiMY chose Atlas Energy in Company.\", state }\n//      or { ok: false, message: \"option must be one of: …\" }  → send it back so the model can correct itself"
-  ],
+  "examples": [],
   "do": [],
   "dont": [],
   "synonyms": [
@@ -78,6 +87,7 @@
     "webmcp"
   ],
   "dependsOn": [
-    "behaviors"
+    "behaviors",
+    "ai-types"
   ]
 }

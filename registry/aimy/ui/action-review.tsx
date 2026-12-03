@@ -8,7 +8,8 @@ import { Checkbox } from "@/components/checkbox"
 import { Field } from "@/components/field"
 import { Input } from "@/components/input"
 import { Textarea } from "@/components/textarea"
-import { actionWords, since, type ReviewAction, type ReviewDecision } from "@/lib/agent-run"
+import { toast } from "@/components/toast"
+import { actionWords, isPersonsAct, since, type ReviewAction, type ReviewDecision } from "@/lib/agent-run"
 import { cn } from "@/lib/utils"
 
 // AiMY asks before it acts: an agent's human-in-the-loop interrupt (LangChain
@@ -25,6 +26,13 @@ import { cn } from "@/lib/utils"
 // - respond: for an action that is a question to the person (an ask-user
 //   tool), the card is the question and the answer field. Never offer it for
 //   an action with side effects: AiMY would read the answer as the result.
+//
+// Every go-ahead must come from the person's own click or key: a click made by
+// script on the page is ignored (isPersonsAct), so an agent can't approve its
+// own actions. "Do it and stop asking" (onStopAsking) goes ahead and tells the
+// app to stop asking for that kind of action, with Undo; it is offered only
+// where the values can be changed, never for what can't be undone. After five
+// go-aheads in a row with nothing changed (approvedInARow), the card says so.
 //
 // A batch is answered card by card; each answer can be changed until the last
 // one is given, and then they all go to AiMY together (LangChain takes one
@@ -47,6 +55,14 @@ type ActionReviewProps = {
   resolvedBy?: string
   /** When AiMY asked. After ten minutes the cards say how long AiMY has been waiting, since a run may sit paused for days. */
   askedAt?: Date | number
+  /**
+   * Offer "Do it and stop asking" on actions whose values can be changed: go ahead, and set this kind of
+   * action to act and tell (stopAsking(rules, action.name)). Return a function that puts the rule back,
+   * for the toast's Undo.
+   */
+  onStopAsking?: (action: ReviewAction) => void | (() => void)
+  /** How many times in a row the person said go ahead to this action unchanged (approvedInARow); from 5 the card offers to stop asking. */
+  approvedInARow?: (action: ReviewAction) => number
   className?: string
 }
 
@@ -88,7 +104,7 @@ function said(a: ReviewAction, d: ReviewDecision) {
   }
 }
 
-export function ActionReview({ actions, onSubmit, resolved, resolvedBy, askedAt, className }: ActionReviewProps) {
+export function ActionReview({ actions, onSubmit, resolved, resolvedBy, askedAt, onStopAsking, approvedInARow, className }: ActionReviewProps) {
   const [now] = useState(() => Date.now())
   const waited = askedAt !== undefined && now - +askedAt > 10 * 60000 ? since(askedAt, now) : undefined
   const [answers, setAnswers] = useState<(ReviewDecision | undefined)[]>(() => actions.map(() => undefined))
@@ -151,6 +167,8 @@ export function ActionReview({ actions, onSubmit, resolved, resolvedBy, askedAt,
               final={Boolean(record)}
               by={record ? resolvedBy : undefined}
               onDecide={(d) => answer(i, d)}
+              onStopAsking={onStopAsking}
+              streak={approvedInARow?.(a) ?? 0}
             />
           </li>
         ))}
@@ -170,17 +188,38 @@ function ReviewCard({
   final,
   by,
   onDecide,
+  onStopAsking,
+  streak,
 }: {
   action: ReviewAction
   decision?: ReviewDecision
   final: boolean
   by?: string
   onDecide: (d: ReviewDecision | undefined) => void
+  onStopAsking?: ActionReviewProps["onStopAsking"]
+  streak: number
 }) {
   const [editing, setEditing] = useState(false)
   const [note, setNote] = useState("")
   const noteId = useId()
   const question = isQuestion(action)
+  // A go-ahead from script on the page is not the person's: it is ignored, and said in development.
+  const fromPerson = (e: React.SyntheticEvent) => {
+    if (isPersonsAct(e)) return true
+    if (process.env.NODE_ENV !== "production") console.warn("AiMY ActionReview: a go-ahead clicked from script was ignored. Only a person's own click or key approves an action.")
+    return false
+  }
+  // Stop asking is for actions whose values can be changed; what can't be undone always asks.
+  const canStop = Boolean(onStopAsking) && action.allowed.includes("approve") && action.allowed.includes("edit")
+  const stop = (e: React.MouseEvent) => {
+    if (!fromPerson(e) || !onStopAsking) return
+    onDecide({ type: "approve" })
+    const putBack = onStopAsking(action)
+    toast("AiMY won't ask about these again", {
+      sub: actionWords(action.name),
+      ...(typeof putBack === "function" ? { onUndo: putBack } : {}),
+    })
+  }
 
   if (decision) {
     const s = said(action, decision)
@@ -229,6 +268,7 @@ function ReviewCard({
         {editing ? (
           <EditArgs
             action={action}
+            fromPerson={fromPerson}
             onCancel={() => setEditing(false)}
             onSave={(args) => {
               setEditing(false)
@@ -263,6 +303,11 @@ function ReviewCard({
               </form>
             ) : (
               <>
+                {canStop && streak >= 5 ? (
+                  <p className="text-xs text-ink">
+                    You said go ahead to the last {streak} of these with nothing changed.
+                  </p>
+                ) : null}
                 <div className="flex flex-wrap gap-2">
                   {action.allowed.includes("approve") ? (
                     // An agent's verb can be long: the button wraps rather than run past the card.
@@ -270,9 +315,14 @@ function ReviewCard({
                       size="sm"
                       variant="brand"
                       className="h-auto max-w-full py-1 text-start whitespace-normal [overflow-wrap:anywhere]"
-                      onClick={() => onDecide({ type: "approve" })}
+                      onClick={(e) => fromPerson(e) && onDecide({ type: "approve" })}
                     >
                       {action.verb ?? "Go ahead"}
+                    </Button>
+                  ) : null}
+                  {canStop ? (
+                    <Button size="sm" onClick={stop}>
+                      {streak >= 5 ? "Stop asking for these" : "Do it and stop asking"}
                     </Button>
                   ) : null}
                   {action.allowed.includes("edit") ? (
@@ -339,10 +389,12 @@ function EditArgs({
   action,
   onSave,
   onCancel,
+  fromPerson,
 }: {
   action: ReviewAction
   onSave: (args: Record<string, unknown>) => void
   onCancel: () => void
+  fromPerson: (e: React.SyntheticEvent) => boolean
 }) {
   const entries = Object.entries(action.args)
   const [draft, setDraft] = useState<Draft>(() =>
@@ -378,7 +430,7 @@ function EditArgs({
       className="flex flex-col gap-3"
       onSubmit={(e) => {
         e.preventDefault()
-        save()
+        if (fromPerson(e)) save()
       }}
     >
       {entries.map(([k, v]) =>

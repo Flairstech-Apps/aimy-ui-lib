@@ -76,6 +76,7 @@
     "theme",
     "utils",
     "segmented",
-    "toast"
+    "toast",
+    "ai-types"
   ]
 }
