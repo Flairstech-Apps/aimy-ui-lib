@@ -1,6 +1,8 @@
 "use client"
 
 import { ChevronDown } from "lucide-react"
+import { useEffect, useRef } from "react"
+import { announce } from "@/lib/announce"
 import { cn } from "@/lib/utils"
 
 // AiMY's work, step by step, while it runs: Sales' curation trace (.b-cur,
@@ -55,6 +57,19 @@ export function AgentSteps({
 }: AgentStepsProps) {
   const time = duration(seconds)
   const failed = steps.some((s) => s.state === "fail")
+  // Each step that finishes or fails is said once, in the page's one status region: the step's own
+  // words and what it found, never every change of a running step.
+  const said = useRef(new Map<string, AgentStepState>())
+  useEffect(() => {
+    steps.forEach((s, i) => {
+      const key = `${i}:${s.label}`
+      const was = said.current.get(key)
+      said.current.set(key, s.state)
+      if (was === undefined || was === s.state) return
+      if (s.state === "done") announce(`${s.label}: ${s.result ?? "done"}`)
+      else if (s.state === "fail") announce(`${s.label} didn't work${s.result ? `: ${s.result}` : ""}`)
+    })
+  }, [steps])
   return (
     <details
       data-slot="agent-steps"
@@ -76,7 +91,7 @@ export function AgentSteps({
       <div className="b-cur-note" aria-hidden={!live}>
         <p>{note}</p>
       </div>
-      <ol className="b-cur-steps" aria-live="polite">
+      <ol className="b-cur-steps">
         {steps.map((s, si) => (
           <li key={`${s.label}-${si}`} className={cn("b-cur-step", `is-${s.state}`)} aria-hidden={s.state === "wait" || undefined}>
             <div className="b-cur-in">

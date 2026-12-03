@@ -221,10 +221,10 @@ Find the part in its family's file, read only the one you need (`../aimy-ui/refe
 - Charts (10): `components-charts.md`
 - Chat widgets (15): `components-chat-widgets.md`
 - AI: conversation (14): `components-ai-conversation.md`
-- AI: trust (6): `components-ai-trust.md`
-- AI: actions (21): `components-ai-actions.md`
+- AI: trust (7): `components-ai-trust.md`
+- AI: actions (23): `components-ai-actions.md`
 - AI: memory (8): `components-ai-memory.md`
 - AI: voice (5): `components-ai-voice.md`
 - AI: standards (2): `components-ai-standards.md`
 - Also in the registry (18): `components-also-in-the-registry.md`
-- Libraries and hooks (22): `components-libraries-and-hooks.md`
+- Libraries and hooks (23): `components-libraries-and-hooks.md`

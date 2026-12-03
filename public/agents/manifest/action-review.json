@@ -60,7 +60,8 @@
     }
   ],
   "examples": [
-    "const actions = reviewFromInterrupt(stream.interrupt, (name) => WORDS[name])\n<ActionReview actions={actions}\n  onSubmit={(d) => stream.submit(null, { command: { resume: toResume(d, actions) } })} />"
+    "const actions = reviewFromInterrupt(stream.interrupt, (name) => WORDS[name])\n<ActionReview actions={actions}\n  onSubmit={(d) => stream.submit(null, { command: { resume: toResume(d, actions) } })} />",
+    "<ActionReview actions={actions} onSubmit={send}\n  approvedInARow={(a) => approvedInARow(answered, a.name)}\n  onStopAsking={(a) => { const was = rules; setRules(stopAsking(rules, a.name)); return () => setRules(was) }} />"
   ],
   "do": [
     "Ask as a question that names the action, with the action's own verb on the button: Send the email.",

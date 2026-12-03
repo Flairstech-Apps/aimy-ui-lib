@@ -1,0 +1,99 @@
+import { execFileSync } from "node:child_process"
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import path from "node:path"
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { call } from "@/server/mcp.mjs"
+
+// The server reads the build (out/). A small one, from the generated public/ files and the registry.
+const SITE = "https://aimy-ui-lib.aimy.flairstech.com"
+let root = ""
+const ctx = () => ({ root, origin: "https://example.test", baked: SITE, version: "test" })
+const tool = (name: string, args: Record<string, unknown> = {}) =>
+  call(ctx(), "tools/call", { name, arguments: args }) as Promise<{ content: { text: string }[]; isError?: boolean; structuredContent?: Record<string, unknown> }>
+
+beforeAll(() => {
+  root = mkdtempSync(path.join(tmpdir(), "aimy-mcp-"))
+  cpSync("public/agents", path.join(root, "agents"), { recursive: true })
+  cpSync("public/skills", path.join(root, "skills"), { recursive: true })
+  cpSync("public/AGENTS.md", path.join(root, "AGENTS.md"))
+  mkdirSync(path.join(root, "r"))
+  const registry = JSON.parse(readFileSync("registry.json", "utf8")) as { items: { name: string; title: string; description: string; files?: { path: string }[]; registryDependencies?: string[] }[] }
+  for (const name of ["button", "agent-mock", "action-review"]) {
+    const item = registry.items.find((i) => i.name === name)!
+    writeFileSync(path.join(root, "r", `${name}.json`), JSON.stringify({ ...item, files: (item.files ?? []).map((f) => ({ ...f, content: readFileSync(f.path, "utf8") })) }))
+  }
+  process.env.AIMY_MCP_LOG = path.join(root, "usage.jsonl")
+})
+afterAll(() => {
+  delete process.env.AIMY_MCP_LOG
+})
+
+describe("the MCP server", () => {
+  it("accepts the current protocol revision and says every tool is read-only", async () => {
+    const init = (await call(ctx(), "initialize", { protocolVersion: "2025-11-25" })) as { protocolVersion: string }
+    expect(init.protocolVersion).toBe("2025-11-25")
+    const { tools } = (await call(ctx(), "tools/list", {})) as { tools: { name: string; annotations?: { readOnlyHint?: boolean } }[] }
+    for (const t of tools) expect(t.annotations?.readOnlyHint, t.name).toBe(true)
+  })
+
+  it("finds every registry item, the best match with its props, and words people use", async () => {
+    expect((await tool("search_components", { query: "mock stream" })).content[0]!.text).toMatch(/^- agent-mock:/m)
+    expect((await tool("search_components", { query: "dropdown" })).content[0]!.text).toMatch(/Best match: Select/)
+    expect((await tool("search_components", { query: "pill" })).content[0]!.text).toMatch(/^- tag:/m)
+  })
+
+  it("gives a part's props and example by default, and caps its source", async () => {
+    const r = (await tool("get_component", { name: "action-review" })).content[0]!.text
+    expect(r).toMatch(/<ActionReview>/)
+    expect(r).toMatch(/onSubmit: \(decisions: ReviewDecision\[\]\) => void/)
+    expect(r).not.toMatch(/## Source/)
+    const src = (await tool("get_component", { name: "action-review", source: true })).content[0]!.text
+    expect(src.length).toBeLessThan(72 * 1024)
+    expect((await tool("get_component", { name: "buton" })).isError).toBe(true)
+  })
+
+  it("checks code with what to use instead, and says what it can't see when clean", async () => {
+    const bad = await tool("check_code", { files: [{ path: "App.tsx", content: '<select name="x" />' }] })
+    expect(bad.structuredContent).toMatchObject({ clean: false, breaks: [{ rule: "native-select" }] })
+    expect(bad.content[0]!.text).toMatch(/Use: Select/)
+    const good = await tool("check_code", { files: [{ path: "App.tsx", content: "export const A = 1" }] })
+    expect(good.structuredContent?.clean).toBe(true)
+    expect(good.content[0]!.text).toMatch(/Not checked/)
+  })
+
+  it("answers an unknown tool as a tool error the model can correct", async () => {
+    const r = await tool("make_it_pretty")
+    expect(r.isError).toBe(true)
+    expect(r.content[0]!.text).toMatch(/The tools: show_component, search_components/)
+  })
+
+  it("serves the skills (from their own front matter) and rule topics as resources", async () => {
+    const { resources } = (await call(ctx(), "resources/list", {})) as { resources: { uri: string; description?: string }[] }
+    const uris = resources.map((r) => r.uri)
+    expect(uris).toContain("skill://aimy-ui/aimy-ui-build")
+    expect(uris).toContain("skill://aimy-ui/aimy-ui-presentations")
+    expect(uris.some((u) => u.startsWith("aimy-ui://rules/rules-"))).toBe(true)
+    const read = (await call(ctx(), "resources/read", { uri: "skill://aimy-ui/aimy-ui-review" })) as { contents: { text: string }[] }
+    expect(read.contents[0]!.text).toMatch(/^---\nname: aimy-ui-review/)
+    const { prompts } = (await call(ctx(), "prompts/list", {})) as { prompts: { name: string; description: string }[] }
+    expect(prompts.find((p) => p.name === "aimy-ui-build")?.description).toMatch(/Build/)
+  })
+
+  it("logs what was asked, never code, when the log is on", async () => {
+    await tool("search_components", { query: "qqzx vvkw" })
+    await tool("check_code", { files: [{ path: "secret/App.tsx", content: 'const key = "#ff0000"' }] })
+    const log = readFileSync(process.env.AIMY_MCP_LOG!, "utf8")
+    expect(log).toMatch(/"query":"qqzx vvkw","hits":0/)
+    expect(log).toMatch(/"rules":\{"raw-colour":1\}/)
+    expect(log).not.toMatch(/secret|#ff0000/)
+    const summary = execFileSync(process.execPath, ["scripts/mcp-log-summary.mjs", process.env.AIMY_MCP_LOG!], { encoding: "utf8" })
+    expect(summary).toMatch(/1× "qqzx vvkw"/)
+  })
+})
+
+describe("the agent files", () => {
+  it("are current: every generated file matches its source", () => {
+    expect(() => execFileSync(process.execPath, ["scripts/agent-files.mjs", "--check"], { encoding: "utf8", stdio: "pipe" })).not.toThrow()
+  }, 60_000)
+})

@@ -153,7 +153,9 @@
       "description": "The tool name as words, for an action with no title: \"send_email\" reads \"Send email\"."
     }
   ],
-  "examples": [],
+  "examples": [
+    "// AG-UI: answer the interrupts a run ended on; the next run's resume answers every open one\nconst run = useAgUiRun({ resume: (resume) => agent.runAgent({ resume }) })\nconst actions = reviewFromAgUi(run.state)\n<ActionReview actions={actions} onSubmit={(d) => run.answer(d, actions)} />\n\n// Vercel AI SDK (useChat): tool parts, reasoning and approvals\nconst last = messages.at(-1)\n<AgentSteps steps={stepsFromToolCalls(aiSdkToolCalls(last))} ... />\nconst asks = reviewFromAiSdk(last)\n<ActionReview actions={asks} onSubmit={(d) => aiSdkApprovals(d, asks).forEach(addToolApprovalResponse)} />"
+  ],
   "do": [
     "Show the whole run in the canvas, above AiMY's words: plan, reasoning summary, steps, then anything waiting on the person.",
     "Ask before anything with side effects, in the thread, with the exact values.",

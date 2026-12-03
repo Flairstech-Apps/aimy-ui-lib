@@ -1,0 +1,67 @@
+{
+  "name": "claim-check",
+  "title": "Claim check",
+  "group": "AI: trust",
+  "kind": "component",
+  "description": "Whether a claim AiMY makes was checked, and by what, right after it in words and colour: Checked by the CRM, Checked by Lina Farouk, or AiMY's word, not checked (with Check it in one click). AnswerPart says where a part came from; Claim says whether it was checked.",
+  "lead": "Whether each thing AiMY says was checked, and by what, right after it.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/claim-check/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/claim-check.json",
+  "exports": [
+    {
+      "name": "Claim",
+      "kind": "component",
+      "props": [
+        {
+          "name": "check",
+          "type": "ClaimCheckKind",
+          "description": "none: only AiMY's word. tool: a tool checked it. person: a person checked it."
+        },
+        {
+          "name": "by",
+          "type": "string",
+          "optional": true,
+          "description": "What checked it: \"the CRM\", \"Lina Farouk\"."
+        },
+        {
+          "name": "onCheck",
+          "type": "() => void",
+          "optional": true,
+          "description": "For an unchecked claim: check it now."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Claim check=\"tool\" by=\"the CRM\">Kestrel's contract ends on 31 December.</Claim>\n<Claim check=\"person\" by=\"Lina Farouk\">Same-terms renewals need no approval.</Claim>\n<Claim check=\"none\" onCheck={checkUsage}>Their usage grew 18% this quarter.</Claim>"
+  ],
+  "do": [
+    "Mark the claims a decision rests on, and offer the check on one that wasn't checked.",
+    "Say what checked it: the CRM, the usage report, a named person."
+  ],
+  "dont": [
+    "Mark every sentence, or explain AiMY's reasoning instead of checking.",
+    "Say Verified with nothing behind it."
+  ],
+  "synonyms": [
+    "evidence",
+    "verified",
+    "checked by",
+    "fact check",
+    "claim status"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button"
+  ]
+}

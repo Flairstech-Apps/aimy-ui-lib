@@ -84,6 +84,7 @@
   ],
   "dependsOn": [
     "theme",
-    "utils"
+    "utils",
+    "announce"
   ]
 }

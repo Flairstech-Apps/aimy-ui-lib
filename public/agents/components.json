@@ -2130,6 +2130,26 @@
     ]
   },
   {
+    "name": "claim-check",
+    "title": "Claim check",
+    "group": "AI: trust",
+    "kind": "component",
+    "description": "Whether a claim AiMY makes was checked, and by what, right after it in words and colour: Checked by the CRM, Checked by Lina Farouk, or AiMY's word, not checked (with Check it in one click). AnswerPart says where a part came from; Claim says whether it was checked.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/claim-check/",
+    "words": [
+      "evidence",
+      "verified",
+      "checked by",
+      "fact check",
+      "claim status",
+      "Claim"
+    ],
+    "use": [
+      "Mark the claims a decision rests on, and offer the check on one that wasn't checked.",
+      "Say what checked it: the CRM, the usage report, a named person."
+    ]
+  },
+  {
     "name": "work-state",
     "title": "Work state",
     "group": "AI: actions",
@@ -2377,6 +2397,45 @@
     "use": [
       "Answer from the plan, the steps and what waits on the person.",
       "On return, say the run is still going or needs an answer, with the one action that takes the person there."
+    ]
+  },
+  {
+    "name": "run-problem",
+    "title": "Run problem",
+    "group": "AI: actions",
+    "kind": "component",
+    "description": "When a run goes wrong, which kind: AiMY stopped before it finished (nothing it did needs taking back; what it found is kept) or did something that needs taking back (Take back what AiMY did leads, undoing each change newest first). Says what it did, each with Undo or Can't be undone, keeps partial results, and offers Try that step again, Try another way and I'll do this part.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/run-problem/",
+    "words": [
+      "run failed",
+      "agent error",
+      "agent stopped",
+      "partial results",
+      "revert",
+      "RunProblem"
+    ],
+    "use": [
+      "Say which kind of wrong it is first: stopped (nothing to take back) or did something wrong (Take back leads).",
+      "Keep what AiMY found and say what it did, each with Undo or Can't be undone."
+    ]
+  },
+  {
+    "name": "run-recap",
+    "title": "Run recap",
+    "group": "AI: actions",
+    "kind": "component",
+    "description": "What a run did while the person was away, in the order that matters: what can't be undone first, then what changed (each with Undo), then what waits on them (Answer AiMY), then how it was checked. Shown once, on return; RunBanner says where a run stands.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/run-recap/",
+    "words": [
+      "what changed",
+      "summary of a run",
+      "while you were away",
+      "run summary",
+      "RunRecap"
+    ],
+    "use": [
+      "Put what can't be undone first, then each change with its Undo.",
+      "Show it once, when the person comes back; RunBanner says where a run stands."
     ]
   },
   {
@@ -3166,6 +3225,17 @@
     ]
   },
   {
+    "name": "announce",
+    "title": "Announce",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "One polite and one assertive live region for the whole page, shared with the behaviours: announce(message) says AiMY's status to screen readers once, in one place, without showing anything or moving focus. Never the words of an answer as they stream; Message says aria-busy while it streams.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/recovery/",
+    "words": [
+      "announce"
+    ]
+  },
+  {
     "name": "agent-mock",
     "title": "Mock agent stream",
     "group": "Libraries and hooks",
@@ -3213,6 +3283,7 @@
     "group": "Libraries and hooks",
     "kind": "lib",
     "description": "The Vercel AI SDK (v6 and v7) read into the shapes the AI parts take: aiSdkText and aiSdkReasoning from a message's parts; aiSdkToolCalls puts every tool part (tool-<name>, dynamic-tool) on the shared tool-call lifecycle for AgentSteps and ToolResults; reviewFromAiSdk turns calls awaiting approval (toolApproval, needsApproval) into ActionReview cards and aiSdkApprovals answers them for useChat's addToolApprovalResponse; aiSdkSources reads source-url and source-document parts.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-run/",
     "words": [
       "vercel ai sdk",
       "usechat",

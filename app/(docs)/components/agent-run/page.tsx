@@ -61,6 +61,12 @@ export default function Page() {
         <CodeBlock>{WIRING}</CodeBlock>
       </Section>
       <Section
+        title="Use it with AG-UI or the Vercel AI SDK"
+        lead="Every adapter puts tool calls on one lifecycle (input streaming, waiting for approval, running, output, error, denied, cancelled), so the same parts draw any backend."
+      >
+        <CodeBlock>{"// AG-UI: answer the interrupts a run ended on; the next run's resume answers every open one\nconst run = useAgUiRun({ resume: (resume) => agent.runAgent({ resume }) })\nconst actions = reviewFromAgUi(run.state)\n<ActionReview actions={actions} onSubmit={(d) => run.answer(d, actions)} />\n\n// Vercel AI SDK (useChat): tool parts, reasoning and approvals\nconst last = messages.at(-1)\n<AgentSteps steps={stepsFromToolCalls(aiSdkToolCalls(last))} ... />\nconst asks = reviewFromAiSdk(last)\n<ActionReview actions={asks} onSubmit={(d) => aiSdkApprovals(d, asks).forEach(addToolApprovalResponse)} />"}</CodeBlock>
+      </Section>
+      <Section
         title="Build it before the backend exists"
         lead="useMockStream plays a scripted run shaped like useStream: the plan, tool calls, a reasoning summary, an interrupt that waits for your answer, and the reply. Swap it for useStream when the agent is ready."
       >

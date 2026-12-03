@@ -121,6 +121,14 @@ export function RunStatusDemo() {
     <div className="flex flex-col gap-4">
       <RunStatus running plan={HALF_PLAN} steps={[{ label: "Drafting the email to Dana", state: "live" }]} />
       <RunBanner state="working" task="Kestrel's renewal" since={t0 - 3 * minute} onOpen={() => toast("Opened the canvas")} />
+      <RunBanner
+        state="working"
+        task="the ticket summary"
+        since={t0 - 20 * minute}
+        quietSince={t0 - 7 * minute}
+        onStop={() => toast("Stopped the run")}
+        onOpen={() => toast("Opened where it is")}
+      />
       <RunBanner state="waiting" task="Kestrel's renewal" since={t0 - 130 * minute} onOpen={() => toast("Opened the review")} />
       <RunBanner state="done" task="Kestrel's renewal" onOpen={() => toast("Opened the answer")} />
       <RunBanner state="failed" task="the ticket summary" onOpen={() => toast("Opened where it stopped")} />

@@ -107,10 +107,10 @@ Which component (one file per family; with the AiMY UI MCP server, `search_compo
 - Charts (10) → `.agents/skills/aimy-ui/reference/components-charts.md`
 - Chat widgets (15) → `.agents/skills/aimy-ui/reference/components-chat-widgets.md`
 - AI: conversation (14) → `.agents/skills/aimy-ui/reference/components-ai-conversation.md`
-- AI: trust (6) → `.agents/skills/aimy-ui/reference/components-ai-trust.md`
-- AI: actions (21) → `.agents/skills/aimy-ui/reference/components-ai-actions.md`
+- AI: trust (7) → `.agents/skills/aimy-ui/reference/components-ai-trust.md`
+- AI: actions (23) → `.agents/skills/aimy-ui/reference/components-ai-actions.md`
 - AI: memory (8) → `.agents/skills/aimy-ui/reference/components-ai-memory.md`
 - AI: voice (5) → `.agents/skills/aimy-ui/reference/components-ai-voice.md`
 - AI: standards (2) → `.agents/skills/aimy-ui/reference/components-ai-standards.md`
 - Also in the registry (18) → `.agents/skills/aimy-ui/reference/components-also-in-the-registry.md`
-- Libraries and hooks (22) → `.agents/skills/aimy-ui/reference/components-libraries-and-hooks.md`
+- Libraries and hooks (23) → `.agents/skills/aimy-ui/reference/components-libraries-and-hooks.md`

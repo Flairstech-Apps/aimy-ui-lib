@@ -55,7 +55,7 @@ function run(task, dir) {
     if (condition === "mcp" || condition === "loop") args.push("--mcp-config", ".mcp.json")
     if (model) args.push("--model", model)
     const r = spawnSync("claude", args, { cwd: dir, encoding: "utf8", shell, timeout: 30 * 60_000, maxBuffer: 64 * 1024 * 1024 })
-    let out = {}
+    let out
     try {
       out = JSON.parse(r.stdout)
     } catch {

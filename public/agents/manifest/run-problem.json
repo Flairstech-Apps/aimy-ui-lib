@@ -1,0 +1,99 @@
+{
+  "name": "run-problem",
+  "title": "Run problem",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "When a run goes wrong, which kind: AiMY stopped before it finished (nothing it did needs taking back; what it found is kept) or did something that needs taking back (Take back what AiMY did leads, undoing each change newest first). Says what it did, each with Undo or Can't be undone, keeps partial results, and offers Try that step again, Try another way and I'll do this part.",
+  "lead": "When a run goes wrong: whether AiMY only stopped, or did something that needs taking back, and the next move in one click.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/run-problem/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/run-problem.json",
+  "exports": [
+    {
+      "name": "RunProblem",
+      "kind": "component",
+      "props": [
+        {
+          "name": "kind",
+          "type": "RunProblemKind",
+          "description": "stopped: it stopped before it finished, and nothing it did is wrong. wrong: something it did needs taking back."
+        },
+        {
+          "name": "task",
+          "type": "string",
+          "description": "What the run was about: \"Kestrel's renewal\"."
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": true,
+          "description": "Why, in words a person can act on."
+        },
+        {
+          "name": "done",
+          "type": "{ label: string; undo?: (() => void | Promise<void>) | undefined; }[]",
+          "optional": true,
+          "description": "What AiMY did before it stopped, newest last, each with its undo when it can be taken back."
+        },
+        {
+          "name": "kept",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "What it found that is still good to use: a partial result, kept."
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void",
+          "optional": true,
+          "description": "Try the step that failed again."
+        },
+        {
+          "name": "onRetryDifferently",
+          "type": "() => void",
+          "optional": true,
+          "description": "Ask AiMY to try another way."
+        },
+        {
+          "name": "onTakeOver",
+          "type": "() => void",
+          "optional": true,
+          "description": "The person does this part themselves."
+        },
+        {
+          "name": "onRevert",
+          "type": "() => void | Promise<void>",
+          "optional": true,
+          "description": "Take back what AiMY did; without it, the card undoes each change that can be undone, newest first."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<RunProblem kind=\"stopped\" task=\"Kestrel's renewal\" reason=\"The CRM didn't answer.\"\n  done={[{ label: \"Read the last three emails\" }]} kept={<p>Dana asked for the same terms.</p>}\n  onRetry={retry} onRetryDifferently={askAnotherWay} onTakeOver={openContract} />\n<RunProblem kind=\"wrong\" task=\"Kestrel's renewal\" reason=\"It moved the wrong deal.\"\n  done={[{ label: \"Moved Harbour Foods to Won\", undo: putBack }]} />"
+  ],
+  "do": [
+    "Say which kind of wrong it is first: stopped (nothing to take back) or did something wrong (Take back leads).",
+    "Keep what AiMY found and say what it did, each with Undo or Can't be undone."
+  ],
+  "dont": [
+    "Show one red error for both, or a stack trace.",
+    "Throw away a half-finished run's results, or offer only Retry."
+  ],
+  "synonyms": [
+    "run failed",
+    "agent error",
+    "agent stopped",
+    "partial results",
+    "revert"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button",
+    "toast"
+  ]
+}

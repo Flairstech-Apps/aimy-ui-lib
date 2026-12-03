@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowRight, CircleHelp, MessageCircleQuestion } from "lucide-react"
+import { ArrowRight, CircleHelp, MessageCircleQuestion, TriangleAlert } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Button } from "@/components/button"
 import { describeRun, since, type PlanItem } from "@/lib/agent-run"
@@ -17,6 +17,9 @@ import { cn } from "@/lib/utils"
 // from another page, the person sees that AiMY is still working on it, needs
 // their answer, has finished or couldn't finish, with the one action that
 // takes them to it. How long it has been waiting is said when it matters.
+// A run that has gone quiet (no new step for a few minutes: quietSince) says
+// so in warn ink, with Stop it beside the way in: a slow or hanging run is the
+// most common reason people stop an agent.
 //
 //   <RunStatus plan={plan} steps={steps} waiting={review.length} running={stream.isLoading} />
 //   <RunBanner state="waiting" task="Kestrel's renewal" since={askedAt} onOpen={openCanvas} />
@@ -57,6 +60,12 @@ const BANNER = {
 
 type RunBannerProps = {
   state: keyof typeof BANNER
+  /** While working: when its last step or word arrived. After stuckAfter minutes of nothing, it says it has gone quiet. */
+  quietSince?: Date | number
+  /** Minutes of nothing new before a working run reads as stuck. Default 3. */
+  stuckAfter?: number
+  /** Stop the run: offered when it has gone quiet. */
+  onStop?: () => void
   /** What the run is about: "Kestrel's renewal". */
   task: string
   /** When it started (working) or started waiting (waiting). */
@@ -75,9 +84,11 @@ function useNow() {
   return now
 }
 
-export function RunBanner({ state, task, since: at, onOpen, className }: RunBannerProps) {
-  const b = BANNER[state]
+export function RunBanner({ state, task, since: at, quietSince, stuckAfter = 3, onStop, onOpen, className }: RunBannerProps) {
   const now = useNow()
+  const stuck = state === "working" && quietSince !== undefined && now - +quietSince > stuckAfter * 60000
+  if (stuck) return <StuckBanner task={task} quiet={since(quietSince, now)} onStop={onStop} onOpen={onOpen} className={className} />
+  const b = BANNER[state]
   const long = at !== undefined && now - +at > 10 * 60000
   return (
     <div
@@ -103,6 +114,31 @@ export function RunBanner({ state, task, since: at, onOpen, className }: RunBann
       <Button size="sm" variant={state === "waiting" ? "brand" : "ghost"} onClick={onOpen}>
         {b.act}
       </Button>
+    </div>
+  )
+}
+
+function StuckBanner({ task, quiet, onStop, onOpen, className }: { task: string; quiet: string; onStop?: () => void; onOpen: () => void; className?: string }) {
+  return (
+    <div data-slot="run-banner" data-state="stuck" role="status" className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg bg-warn-bg px-4 py-2.5 text-meta", className)}>
+      <span className="flex min-w-0 flex-1 basis-60 items-start gap-2">
+        <span className="flex h-[1lh] shrink-0 items-center">
+          <TriangleAlert className="size-4 text-warn-text" aria-hidden="true" />
+        </span>
+        <span className="font-semibold text-warn-text [overflow-wrap:anywhere]">
+          AiMY hasn&apos;t moved on {task} for {quiet}
+        </span>
+      </span>
+      <span className="flex flex-wrap gap-2">
+        {onStop ? (
+          <Button size="sm" variant="warn" onClick={onStop}>
+            Stop it
+          </Button>
+        ) : null}
+        <Button size="sm" onClick={onOpen}>
+          See where it is
+        </Button>
+      </span>
     </div>
   )
 }

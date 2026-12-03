@@ -3,24 +3,28 @@
 //
 //   claude mcp add --transport http aimy-ui https://<site>/mcp
 //
-// Tools search the components, return one with its code and install commands,
-// and give the rules; the task skills are offered as prompts. Everything is
-// read from the build (out/): agents/components.json, r/<name>.json,
-// AGENTS.md and skills/<name>/SKILL.md, all written by scripts/agent-files.mjs.
+// Tools search the components, return one with its props, an example and
+// install commands, give the rules and check code against them; the task
+// skills are offered as prompts and, with the rule topics, as resources
+// (skill://aimy-ui/<name>, aimy-ui://rules/<topic>) for hosts without the
+// skills installed. Everything is read from the build (out/), written by
+// scripts/agent-files.mjs: agents/components.json, agents/manifest/,
+// agents/reference/, r/<name>.json, AGENTS.md and skills/<name>/SKILL.md.
+//
+// Opt-in usage log: set AIMY_MCP_LOG to a file path and each tool call adds one
+// JSON line saying what was asked and how it went (search words and hits, the
+// part fetched, which rules fired), never code, paths or who asked.
+// scripts/mcp-log-summary.mjs reads it: searches that found nothing, parts
+// fetched most, rules broken most.
 
-import { readFile } from "node:fs/promises"
+import { appendFile, readdir, readFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { NOT_CHECKED, allowsIn, checkSource } from "./doctrine-rules.mjs"
 
-const VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"]
-const SKILLS = {
-  "aimy-ui-build": "Build a screen, panel or flow from a screenshot, a mock-up or a description, using only AiMY UI.",
-  "aimy-ui-review": "Review a screen, component or diff against AiMY UI's rules and report each break with its fix.",
-  "aimy-ui-presentations": "Make a presentation from a brief: which deck (HorizonDeck, LanesDeck or ChaptersDeck), the story, the words, figures with units, speaker notes and the checks.",
-  "aimy-ui-upgrade": "Bring an app up to the latest AiMY UI release without losing its own edits.",
-  "aimy-ui-visual-review": "Check how a screen looks, rendered: alignment, spacing, overflow, contrast, both themes, desk and phone widths, measured in pixels.",
-}
+const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
+// The one argument each skill takes as a prompt. The skills themselves, with their descriptions, are read
+// from the build (skills/<name>/SKILL.md front matter), so a new skill needs no change here.
 const SKILL_ARG = {
   "aimy-ui-build": {
     name: "brief",
@@ -58,6 +62,7 @@ const TOOLS = [
       properties: { name: { type: "string", description: 'The component\'s name, as search_components returns it, e.g. "action-review".' } },
       required: ["name"],
     },
+    annotations: { readOnlyHint: true, openWorldHint: false },
     _meta: { ui: { resourceUri: PREVIEW_URI } },
   },
   {
@@ -73,6 +78,7 @@ const TOOLS = [
         detail: { type: "string", enum: ["concise", "detailed"], description: "concise (default): name and one line. detailed: also the group, the full description and the docs page." },
       },
     },
+    annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
     name: "get_component",
@@ -98,6 +104,7 @@ const TOOLS = [
       type: "object",
       properties: { topic: { type: "string", description: "A topic or family from the core's list, without .md." } },
     },
+    annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
     name: "check_code",
@@ -161,9 +168,10 @@ const TOOLS = [
       "Get one of the AiMY UI task skills as instructions: aimy-ui-build (build a screen from a brief), aimy-ui-review (check a screen's code against the rules), aimy-ui-visual-review (check how a screen looks, rendered), aimy-ui-presentations (make a deck from a brief) or aimy-ui-upgrade (take a new release).",
     inputSchema: {
       type: "object",
-      properties: { name: { type: "string", enum: Object.keys(SKILLS), description: "Which skill." } },
+      properties: { name: { type: "string", description: "Which skill: aimy-ui-build, aimy-ui-review, aimy-ui-visual-review, aimy-ui-presentations or aimy-ui-upgrade." } },
       required: ["name"],
     },
+    annotations: { readOnlyHint: true, openWorldHint: false },
   },
 ]
 
@@ -440,9 +448,67 @@ async function previewResource(ctx) {
   }
 }
 
+/** The task skills in the build, with the description from each one's front matter (not aimy-ui, which is the rules). */
+async function skills(ctx) {
+  const out = {}
+  let names
+  try {
+    names = await readdir(join(ctx.root, "skills"))
+  } catch {
+    return out
+  }
+  for (const name of names.sort()) {
+    if (!/^aimy-ui-[a-z-]+$/.test(name)) continue
+    try {
+      const text = await load(ctx, `skills/${name}/SKILL.md`)
+      out[name] = text.match(/^description: (.+)$/m)?.[1]?.trim() ?? ""
+    } catch {
+      // A folder without a skill in it is not a skill.
+    }
+  }
+  return out
+}
+
 async function getSkill(ctx, name) {
-  if (!Object.hasOwn(SKILLS, name)) return null
+  if (!Object.hasOwn(await skills(ctx), name)) return null
   return load(ctx, `skills/${name}/SKILL.md`)
+}
+
+/** The rule topics and component families, as files in agents/reference/. */
+async function topics(ctx) {
+  try {
+    return (await readdir(join(ctx.root, "agents/reference"))).filter((f) => f.endsWith(".md")).map((f) => f.replace(/\.md$/, "")).sort()
+  } catch {
+    return []
+  }
+}
+
+// The opt-in usage log: one JSON line per tool call, never code, paths or who asked.
+async function note(entry) {
+  const file = process.env.AIMY_MCP_LOG
+  if (!file) return
+  try {
+    await appendFile(file, JSON.stringify({ at: new Date().toISOString(), ...entry }) + "\n")
+  } catch (e) {
+    console.error("MCP usage log:", e.message)
+  }
+}
+
+/** What a tool call says about how agents use the library, for the log. */
+function noteOf(name, args, result) {
+  const textOf = result?.content?.[0]?.text ?? ""
+  if (name === "search_components") {
+    const hits = Number(textOf.match(/^(\d+) match/)?.[1] ?? (textOf.startsWith("No component") ? 0 : NaN))
+    const top = textOf.match(/^- ([a-z0-9-]+):/m)?.[1]
+    return { tool: name, query: String(args.query ?? "").slice(0, 120), hits, ...(top ? { top } : {}) }
+  }
+  if (name === "get_component") return { tool: name, part: String(args.name ?? "").slice(0, 60), detail: args.detail ?? "concise", source: !!args.source, found: !result?.isError }
+  if (name === "check_code") {
+    const rules = {}
+    for (const b of result?.structuredContent?.breaks ?? []) rules[b.rule] = (rules[b.rule] ?? 0) + 1
+    return { tool: name, files: Array.isArray(args.files) ? args.files.length : 0, breaks: result?.structuredContent ? result.structuredContent.breaks.length + (result.structuredContent.more ?? 0) : null, rules }
+  }
+  return { tool: name, ...(args.topic ? { topic: String(args.topic).slice(0, 60) } : {}), ...(args.name ? { name: String(args.name).slice(0, 60) } : {}), ok: !result?.isError }
 }
 
 /** One MCP method, answered; exported for the tests. */
@@ -469,16 +535,23 @@ export async function call(ctx, method, params = {}) {
       return { tools: TOOLS }
     case "tools/call": {
       const args = params.arguments ?? {}
-      if (params.name === "search_components") return searchComponents(ctx, args)
-      if (params.name === "get_component") return getComponent(ctx, args)
-      if (params.name === "get_rules") return getRules(ctx, args)
-      if (params.name === "check_code") return checkCode(args)
-      if (params.name === "show_component") return showComponent(ctx, args)
-      if (params.name === "get_skill") {
-        const s = await getSkill(ctx, args.name)
-        return s ? text(s) : fail(`Unknown skill. Choose one of: ${Object.keys(SKILLS).join(", ")}.`)
+      const run = async () => {
+        if (params.name === "search_components") return searchComponents(ctx, args)
+        if (params.name === "get_component") return getComponent(ctx, args)
+        if (params.name === "get_rules") return getRules(ctx, args)
+        if (params.name === "check_code") return checkCode(args)
+        if (params.name === "show_component") return showComponent(ctx, args)
+        if (params.name === "get_skill") {
+          const s = await getSkill(ctx, args.name)
+          return s ? text(s) : fail(`Unknown skill. Choose one of: ${Object.keys(await skills(ctx)).join(", ")}.`)
+        }
+        return null
       }
-      throw Object.assign(new Error(`Unknown tool: ${params.name}`), { code: -32602 })
+      const result = await run()
+      // An unknown tool is a mistake the model can correct: a tool error that names the tools, not a protocol error.
+      if (!result) return fail(`There is no tool called ${String(params.name)}. The tools: ${TOOLS.map((t) => t.name).join(", ")}.`)
+      await note(noteOf(params.name, args, result))
+      return result
     }
     case "resources/list":
       return {
@@ -489,14 +562,34 @@ export async function call(ctx, method, params = {}) {
             description: "Shows one AiMY UI component in AiMY's look, for show_component.",
             mimeType: APP_MIME,
           },
+          {
+            uri: "skill://aimy-ui/aimy-ui",
+            name: "aimy-ui",
+            title: "AiMY UI rules",
+            description: "The rules every AiMY screen follows, and where each topic and component family is. Read it before building or reviewing.",
+            mimeType: "text/markdown",
+          },
+          ...Object.entries(await skills(ctx)).map(([name, description]) => ({ uri: `skill://aimy-ui/${name}`, name, description, mimeType: "text/markdown" })),
+          ...(await topics(ctx)).map((t) => ({ uri: `aimy-ui://rules/${t}`, name: t, description: `AiMY UI ${t.startsWith("rules-") ? "rules" : "components"}: ${t.replace(/^(rules|components)-/, "").replace(/-/g, " ")}`, mimeType: "text/markdown" })),
         ],
       }
-    case "resources/read":
-      if (params.uri === PREVIEW_URI) return previewResource(ctx)
-      throw Object.assign(new Error(`Unknown resource: ${params.uri}`), { code: -32002 })
+    case "resources/read": {
+      const uri = String(params.uri ?? "")
+      if (uri === PREVIEW_URI) return previewResource(ctx)
+      const skill = uri.match(/^skill:\/\/aimy-ui\/([a-z-]+)$/)?.[1]
+      const topic = uri.match(/^aimy-ui:\/\/rules\/([a-z0-9-]+)$/)?.[1]
+      try {
+        if (skill === "aimy-ui") return { contents: [{ uri, mimeType: "text/markdown", text: await load(ctx, "AGENTS.md") }] }
+        if (skill && (await getSkill(ctx, skill))) return { contents: [{ uri, mimeType: "text/markdown", text: await getSkill(ctx, skill) }] }
+        if (topic) return { contents: [{ uri, mimeType: "text/markdown", text: await load(ctx, `agents/reference/${topic}.md`) }] }
+      } catch {
+        // Not in the build: the error below.
+      }
+      throw Object.assign(new Error(`Unknown resource: ${uri}`), { code: -32002 })
+    }
     case "prompts/list":
       return {
-        prompts: Object.entries(SKILLS).map(([name, description]) => ({
+        prompts: Object.entries(await skills(ctx)).map(([name, description]) => ({
           name,
           description,
           arguments: SKILL_ARG[name] ? [{ ...SKILL_ARG[name], required: false }] : [],
@@ -505,11 +598,11 @@ export async function call(ctx, method, params = {}) {
     case "prompts/get": {
       const s = await getSkill(ctx, params.name)
       if (!s) throw Object.assign(new Error(`Unknown prompt: ${params.name}`), { code: -32602 })
-      const arg = SKILL_ARG[params.name]
+      const arg = SKILL_ARG[params.name] ?? null
       const given = arg ? params.arguments?.[arg.name] : ""
       const ask = given ? `\n\n## This time\n\n${arg.name === "brief" ? "Build" : "Review"}: ${given}` : ""
       return {
-        description: SKILLS[params.name],
+        description: (await skills(ctx))[params.name],
         messages: [
           {
             role: "user",

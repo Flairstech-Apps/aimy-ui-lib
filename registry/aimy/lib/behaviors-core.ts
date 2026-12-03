@@ -116,6 +116,9 @@ const regions: Partial<Record<"polite" | "assertive", HTMLElement>> = {}
 function region(politeness: "polite" | "assertive") {
   let el = regions[politeness]
   if (el?.isConnected) return el
+  // The same two regions as lib/announce.ts: one per page, whoever made it first.
+  const found = document.querySelector<HTMLElement>(`[data-slot="announcer"][aria-live="${politeness}"]`)
+  if (found) return (regions[politeness] = found)
   el = document.createElement("div")
   el.setAttribute("aria-live", politeness)
   el.setAttribute("aria-atomic", "true")

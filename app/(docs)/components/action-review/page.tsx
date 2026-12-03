@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { ActionReviewDemo } from "@/components/docs/agent-run-demos"
+import { StopAskingDemo } from "@/components/docs/run-care-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
 import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
 
@@ -24,6 +25,15 @@ export default function Page() {
             'const actions = reviewFromInterrupt(stream.interrupt, (name) => WORDS[name])\n<ActionReview actions={actions}\n  onSubmit={(d) => stream.submit(null, { command: { resume: toResume(d, actions) } })} />'
           }
         </CodeBlock>
+      </Section>
+      <Section
+        title="Do it and stop asking"
+        lead="On an action whose values can be changed, the person can go ahead and stop being asked for that kind, with Undo in the toast. After five go-aheads in a row with nothing changed, the card says so."
+      >
+        <ThemePair>
+          <StopAskingDemo />
+        </ThemePair>
+        <CodeBlock>{"<ActionReview actions={actions} onSubmit={send}\n  approvedInARow={(a) => approvedInARow(answered, a.name)}\n  onStopAsking={(a) => { const was = rules; setRules(stopAsking(rules, a.name)); return () => setRules(was) }} />"}</CodeBlock>
       </Section>
       <Section title="Rules">
         <div className="flex flex-col gap-3">

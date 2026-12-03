@@ -4,6 +4,7 @@
   "group": "Libraries and hooks",
   "kind": "lib",
   "description": "The Vercel AI SDK (v6 and v7) read into the shapes the AI parts take: aiSdkText and aiSdkReasoning from a message's parts; aiSdkToolCalls puts every tool part (tool-<name>, dynamic-tool) on the shared tool-call lifecycle for AgentSteps and ToolResults; reviewFromAiSdk turns calls awaiting approval (toolApproval, needsApproval) into ActionReview cards and aiSdkApprovals answers them for useChat's addToolApprovalResponse; aiSdkSources reads source-url and source-document parts.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-run/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/ai-sdk.json",
   "exports": [
     {
@@ -43,7 +44,9 @@
       "description": "The sources an answer cites: source-url and source-document parts."
     }
   ],
-  "examples": [],
+  "examples": [
+    "// AG-UI: answer the interrupts a run ended on; the next run's resume answers every open one\nconst run = useAgUiRun({ resume: (resume) => agent.runAgent({ resume }) })\nconst actions = reviewFromAgUi(run.state)\n<ActionReview actions={actions} onSubmit={(d) => run.answer(d, actions)} />\n\n// Vercel AI SDK (useChat): tool parts, reasoning and approvals\nconst last = messages.at(-1)\n<AgentSteps steps={stepsFromToolCalls(aiSdkToolCalls(last))} ... />\nconst asks = reviewFromAiSdk(last)\n<ActionReview actions={asks} onSubmit={(d) => aiSdkApprovals(d, asks).forEach(addToolApprovalResponse)} />"
+  ],
   "do": [],
   "dont": [],
   "synonyms": [

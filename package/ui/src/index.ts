@@ -149,7 +149,21 @@ export {
   type HelperStatus,
   type ActionLevel,
   type ActionRule,
+  stopAsking,
+  approvedInARow,
+  allowScriptedApprovals,
+  isPersonsAct,
+  statusOf,
+  resumeByInterrupt,
+  mcpAppToolState,
+  type Answered,
 } from "../../../registry/aimy/lib/agent-run"
+export { toolCallEnded, type ToolCall, type ToolCallState } from "../../../registry/aimy/lib/ai-types"
+export { aiSdkText, aiSdkReasoning, aiSdkToolCalls, reviewFromAiSdk, aiSdkApprovals, aiSdkSources } from "../../../registry/aimy/lib/ai-sdk"
+export { announce } from "../../../registry/aimy/lib/announce"
+export { RunProblem, type RunProblemKind } from "../../../registry/aimy/ui/run-problem"
+export { RunRecap } from "../../../registry/aimy/ui/run-recap"
+export { Claim, type ClaimCheckKind } from "../../../registry/aimy/ui/claim-check"
 export { useMockStream, streamWords, type MockEvent, type MockTodo } from "../../../registry/aimy/lib/agent-mock"
 export { ToolResults } from "../../../registry/aimy/ui/tool-results"
 export { HelperAgents } from "../../../registry/aimy/ui/helper-agents"
@@ -166,6 +180,15 @@ export {
   readPointer,
   writePointer,
   AIMY_CATALOG_ID,
+  AIMY_CATALOG_IDS,
+  A2UI_VERSION,
+  a2uiUpgrade,
+  a2uiSet,
+  runA2uiFunction,
+  bridgeFunctions,
+  type A2uiFunction,
+  type A2uiFunctions,
+  type A2uiFunctionResponse,
   type A2uiSurface,
   type A2uiSurfaces,
   type A2uiComponent,
@@ -181,6 +204,11 @@ export {
   type AgUiState,
   type AgUiMessage,
   type AgUiHelper,
+  reviewFromAgUi,
+  agUiResume,
+  agUiProblems,
+  type AgUiInterrupt,
+  type AgUiResume,
 } from "../../../registry/aimy/lib/ag-ui"
 export { StagingProvider, useStaging, useStaged, StagedNote, StagedBar } from "../../../registry/aimy/ui/staged-changes"
 export {
@@ -190,6 +218,7 @@ export {
   type Change,
   type ChangeBy,
   type ChangeHistoryStore,
+  ChangeHistoryContext,
 } from "../../../registry/aimy/ui/change-history"
 export { Checkpoint } from "../../../registry/aimy/ui/checkpoint"
 export { OptionList, type Option } from "../../../registry/aimy/ui/option-list"
@@ -357,7 +386,7 @@ export { Tree, type TreeItem } from "../../../registry/aimy/ui/tree"
 export { SortableList } from "../../../registry/aimy/ui/sortable-list"
 export { SwipeRow, type SwipeAction } from "../../../registry/aimy/ui/swipe-row"
 export { ResizablePanels } from "../../../registry/aimy/ui/resizable-panels"
-export { AgentAsks, AgentLog, AgentProvider, useAgent, useAgentActivity, useAgentSurface, useCommand } from "../../../registry/aimy/ui/agent-bridge"
+export { AgentAsks, AgentLog, AgentProvider, useAgent, useAgentActivity, useAgentHistory, useAgentSurface, useCommand } from "../../../registry/aimy/ui/agent-bridge"
 export { AIMY_UI, AIMY_UI_RENDER, GenerativeUI } from "../../../registry/aimy/ui/generative-ui"
 export { checkUi, parsePartialJson, showUiTool, uiPrompt, type UiCatalog, type UiField, type UiNode, type UiPart } from "../../../registry/aimy/lib/generative-ui"
 export { CommandBar } from "../../../registry/aimy/ui/command-bar"

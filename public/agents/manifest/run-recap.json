@@ -1,0 +1,91 @@
+{
+  "name": "run-recap",
+  "title": "Run recap",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "What a run did while the person was away, in the order that matters: what can't be undone first, then what changed (each with Undo), then what waits on them (Answer AiMY), then how it was checked. Shown once, on return; RunBanner says where a run stands.",
+  "lead": "What a run did while the person was away: what can't be undone first, then what changed, what waits on them and how it was checked.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/run-recap/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/run-recap.json",
+  "exports": [
+    {
+      "name": "RunRecap",
+      "kind": "component",
+      "props": [
+        {
+          "name": "task",
+          "type": "string",
+          "description": "What the run was about: \"Kestrel's renewal\"."
+        },
+        {
+          "name": "ended",
+          "type": "\"failed\" | \"finished\" | \"stopped\""
+        },
+        {
+          "name": "at",
+          "type": "number | Date",
+          "optional": true,
+          "description": "When it ended, said as how long ago."
+        },
+        {
+          "name": "irreversible",
+          "type": "string[]",
+          "optional": true,
+          "description": "What it did that can't be taken back (sent, paid, deleted): said first."
+        },
+        {
+          "name": "changes",
+          "type": "{ label: string; undo?: (() => void) | undefined; }[]",
+          "optional": true,
+          "description": "What it changed, each with its undo."
+        },
+        {
+          "name": "waiting",
+          "type": "{ label: string; onOpen: () => void; }",
+          "optional": true,
+          "description": "What waits on the person, with the one action that goes there."
+        },
+        {
+          "name": "checked",
+          "type": "string[]",
+          "optional": true,
+          "description": "How its claims were checked: \"The end date, against the CRM\"."
+        },
+        {
+          "name": "onOpen",
+          "type": "() => void",
+          "optional": true,
+          "description": "Open the whole run."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<RunRecap task=\"Kestrel's renewal\" ended=\"finished\" at={finishedAt}\n  irreversible={[\"Sent the renewal email to Dana Whitfield\"]}\n  changes={[{ label: \"Moved Kestrel Logistics to Proposal\", undo: putBack }]}\n  waiting={{ label: \"a discount of £650, over your £500 limit\", onOpen: openReview }}\n  checked={[\"The contract end date, against the CRM\"]} onOpen={openRun} />"
+  ],
+  "do": [
+    "Put what can't be undone first, then each change with its Undo.",
+    "Show it once, when the person comes back; RunBanner says where a run stands."
+  ],
+  "dont": [
+    "Bury a sent email under a list of field edits.",
+    "Keep a recap on screen for a run the person watched happen."
+  ],
+  "synonyms": [
+    "what changed",
+    "summary of a run",
+    "while you were away",
+    "run summary"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button",
+    "agent-run"
+  ]
+}

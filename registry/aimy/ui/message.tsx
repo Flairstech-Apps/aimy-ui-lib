@@ -71,6 +71,8 @@ export function Message({
       data-slot="message"
       data-speaker={speaker}
       data-status={status}
+      // While words stream in, screen readers wait and read the answer once it is whole, never word by word.
+      aria-busy={(aimy && (status === "streaming" || status === "thinking")) || undefined}
       className={cn("flex flex-col gap-1.5 px-1", !aimy && "items-end", className)}
     >
       {before && aimy ? <div className="flex w-full flex-col gap-2 pb-1">{before}</div> : null}

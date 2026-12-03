@@ -49,6 +49,24 @@
           "type": "\"waiting\" | \"failed\" | \"done\" | \"working\""
         },
         {
+          "name": "quietSince",
+          "type": "number | Date",
+          "optional": true,
+          "description": "While working: when its last step or word arrived. After stuckAfter minutes of nothing, it says it has gone quiet."
+        },
+        {
+          "name": "stuckAfter",
+          "type": "number",
+          "optional": true,
+          "description": "Minutes of nothing new before a working run reads as stuck. Default 3."
+        },
+        {
+          "name": "onStop",
+          "type": "() => void",
+          "optional": true,
+          "description": "Stop the run: offered when it has gone quiet."
+        },
+        {
           "name": "task",
           "type": "string",
           "description": "What the run is about: \"Kestrel's renewal\"."
