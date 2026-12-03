@@ -5,7 +5,10 @@
 // in), the tokens CSS an app imports, and the whole registry. The limits are
 // in size-budget.json; raise one on purpose, in the same change that needs it.
 //
-//   node scripts/size-budget.mjs          (runs inside pnpm build)
+//   node scripts/size-budget.mjs          (runs inside pnpm check and pnpm build)
+//
+// In pnpm check, before a build, the registry's built items (public/r) may not exist yet: those parts
+// are skipped and said, and the MCP answers are read from public/ instead of out/.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -20,7 +23,10 @@ const gz = (s) => gzipSync(s).length
 const over = []
 const rows = []
 let total = 0
-for (const f of readdirSync(path.join(ROOT, "public/r"))) {
+const skipped = []
+const built = existsSync(path.join(ROOT, "public/r"))
+if (!built) skipped.push("registry items (run pnpm registry:build first)")
+for (const f of built ? readdirSync(path.join(ROOT, "public/r")) : []) {
   if (!f.endsWith(".json") || f === "registry.json") continue
   const name = f.replace(/\.json$/, "")
   const item = JSON.parse(readFileSync(path.join(ROOT, "public/r", f), "utf8"))
@@ -55,14 +61,30 @@ for (const f of readdirSync(refDir)) {
 }
 // What the MCP server answers: every get_component, concise, detailed and with its source, and a broad
 // search, stay inside their limits (Claude Code's default limit for one tool answer is 25,000 tokens).
-// Read from the build (out/), as the server reads it.
+// Read from the build (out/), as the server reads it, or from public/ before a build. The rules, the
+// skills and every resource are measured too: they are answers an agent reads whole.
 let biggest = ["", 0]
-if (budget.mcp && existsSync(path.join(ROOT, "out/agents/components.json"))) {
+const site = path.join(ROOT, existsSync(path.join(ROOT, "out/agents/components.json")) ? "out" : "public")
+if (budget.mcp && existsSync(path.join(site, "agents/components.json"))) {
   const { call } = await import(pathToFileURL(path.join(ROOT, "server/mcp.mjs")).href)
   const SITE = "https://aimy-ui-lib.aimy.flairstech.com"
-  const ctx = { root: path.join(ROOT, "out"), origin: SITE, baked: SITE, version: "budget" }
+  const ctx = { root: site, origin: SITE, baked: SITE, version: "budget" }
   const size = async (name, args) => (await call(ctx, "tools/call", { name, arguments: args })).content.map((c) => c.text ?? "").join("").length
-  for (const c of JSON.parse(readFileSync(path.join(ROOT, "out/agents/components.json"), "utf8"))) {
+  const rulesKb = budget.mcp.rules ?? 16
+  if ((await size("get_rules", {})) > rulesKb * 1024) over.push(`MCP get_rules (the core): over its ${rulesKb} KB budget`)
+  const { resources } = await call(ctx, "resources/list", {})
+  for (const r of resources) {
+    const { contents } = await call(ctx, "resources/read", { uri: r.uri })
+    const n = contents.map((c) => c.text ?? "").join("").length
+    const limit = r.uri.startsWith("aimy-ui://rules/") ? rulesKb : (budget.mcp.skill ?? 24)
+    if (n > limit * 1024) over.push(`MCP resource ${r.uri}: ${kb(n)}, over its ${limit} KB budget`)
+    const topic = r.uri.startsWith("aimy-ui://rules/") ? r.uri.slice("aimy-ui://rules/".length) : undefined
+    const skill = r.uri.startsWith("skill://aimy-ui/aimy-ui-") ? r.uri.slice("skill://aimy-ui/".length) : undefined
+    if (topic && (await size("get_rules", { topic })) > rulesKb * 1024) over.push(`MCP get_rules ${topic}: over its ${rulesKb} KB budget`)
+    if (skill && (await size("get_skill", { name: skill })) > (budget.mcp.skill ?? 24) * 1024) over.push(`MCP get_skill ${skill}: over its ${budget.mcp.skill ?? 24} KB budget`)
+  }
+  if (!existsSync(path.join(site, "r"))) skipped.push("get_component answers (no built registry to read)")
+  for (const c of existsSync(path.join(site, "r")) ? JSON.parse(readFileSync(path.join(site, "agents/components.json"), "utf8")) : []) {
     for (const [mode, args, limit] of [
       ["concise", { name: c.name }, budget.mcp.concise],
       ["detailed", { name: c.name, detail: "detailed" }, budget.mcp.detailed],
@@ -83,4 +105,4 @@ if (over.length) {
   process.exit(1)
 }
 const top = rows.sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n, s]) => `${n} ${kb(s)}`).join(", ")
-console.log(`Size budget: within. Tokens CSS ${kb(tokens)}, registry ${kb(total)}; largest items ${top}.${biggest[1] ? ` Largest concise get_component: ${biggest[0]} ${kb(biggest[1])}.` : ""}`)
+console.log(`Size budget: within. Tokens CSS ${kb(tokens)}, registry ${kb(total)}; largest items ${top || "not built"}.${biggest[1] ? ` Largest concise get_component: ${biggest[0]} ${kb(biggest[1])}.` : ""}${skipped.length ? ` Skipped: ${skipped.join("; ")}.` : ""}`)

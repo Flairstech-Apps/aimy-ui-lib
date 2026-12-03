@@ -44,6 +44,24 @@ for (const block of nav.split(/\n {2}\{\n {4}label: /).slice(1)) {
   }))
   if (label && items.length) groups.push({ label, items })
 }
+// The parse reads nav.ts's layout. If that layout changes, fail loudly rather than write a router with
+// families missing: every group label in the file must have come through, with its links.
+const navLabels = [...nav.matchAll(/^ {4}label: "([^"]+)"/gm)].map((m) => m[1])
+const lost = navLabels.filter((l) => !groups.some((g) => g.label === l))
+if (lost.length || !groups.length)
+  throw new Error(`components/docs/nav.ts: the nav parse lost ${lost.length ? lost.join(", ") : "every group"}; fix the parse in scripts/agent-files.mjs to match the file's layout.`)
+// Nor may a change of the nav quietly drop a component family agents already read: say so, and pass
+// --allow-fewer when it is meant.
+const familyCount = groups.filter((g) => g.label !== "Start here" && g.label !== "Foundations").length
+const before = (() => {
+  try {
+    return readdirSync(path.join(ROOT, "public/agents/reference")).filter((f) => f.startsWith("components-")).length - 2 // also-in-the-registry, libraries-and-hooks
+  } catch {
+    return 0
+  }
+})()
+if (familyCount < before && !process.argv.includes("--allow-fewer"))
+  throw new Error(`The docs nav now has ${familyCount} component families, fewer than the ${before} agents read before. If that is meant, run with --allow-fewer.`)
 
 const index = []
 const listed = new Set()
