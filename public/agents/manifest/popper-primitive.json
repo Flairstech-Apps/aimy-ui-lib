@@ -9,26 +9,31 @@
     {
       "name": "PopperContent",
       "kind": "component",
+      "description": "The floating panel every popup part sits in: a fixed wrapper placed beside its anchor (so the panel's own transform stays free for the open and close animation), the CSS variables the parts read (--available-height, --anchor-width, --transform-origin), data-side and data-align for the transitions, …",
       "props": [
         {
           "name": "side",
           "type": "Side",
-          "optional": true
+          "optional": true,
+          "description": "Which side of its trigger it opens on; it flips when there's no room."
         },
         {
           "name": "align",
           "type": "Align",
-          "optional": true
+          "optional": true,
+          "description": "How it lines up along that side: start, center or end."
         },
         {
           "name": "sideOffset",
           "type": "number",
-          "optional": true
+          "optional": true,
+          "description": "The gap between it and its trigger, in px."
         },
         {
           "name": "alignOffset",
           "type": "number",
-          "optional": true
+          "optional": true,
+          "description": "How far it moves along the side from where align puts it, in px."
         },
         {
           "name": "collisionPadding",
@@ -48,17 +53,20 @@
         },
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         },
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         },
         {
           "name": "ref",
@@ -68,9 +76,22 @@
         {
           "name": "style",
           "type": "CSSProperties",
-          "optional": true
+          "optional": true,
+          "description": "Inline styles for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Side",
+      "from": "behaviors",
+      "definition": "type Side = \"top\" | \"right\" | \"bottom\" | \"left\""
+    },
+    {
+      "name": "Align",
+      "from": "behaviors",
+      "definition": "type Align = \"start\" | \"center\" | \"end\""
     }
   ],
   "examples": [],

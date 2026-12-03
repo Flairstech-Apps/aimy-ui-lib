@@ -11,6 +11,7 @@
     {
       "name": "NotificationCenter",
       "kind": "component",
+      "description": "The bell and what it opens: Sales' panel (.ntf-panel, your call on 28 Oct). \"Needs you\" with the unread count and \"Mark all read\", then a row per thing: a severity dot (red, amber, brand) beside its type in words, when, one sentence, and the one thing to do about it. Sales fades a read row to 45%; …",
       "props": [
         {
           "name": "items",
@@ -45,6 +46,18 @@
           "description": "Called when the panel opens or closes."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "NotificationItem",
+      "from": "notification-center",
+      "definition": "type NotificationItem = {\n  id: string\n  /** What it is, in words: \"Callback overdue\". */\n  type: string\n  when: string\n  body: React.ReactNode\n  /** 1 needs you now, 2 soon, 3 for your information. */\n  severity?: 1 | 2 | 3\n  read?: boolean\n  action?: { label: string; onClick: () => void }\n}"
+    },
+    {
+      "name": "BellPing",
+      "from": "notification-bell",
+      "definition": "type BellPing = { id: string | number; text: React.ReactNode; fail?: boolean }"
     }
   ],
   "examples": [

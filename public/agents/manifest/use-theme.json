@@ -25,6 +25,13 @@
       "description": "Runs before first paint (put it in <head>) so a saved light theme never flashes dark. Dark is the default; light is <html data-theme=\"light\">."
     }
   ],
+  "types": [
+    {
+      "name": "Theme",
+      "from": "theme-constants",
+      "definition": "type Theme = \"dark\" | \"light\""
+    }
+  ],
   "examples": [],
   "do": [],
   "dont": [],

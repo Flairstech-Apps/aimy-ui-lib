@@ -16,7 +16,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -28,7 +29,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -53,12 +55,14 @@
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

@@ -11,6 +11,7 @@
     {
       "name": "Timeline",
       "kind": "component",
+      "description": "Sales' history of one record on a rail (.b-tl): a 2px rail down the left, a dot per touchpoint in the tone of how it went, a larger accent node where a step was climbed, month headings where the month changes, and an end cap that says where it began. Each row is a disclosure (<details>): the closed…",
       "props": [
         {
           "name": "end",
@@ -21,16 +22,19 @@
         {
           "name": "label",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -40,7 +44,8 @@
       "props": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -71,7 +76,8 @@
         {
           "name": "tone",
           "type": "Tone",
-          "optional": true
+          "optional": true,
+          "description": "Which tone it says the moment in: none for plain, or the tones it lists."
         },
         {
           "name": "kind",
@@ -105,17 +111,20 @@
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it starts open, when it holds its own state (uncontrolled)."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         }
       ]
     }

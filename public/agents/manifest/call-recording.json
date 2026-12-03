@@ -11,6 +11,7 @@
     {
       "name": "CallRecording",
       "kind": "component",
+      "description": "Sales' recording strip from the call log (vmStrip in bdr.js, .b-log-vm in bdr.css). Something said on a call, with a length, that you can listen to: the recording of a call where somebody spoke, or the message they left on a missed one. To the reader they are the same object, so they are one strip.",
       "props": [
         {
           "name": "id",
@@ -37,7 +38,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

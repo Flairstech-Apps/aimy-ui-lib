@@ -11,6 +11,7 @@
     {
       "name": "Checkpoint",
       "kind": "component",
+      "description": "A point in the conversation to go back to (AI Elements' Checkpoint): before AiMY ran something, or wherever the app saves one. A hairline across the thread with the moment named and \"Go back to here\". Going back removes what came after and returns the work to how it was then; the app does it at onc…",
       "props": [
         {
           "name": "label",
@@ -38,7 +39,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

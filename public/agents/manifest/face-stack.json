@@ -11,6 +11,7 @@
     {
       "name": "FaceStack",
       "kind": "component",
+      "description": "Sales' face stack (teamStack in bdr.js, .b-stack and .b-team-stack in bdr.css). Faces set over each other are one object, a group, which is what the stack says; faces set apart are a list of people. The first face sits on top, each carries a ring in the ground colour so the edges stay apart where t…",
       "props": [
         {
           "name": "people",
@@ -32,9 +33,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "FacePerson",
+      "from": "face-stack",
+      "definition": "type FacePerson = {\n  id: string\n  name: string\n  src?: string\n  /** Under the name in the menu: their job. */\n  sub?: string\n}"
     }
   ],
   "examples": [

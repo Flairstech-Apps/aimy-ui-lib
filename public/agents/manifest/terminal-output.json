@@ -11,6 +11,7 @@
     {
       "name": "TerminalOutput",
       "kind": "component",
+      "description": "A command AiMY ran and what it printed (AI Elements' Terminal): the command on the head with Copy, where it stands in words (Running, Finished, Failed with its exit code), and the output in the mono face. Output wraps and never scrolls sideways; a long one is held to a height and scrolls down, foll…",
       "props": [
         {
           "name": "command",
@@ -32,7 +33,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

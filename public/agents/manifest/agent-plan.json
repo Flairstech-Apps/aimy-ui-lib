@@ -11,6 +11,7 @@
     {
       "name": "AgentPlan",
       "kind": "component",
+      "description": "AiMY's own plan for a task of several steps: LangChain's to-do list (TodoListMiddleware's write_todos; Deep Agents' stream.values.todos) as Agent Lab shows it in its Plan panel. The agent replaces the whole list on each update, so this draws whatever list it is given.",
       "props": [
         {
           "name": "items",
@@ -31,7 +32,8 @@
         {
           "name": "title",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "onChange",
@@ -42,9 +44,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "PlanItem",
+      "from": "agent-run",
+      "definition": "type PlanItem = {\n  text: string\n  status: PlanStatus\n  /** Why an open item is waiting: \"The CRM didn't answer\". Said under it. */\n  note?: string\n}"
     }
   ],
   "examples": [

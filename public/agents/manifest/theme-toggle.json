@@ -10,11 +10,13 @@
     {
       "name": "ThemeToggle",
       "kind": "component",
+      "description": "The sun and moon share one slot and cross-fade with transitions.dev's icon swap (09), shipped in @flairstech-aimy/tokens/transitions.css.",
       "props": [
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

@@ -11,6 +11,7 @@
     {
       "name": "Donut",
       "kind": "component",
+      "description": "QA's pass, borderline and fail ring (.donut-*): the parts of a whole as arcs from twelve o'clock, clockwise, with round ends and a gap between them. The centre says the main share. Point at a part, or at its row in the key, or focus the row, and that part thickens with a glow, the rest dim, and the…",
       "props": [
         {
           "name": "parts",
@@ -36,9 +37,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "DonutPart",
+      "from": "donut",
+      "definition": "type DonutPart = {\n  key: string\n  label: string\n  value: number\n  tone: Tone\n  /** What the centre calls this part when it is pointed at. */\n  center?: string\n  /** A hover card on the part, only for what the ring and its key don't say: a comparison, an action. */\n  detail?: { lines?: React.ReactNode[]; action?: HoverCardAction }\n}"
     }
   ],
   "examples": [

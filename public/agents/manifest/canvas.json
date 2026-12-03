@@ -11,21 +11,25 @@
     {
       "name": "Canvas",
       "kind": "component",
+      "description": "The AiMY canvas: where a briefing item, a question from the float bar or a peek card opens into a full conversation. Both products draw it as #aimyOverlay (Knowledge console.html:348, Sales index.html:481): glass over the page from under the topbar down, the work still visible behind it (the doctri…",
       "props": [
         {
           "name": "open",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it starts open, when it holds its own state (uncontrolled)."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "trigger",
@@ -66,7 +70,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
@@ -75,6 +80,14 @@
           "description": "The thread: Messages, Suggestions."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Basis",
+      "from": "ai-types",
+      "definition": "type Basis = string[]",
+      "description": "What the conversation is about, shown as \"Based on\" in the canvas."
     }
   ],
   "examples": [

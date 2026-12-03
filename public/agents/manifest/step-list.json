@@ -11,6 +11,7 @@
     {
       "name": "StepList",
       "kind": "component",
+      "description": "The compact form of AiMY's steps: the design system's .agent-steps (aimy-ds.css:2945), built from the spec because neither product draws it. One row a step: done with a tick and what it found (\"3 matches · 1.2s\"), running with a small turning ring, pending with its number. Use it inside a card or a…",
       "props": [
         {
           "name": "steps",
@@ -19,9 +20,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ListStep",
+      "from": "step-list",
+      "definition": "type ListStep = { label: string; meta?: string; state: \"done\" | \"running\" | \"pending\" | \"failed\" }"
     }
   ],
   "examples": [

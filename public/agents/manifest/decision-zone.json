@@ -11,24 +11,29 @@
     {
       "name": "DecisionZone",
       "kind": "component",
+      "description": "A proposal with operational consequences, decided in place: the design system's .decision-zone (aimy-ds.css:3267), built from the spec because neither product draws it. The question, what it will do and how long it stays reversible, and Accept, Edit, Reject. Edit is not optional (the spec's rule): …",
       "props": [
         {
           "name": "prompt",
-          "type": "string"
+          "type": "string",
+          "description": "What AiMY proposes, as the question the person answers."
         },
         {
           "name": "consequence",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What happens if they accept, said before they do."
         },
         {
           "name": "meta",
           "type": "string[]",
-          "optional": true
+          "optional": true,
+          "description": "Short facts under the prompt: [\"Based on 3 calls\", \"Expires Friday\"]."
         },
         {
           "name": "onAccept",
-          "type": "() => void"
+          "type": "() => void",
+          "description": "Takes the proposal as it is."
         },
         {
           "name": "onEdit",
@@ -37,12 +42,14 @@
         },
         {
           "name": "onReject",
-          "type": "() => void"
+          "type": "() => void",
+          "description": "Turns it down; the zone then says rejected's words."
         },
         {
           "name": "editLabel",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "The edit button's words. Default \"Edit\"."
         },
         {
           "name": "accepted",
@@ -51,7 +58,8 @@
         },
         {
           "name": "rejected",
-          "type": "Outcome"
+          "type": "Outcome",
+          "description": "What it says once turned down, and the line under it."
         },
         {
           "name": "onUndo",
@@ -62,7 +70,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

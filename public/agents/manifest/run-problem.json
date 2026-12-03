@@ -11,6 +11,7 @@
     {
       "name": "RunProblem",
       "kind": "component",
+      "description": "When a run goes wrong, the first thing a person needs to know is which kind of wrong: AiMY stopped before it finished (nothing it did is wrong; what it found is kept), or AiMY did something that needs taking back. People forgive an agent that didn't act far more than one that acted wrongly, so the …",
       "props": [
         {
           "name": "kind",
@@ -67,9 +68,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "RunProblemKind",
+      "from": "run-problem",
+      "definition": "type RunProblemKind = \"stopped\" | \"wrong\""
     }
   ],
   "examples": [

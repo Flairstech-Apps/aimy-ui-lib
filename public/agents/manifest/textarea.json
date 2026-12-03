@@ -10,11 +10,13 @@
     {
       "name": "Textarea",
       "kind": "component",
+      "description": "Several lines of text that grow with what's written (Sales .b-draft-area: field-sizing: content, no resize handle, 68ch at most), up to 12 lines, then it scrolls. variant as Input: \"box\" or \"line\".",
       "props": [
         {
           "name": "variant",
           "type": "\"box\" | \"line\"",
-          "optional": true
+          "optional": true,
+          "description": "Which look, from the variants it lists."
         },
         {
           "name": "agent",

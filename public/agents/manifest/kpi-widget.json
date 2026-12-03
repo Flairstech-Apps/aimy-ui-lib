@@ -11,10 +11,12 @@
     {
       "name": "KpiWidget",
       "kind": "component",
+      "description": "Sales' floor widget (.b-wid): one measure over time against what was promised. The name and a verdict word (kept, behind), the figure now, a sub-line with where it started and what was promised, then the line. The whole line is drawn in a quiet ink and the recent stretch, the weeks the figure avera…",
       "props": [
         {
           "name": "label",
-          "type": "string"
+          "type": "string",
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "value",
@@ -85,7 +87,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -97,11 +100,13 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     }

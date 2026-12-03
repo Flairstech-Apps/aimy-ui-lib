@@ -11,10 +11,12 @@
     {
       "name": "CopyButton",
       "kind": "component",
+      "description": "Copies a value and says so in words (Knowledge's .set2-wh-copy: the label becomes \"Copied\" for 1.4s, or \"Press Ctrl+C\" if the browser refuses). The icon swaps copy to check with transitions.dev's icon swap (09), and the result is announced to screen readers.",
       "props": [
         {
           "name": "value",
-          "type": "string"
+          "type": "string",
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "what",
@@ -24,12 +26,14 @@
         {
           "name": "size",
           "type": "\"sm\" | \"md\"",
-          "optional": true
+          "optional": true,
+          "description": "Which size, from the sizes it lists."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

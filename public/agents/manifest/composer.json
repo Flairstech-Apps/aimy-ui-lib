@@ -11,26 +11,31 @@
     {
       "name": "Composer",
       "kind": "component",
+      "description": "Where a person asks AiMY: one composer, everywhere, as the products' live voice.js arranges it (ai.css draws the bar, voice.css the rest).",
       "props": [
         {
           "name": "variant",
           "type": "\"float\" | \"canvas\"",
-          "optional": true
+          "optional": true,
+          "description": "Which look, from the variants it lists."
         },
         {
           "name": "value",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "defaultValue",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "The value it starts with, when it holds its own (uncontrolled)."
         },
         {
           "name": "onValueChange",
           "type": "(value: string) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with the new value when the person changes it."
         },
         {
           "name": "onSubmit",
@@ -46,7 +51,8 @@
         {
           "name": "onStop",
           "type": "() => void",
-          "optional": true
+          "optional": true,
+          "description": "Stops AiMY while it answers; the send button becomes Stop while generating."
         },
         {
           "name": "onVoice",
@@ -69,7 +75,8 @@
         {
           "name": "placeholder",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "An example of what to type. Never a label."
         },
         {
           "name": "label",
@@ -86,17 +93,20 @@
         {
           "name": "attachments",
           "type": "Attachment[]",
-          "optional": true
+          "optional": true,
+          "description": "The files attached so far, shown as chips above the text."
         },
         {
           "name": "onAttach",
           "type": "(file: File) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with each file the person picks or drops. Leave out for no attach button."
         },
         {
           "name": "onRemoveAttachment",
           "type": "(id: string) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with an attachment's id when the person removes its chip."
         },
         {
           "name": "usage",
@@ -119,9 +129,23 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Attachment",
+      "from": "ai-types",
+      "definition": "type Attachment = { id: string; name: string; note?: string }",
+      "description": "A file attached to the next prompt (Knowledge's paperclip)."
+    },
+    {
+      "name": "Usage",
+      "from": "composer",
+      "definition": "type Usage = {\n  /** How full the current slice is, 0 to 1. */\n  fill: number\n  tone?: \"warn\" | \"err\"\n  /** Said to screen readers: \"Your usage: 67% of this slice, past your share\". */\n  label: string\n  /** The popover: usually <UsageSummary />. */\n  content: React.ReactNode\n}"
     }
   ],
   "examples": [

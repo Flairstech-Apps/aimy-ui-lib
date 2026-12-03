@@ -11,6 +11,7 @@
     {
       "name": "UploadResults",
       "kind": "component",
+      "description": "A batch counted by status, then the items that need a person (Nour's pick, 4 Nov, for bulk CV upload). The Knowledge app listed every file in a table whose status and messages were cut off at the edge. Here three counts say how the batch went, Added, Added with warnings and Not added, each a number…",
       "props": [
         {
           "name": "items",
@@ -29,9 +30,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "UploadItem",
+      "from": "upload-results",
+      "definition": "type UploadItem = {\n  id: string\n  /** The candidate read from the file, or the file name when none was read. */\n  name: string\n  file: string\n  status: UploadStatus\n  /** What went wrong, or the warning. */\n  message?: string\n}"
     }
   ],
   "examples": [],

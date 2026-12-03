@@ -11,11 +11,13 @@
     {
       "name": "Link",
       "kind": "component",
+      "description": "The design system's .link: coloured words with no box, for going somewhere. A link has neither a fill nor an edge. An action that does something is a Button (variant \"text\" for the quiet one), never a link. - default brand ink, underline on hover - inline inside a sentence: always underlined, 3px o…",
       "props": [
         {
           "name": "variant",
           "type": "\"default\" | \"inline\"",
-          "optional": true
+          "optional": true,
+          "description": "Which look, from the variants it lists."
         },
         {
           "name": "asChild",

@@ -11,6 +11,7 @@
     {
       "name": "RankedList",
       "kind": "component",
+      "description": "Results best first, one per row, each with its reason (Nour's pick, 4 Nov, for matched positions). In the Knowledge app these came as a table whose reasoning column was cut off at the edge and scrolled sideways; the reason is why the list exists, so here it stays in view, two lines at most. The tit…",
       "props": [
         {
           "name": "items",
@@ -29,9 +30,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "RankedItem",
+      "from": "ranked-list",
+      "definition": "type RankedItem = {\n  id: string\n  title: string\n  /** A line under the title: \"Cairo / Alexandria, 2 years needed\". */\n  details?: string\n  /** Why it ranks here. */\n  reason?: string\n  /** Match out of 100, shown as the Fit badge. */\n  match?: number\n}"
     }
   ],
   "examples": [

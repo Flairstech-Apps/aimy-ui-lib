@@ -11,6 +11,7 @@
     {
       "name": "Checkbox",
       "kind": "component",
+      "description": "Knowledge's settings checkbox (.set2-ck2): a 17px box with a 1px edge, the brand fill and a white tick when on, a dash for \"some\". The tick draws itself in (transitions.dev 25). A 28px hit area surrounds the box.",
       "props": [
         {
           "name": "label",

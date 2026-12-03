@@ -11,10 +11,12 @@
     {
       "name": "ResizablePanels",
       "kind": "component",
+      "description": "Side by side (or stacked) panels with a handle between each pair, for a list beside its detail or a document beside AiMY. The handle is a 1px hairline that widens to a brand line on hover, drag and focus. Drag it, or focus it and use the arrows (Shift for ten), Home and End for a panel's smallest a…",
       "props": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         },
         {
           "name": "direction",
@@ -52,7 +54,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

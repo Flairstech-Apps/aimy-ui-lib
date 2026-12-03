@@ -9,36 +9,43 @@
     {
       "name": "Root",
       "kind": "component",
+      "description": "AiMY's menu primitive (a menu button's menu). Opens from its trigger by press, Enter, Space or the arrows; inside, the arrows, Home and End move, letters type ahead, Enter or Space chooses; Escape, Tab or a press outside closes and focus goes back to the trigger. Same parts and props as the Radix d…",
       "props": [
         {
           "name": "open",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it starts open, when it holds its own state (uncontrolled)."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "modal",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether the rest of the page is inert while it is open."
         },
         {
           "name": "dir",
           "type": "\"rtl\" | \"ltr\"",
-          "optional": true
+          "optional": true,
+          "description": "Reading direction, ltr or rtl. Default: the page's."
         },
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         }
       ]
     },
@@ -49,7 +56,8 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         }
       ],
       "inherits": 290
@@ -61,17 +69,20 @@
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         },
         {
           "name": "container",
           "type": "Element | null",
-          "optional": true
+          "optional": true,
+          "description": "The element it portals into. Default document.body."
         },
         {
           "name": "forceMount",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Keeps it in the page while closed, for an animation library to run its exit."
         }
       ]
     },
@@ -82,42 +93,50 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         },
         {
           "name": "forceMount",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Keeps it in the page while closed, for an animation library to run its exit."
         },
         {
           "name": "side",
           "type": "Side",
-          "optional": true
+          "optional": true,
+          "description": "Which side of its trigger it opens on; it flips when there's no room."
         },
         {
           "name": "align",
           "type": "Align",
-          "optional": true
+          "optional": true,
+          "description": "How it lines up along that side: start, center or end."
         },
         {
           "name": "sideOffset",
           "type": "number",
-          "optional": true
+          "optional": true,
+          "description": "The gap between it and its trigger, in px."
         },
         {
           "name": "alignOffset",
           "type": "number",
-          "optional": true
+          "optional": true,
+          "description": "How far it moves along the side from where align puts it, in px."
         },
         {
           "name": "collisionPadding",
           "type": "number",
-          "optional": true
+          "optional": true,
+          "description": "How close to the window's edge it may come before it moves, in px."
         },
         {
           "name": "avoidCollisions",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it moves to stay inside the window. Default true."
         },
         {
           "name": "loop",
@@ -127,22 +146,26 @@
         {
           "name": "onCloseAutoFocus",
           "type": "(e: Event) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called as focus goes back on closing; call preventDefault to put it elsewhere."
         },
         {
           "name": "onEscapeKeyDown",
           "type": "(e: KeyboardEvent) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called when Escape closes it; call preventDefault to keep it open."
         },
         {
           "name": "onPointerDownOutside",
           "type": "(e: OutsideEvent) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called on a press outside it; call preventDefault to keep it open."
         },
         {
           "name": "onInteractOutside",
           "type": "(e: OutsideEvent) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called on a press or focus outside it; call preventDefault to keep it open."
         }
       ],
       "inherits": 279
@@ -154,12 +177,14 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Turns it off: it can't be used, and says so to screen readers."
         },
         {
           "name": "onSelect",
@@ -170,7 +195,8 @@
         {
           "name": "textValue",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "The words typeahead matches on, when the item's content isn't plain text."
         }
       ],
       "inherits": 279
@@ -182,12 +208,14 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Turns it off: it can't be used, and says so to screen readers."
         },
         {
           "name": "onSelect",
@@ -198,17 +226,20 @@
         {
           "name": "textValue",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "The words typeahead matches on, when the item's content isn't plain text."
         },
         {
           "name": "checked",
           "type": "boolean | \"indeterminate\"",
-          "optional": true
+          "optional": true,
+          "description": "Whether it is on, when the app holds it (controlled)."
         },
         {
           "name": "onCheckedChange",
           "type": "(checked: boolean) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with the new on or off state."
         }
       ],
       "inherits": 279
@@ -220,12 +251,14 @@
         {
           "name": "value",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "onValueChange",
           "type": "(v: string) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with the new value when the person changes it."
         }
       ],
       "inherits": 279
@@ -237,12 +270,14 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Turns it off: it can't be used, and says so to screen readers."
         },
         {
           "name": "onSelect",
@@ -253,11 +288,13 @@
         {
           "name": "textValue",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "The words typeahead matches on, when the item's content isn't plain text."
         },
         {
           "name": "value",
-          "type": "string"
+          "type": "string",
+          "description": "The current value, when the app holds it (controlled)."
         }
       ],
       "inherits": 279
@@ -270,7 +307,8 @@
         {
           "name": "forceMount",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Keeps it in the page while closed, for an animation library to run its exit."
         }
       ],
       "inherits": 280
@@ -282,7 +320,8 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         }
       ],
       "inherits": 280
@@ -303,6 +342,24 @@
       "name": "menuItemSelector",
       "kind": "value",
       "type": "\"[role^=\\\"menuitem\\\"]:not([data-disabled])\""
+    }
+  ],
+  "types": [
+    {
+      "name": "Side",
+      "from": "behaviors",
+      "definition": "type Side = \"top\" | \"right\" | \"bottom\" | \"left\""
+    },
+    {
+      "name": "Align",
+      "from": "behaviors",
+      "definition": "type Align = \"start\" | \"center\" | \"end\""
+    },
+    {
+      "name": "OutsideEvent",
+      "from": "behaviors",
+      "definition": "type OutsideEvent = CustomEvent<{ originalEvent: PointerEvent | FocusEvent }>",
+      "description": "The event an outside press or outside focus hands to its handler; preventDefault() keeps the layer open."
     }
   ],
   "examples": [],

@@ -11,11 +11,13 @@
     {
       "name": "Tabs",
       "kind": "component",
+      "description": "Two tab strips the products draw, as one control with two sizes: - \"page\": Sales' view switcher (h2.b-switch): 18px words, a count beside",
       "props": [
         {
           "name": "size",
           "type": "Size",
-          "optional": true
+          "optional": true,
+          "description": "Which size, from the sizes it lists."
         },
         {
           "name": "agent",

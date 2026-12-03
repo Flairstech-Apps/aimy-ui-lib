@@ -11,6 +11,7 @@
     {
       "name": "TrendChart",
       "kind": "component",
+      "description": "QA's quality-score trend (.chart-v2): a score over a range you choose, against its goal, optionally beside the period before. The ranges are a segmented control and Compare is a toggle. Under them: the average, the peak and the low in figures, and the key. The line is a smooth curve in the accent o…",
       "props": [
         {
           "name": "ranges",
@@ -19,7 +20,8 @@
         {
           "name": "title",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "titleLevel",
@@ -80,9 +82,22 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "TrendRange",
+      "from": "trend-chart",
+      "definition": "type TrendRange = {\n  key: string\n  label: string\n  /** One name a point: \"Jan\", \"W1\", \"Mon\". */\n  labels: string[]\n  scores: number[]\n  /** The period before, point for point; shown with Compare. */\n  prev?: number[]\n  /** Points to flag: a band and a red dot. */\n  flags?: number[]\n}"
+    },
+    {
+      "name": "HoverCardAction",
+      "from": "hover-card",
+      "definition": "type HoverCardAction = { label: string; onClick: () => void }"
     }
   ],
   "examples": [

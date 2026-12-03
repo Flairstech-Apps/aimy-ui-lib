@@ -78,6 +78,52 @@
       "inherits": 2
     }
   ],
+  "types": [
+    {
+      "name": "ActionRule",
+      "from": "behaviors-agent",
+      "definition": "type ActionRule = {\n  /** The tool's name, as the agent calls it (for the bridge: \"surface__action\", or the action's own name). */\n  name: string\n  /** The kind of action in words: \"Send an email outside the company\". */\n  label: string\n  level: ActionLevel\n  /** For \"over\": which value is compared, and the limit. AiMY asks when the value is above it. */\n  limit?: { arg: string; over: number; unit?: string }\n  /** Why this one always asks, whatever is set: \"Can't be undone\". */\n  locked?: string\n}",
+      "description": "One kind of action and how free AiMY is with it: the person's setting, per tool."
+    },
+    {
+      "name": "AgentSurface",
+      "from": "behaviors-agent",
+      "definition": "type AgentSurface = {\n  /** Stable and unique on the page: \"deal-company\". */\n  id: string\n  /** What sort of part: \"combobox\", \"tree\", \"list\". */\n  kind: string\n  /** Its name as the person sees it: \"Company\". */\n  label: string\n  /** The state it shows now, as plain data. */\n  state: () => unknown\n  actions: Record<string, AgentAction>\n  /** The element to light up while AiMY acts on it. */\n  element?: () => Element | null\n}"
+    },
+    {
+      "name": "AutonomyLevel",
+      "from": "behaviors-agent",
+      "definition": "type AutonomyLevel = Exclude<ActionLevel, \"over\">",
+      "description": "The level once a limit is applied to one call: what actually happens."
+    },
+    {
+      "name": "AgentParam",
+      "from": "behaviors-agent",
+      "definition": "type AgentParam = {\n  type: \"string\" | \"number\" | \"boolean\"\n  description: string\n  /** The only values allowed (the options of a select, say). */\n  enum?: readonly string[]\n  optional?: boolean\n}"
+    },
+    {
+      "name": "AgentBridgeOptions",
+      "from": "behaviors-agent",
+      "definition": "type AgentBridgeOptions = {\n  /** Asked for every \"ask\" action. Resolve true to go ahead. Without it, \"ask\" actions are refused and say so. */\n  approve?: (request: AgentRequest) => Promise<AgentApproval> | AgentApproval\n  /** The person's setting per surface and action (levelFromRules(rules), or the Autonomy part's value), with the call's values. */\n  levelFor?: (surface: AgentSurface, action: string, params: Record<string, unknown>) => AutonomyLevel | undefined\n  /** Every activity entry as it is added or changes (to show a toast for \"tell\"). */\n  onActivity?: (entry: AgentActivity) => void\n  /** Who is acting, in sentences. Default \"AiMY\". */\n  name?: string\n  /**\n   * Asked before every action runs, AiMY's or a person's command: return a sentence to cancel it\n   * (it is logged as refused and the sentence goes back to AiMY), or nothing to let it run. For\n   * rules no autonomy level…"
+    },
+    {
+      "name": "Cleanup",
+      "from": "behaviors",
+      "definition": "type Cleanup = () => void"
+    },
+    {
+      "name": "PersonEdit",
+      "from": "behaviors-agent",
+      "definition": "type PersonEdit = { surface: string; field?: string; from?: unknown; to?: unknown; at: number }",
+      "description": "A change a person made by hand, so AiMY knows and doesn't overwrite it."
+    },
+    {
+      "name": "ScreenPart",
+      "from": "behaviors-agent",
+      "definition": "type ScreenPart = {\n  id: string\n  kind: string\n  label: string\n  state?: unknown\n  changedByPerson?: { field?: string; from?: unknown; to?: unknown }[]\n  actions?: Record<string, { description: string; params: Record<string, AgentParam> }>\n}",
+      "description": "One part as read_screen shows it; a last { id: \"more\", kind: \"note\" } says how many were left out."
+    }
+  ],
   "examples": [],
   "do": [],
   "dont": [],

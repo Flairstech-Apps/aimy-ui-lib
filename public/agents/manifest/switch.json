@@ -11,6 +11,7 @@
     {
       "name": "Switch",
       "kind": "component",
+      "description": "Knowledge's settings switch (.toggle and .set2-us-sw): a 36 x 20 track, the brand when on, a 14px white thumb. The thumb travels with transitions.dev's toggle (27), a small double-bounce; it doesn't animate on first paint. A locked switch (disabled) keeps its position readable: a dimmed track and a…",
       "props": [
         {
           "name": "label",

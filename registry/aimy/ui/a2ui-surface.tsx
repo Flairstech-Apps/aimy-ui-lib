@@ -44,12 +44,15 @@ export function useA2ui(options: UseA2uiOptions = {}) {
 }
 
 type A2uiSurfaceViewProps = {
+  /** Every surface the agent's A2UI messages built: useA2ui's surfaces. */
   surfaces: A2uiSurfaces
+  /** Which one to draw. */
   surfaceId: string
   /** The client-to-server message for what the person did. */
   onSend?: (message: ReturnType<typeof a2uiAction>) => void
   /** A person's change to a bound value, as the local updateDataModel message: pass useA2ui's apply. */
   onDataChange?: (message: ReturnType<typeof a2uiSet>) => void
+  /** The parts the agent may draw with. Default: GenerativeUI's own, AiMY's catalog (AIMY_UI). */
   catalog?: UiCatalog
   /** What was left out, as sentences to send back to the agent. */
   onProblems?: (problems: string[]) => void

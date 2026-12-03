@@ -11,6 +11,7 @@
     {
       "name": "TrustDisclosure",
       "kind": "component",
+      "description": "What an answer is grounded on, said under it. Knowledge's .trust-disclosure (knowledge.js:9625 and on): one row per thing worth knowing about the sources, and when nothing could answer, the panel says so on a warm ground with a way forward. The design system's rule: every answer states its groundin…",
       "props": [
         {
           "name": "rows",
@@ -30,7 +31,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },

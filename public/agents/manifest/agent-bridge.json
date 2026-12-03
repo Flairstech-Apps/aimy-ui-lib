@@ -11,10 +11,12 @@
     {
       "name": "AgentProvider",
       "kind": "component",
+      "description": "Lets AiMY see and work the screen. Wrap a page in AgentProvider; parts given an agent id (Combobox, Select, InlineEdit, Tree, SortableList) become surfaces AiMY can read and act on, and bridge.tools() hands their actions to a model as tools. The person's rules decide what happens, on the same scale…",
       "props": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         },
         {
           "name": "rules",
@@ -36,13 +38,13 @@
         },
         {
           "name": "bridge",
-          "type": "{ register(surface: AgentSurface): Cleanup; surfaces: () => AgentSurface[]; noteEdit(edit: Omit<PersonEdit, \"at\"> & { at?: number | undefined; }): void; person…",
+          "type": "{ register(surface: AgentSurface): Cleanup; surfaces: () => AgentSurface[]; noteEdit(edit: Omit<PersonEdit, \"at\"> & { at?: number | undefined; }): void; personEdits: (within?: number) => PersonEdit[]; snapshot(): ScreenPart[]; surfaceShot(s: AgentSurface): ScreenPart; tools(): AgentTool[]; act(name: string | { surface: string; action: string; }, input?: Record<string, unknown>, opts?: { by?: \"aim…",
           "optional": true,
           "description": "Use your own bridge (to share it with a command bar or a test)."
         },
         {
           "name": "history",
-          "type": "{ subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: st…",
+          "type": "{ subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: string): Promise<boolean>; settle(id: string): void; undoAll(by: ChangeBy): Promise<number>; }",
           "optional": true,
           "description": "The page's change history; one is kept for you when it isn't given."
         },
@@ -62,7 +64,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -74,7 +77,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "limit",
@@ -117,6 +121,52 @@
       "kind": "function",
       "signature": "useCommand(id: string, command: { group: string; label: string; said?: string | undefined; run: () => void | (() => void) | Promise<void | (() => void)>; undoable?: boolean | undefined; level?: AutonomyLevel | undefined; }, enabled?: boolean): void",
       "description": "Adds a command for the command bar (and for AiMY, as a tool): \"Go to Contacts\", \"New deal\". said is what happened, in the past tense, for the log: \"opened Contacts\". Return a function to make it undoable. AiMY asks before running a command unless it says it is safe to act on: undoable: true (it ret…"
+    }
+  ],
+  "types": [
+    {
+      "name": "ActionRule",
+      "from": "behaviors-agent",
+      "definition": "type ActionRule = {\n  /** The tool's name, as the agent calls it (for the bridge: \"surface__action\", or the action's own name). */\n  name: string\n  /** The kind of action in words: \"Send an email outside the company\". */\n  label: string\n  level: ActionLevel\n  /** For \"over\": which value is compared, and the limit. AiMY asks when the value is above it. */\n  limit?: { arg: string; over: number; unit?: string }\n  /** Why this one always asks, whatever is set: \"Can't be undone\". */\n  locked?: string\n}",
+      "description": "One kind of action and how free AiMY is with it: the person's setting, per tool."
+    },
+    {
+      "name": "AutonomyLevel",
+      "from": "behaviors-agent",
+      "definition": "type AutonomyLevel = Exclude<ActionLevel, \"over\">",
+      "description": "The level once a limit is applied to one call: what actually happens."
+    },
+    {
+      "name": "AgentSurface",
+      "from": "behaviors-agent",
+      "definition": "type AgentSurface = {\n  /** Stable and unique on the page: \"deal-company\". */\n  id: string\n  /** What sort of part: \"combobox\", \"tree\", \"list\". */\n  kind: string\n  /** Its name as the person sees it: \"Company\". */\n  label: string\n  /** The state it shows now, as plain data. */\n  state: () => unknown\n  actions: Record<string, AgentAction>\n  /** The element to light up while AiMY acts on it. */\n  element?: () => Element | null\n}"
+    },
+    {
+      "name": "Cleanup",
+      "from": "behaviors",
+      "definition": "type Cleanup = () => void"
+    },
+    {
+      "name": "PersonEdit",
+      "from": "behaviors-agent",
+      "definition": "type PersonEdit = { surface: string; field?: string; from?: unknown; to?: unknown; at: number }",
+      "description": "A change a person made by hand, so AiMY knows and doesn't overwrite it."
+    },
+    {
+      "name": "ScreenPart",
+      "from": "behaviors-agent",
+      "definition": "type ScreenPart = {\n  id: string\n  kind: string\n  label: string\n  state?: unknown\n  changedByPerson?: { field?: string; from?: unknown; to?: unknown }[]\n  actions?: Record<string, { description: string; params: Record<string, AgentParam> }>\n}",
+      "description": "One part as read_screen shows it; a last { id: \"more\", kind: \"note\" } says how many were left out."
+    },
+    {
+      "name": "AgentTool",
+      "from": "behaviors-agent",
+      "definition": "type AgentTool = {\n  name: string\n  description: string\n  input_schema: { type: \"object\"; properties: Record<string, unknown>; required: string[] }\n}"
+    },
+    {
+      "name": "Change",
+      "from": "change-history",
+      "definition": "type Change = {\n  id: string\n  by: ChangeBy\n  /** What changed, as a sentence: \"Stage set to Negotiation\". */\n  label: string\n  at: number\n  undo?: () => void | Promise<void>\n  undone?: boolean\n}"
     }
   ],
   "examples": [

@@ -11,6 +11,7 @@
     {
       "name": "Suggestion",
       "kind": "component",
+      "description": "A change AiMY proposes, shown as a change: Knowledge's editor suggestion (knowledge.js:7789). The current wording struck through, the new wording after it, and Accept, Edit, Reject. AI never applies silently (doctrine §11), and Edit is not optional: it makes the new wording editable in place, and A…",
       "props": [
         {
           "name": "title",
@@ -52,7 +53,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

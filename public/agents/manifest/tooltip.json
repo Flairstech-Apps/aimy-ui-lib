@@ -11,6 +11,7 @@
     {
       "name": "Tooltip",
       "kind": "component",
+      "description": "A short hint on hover or keyboard focus. Knowledge's settings tip (.set2-tip): a raised bubble with an edge, 15rem at most. It appears after 80ms and leaves at once, with transitions.dev's tooltip timing (17). Hints are sentences, so they are 14px in the secondary ink, not the 12px quiet ink the se…",
       "props": [
         {
           "name": "content",
@@ -19,7 +20,8 @@
         {
           "name": "side",
           "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
-          "optional": true
+          "optional": true,
+          "description": "Which side of its trigger it opens on; it flips when there's no room."
         },
         {
           "name": "children",
@@ -39,12 +41,14 @@
         },
         {
           "name": "label",
-          "type": "string"
+          "type": "string",
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

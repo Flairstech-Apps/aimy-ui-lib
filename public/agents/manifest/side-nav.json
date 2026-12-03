@@ -11,6 +11,7 @@
     {
       "name": "SideNav",
       "kind": "component",
+      "description": "The pages of a product, in two forms (Nour, 5 Nov: Sales' is the main one).",
       "props": [
         {
           "name": "variant",
@@ -79,7 +80,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -123,6 +125,19 @@
           "description": "The sentence. Bold the numbers that matter with <b>."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "SideNavPage",
+      "from": "side-nav",
+      "definition": "type SideNavPage = {\n  id: string\n  label: string\n  href: string\n  /** A Lucide icon, 24 grid at stroke 2. */\n  icon: React.ReactNode\n  current?: boolean\n  /** The page's count: at the end of its row (sales), on the collapsed icon (qa). */\n  badge?: React.ReactNode\n  /** qa: the collapsed icon's tooltip after the page name: \"29 points below target\". */\n  tip?: string\n  /** qa: the page's headline figures, under its name. */\n  findings?: SideNavFinding[]\n  /** sales: AiMY's reading of the page, shown under it while you are on it. A SideNavRead. */\n  read?: React.ReactNode\n}"
+    },
+    {
+      "name": "WorkStateValue",
+      "from": "ai-types",
+      "definition": "type WorkStateValue = \"detected\" | \"recommended\" | \"drafted\" | \"staged\" | \"completed\" | \"failed\"",
+      "description": "Where a surfaced item stands (doctrine §2.3). Every item declares one. detected: AiMY noticed it · recommended: AiMY has an opinion · drafted: AiMY wrote it · staged: your turn · completed: it ran · failed: it did not."
     }
   ],
   "examples": [

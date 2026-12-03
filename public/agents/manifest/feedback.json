@@ -16,12 +16,14 @@
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\" | null",
-          "optional": true
+          "optional": true,
+          "description": "Which size, from the sizes it lists."
         },
         {
           "name": "variant",
           "type": "\"accent\" | \"text\" | \"brand\" | \"ghost\" | \"ok\" | \"warn\" | \"err\" | null",
-          "optional": true
+          "optional": true,
+          "description": "Which look, from the variants it lists."
         },
         {
           "name": "asChild",
@@ -83,7 +85,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },

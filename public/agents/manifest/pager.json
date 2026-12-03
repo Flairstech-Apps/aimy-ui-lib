@@ -11,6 +11,7 @@
     {
       "name": "Pager",
       "kind": "component",
+      "description": "Sales' pager (pager() in bdr.js): says where you are in words and offers Back and Next by how many, as quiet text actions. No page-number strip. \"134 contacts, all shown.\" when everything fits on one page.",
       "props": [
         {
           "name": "total",
@@ -38,7 +39,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

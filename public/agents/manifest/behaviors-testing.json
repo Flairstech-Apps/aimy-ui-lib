@@ -64,13 +64,26 @@
     {
       "name": "visualProblems",
       "kind": "function",
-      "signature": "visualProblems(root?: Element, options?: VisualAuditOptions): VisualProblem[]"
+      "signature": "visualProblems(root?: Element, options?: VisualAuditOptions): VisualProblem[]",
+      "description": "The visual audit: measures what a person sees on a rendered page, not what the code says. Run it in a real browser (Playwright, Claude in Chrome, the browser's console); jsdom has no layout. Each problem is a sentence with the element and the pixels measured, so a review can say \"the icon sits 3px …"
     },
     {
       "name": "describeVisualProblems",
       "kind": "function",
       "signature": "describeVisualProblems(problems: VisualProblem[]): string[]",
       "description": "The problems as lines for a report or a failing test."
+    }
+  ],
+  "types": [
+    {
+      "name": "VisualAuditOptions",
+      "from": "behaviors-testing",
+      "definition": "type VisualAuditOptions = {\n  /** How far off counts, in CSS px. 1 by default; the Claude browser pane draws text a pixel or two off, so confirm small ones in a real browser. */\n  tolerance?: number\n  /** Which checks to run. All by default. */\n  checks?: VisualProblem[\"kind\"][]\n  /** At most this many problems (the rest are summarised). 200 by default. */\n  limit?: number\n}"
+    },
+    {
+      "name": "VisualProblem",
+      "from": "behaviors-testing",
+      "definition": "type VisualProblem = {\n  kind: \"icon\" | \"row\" | \"fields\" | \"edges\" | \"baseline\" | \"overflow\" | \"page-width\" | \"text-size\" | \"target\" | \"contrast\" | \"cut\"\n  /** \"fix\" breaks a rule; \"check\" needs a person's eye (it may be on purpose). */\n  severity: \"fix\" | \"check\"\n  message: string\n  /** A short CSS path to the element. */\n  where: string\n  element: Element\n  /** What was measured, in CSS pixels or a ratio. */\n  measured: Record<string, number>\n}"
     }
   ],
   "examples": [

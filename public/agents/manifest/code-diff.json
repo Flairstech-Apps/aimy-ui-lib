@@ -33,7 +33,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -42,6 +43,13 @@
       "kind": "function",
       "signature": "diffLines(before: string, after: string): DiffLine[]",
       "description": "A line diff by longest common subsequence. Fine for files of a few thousand lines."
+    }
+  ],
+  "types": [
+    {
+      "name": "DiffLine",
+      "from": "code-diff",
+      "definition": "type DiffLine = { kind: \"same\" | \"add\" | \"del\"; text: string; a?: number; b?: number }"
     }
   ],
   "examples": [

@@ -11,10 +11,12 @@
     {
       "name": "ChoiceSlider",
       "kind": "component",
+      "description": "A number AiMY asks the person to choose, on a slider (Tool UI's Parameter Slider): a discount, a budget, how many contacts. The value and what it means sit beside it in words (\"15%: about £1,200 off the renewal\"), so the number earns its place; the button sends it, named with the value. Arrow keys,…",
       "props": [
         {
           "name": "label",
-          "type": "string"
+          "type": "string",
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "min",
@@ -32,7 +34,8 @@
         {
           "name": "defaultValue",
           "type": "number",
-          "optional": true
+          "optional": true,
+          "description": "The value it starts with, when it holds its own (uncontrolled)."
         },
         {
           "name": "unit",
@@ -64,7 +67,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

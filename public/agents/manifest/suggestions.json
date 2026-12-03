@@ -11,6 +11,7 @@
     {
       "name": "Suggestions",
       "kind": "component",
+      "description": "Questions AiMY offers, one click to ask. Both products draw them as .overlay-sugg-chip (ai.css). Openers sit centred in an empty conversation (Knowledge's gate and canvas, Sales' canvas); follow-ups sit under an answer, in line with the bubble (Knowledge's .msg-follow). They rise in one after anoth…",
       "props": [
         {
           "name": "items",
@@ -29,7 +30,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

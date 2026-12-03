@@ -11,6 +11,7 @@
     {
       "name": "OptionList",
       "kind": "component",
+      "description": "AiMY offers choices and the person picks (Tool UI's Option List): in the thread, under AiMY's question. One choice: a press picks it and sends it, one click. Several: tick them, then send. Each choice can carry a line saying what it means. Picked, the list stays as the record with the choice marked…",
       "props": [
         {
           "name": "question",
@@ -39,9 +40,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Option",
+      "from": "option-list",
+      "definition": "type Option = { value: string; label: string; description?: string }"
     }
   ],
   "examples": [

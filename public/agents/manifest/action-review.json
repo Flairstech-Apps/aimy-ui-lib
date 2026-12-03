@@ -11,6 +11,7 @@
     {
       "name": "ActionReview",
       "kind": "component",
+      "description": "AiMY asks before it acts: an agent's human-in-the-loop interrupt (LangChain HumanInTheLoopMiddleware, Deep Agents interrupt_on) as cards in the thread, one per action, in the order the agent asked. Each card says what AiMY will do as a question, exactly what it will send (the arguments, named), and…",
       "props": [
         {
           "name": "actions",
@@ -54,9 +55,23 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ReviewAction",
+      "from": "agent-run",
+      "definition": "type ReviewAction = {\n  /** The tool's name, as the agent calls it. */\n  name: string\n  /** The interrupt or approval this answers (LangGraph's interrupt id, AG-UI's, AI SDK's approval id). */\n  interruptId?: string\n  /** What it will do, as a question: \"Send the renewal email to Dana Whitfield?\" */\n  title?: string\n  /** The approve button's verb, naming the action: \"Send the email\". Default \"Go ahead\". */\n  verb?: string\n  args: Record<string, unknown>\n  /** What the agent said about it. */\n  description?: string\n  /** Which answers this action takes. Risky actions: approve and reject only. */\n  allowed: ReviewDecisionType[]\n  /** Names for the args, shown instead of their keys: { to: \"To\", subject: \"Subject\" }. */\n  labels?: Record<string, string>\n}",
+      "description": "One action AiMY wants to take, waiting on a person."
+    },
+    {
+      "name": "ReviewDecision",
+      "from": "agent-run",
+      "definition": "type ReviewDecision =\n  | { type: \"approve\" }\n  | { type: \"edit\"; args: Record<string, unknown> }\n  | { type: \"reject\"; message?: string }\n  | { type: \"respond\"; message: string }"
     }
   ],
   "examples": [

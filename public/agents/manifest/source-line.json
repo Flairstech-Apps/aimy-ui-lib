@@ -10,15 +10,18 @@
     {
       "name": "SourceLine",
       "kind": "component",
+      "description": "Where an answer's facts came from, in one plain line under it: Sales' .s-ans-cite (bdr.js:31804). \"From your last 3 calls\", \"12 calls on the record\", \"nothing on the record yet\". For an answer with numbered citations, use SourceList instead. A number with no way to see behind it is the unsourced co…",
       "props": [
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     }

@@ -22,6 +22,7 @@
     {
       "name": "StatusDot",
       "kind": "component",
+      "description": ".status-dot and .status-pill. The dot carries real state only (online, busy, away, offline), and never alone: StatusPill always says the state in words beside it. No pulse: the doctrine forbids pulsing decorative dots.",
       "props": [
         {
           "name": "state",
@@ -30,7 +31,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

@@ -25,10 +25,13 @@ import { cn } from "@/lib/utils"
 //   <RunBanner state="waiting" task="Kestrel's renewal" since={askedAt} onOpen={openCanvas} />
 
 type RunStatusProps = {
+  /** The agent's plan (planFromTodos), so the answer says how far along it is. */
   plan?: PlanItem[]
+  /** Its steps so far, each with its state, so the answer names what it is doing now. */
   steps?: { label: string; state: "wait" | "live" | "done" | "fail" }[]
   /** How many answers AiMY is waiting for. */
   waiting?: number
+  /** Whether the run is still going; false says it has stopped. */
   running?: boolean
   className?: string
 }
@@ -59,6 +62,7 @@ const BANNER = {
 } as const
 
 type RunBannerProps = {
+  /** Where the run stands: working, waiting for the person, done or failed. It picks the words, the colour and the one action. */
   state: keyof typeof BANNER
   /** While working: when its last step or word arrived. After stuckAfter minutes of nothing, it says it has gone quiet. */
   quietSince?: Date | number
@@ -70,6 +74,7 @@ type RunBannerProps = {
   task: string
   /** When it started (working) or started waiting (waiting). */
   since?: Date | number
+  /** Takes the person to the run: the banner's one action. */
   onOpen: () => void
   className?: string
 }

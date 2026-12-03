@@ -20,7 +20,8 @@
         {
           "name": "label",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "onProblems",
@@ -31,9 +32,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "HorizonStory",
+      "from": "horizon-deck",
+      "definition": "type HorizonStory = {\n  cover: DeckCover\n  /** Two to seven moments fit the horizon; five reads best. Merge the closest when there are more. */\n  moments: HorizonMoment[]\n  close: DeckClose\n}"
     }
   ],
   "examples": [

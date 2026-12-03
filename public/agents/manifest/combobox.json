@@ -11,6 +11,7 @@
     {
       "name": "Combobox",
       "kind": "component",
+      "description": "Choose one option by typing to narrow a long list: an owner from 200 people, a company, a product. The field is the box field; the list is Select's raised panel and rows, so the two read as one family. Focus stays in the field the whole time (aria-activedescendant follows the highlight). Built on A…",
       "props": [
         {
           "name": "options",
@@ -19,22 +20,26 @@
         {
           "name": "value",
           "type": "string | null",
-          "optional": true
+          "optional": true,
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "defaultValue",
           "type": "string | null",
-          "optional": true
+          "optional": true,
+          "description": "The value it starts with, when it holds its own (uncontrolled)."
         },
         {
           "name": "onValueChange",
           "type": "(value: string | null) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with the new value when the person changes it."
         },
         {
           "name": "placeholder",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "An example of what to type. Never a label."
         },
         {
           "name": "label",
@@ -51,7 +56,8 @@
         {
           "name": "disabled",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Turns it off: it can't be used, and says so to screen readers."
         },
         {
           "name": "name",
@@ -62,7 +68,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "agent",
@@ -89,6 +96,13 @@
           "description": "false when the options are already narrowed (by a server search), so the typed words don't narrow them again."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ComboboxOption",
+      "from": "combobox",
+      "definition": "type ComboboxOption = {\n  value: string\n  label: string\n  /** A second line under the label (a role, a domain). */\n  description?: string\n  disabled?: boolean\n}"
     }
   ],
   "examples": [

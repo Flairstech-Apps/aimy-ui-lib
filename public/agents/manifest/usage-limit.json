@@ -11,6 +11,7 @@
     {
       "name": "UsageLimit",
       "kind": "component",
+      "description": "What a person is told when they reach a usage limit, in the products' words (Knowledge's usage widget, ported to Sales; PLAN.md §9a). Going past a share is said, never blocked: \"You can keep going.\" A hard limit says when it starts again; an admin's stop says who can turn it back on. What still wor…",
       "props": [
         {
           "name": "state",
@@ -47,7 +48,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

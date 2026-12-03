@@ -104,6 +104,7 @@ type ComposerProps = {
   onSubmit: (text: string) => void
   /** True while AiMY is answering. */
   generating?: boolean
+  /** Stops AiMY while it answers; the send button becomes Stop while generating. */
   onStop?: () => void
   /** Starts a voice session from the empty bar. Leave out for no voice button. */
   onVoice?: () => void
@@ -120,8 +121,11 @@ type ComposerProps = {
   label?: string
   /** A count on the AiMY icon, such as unread alerts (Knowledge's .float-badge, drawn as CountBadge). */
   badge?: number
+  /** The files attached so far, shown as chips above the text. */
   attachments?: Attachment[]
+  /** Called with each file the person picks or drops. Leave out for no attach button. */
   onAttach?: (file: File) => void
+  /** Called with an attachment's id when the person removes its chip. */
   onRemoveAttachment?: (id: string) => void
   /**
    * The usage ring on the AiMY mark (Knowledge's, ported to Sales): how full

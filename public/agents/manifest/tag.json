@@ -11,11 +11,13 @@
     {
       "name": "Tag",
       "kind": "component",
+      "description": "Knowledge's .tag (Nour's choice, 28 Oct): a label has a fill and no edge. A soft ground of the hue with the word in the readable -text ink, so light theme clears 4.5:1. A tag is the NAME of a state, in sentence case; two words both get capitals (\"Meeting Set\"). 12px, 600, 22px tall.",
       "props": [
         {
           "name": "tone",
           "type": "\"accent\" | \"ok\" | \"warn\" | \"err\" | \"neutral\" | \"info\" | \"ai\" | null",
-          "optional": true
+          "optional": true,
+          "description": "Which tone it says the moment in: none for plain, or the tones it lists."
         }
       ],
       "inherits": 280

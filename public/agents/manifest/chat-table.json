@@ -11,6 +11,7 @@
     {
       "name": "ChatTable",
       "kind": "component",
+      "description": "A tool's table inside a chat reply (Nour's pick, 4 Nov). It replaces the Knowledge app's streaming table: a gradient head, uppercase headings, its own paginator, text cut at 50 characters and sideways scrolling in the reply. This is the library's DataTable: sentence-case headers, three-state sortin…",
       "props": [
         {
           "name": "columns",
@@ -36,7 +37,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "empty",
@@ -92,6 +94,18 @@
       "kind": "function",
       "signature": "wrapCell(text: ReactNode, minWidth?: string): Element",
       "description": "Long text that wraps in its cell instead of widening the table."
+    }
+  ],
+  "types": [
+    {
+      "name": "Column",
+      "from": "data-table",
+      "definition": "type Column<T> = {\n  key: string\n  header: string\n  /** Table form: a line under the header, e.g. where the column comes from. */\n  sub?: React.ReactNode\n  cell: (row: T) => React.ReactNode\n  /** Makes the column sortable. */\n  sort?: (a: T, b: T) => number\n  /** Right-aligned: figures and states. */\n  end?: boolean\n  /** Rows form: the column's track, e.g. \"5.5rem\" or \"auto\". */\n  width?: string\n}"
+    },
+    {
+      "name": "SortState",
+      "from": "data-table",
+      "definition": "type SortState = { key: string; dir: SortDir } | null"
     }
   ],
   "examples": [],

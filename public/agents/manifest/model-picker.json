@@ -11,6 +11,7 @@
     {
       "name": "ModelPicker",
       "kind": "component",
+      "description": "Which AiMY model answers: the design system's .model-picker (neither product has a model choice yet). The AI gradient dot, the model's name and its tag, and a menu where each model says what it is for. The spec leaves the menu open; this uses the library's Menu.",
       "props": [
         {
           "name": "models",
@@ -18,13 +19,22 @@
         },
         {
           "name": "value",
-          "type": "string"
+          "type": "string",
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "onValueChange",
-          "type": "(id: string) => void"
+          "type": "(id: string) => void",
+          "description": "Called with the new value when the person changes it."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Model",
+      "from": "model-picker",
+      "definition": "type Model = { id: string; name: string; tag?: string; description?: string }"
     }
   ],
   "examples": [

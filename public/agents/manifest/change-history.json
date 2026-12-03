@@ -15,13 +15,14 @@
       "props": [
         {
           "name": "history",
-          "type": "{ subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: st…",
+          "type": "{ subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: string): Promise<boolean>; settle(id: string): void; undoAll(by: ChangeBy): Promise<number>; }",
           "optional": true
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -49,6 +50,18 @@
       "description": "The history an AgentProvider keeps (the bridge records into it), or null outside one.",
       "props": [],
       "inherits": 2
+    }
+  ],
+  "types": [
+    {
+      "name": "Change",
+      "from": "change-history",
+      "definition": "type Change = {\n  id: string\n  by: ChangeBy\n  /** What changed, as a sentence: \"Stage set to Negotiation\". */\n  label: string\n  at: number\n  undo?: () => void | Promise<void>\n  undone?: boolean\n}"
+    },
+    {
+      "name": "ChangeBy",
+      "from": "change-history",
+      "definition": "type ChangeBy = \"aimy\" | \"person\""
     }
   ],
   "examples": [

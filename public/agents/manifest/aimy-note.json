@@ -11,10 +11,12 @@
     {
       "name": "AimyNote",
       "kind": "component",
+      "description": "A sentence from AiMY on a record or a card, with where it came from: Sales' .b-aimy (aimyBlock, bdr.js:5226). The AiMY mark marks it as AiMY's, the sentence says one useful thing, the source line says what it is read from (\"the last call\", \"your LinkedIn network\"), and one control can follow. \"quie…",
       "props": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         },
         {
           "name": "from",
@@ -31,12 +33,14 @@
         {
           "name": "variant",
           "type": "\"gap\" | \"default\" | \"quiet\" | \"lead\"",
-          "optional": true
+          "optional": true,
+          "description": "Which look, from the variants it lists."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

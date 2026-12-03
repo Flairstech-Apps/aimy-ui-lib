@@ -11,6 +11,7 @@
     {
       "name": "AimyPet",
       "kind": "component",
+      "description": "AiMY's desktop pet in a product: the pets showcase's engine (verbatim) behind a React part. Pick the pet (one per product: PET_FOR_PRODUCT) and the look; drive it with events through its handle, the way the product's own activity moves it: typing → listening, submit → thinking, reply → speaking, su…",
       "props": [
         {
           "name": "character",
@@ -23,7 +24,7 @@
         },
         {
           "name": "state",
-          "type": "\"error\" | \"waiting\" | \"idle\" | \"saved\" | \"offline\" | \"completed\" | \"thinking\" | \"listening\" | \"speaking\" | \"walking\" | \"coding\" | \"happy\" | \"sleeping\" | \"dragg…",
+          "type": "\"error\" | \"waiting\" | \"idle\" | \"saved\" | \"offline\" | \"completed\" | \"thinking\" | \"listening\" | \"speaking\" | \"walking\" | \"coding\" | \"happy\" | \"sleeping\" | \"dragging\" | \"greeting\" | \"goodbye\" | \"needsYou\" | \"reviewing\" | \"petted\" | \"landing\" | \"meeting\" | \"recording\" | \"uploading\" | \"transcribing\" | \"processing\" | \"indexing\" | \"asking\" | \"sharing\" | \"consent\"",
           "optional": true,
           "description": "Shows a state at once, without the rules (docs, sprite sheets). Products send events instead."
         },
@@ -76,7 +77,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "ref",
@@ -84,6 +86,20 @@
           "optional": true
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "PetInfo",
+      "from": "pet",
+      "definition": "type PetInfo =\n  | { type: \"change\"; event: string; from: PetState; to: PetState; auto: boolean }\n  | { type: \"refused\"; event: string; from: PetState; reason: string }\n  | { type: \"kept\"; event: string; state: PetState }\n  | { type: \"phase\"; state: PetState; phase: \"enter\" | \"loop\" | \"exit\" }",
+      "description": "A change the pet's machine reports: a move, a refused event (with why), a repeat, or a phase of a state."
+    },
+    {
+      "name": "PetHandle",
+      "from": "pet",
+      "definition": "type PetHandle = {\n  /** Sends an event; false when the state machine refuses it. Sent before she is drawn, it waits until she is. */\n  send: (event: PetEvent) => boolean\n  can: (event: PetEvent) => boolean\n  readonly state: PetState\n  /** Jumps to a state without the rules: for docs and sprite sheets, not product code. */\n  force: (state: PetState) => void\n  /** Restarts the person-idle countdown to sleep. */\n  poke: () => void\n  face: (dir: \"left\" | \"right\") => void\n}",
+      "description": "What the app holds to drive a pet."
     }
   ],
   "examples": [

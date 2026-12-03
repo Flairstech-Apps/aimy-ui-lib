@@ -11,10 +11,12 @@
     {
       "name": "SwipeRow",
       "kind": "component",
+      "description": "A row on a phone that slides to show an action behind it: archive a notification, snooze a task. Swipe past half the action's width (or flick) to open it, further to run it at once when fullSwipe is on. Never the only way: Tab reaches each action, which slides the row open, and the same actions bel…",
       "props": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         },
         {
           "name": "leading",
@@ -37,9 +39,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "SwipeAction",
+      "from": "swipe-row",
+      "definition": "type SwipeAction = {\n  label: string\n  icon?: React.ReactNode\n  tone?: \"ok\" | \"warn\" | \"err\" | \"info\"\n  onAction: () => void\n}"
     }
   ],
   "examples": [

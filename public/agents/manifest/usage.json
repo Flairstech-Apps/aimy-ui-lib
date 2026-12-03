@@ -11,6 +11,7 @@
     {
       "name": "UsageSummary",
       "kind": "component",
+      "description": "How much of AiMY a person has used, in words with the numbers: Knowledge's usage popover (knowledge.js:15719; Sales ports it). It opens from the ring on the composer's AiMY mark (Composer's `usage`). Each group is a period; each row a thing counted, \"336 of 300\", with a meter and what it means (\"36…",
       "props": [
         {
           "name": "groups",
@@ -22,6 +23,13 @@
           "optional": true
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "UsageRow",
+      "from": "usage",
+      "definition": "type UsageRow = {\n  label: string\n  used: number\n  of: number\n  /** What it means, in a sentence. */\n  note?: string\n  tone?: \"warn\" | \"err\"\n}"
     }
   ],
   "examples": [

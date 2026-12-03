@@ -15,27 +15,32 @@
         {
           "name": "open",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it starts open, when it holds its own state (uncontrolled)."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "modal",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether the rest of the page is inert while it is open."
         },
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         }
       ]
     },
@@ -46,7 +51,8 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         }
       ],
       "inherits": 290
@@ -58,7 +64,8 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         }
       ],
       "inherits": 290
@@ -66,10 +73,12 @@
     {
       "name": "DialogContent",
       "kind": "component",
+      "description": "A dialog is for the structured moments: an ordered form, or a change with consequences that needs a diff and an accept. Not for confirming something Undo can take back (act, then toast). Knowledge's settings modal (.set2-modal): the card ground with an edge, 10px corners, a 20px title, a body that …",
       "props": [
         {
           "name": "title",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "description",
@@ -86,17 +95,20 @@
         {
           "name": "size",
           "type": "\"default\" | \"wide\"",
-          "optional": true
+          "optional": true,
+          "description": "Which size, from the sizes it lists."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         }
       ]
     },
@@ -107,15 +119,18 @@
       "props": [
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "onOpenChange",
-          "type": "(open: boolean) => void"
+          "type": "(open: boolean) => void",
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "title",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "description",

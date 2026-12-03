@@ -11,20 +11,24 @@
     {
       "name": "EmptyState",
       "kind": "component",
+      "description": "What a surface says when there is nothing to show, and what to do about it. Knowledge's .empty-state (a dashed edge around an icon tile, a title, a sentence that counts what's there, the way forward) and its settings .set2-empty (the same without the edge). Say why it's empty and offer the next ste…",
       "props": [
         {
           "name": "icon",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "A Lucide icon drawn before its words."
         },
         {
           "name": "title",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "description",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "One line under the title that says more."
         },
         {
           "name": "actions",
@@ -41,12 +45,14 @@
         {
           "name": "variant",
           "type": "\"dashed\" | \"plain\"",
-          "optional": true
+          "optional": true,
+          "description": "Which look, from the variants it lists."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -58,7 +64,8 @@
         {
           "name": "title",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "description",
@@ -79,7 +86,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

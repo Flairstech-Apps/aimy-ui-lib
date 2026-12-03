@@ -11,6 +11,7 @@
     {
       "name": "Kbd",
       "kind": "component",
+      "description": ".ds-kbd, identical in all three repos: a key cap with a 2px bottom edge. Pass several keys to show a shortcut: <Kbd keys={[\"Ctrl\", \"K\"]} />.",
       "props": [
         {
           "name": "keys",
@@ -19,7 +20,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

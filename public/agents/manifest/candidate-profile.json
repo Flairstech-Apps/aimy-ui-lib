@@ -11,10 +11,12 @@
     {
       "name": "CandidateProfile",
       "kind": "component",
+      "description": "One candidate in full, inside the reply, when the question is about them (Nour's pick, 4 Nov, over a summary that opens the canvas and tabs). The Knowledge app drew its profile in a side panel, always dark, with no match; this follows the theme and carries the Fit badge. The header, the contact fac…",
       "props": [
         {
           "name": "name",
-          "type": "string"
+          "type": "string",
+          "description": "The field's name in a form's data."
         },
         {
           "name": "role",
@@ -87,9 +89,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ExperienceItem",
+      "from": "candidate-profile",
+      "definition": "type ExperienceItem = {\n  title: string\n  company?: string\n  /** \"Jan 2016 to Dec 2019\". */\n  period?: string\n  place?: string\n  description?: string\n}"
     }
   ],
   "examples": [

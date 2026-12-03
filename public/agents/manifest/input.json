@@ -10,11 +10,13 @@
     {
       "name": "Input",
       "kind": "component",
+      "description": "A one-line text field. variant \"box\" is Knowledge's settings field (.set2-fld: card ground, edge, 36px, brand focus); \"line\" is the underline both products use inside forms and dialogs (Knowledge is-aimy, Sales .b-draft-in). Focus is always the brand, never the accent. Put it in a Field for the lab…",
       "props": [
         {
           "name": "variant",
           "type": "\"box\" | \"line\"",
-          "optional": true
+          "optional": true,
+          "description": "Which look, from the variants it lists."
         },
         {
           "name": "agent",

@@ -11,6 +11,7 @@
     {
       "name": "Segmented",
       "kind": "component",
+      "description": "Knowledge's .seg after its override: a pill track with an inset ring, the chosen option on an accent wash with a brand ring. A radiogroup: arrow keys move and choose, and wrap. The highlight slides between options with transitions.dev's tabs sliding (16); it is placed without animation on first pai…",
       "props": [
         {
           "name": "options",
@@ -19,17 +20,20 @@
         {
           "name": "value",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "defaultValue",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "The value it starts with, when it holds its own (uncontrolled)."
         },
         {
           "name": "onValueChange",
           "type": "(value: string) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with the new value when the person changes it."
         },
         {
           "name": "label",
@@ -45,7 +49,8 @@
         {
           "name": "disabled",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Turns it off: it can't be used, and says so to screen readers."
         },
         {
           "name": "required",
@@ -55,7 +60,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "agent",
@@ -64,6 +70,13 @@
           "description": "Shows this part to AiMY under this id (inside an AgentProvider), so it can read it and choose."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Option",
+      "from": "option-list",
+      "definition": "type Option = { value: string; label: string; description?: string }"
     }
   ],
   "examples": [

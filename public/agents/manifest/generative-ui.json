@@ -11,6 +11,7 @@
     {
       "name": "GenerativeUI",
       "kind": "component",
+      "description": "AiMY's answer as interface: a spec from the model, drawn only with library parts, so it is on brand and accessible by construction and no model code runs. Pass spec (a finished answer) or stream (the JSON so far): a streaming answer draws each part as soon as it is whole. Anything the catalogue doe…",
       "props": [
         {
           "name": "spec",
@@ -55,7 +56,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -82,6 +84,13 @@
       "kind": "value",
       "type": "readonly [\"chart\", \"table\", \"people\", \"calendar\", \"document\", \"money\", \"grid\"]",
       "description": "The icons a Widget may name; GenerativeUI maps each to a Lucide icon."
+    }
+  ],
+  "types": [
+    {
+      "name": "UiCatalog",
+      "from": "generative-ui-core",
+      "definition": "type UiCatalog = Record<string, UiPart>"
     }
   ],
   "examples": [

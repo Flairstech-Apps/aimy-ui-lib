@@ -153,6 +153,54 @@
       "description": "The tool name as words, for an action with no title: \"send_email\" reads \"Send email\"."
     }
   ],
+  "types": [
+    {
+      "name": "PlanItem",
+      "from": "agent-run",
+      "definition": "type PlanItem = {\n  text: string\n  status: PlanStatus\n  /** Why an open item is waiting: \"The CRM didn't answer\". Said under it. */\n  note?: string\n}"
+    },
+    {
+      "name": "ToolCallLike",
+      "from": "agent-run",
+      "definition": "type ToolCallLike = {\n  name: string\n  callId?: string\n  id?: string\n  input?: unknown\n  args?: unknown\n  output?: unknown\n  status?: \"running\" | \"finished\" | \"error\" | string\n  /** The shared lifecycle (ai-types), when an adapter gives it; it wins over status. */\n  state?: ToolCallState\n  error?: unknown\n}",
+      "description": "LangChain's assembled tool call (useStream's `toolCalls`), or anything shaped like it."
+    },
+    {
+      "name": "DescribeTool",
+      "from": "agent-run",
+      "definition": "type DescribeTool = (call: {\n  name: string\n  args: Record<string, unknown>\n  output: unknown\n  status: \"running\" | \"finished\" | \"error\"\n}) => { label: string; result?: string } | null",
+      "description": "A tool call in words. Return null to leave it out of the steps (a call the person needn't see)."
+    },
+    {
+      "name": "ReviewAction",
+      "from": "agent-run",
+      "definition": "type ReviewAction = {\n  /** The tool's name, as the agent calls it. */\n  name: string\n  /** The interrupt or approval this answers (LangGraph's interrupt id, AG-UI's, AI SDK's approval id). */\n  interruptId?: string\n  /** What it will do, as a question: \"Send the renewal email to Dana Whitfield?\" */\n  title?: string\n  /** The approve button's verb, naming the action: \"Send the email\". Default \"Go ahead\". */\n  verb?: string\n  args: Record<string, unknown>\n  /** What the agent said about it. */\n  description?: string\n  /** Which answers this action takes. Risky actions: approve and reject only. */\n  allowed: ReviewDecisionType[]\n  /** Names for the args, shown instead of their keys: { to: \"To\", subject: \"Subject\" }. */\n  labels?: Record<string, string>\n}",
+      "description": "One action AiMY wants to take, waiting on a person."
+    },
+    {
+      "name": "ReviewDecision",
+      "from": "agent-run",
+      "definition": "type ReviewDecision =\n  | { type: \"approve\" }\n  | { type: \"edit\"; args: Record<string, unknown> }\n  | { type: \"reject\"; message?: string }\n  | { type: \"respond\"; message: string }"
+    },
+    {
+      "name": "TurnStatus",
+      "from": "ai-types",
+      "definition": "type TurnStatus = \"thinking\" | \"streaming\" | \"done\" | \"stopped\" | \"failed\" | \"cut\" | \"refused\"",
+      "description": "Where an AiMY turn is in its life. - thinking: asked, nothing written yet (the think-mark shows) - streaming: words are arriving - done: complete - stopped: the person stopped it; whatever was written stays - failed: it could not answer; s…"
+    },
+    {
+      "name": "PlanStatus",
+      "from": "agent-run",
+      "definition": "type PlanStatus = \"pending\" | \"in_progress\" | \"completed\"",
+      "description": "One item of AiMY's plan. LangChain's to-do statuses, verbatim."
+    },
+    {
+      "name": "Helper",
+      "from": "agent-run",
+      "definition": "type Helper = {\n  /** The id of the tool call that started it, so its card sits under that step. */\n  id: string\n  name: string\n  /** What it was asked to do. */\n  task?: string\n  status: HelperStatus\n  /** Its newest words while it works, or its result when done. */\n  latest?: string\n}",
+      "description": "One helper agent (a Deep Agents subagent): what it was asked, where it is, and what it said."
+    }
+  ],
   "examples": [
     "// AG-UI: answer the interrupts a run ended on; the next run's resume answers every open one\nconst run = useAgUiRun({ resume: (resume) => agent.runAgent({ resume }) })\nconst actions = reviewFromAgUi(run.state)\n<ActionReview actions={actions} onSubmit={(d) => run.answer(d, actions)} />\n\n// Vercel AI SDK (useChat): tool parts, reasoning and approvals\nconst last = messages.at(-1)\n<AgentSteps steps={stepsFromToolCalls(aiSdkToolCalls(last))} ... />\nconst asks = reviewFromAiSdk(last)\n<ActionReview actions={asks} onSubmit={(d) => aiSdkApprovals(d, asks).forEach(addToolApprovalResponse)} />"
   ],

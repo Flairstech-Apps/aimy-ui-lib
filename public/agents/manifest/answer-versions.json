@@ -11,6 +11,7 @@
     {
       "name": "AnswerVersions",
       "kind": "component",
+      "description": "Every answer a question has had: LangChain's branching chat. Retrying, or changing the question, adds a version; the earlier ones are kept, so a better first answer is never lost. \"2 of 3\" with the previous and next version beside it, under the answer (Message's `after`, beside ResponseActions). Ea…",
       "props": [
         {
           "name": "count",
@@ -28,7 +29,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

@@ -11,10 +11,12 @@
     {
       "name": "TargetBar",
       "kind": "component",
+      "description": "Sales' attainment bar (.s-att): how far a figure has got toward its target. The figure and \"of\" the target, the share in words, then one bar in two layers: the fills (what is in, solid accent; what AiMY expects could still come, hatched so it reads as not yet real) and the marks over them. The targ…",
       "props": [
         {
           "name": "value",
-          "type": "number"
+          "type": "number",
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "target",
@@ -50,7 +52,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

@@ -11,6 +11,7 @@
     {
       "name": "Highlight",
       "kind": "component",
+      "description": "The letters of a result that matched the search, marked: semibold in the text's own ink on the brand's dim ground, so the match reads without relying on colour alone and nothing gets fainter. Screen readers read the whole text as one; the marks are visual.",
       "props": [
         {
           "name": "text",
@@ -23,7 +24,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

@@ -61,6 +61,30 @@
       "description": "RUN_STARTED, RunStarted and runStarted all read as RUN_STARTED; THINKING_* reads as REASONING_*."
     }
   ],
+  "types": [
+    {
+      "name": "AgUiState",
+      "from": "ag-ui",
+      "definition": "type AgUiState = {\n  threadId?: string\n  runId?: string\n  status: \"idle\" | \"running\" | \"done\" | \"interrupted\" | \"failed\"\n  messages: AgUiMessage[]\n  /** Reasoning text by message id: the provider's summary, never encrypted values. */\n  reasoning: Record<string, string>\n  toolCalls: (ToolCallLike & { callId: string; argsText: string; state: ToolCallState; parentMessageId?: string })[]\n  /** The agent's shared state (STATE_SNAPSHOT, STATE_DELTA): a plan is usually state.todos. */\n  state: Record<string, unknown>\n  /** ACTIVITY_SNAPSHOT/DELTA content by message id, with its type (\"PLAN\", \"SEARCH\"). */\n  activities: Record<string, { type: string; content: Record<string, unknown> }>\n  steps: { name: string; done: boolean }[]\n  helpers: AgUiHelper[]\n  /** Open interrupts from RUN_FINISHED's outcome; answer them by starting a run with resume (agUiResume). */\n  interrupts: AgUiInterrupt[]\n  /**…"
+    },
+    {
+      "name": "ReviewDecision",
+      "from": "agent-run",
+      "definition": "type ReviewDecision =\n  | { type: \"approve\" }\n  | { type: \"edit\"; args: Record<string, unknown> }\n  | { type: \"reject\"; message?: string }\n  | { type: \"respond\"; message: string }"
+    },
+    {
+      "name": "ReviewAction",
+      "from": "agent-run",
+      "definition": "type ReviewAction = {\n  /** The tool's name, as the agent calls it. */\n  name: string\n  /** The interrupt or approval this answers (LangGraph's interrupt id, AG-UI's, AI SDK's approval id). */\n  interruptId?: string\n  /** What it will do, as a question: \"Send the renewal email to Dana Whitfield?\" */\n  title?: string\n  /** The approve button's verb, naming the action: \"Send the email\". Default \"Go ahead\". */\n  verb?: string\n  args: Record<string, unknown>\n  /** What the agent said about it. */\n  description?: string\n  /** Which answers this action takes. Risky actions: approve and reject only. */\n  allowed: ReviewDecisionType[]\n  /** Names for the args, shown instead of their keys: { to: \"To\", subject: \"Subject\" }. */\n  labels?: Record<string, string>\n}",
+      "description": "One action AiMY wants to take, waiting on a person."
+    },
+    {
+      "name": "AgUiResume",
+      "from": "ag-ui",
+      "definition": "type AgUiResume = { interruptId: string; status: \"resolved\" | \"cancelled\"; payload?: Record<string, unknown> }",
+      "description": "One answer for the next run's resume array."
+    }
+  ],
   "examples": [
     "const run = useAgUiRun()\nagent.subscribe({ onEvent: ({ event }) => run.apply(event) })   // @ag-ui/client's AgentSubscriber; CopilotKit, any AG-UI agent\nconst { text, reasoning } = agUiAnswer(run.state)\n<Message speaker=\"aimy\" status={run.state.status === \"running\" ? \"streaming\" : \"done\"}\n  before={<><AgentPlan items={planFromTodos(run.state.state.todos)} /><Reasoning text={reasoning} streaming={run.state.status === \"running\"} /><ToolResults calls={run.state.toolCalls} /></>}>\n  <StreamingText text={text} />\n</Message>"
   ],

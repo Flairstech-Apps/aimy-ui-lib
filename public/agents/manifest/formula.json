@@ -30,7 +30,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -42,11 +43,13 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -61,6 +64,19 @@
       "kind": "function",
       "signature": "formulaSigns(parts: FormulaToken[]): FormulaToken[]",
       "description": "The parts with negative figures written as maths writes them: minus a negative is plus (\"− −1,837\" becomes \"+ 1,837\"), plus a negative is minus, a negative after × or ÷ is bracketed (\"× (−3)\"), and every minus is the real sign, not a hyphen. Only figures given as text are read."
+    }
+  ],
+  "types": [
+    {
+      "name": "FormulaTerm",
+      "from": "formula",
+      "definition": "type FormulaTerm = {\n  /** What the quantity is, in words: \"Annual taxable income\". */\n  label: string\n  /** The figure, formatted for reading (\"30,000.00\", \"EGP 283,560\", \"12\", \"22.5%\"). Leave out for the rule alone. */\n  value?: React.ReactNode\n}"
+    },
+    {
+      "name": "FormulaToken",
+      "from": "formula",
+      "definition": "type FormulaToken = FormulaTerm | \"+\" | \"-\" | \"−\" | \"*\" | \"×\" | \"/\" | \"÷\" | \"(\" | \")\"",
+      "description": "A quantity, an operator, or a bracket. \"-\", \"*\" and \"/\" are drawn as −, × and ÷."
     }
   ],
   "examples": [

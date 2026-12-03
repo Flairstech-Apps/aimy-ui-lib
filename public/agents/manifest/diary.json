@@ -11,6 +11,7 @@
     {
       "name": "Diary",
       "kind": "component",
+      "description": "Sales' diary (diaryPage, calBody): the month and the day beside it. The month has its count of things and steps back and forward, with Today to come home; a Monday-first grid shows up to three dots a day, one per thing, coloured by kind; today has an accent dot under its number. Choosing a day list…",
       "props": [
         {
           "name": "entries",
@@ -63,7 +64,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -75,7 +77,8 @@
         {
           "name": "title",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "link",
@@ -94,6 +97,23 @@
           "type": "DiaryLoopRow[]"
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "DiaryEntry",
+      "from": "diary",
+      "definition": "type DiaryEntry = {\n  id: string\n  /** The day, yyyy-mm-dd. */\n  date: string\n  /** \"10:30\"; leave out for something with a day and no hour (\"all day\"). */\n  time?: string\n  kind: DiaryKind\n  who: string\n  what?: string\n  /** Who put the time there: said after what, for a timed thing that hasn't happened. */\n  set?: \"you\" | \"aimy\"\n  /** Opens the record; without it the row is not pressable. */\n  onOpen?: () => void\n}"
+    },
+    {
+      "name": "DiaryKind",
+      "from": "diary",
+      "definition": "type DiaryKind = \"meeting\" | \"demo\" | \"dinner\" | \"held\" | \"callback\" | \"owed\""
+    },
+    {
+      "name": "DiaryLoopRow",
+      "from": "diary",
+      "definition": "type DiaryLoopRow = { id: string; when: string; who: string; what?: string; go?: string; onClick: () => void }"
     }
   ],
   "examples": [

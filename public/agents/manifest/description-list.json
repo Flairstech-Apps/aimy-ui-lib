@@ -11,6 +11,7 @@
     {
       "name": "DescriptionList",
       "kind": "component",
+      "description": "Label and value pairs, in the two shapes the products draw them.",
       "props": [
         {
           "name": "items",
@@ -30,7 +31,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -40,7 +42,8 @@
       "props": [
         {
           "name": "title",
-          "type": "string"
+          "type": "string",
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "action",
@@ -57,11 +60,13 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -78,13 +83,22 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Fact",
+      "from": "description-list",
+      "definition": "type Fact = {\n  term: React.ReactNode\n  /** null or undefined: not known, said in words. */\n  detail?: React.ReactNode\n  tone?: \"ok\" | \"warn\" | \"err\"\n  /** Stacked only: a line under the value. */\n  note?: React.ReactNode\n  /** Stacked only: one control on the right of the row. */\n  action?: React.ReactNode\n}"
     }
   ],
   "examples": [

@@ -11,6 +11,7 @@
     {
       "name": "SortableList",
       "kind": "component",
+      "description": "A list people put in their own order: steps of a plan, a pipeline's stages, the columns of a table. Each row has a grip. Drag it: the row lifts and follows the pointer, the others glide aside to make room, and on release it settles into its place. Or focus the grip and press Space, move with the ar…",
       "props": [
         {
           "name": "items",
@@ -43,7 +44,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "agent",

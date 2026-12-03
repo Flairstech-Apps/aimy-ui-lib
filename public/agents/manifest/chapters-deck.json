@@ -20,7 +20,8 @@
         {
           "name": "label",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "onProblems",
@@ -31,7 +32,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -46,6 +48,13 @@
       "kind": "function",
       "signature": "chaptersProblems(story: ChaptersStory): string[]",
       "description": "What is wrong with a talk before it is drawn, in sentences an agent can act on. The deck also measures every slide once it is drawn and sets long words smaller until they fit, saying what to cut."
+    }
+  ],
+  "types": [
+    {
+      "name": "ChaptersStory",
+      "from": "chapters-deck",
+      "definition": "type ChaptersStory = {\n  cover: DeckCover\n  /** Two to five parts; three or four read best. */\n  parts: ChaptersPart[]\n  close: DeckClose\n  /** Show the agenda after the cover. On unless you say otherwise. */\n  agenda?: boolean\n  /** Notes for the agenda slide. */\n  agendaNotes?: string\n}"
     }
   ],
   "examples": [

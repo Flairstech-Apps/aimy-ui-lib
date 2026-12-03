@@ -11,6 +11,7 @@
     {
       "name": "Heatmap",
       "kind": "component",
+      "description": "QA's goal-by-week grid (.heatmap-*): a row per goal, a column per period, each cell its score in the tone of its band, so a weak week reads across a row and a weak goal down a column. A small dot in a cell marks coaching that week. A cell with no score says so. The key is drawn from the same bands …",
       "props": [
         {
           "name": "rows",
@@ -50,9 +51,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "HeatmapRow",
+      "from": "heatmap",
+      "definition": "type HeatmapRow = {\n  name: string\n  /** One score a column; null where there is none. */\n  values: (number | null)[]\n  /** Column index to what happened: draws the coaching dot, and the words as the cell's title. */\n  coached?: Record<number, string>\n}"
     }
   ],
   "examples": [

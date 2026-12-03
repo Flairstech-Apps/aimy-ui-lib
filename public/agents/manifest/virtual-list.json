@@ -11,6 +11,7 @@
     {
       "name": "VirtualList",
       "kind": "component",
+      "description": "Sales' windowed list (.b-vlist, bdr.js 24698-24905): the host is as tall as the whole list and only the rows near the view exist, about thirty at a time whatever the list holds. The row height is measured, not guessed: one row is laid out out of sight and its height is what every row gets, again wh…",
       "props": [
         {
           "name": "items",
@@ -50,7 +51,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

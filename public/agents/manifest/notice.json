@@ -11,20 +11,24 @@
     {
       "name": "Notice",
       "kind": "component",
+      "description": "A notice in the flow of the page: Knowledge's document notice (.dv-notice: expired, replaced), its settings notes (.set2-note) and sync alerts (.set2-dc-alert with Try again), Sales' outcome callout (.b-state). A tinted ground of the tone with an icon and words, never a coloured stripe on the left …",
       "props": [
         {
           "name": "tone",
           "type": "\"ok\" | \"warn\" | \"err\" | \"neutral\" | \"info\"",
-          "optional": true
+          "optional": true,
+          "description": "Which tone it says the moment in: none for plain, or the tones it lists."
         },
         {
           "name": "title",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         },
         {
           "name": "action",
@@ -35,7 +39,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

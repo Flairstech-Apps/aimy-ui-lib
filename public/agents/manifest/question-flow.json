@@ -11,6 +11,7 @@
     {
       "name": "QuestionFlow",
       "kind": "component",
+      "description": "Several questions from AiMY, one at a time, where an answer can lead to a different next question (Tool UI's Question Flow; shadcn's Questionnaire). \"2 of 4\" says where the person is; a choice moves on in one click; Back keeps every answer; the last answer sends them all together. Answered, the flo…",
       "props": [
         {
           "name": "questions",
@@ -29,9 +30,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Question",
+      "from": "question-flow",
+      "definition": "type Question = {\n  id: string\n  question: string\n  /** \"choice\" (default with options), \"choices\" (several), or \"text\". */\n  kind?: \"choice\" | \"choices\" | \"text\"\n  options?: { value: string; label: string; description?: string }[]\n  optional?: boolean\n  /** The next question's id from the answers so far; null ends the flow. Default: the next in the list. */\n  next?: (answers: Record<string, string | string[]>) => string | null\n}"
     }
   ],
   "examples": [

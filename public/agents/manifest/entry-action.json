@@ -11,6 +11,7 @@
     {
       "name": "EntryAction",
       "kind": "component",
+      "description": "An action that says how it behaves (doctrine §3). The mode is required, so an unclassified action does not compile: the doctrine's \"classification is mandatory\" in TypeScript.",
       "props": [
         {
           "name": "mode",
@@ -30,6 +31,14 @@
         }
       ],
       "inherits": 290
+    }
+  ],
+  "types": [
+    {
+      "name": "EntryMode",
+      "from": "ai-types",
+      "definition": "type EntryMode = \"direct\" | \"investigate\" | \"prompt\" | \"review\"",
+      "description": "How an action behaves when pressed (doctrine §3). Classification is mandatory: direct completes in place with Undo; investigate opens the canvas and starts; prompt stages a question to send; review shows a proposal to Accept, Edit or Rejec…"
     }
   ],
   "examples": [

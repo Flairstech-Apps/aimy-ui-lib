@@ -11,6 +11,7 @@
     {
       "name": "Reasoning",
       "kind": "component",
+      "description": "How AiMY got to an answer, folded under it. Knowledge appends this to every answer as \"How this was answered\" (.act-log, knowledge.js:14860): each step says what AiMY did and why. Sales does the same for an email draft, \"Why AiMY wrote it this way\" (.b-draft-why). The design system's \"Thought for 8…",
       "props": [
         {
           "name": "steps",
@@ -38,14 +39,24 @@
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it starts open, when it holds its own state (uncontrolled)."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ReasoningStep",
+      "from": "ai-types",
+      "definition": "type ReasoningStep = { what: string; why?: string }",
+      "description": "One line of \"How this was answered\": what AiMY did, and why."
     }
   ],
   "examples": [

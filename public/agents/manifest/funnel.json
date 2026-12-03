@@ -11,6 +11,7 @@
     {
       "name": "Funnel",
       "kind": "component",
+      "description": "Sales' funnel (.b-funnel): a name, a bar and a count a row. As a funnel every bar is a share of one whole (the roster), so the narrowing is the finding. As steps (.b-steps) each row carries its own whole, the count that reached the step before it, said in words above. A bar with anyone in it shows …",
       "props": [
         {
           "name": "rows",
@@ -47,9 +48,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "FunnelRow",
+      "from": "funnel",
+      "definition": "type FunnelRow = {\n  name: string\n  n: number\n  /** Steps: this row's own whole. */\n  of?: number\n  tone?: \"ok\" | \"warn\" | \"err\" | \"neutral\" | \"accent\"\n  /** A hover card on the bar, only for what the row doesn't say: a share of the step before, an action. */\n  detail?: { lines?: React.ReactNode[]; action?: HoverCardAction }\n}"
     }
   ],
   "examples": [

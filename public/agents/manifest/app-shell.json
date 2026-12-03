@@ -48,11 +48,13 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -69,11 +71,13 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -84,7 +88,8 @@
       "props": [
         {
           "name": "title",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "stamp",

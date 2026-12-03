@@ -11,6 +11,7 @@
     {
       "name": "Tree",
       "kind": "component",
+      "description": "Nested items you open and close: folders and files, a team under a department, collections in a knowledge base. One Tab stop; the arrows move, Right opens or steps in, Left closes or steps out, * opens the siblings, letters jump. With checkable, each row has a box and folders show all, some or none…",
       "props": [
         {
           "name": "items",
@@ -52,17 +53,20 @@
         {
           "name": "defaultChecked",
           "type": "string[]",
-          "optional": true
+          "optional": true,
+          "description": "Whether it starts on, when it holds its own state."
         },
         {
           "name": "onCheckedChange",
           "type": "(leaves: string[]) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with the new on or off state."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "agent",
@@ -71,6 +75,13 @@
           "description": "Shows this part to AiMY under this id (inside an AgentProvider), so it can read it and act on it."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "TreeItem",
+      "from": "tree",
+      "definition": "type TreeItem = {\n  id: string\n  label: string\n  /** A Lucide icon or a small mark before the label. */\n  icon?: React.ReactNode\n  /** A short note at the end of the row (a count, a date). */\n  meta?: React.ReactNode\n  children?: TreeItem[]\n}"
     }
   ],
   "examples": [

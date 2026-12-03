@@ -11,6 +11,7 @@
     {
       "name": "NotificationBell",
       "kind": "component",
+      "description": "The topbar bell, and the small moments that say something landed (PLAN.md §9a). The count slides on and pops when it changes (transitions.dev's notification badge, 03). When something finishes, pass a new `ping`: the bell rocks from its top, three swings in 600ms, and one line drops from under it s…",
       "props": [
         {
           "name": "count",
@@ -19,7 +20,8 @@
         {
           "name": "onClick",
           "type": "() => void",
-          "optional": true
+          "optional": true,
+          "description": "Called when it is pressed."
         },
         {
           "name": "open",
@@ -36,9 +38,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "BellPing",
+      "from": "notification-bell",
+      "definition": "type BellPing = { id: string | number; text: React.ReactNode; fail?: boolean }"
     }
   ],
   "examples": [

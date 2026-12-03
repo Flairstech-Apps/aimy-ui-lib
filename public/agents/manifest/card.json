@@ -11,6 +11,7 @@
     {
       "name": "Card",
       "kind": "component",
+      "description": "The record card both products draw: Sales' contact, customer and campaign cards (article.type-card.s-card.b-qcard) and Knowledge's document card (.type-card). An <article> with a head (a state tag and the record's type), a title that is a real button or link, a one-line summary, fact rows and a foo…",
       "props": [
         {
           "name": "status",

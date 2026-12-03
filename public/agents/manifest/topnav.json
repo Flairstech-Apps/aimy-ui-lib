@@ -11,6 +11,7 @@
     {
       "name": "Topnav",
       "kind": "component",
+      "description": "The bar across the top: Knowledge's markup with Sales' values where they differ. The mark on the left, the products in a pill strip in the centre (the current one in the accent's ink and a step bolder, so colour is never all that says it), and the controls on the right: whatever the product adds, t…",
       "props": [
         {
           "name": "logo",
@@ -35,7 +36,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -46,7 +48,8 @@
       "props": [
         {
           "name": "name",
-          "type": "string"
+          "type": "string",
+          "description": "The field's name in a form's data."
         },
         {
           "name": "role",
@@ -60,6 +63,13 @@
           "description": "The menu: MenuLabel, MenuItem, MenuRadioGroup, MenuSeparator."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "TopnavProduct",
+      "from": "topnav",
+      "definition": "type TopnavProduct = {\n  label: string\n  href?: string\n  icon?: React.ReactNode\n  current?: boolean\n  /** Not open to this person yet: shown, not pressable, with this short word beside it (\"soon\"). */\n  soon?: string\n  onSelect?: () => void\n}"
     }
   ],
   "examples": [

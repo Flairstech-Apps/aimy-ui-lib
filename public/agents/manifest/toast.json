@@ -11,7 +11,8 @@
     {
       "name": "toast",
       "kind": "function",
-      "signature": "toast(title: string, options?: ToastInput): number"
+      "signature": "toast(title: string, options?: ToastInput): number",
+      "description": "The confirmation every AiMY action ends with: act at once, then say what happened and offer Undo (the confirmation ladder's first rung). Sales' toast, Nour's choice (28 Oct): the AiMY mark on a tile, a 14px title, an optional second line, Undo after a divider, and an AI-gradient bar that counts dow…"
     },
     {
       "name": "Toaster",

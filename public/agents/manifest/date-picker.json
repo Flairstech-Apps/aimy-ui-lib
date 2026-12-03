@@ -11,7 +11,8 @@
     {
       "name": "formatRange",
       "kind": "function",
-      "signature": "formatRange(r?: DateRange | undefined): string | undefined"
+      "signature": "formatRange(r?: DateRange | undefined): string | undefined",
+      "description": "Knowledge's date filter (.k-date): a pill that opens a panel with quick choices and the calendar. Choosing a quick option or the second day of a range closes it. The pill looks like Select's, with a brand ring while open."
     },
     {
       "name": "DatePicker",
@@ -20,12 +21,14 @@
         {
           "name": "value",
           "type": "DateRange",
-          "optional": true
+          "optional": true,
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "onValueChange",
           "type": "(range: DateRange | undefined) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with the new value when the person changes it."
         },
         {
           "name": "placeholder",
@@ -51,7 +54,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "agent",
@@ -60,6 +64,13 @@
           "description": "Shows this to AiMY under this id (inside an AgentProvider), so it can read the dates and set them."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "DateRange",
+      "from": "calendar",
+      "definition": "type DateRange = { from: Date; to?: Date }"
     }
   ],
   "examples": [

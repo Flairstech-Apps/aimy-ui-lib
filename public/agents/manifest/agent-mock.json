@@ -10,13 +10,36 @@
     {
       "name": "useMockStream",
       "kind": "function",
-      "signature": "useMockStream(script: MockEvent[] | ((input: string) => MockEvent[]), opts?: { speed?: number | undefined; }): { messages: MockMessage[]; values: { todos: MockTodo[]; messages: MockMessage[]; }; toolCalls: MockToolCall[]; interrupt: { value: unknown; } | undefined; isLoading: boolean; submit: (inpu…"
+      "signature": "useMockStream(script: MockEvent[] | ((input: string) => MockEvent[]), opts?: { speed?: number | undefined; }): { messages: MockMessage[]; values: { todos: MockTodo[]; messages: MockMessage[]; }; toolCalls: MockToolCall[]; interrupt: { value: unknown; } | undefined; isLoading: boolean; submit: (inpu…",
+      "description": "A scripted agent run, shaped like LangChain's useStream (@langchain/react), so a screen can be built, demoed and tested with no backend, then pointed at the real stream by changing one line. It emits what a real run emits: the to-do list (values.todos), tool calls that change in place, a reasoning …"
     },
     {
       "name": "streamWords",
       "kind": "function",
       "signature": "streamWords(text: string, every?: number, key?: \"text\" | \"reasoning\"): MockEvent[]",
       "description": "Splits text into word-sized chunks, so a script streams it the way a model does."
+    }
+  ],
+  "types": [
+    {
+      "name": "MockEvent",
+      "from": "agent-mock",
+      "definition": "type MockEvent = { after?: number } & (\n  | { todos: MockTodo[] }\n  | { tool: { id: string; name: string; args?: Record<string, unknown>; status: \"running\" | \"finished\" | \"error\"; output?: unknown; error?: string } }\n  | { reasoning: string }\n  | { text: string }\n  | { interrupt: unknown; then: (resume: unknown) => MockEvent[] }\n  | { end: \"stop\" | \"length\" | \"refusal\" | \"error\" }\n)"
+    },
+    {
+      "name": "MockMessage",
+      "from": "agent-mock",
+      "definition": "type MockMessage = {\n  id: string\n  type: \"human\" | \"ai\"\n  content: string\n  contentBlocks: ({ type: \"text\"; text: string } | { type: \"reasoning\"; reasoning: string })[]\n  response_metadata?: { normalized_finish_reason?: string }\n}"
+    },
+    {
+      "name": "MockTodo",
+      "from": "agent-mock",
+      "definition": "type MockTodo = { content: string; status: \"pending\" | \"in_progress\" | \"completed\" }"
+    },
+    {
+      "name": "MockToolCall",
+      "from": "agent-mock",
+      "definition": "type MockToolCall = {\n  name: string\n  callId: string\n  id: string\n  input: Record<string, unknown>\n  args: Record<string, unknown>\n  output: unknown\n  status: \"running\" | \"finished\" | \"error\"\n  error?: string\n}"
     }
   ],
   "examples": [],

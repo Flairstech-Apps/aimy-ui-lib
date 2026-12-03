@@ -11,6 +11,7 @@
     {
       "name": "CommandBar",
       "kind": "component",
+      "description": "One bar for everything on the page: Ctrl+K (Cmd+K) opens it, typing finds any action a part offers (choose a company, move a step, rename the deal) and any command the app adds with useCommand (go to Contacts). The same actions AiMY can take, so people and AiMY share one set of names. What needs a …",
       "props": [
         {
           "name": "onAsk",
@@ -21,12 +22,14 @@
         {
           "name": "open",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "shortcut",
@@ -37,7 +40,8 @@
         {
           "name": "placeholder",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "An example of what to type. Never a label."
         }
       ]
     }

@@ -11,6 +11,7 @@
     {
       "name": "CandidateCard",
       "kind": "component",
+      "description": "One candidate in a grid of cards, the way the Knowledge app's chat lists recommended people (Nour's pick, 4 Nov, over ranked rows and a why-they-match card). Who they are, the Fit badge, where they work and live, two skills and how many more, then View profile, Email and Start outreach, the app's o…",
       "props": [
         {
           "name": "onView",
@@ -40,7 +41,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -76,9 +78,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Candidate",
+      "from": "candidate-card",
+      "definition": "type Candidate = {\n  id: string\n  name: string\n  role?: string\n  company?: string\n  location?: string\n  /** Match out of 100, shown as the Fit badge. */\n  match?: number\n  skills?: string[]\n}"
     }
   ],
   "examples": [

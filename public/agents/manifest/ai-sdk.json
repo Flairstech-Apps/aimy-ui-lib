@@ -44,6 +44,31 @@
       "description": "The sources an answer cites: source-url and source-document parts."
     }
   ],
+  "types": [
+    {
+      "name": "ToolCall",
+      "from": "ai-types",
+      "definition": "type ToolCall = {\n  id: string\n  name: string\n  state: ToolCallState\n  input?: unknown\n  output?: unknown\n  /** Why it failed, was denied or was cancelled, in words. */\n  error?: string\n  /** The approval it waits on or got: its id (to answer it) and the person's reason for a no. */\n  approval?: { id?: string; reason?: string }\n}",
+      "description": "One tool call on that scale."
+    },
+    {
+      "name": "ReviewAction",
+      "from": "agent-run",
+      "definition": "type ReviewAction = {\n  /** The tool's name, as the agent calls it. */\n  name: string\n  /** The interrupt or approval this answers (LangGraph's interrupt id, AG-UI's, AI SDK's approval id). */\n  interruptId?: string\n  /** What it will do, as a question: \"Send the renewal email to Dana Whitfield?\" */\n  title?: string\n  /** The approve button's verb, naming the action: \"Send the email\". Default \"Go ahead\". */\n  verb?: string\n  args: Record<string, unknown>\n  /** What the agent said about it. */\n  description?: string\n  /** Which answers this action takes. Risky actions: approve and reject only. */\n  allowed: ReviewDecisionType[]\n  /** Names for the args, shown instead of their keys: { to: \"To\", subject: \"Subject\" }. */\n  labels?: Record<string, string>\n}",
+      "description": "One action AiMY wants to take, waiting on a person."
+    },
+    {
+      "name": "ReviewDecision",
+      "from": "agent-run",
+      "definition": "type ReviewDecision =\n  | { type: \"approve\" }\n  | { type: \"edit\"; args: Record<string, unknown> }\n  | { type: \"reject\"; message?: string }\n  | { type: \"respond\"; message: string }"
+    },
+    {
+      "name": "Source",
+      "from": "ai-types",
+      "definition": "type Source = {\n  id: string\n  title: string\n  status?: TrustStatus\n  /** The status was set by a person, not computed. */\n  setByHand?: boolean\n  /** The cited passage, quoted in the preview. */\n  passage?: string\n  /** What kind of document: \"Article\", \"Policy\". */\n  type?: string\n  /** Where it came from: \"Confluence\", \"Zendesk\". */\n  connector?: string\n  collection?: string\n  /** Its address, when it is a page: SourceList opens it when no onOpen is given. */\n  url?: string\n}",
+      "description": "A document an answer stands on."
+    }
+  ],
   "examples": [
     "// AG-UI: answer the interrupts a run ended on; the next run's resume answers every open one\nconst run = useAgUiRun({ resume: (resume) => agent.runAgent({ resume }) })\nconst actions = reviewFromAgUi(run.state)\n<ActionReview actions={actions} onSubmit={(d) => run.answer(d, actions)} />\n\n// Vercel AI SDK (useChat): tool parts, reasoning and approvals\nconst last = messages.at(-1)\n<AgentSteps steps={stepsFromToolCalls(aiSdkToolCalls(last))} ... />\nconst asks = reviewFromAiSdk(last)\n<ActionReview actions={asks} onSubmit={(d) => aiSdkApprovals(d, asks).forEach(addToolApprovalResponse)} />"
   ],

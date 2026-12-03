@@ -14,15 +14,17 @@
       "props": [
         {
           "name": "surfaces",
-          "type": "A2uiSurfaces"
+          "type": "A2uiSurfaces",
+          "description": "Every surface the agent's A2UI messages built: useA2ui's surfaces."
         },
         {
           "name": "surfaceId",
-          "type": "string"
+          "type": "string",
+          "description": "Which one to draw."
         },
         {
           "name": "onSend",
-          "type": "(message: { version: string; action: { dataModel?: Record<string, unknown> | undefined; timestamp: string; context: Record<string, unknown>; sourceComponentId?…",
+          "type": "(message: { version: string; action: { dataModel?: Record<string, unknown> | undefined; timestamp: string; context: Record<string, unknown>; sourceComponentId?: string | undefined; name: string; surfaceId: string; }; }) => void",
           "optional": true,
           "description": "The client-to-server message for what the person did."
         },
@@ -35,7 +37,8 @@
         {
           "name": "catalog",
           "type": "UiCatalog",
-          "optional": true
+          "optional": true,
+          "description": "The parts the agent may draw with. Default: GenerativeUI's own, AiMY's catalog (AIMY_UI)."
         },
         {
           "name": "onProblems",
@@ -46,7 +49,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -55,6 +59,18 @@
       "kind": "function",
       "signature": "useA2ui(options?: UseA2uiOptions): { surfaces: A2uiSurfaces; apply: (message: unknown) => void; }",
       "description": "Holds every surface the agent has opened, folded from its messages; answers its function calls."
+    }
+  ],
+  "types": [
+    {
+      "name": "A2uiSurfaces",
+      "from": "a2ui",
+      "definition": "type A2uiSurfaces = Record<string, A2uiSurface>"
+    },
+    {
+      "name": "UiCatalog",
+      "from": "generative-ui-core",
+      "definition": "type UiCatalog = Record<string, UiPart>"
     }
   ],
   "examples": [

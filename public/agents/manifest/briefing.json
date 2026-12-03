@@ -11,6 +11,7 @@
     {
       "name": "BriefingActions",
       "kind": "component",
+      "description": "What a person can do with a briefing item, and the summary of a cluster. Neither product draws these yet; built from the design system's briefing card (.bcard-ack-row, .bcard-dismiss-picker, aimy-ds.css:3162) and aggregate (.agg-*, 3590), with the doctrine's §5.9: allow dismissing what is not relev…",
       "props": [
         {
           "name": "onAcknowledge",
@@ -34,7 +35,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -59,7 +61,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

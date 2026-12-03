@@ -10,6 +10,7 @@
     {
       "name": "ConflictPair",
       "kind": "component",
+      "description": "Two sources that disagree, side by side, and a way to settle it: Knowledge's conflict answer (knowledge.js:9674). Each side shows its trust state, title, what it says and how it is used, and \"Make this the one\", a review action: it opens a ChangeReview, where the other one becomes superseded. It st…",
       "props": [
         {
           "name": "sides",
@@ -20,6 +21,13 @@
           "type": "(side: Side) => void"
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Side",
+      "from": "behaviors",
+      "definition": "type Side = \"top\" | \"right\" | \"bottom\" | \"left\""
     }
   ],
   "examples": [],

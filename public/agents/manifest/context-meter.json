@@ -11,6 +11,7 @@
     {
       "name": "ContextMeter",
       "kind": "component",
+      "description": "How much of the conversation AiMY can still keep in mind (AI Elements' Context), said for what it means, not as a token count: below 80% it is quiet (\"Plenty of room\"); from 80% it says AiMY may soon lose track of the start, and offers the levers: summarise and carry on, or start a new chat with a …",
       "props": [
         {
           "name": "used",
@@ -35,7 +36,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

@@ -11,6 +11,7 @@
     {
       "name": "MultiSelect",
       "kind": "component",
+      "description": "Several choices behind one trigger. Knowledge's .k-multi (knowledge.css 7637-7715): the trigger of a single select and the panel of its dropdown, with a real checkbox on every row, so Tab reaches each one and Space ticks it, and the whole row is the label. The trigger says what is chosen in words (…",
       "props": [
         {
           "name": "options",
@@ -19,17 +20,20 @@
         {
           "name": "value",
           "type": "string[]",
-          "optional": true
+          "optional": true,
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "defaultValue",
           "type": "string[]",
-          "optional": true
+          "optional": true,
+          "description": "The value it starts with, when it holds its own (uncontrolled)."
         },
         {
           "name": "onValueChange",
           "type": "(value: string[]) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with the new value when the person changes it."
         },
         {
           "name": "placeholder",
@@ -52,14 +56,23 @@
         {
           "name": "disabled",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Turns it off: it can't be used, and says so to screen readers."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "MultiOption",
+      "from": "multi-select",
+      "definition": "type MultiOption = { value: string; label: string; disabled?: boolean }"
     }
   ],
   "examples": [

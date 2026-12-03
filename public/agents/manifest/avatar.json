@@ -26,12 +26,14 @@
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\" | \"xs\"",
-          "optional": true
+          "optional": true,
+          "description": "Which size, from the sizes it lists."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -42,12 +44,14 @@
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\" | \"xs\"",
-          "optional": true
+          "optional": true,
+          "description": "Which size, from the sizes it lists."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -68,12 +72,14 @@
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\" | \"xs\"",
-          "optional": true
+          "optional": true,
+          "description": "Which size, from the sizes it lists."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },

@@ -44,6 +44,18 @@
       "description": "Whether a value is a plain object (not null, not a list)."
     }
   ],
+  "types": [
+    {
+      "name": "UiCatalog",
+      "from": "generative-ui-core",
+      "definition": "type UiCatalog = Record<string, UiPart>"
+    },
+    {
+      "name": "UiCheck",
+      "from": "generative-ui-core",
+      "definition": "type UiCheck = { node: UiNode | null; problems: string[] }"
+    }
+  ],
   "examples": [
     "import { showUiTool, uiPrompt } from \"@/lib/generative-ui\"\nimport { AIMY_UI } from \"@/components/generative-ui\"\n\n// with the request to your model\nsystem: uiPrompt(AIMY_UI)\ntools: [showUiTool(AIMY_UI)]"
   ],

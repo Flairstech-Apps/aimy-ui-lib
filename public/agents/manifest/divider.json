@@ -11,11 +11,13 @@
     {
       "name": "Divider",
       "kind": "component",
+      "description": ".ds-divider: a 1px edge-coloured rule. With children it becomes the labelled form, a section marker between two rules (capitals are allowed here: it is the one marker per group).",
       "props": [
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         },
         {
           "name": "orientation",
@@ -25,7 +27,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

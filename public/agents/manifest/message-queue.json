@@ -14,7 +14,7 @@
       "props": [
         {
           "name": "queue",
-          "type": "{ items: Queued[]; add: (text: string) => void; edit: (id: string, text: string) => void; remove: (id: string) => void; restore: (all: Queued[]) => void; sendN…"
+          "type": "{ items: Queued[]; add: (text: string) => void; edit: (id: string, text: string) => void; remove: (id: string) => void; restore: (all: Queued[]) => void; sendNow: (id: string) => void; }"
         },
         {
           "name": "onSendNow",
@@ -25,7 +25,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -34,6 +35,13 @@
       "kind": "function",
       "signature": "useMessageQueue(busy: boolean, send: (text: string) => void): { items: Queued[]; add: (text: string) => void; edit: (id: string, text: string) => void; remove: (id: string) => void; restore: (all: Queued[]) => void; sendNow: (id: string) => void; }",
       "description": "Holds what the person sends while AiMY works, and sends it, one per run, when AiMY is free."
+    }
+  ],
+  "types": [
+    {
+      "name": "Queued",
+      "from": "message-queue",
+      "definition": "type Queued = { id: string; text: string }"
     }
   ],
   "examples": [

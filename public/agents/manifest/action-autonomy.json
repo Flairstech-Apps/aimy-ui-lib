@@ -11,6 +11,7 @@
     {
       "name": "ActionAutonomy",
       "kind": "component",
+      "description": "Which of AiMY's actions it may take without asking, tool by tool: the agent-side twin of the bridge's AskPolicy. Each row is one kind of action with three answers: Always ask; Ask over a limit (an amount the person sets, such as over £500); Do it, then tell me (it acts, the toast offers Undo). Anyt…",
       "props": [
         {
           "name": "rules",
@@ -29,9 +30,24 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ActionRule",
+      "from": "behaviors-agent",
+      "definition": "type ActionRule = {\n  /** The tool's name, as the agent calls it (for the bridge: \"surface__action\", or the action's own name). */\n  name: string\n  /** The kind of action in words: \"Send an email outside the company\". */\n  label: string\n  level: ActionLevel\n  /** For \"over\": which value is compared, and the limit. AiMY asks when the value is above it. */\n  limit?: { arg: string; over: number; unit?: string }\n  /** Why this one always asks, whatever is set: \"Can't be undone\". */\n  locked?: string\n}",
+      "description": "One kind of action and how free AiMY is with it: the person's setting, per tool."
+    },
+    {
+      "name": "ActionLevel",
+      "from": "behaviors-agent",
+      "definition": "type ActionLevel = \"ask\" | \"over\" | \"tell\" | \"log\"",
+      "description": "How free AiMY is with one kind of action: the confirmation ladder (doctrine §3.1), one scale for the agent bridge on the page and for an agent backend. - ask: AiMY asks first; nothing happens until the person says go ahead - over: AiMY ask…"
     }
   ],
   "examples": [

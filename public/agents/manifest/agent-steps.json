@@ -46,17 +46,20 @@
         {
           "name": "open",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -65,6 +68,13 @@
       "kind": "function",
       "signature": "duration(seconds: number): string",
       "description": "\"6.0s\" under a minute, then \"21m 25s\", then \"2h 5m\": a long run rolls up instead of reading 1284.5s."
+    }
+  ],
+  "types": [
+    {
+      "name": "AgentStep",
+      "from": "agent-steps",
+      "definition": "type AgentStep = { label: string; result?: string; state: AgentStepState }"
     }
   ],
   "examples": [

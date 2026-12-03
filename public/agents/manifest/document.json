@@ -11,6 +11,7 @@
     {
       "name": "DocPage",
       "kind": "component",
+      "description": "Knowledge's document page (console.html ?doc=, renderDoc in knowledge.js 7253-7570): the paper on the left and the details beside it. The bar on top goes back to where you came from, says whether your changes are saved, and shows or hides the details. The head says what state the document is in (a …",
       "props": [
         {
           "name": "back",
@@ -31,11 +32,13 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -213,7 +216,8 @@
       "props": [
         {
           "name": "children",
-          "type": "string"
+          "type": "string",
+          "description": "What it holds."
         },
         {
           "name": "onChange",
@@ -284,11 +288,13 @@
         {
           "name": "label",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         },
         {
           "name": "foot",
@@ -304,7 +310,8 @@
       "props": [
         {
           "name": "title",
-          "type": "string"
+          "type": "string",
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "count",
@@ -314,11 +321,13 @@
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it starts open, when it holds its own state (uncontrolled)."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -330,7 +339,8 @@
         {
           "name": "icon",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "A Lucide icon drawn before its words."
         },
         {
           "name": "href",
@@ -340,11 +350,13 @@
         {
           "name": "onClick",
           "type": "() => void",
-          "optional": true
+          "optional": true,
+          "description": "Called when it is pressed."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -392,6 +404,18 @@
           "optional": true
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Version",
+      "from": "version-list",
+      "definition": "type Version = {\n  id: string\n  n: number\n  label: string\n  author: string\n  /** How it came about: \"accepted by Dana Whitfield\", \"first ingestion\". */\n  how?: string\n  time: string\n  /** AiMY wrote it. */\n  ai?: boolean\n  current?: boolean\n}"
+    },
+    {
+      "name": "DocComment",
+      "from": "document",
+      "definition": "type DocComment = { id: string; author: string; time: string; text: string; problem?: boolean; done?: boolean }"
     }
   ],
   "examples": [

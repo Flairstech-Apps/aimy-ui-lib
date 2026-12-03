@@ -10,6 +10,7 @@
     {
       "name": "SourceList",
       "kind": "component",
+      "description": "The sources an answer stands on: Knowledge's sourceRow (knowledge.js:9587). Each row is the citation's number, what kind of document it is, its title, where it came from and its trust state, and opens the document. One row template wherever a source is listed: in the answer, or in the drawer under …",
       "props": [
         {
           "name": "sources",
@@ -30,9 +31,18 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Source",
+      "from": "ai-types",
+      "definition": "type Source = {\n  id: string\n  title: string\n  status?: TrustStatus\n  /** The status was set by a person, not computed. */\n  setByHand?: boolean\n  /** The cited passage, quoted in the preview. */\n  passage?: string\n  /** What kind of document: \"Article\", \"Policy\". */\n  type?: string\n  /** Where it came from: \"Confluence\", \"Zendesk\". */\n  connector?: string\n  collection?: string\n  /** Its address, when it is a page: SourceList opens it when no onOpen is given. */\n  url?: string\n}",
+      "description": "A document an answer stands on."
     }
   ],
   "examples": [

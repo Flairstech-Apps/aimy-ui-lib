@@ -11,6 +11,7 @@
     {
       "name": "Claim",
       "kind": "component",
+      "description": "Whether each thing AiMY says was checked, and by what: AiMY's own word, a tool that checked it, or a person. Showing sources and checks cuts reliance on wrong answers, where an explanation alone raises it, so a claim that matters says which it is, in words and colour, right after it. An unchecked c…",
       "props": [
         {
           "name": "check",
@@ -31,14 +32,23 @@
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ClaimCheckKind",
+      "from": "claim-check",
+      "definition": "type ClaimCheckKind = \"none\" | \"tool\" | \"person\""
     }
   ],
   "examples": [

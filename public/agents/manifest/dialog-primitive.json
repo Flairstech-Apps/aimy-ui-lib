@@ -9,31 +9,37 @@
     {
       "name": "Root",
       "kind": "component",
+      "description": "AiMY's dialog primitive, built on the behaviours: focus moves in and is trapped, Escape or a press outside closes (topmost layer only), focus returns, the page behind can't scroll and is hidden from screen readers, and the panel stays mounted until its close animation ends. Same parts and props as …",
       "props": [
         {
           "name": "open",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it starts open, when it holds its own state (uncontrolled)."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "modal",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether the rest of the page is inert while it is open."
         },
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         }
       ]
     },
@@ -44,7 +50,8 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         }
       ],
       "inherits": 290
@@ -57,17 +64,20 @@
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         },
         {
           "name": "container",
           "type": "Element | null",
-          "optional": true
+          "optional": true,
+          "description": "The element it portals into. Default document.body."
         },
         {
           "name": "forceMount",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Keeps it in the page while closed, for an animation library to run its exit."
         }
       ]
     },
@@ -78,7 +88,8 @@
         {
           "name": "forceMount",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Keeps it in the page while closed, for an animation library to run its exit."
         }
       ],
       "inherits": 280
@@ -90,37 +101,44 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         },
         {
           "name": "forceMount",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Keeps it in the page while closed, for an animation library to run its exit."
         },
         {
           "name": "onOpenAutoFocus",
           "type": "(e: Event) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called as focus moves in on opening; call preventDefault to keep focus where it is."
         },
         {
           "name": "onCloseAutoFocus",
           "type": "(e: Event) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called as focus goes back on closing; call preventDefault to put it elsewhere."
         },
         {
           "name": "onEscapeKeyDown",
           "type": "(e: KeyboardEvent) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called when Escape closes it; call preventDefault to keep it open."
         },
         {
           "name": "onPointerDownOutside",
           "type": "(e: OutsideEvent) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called on a press outside it; call preventDefault to keep it open."
         },
         {
           "name": "onInteractOutside",
           "type": "(e: OutsideEvent) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called on a press or focus outside it; call preventDefault to keep it open."
         }
       ],
       "inherits": 280
@@ -132,7 +150,8 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         }
       ],
       "inherits": 280
@@ -144,7 +163,8 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         }
       ],
       "inherits": 280
@@ -156,10 +176,19 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         }
       ],
       "inherits": 290
+    }
+  ],
+  "types": [
+    {
+      "name": "OutsideEvent",
+      "from": "behaviors",
+      "definition": "type OutsideEvent = CustomEvent<{ originalEvent: PointerEvent | FocusEvent }>",
+      "description": "The event an outside press or outside focus hands to its handler; preventDefault() keeps the layer open."
     }
   ],
   "examples": [],

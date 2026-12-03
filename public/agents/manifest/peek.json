@@ -11,6 +11,7 @@
     {
       "name": "Peek",
       "kind": "component",
+      "description": "AiMY's answer in a card that rises out of the float bar: a quick question gets a quick answer without leaving the work (Sales' .b-peek, Knowledge's .aimy-peek; the same card in both). It thinks, then the answer arrives; three lines show and the rest fades, and pressing the answer opens it in the ca…",
       "props": [
         {
           "name": "status",
@@ -45,7 +46,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

@@ -9,6 +9,7 @@
     {
       "name": "Provider",
       "kind": "component",
+      "description": "AiMY's tooltip primitive: a hint on hover (after a delay) or keyboard focus (at once). Moving from one tooltip to the next skips the delay; pressing the control, Escape or leaving closes it. Same parts and props as the Radix tooltip it replaces (Provider, Root, Trigger, Portal, Content), with data-…",
       "props": [
         {
           "name": "delayDuration",
@@ -23,7 +24,8 @@
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         }
       ]
     },
@@ -34,17 +36,20 @@
         {
           "name": "open",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it starts open, when it holds its own state (uncontrolled)."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "delayDuration",
@@ -54,7 +59,8 @@
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         }
       ]
     },
@@ -65,7 +71,8 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         }
       ],
       "inherits": 290
@@ -77,12 +84,14 @@
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         },
         {
           "name": "container",
           "type": "Element | null",
-          "optional": true
+          "optional": true,
+          "description": "The element it portals into. Default document.body."
         }
       ]
     },
@@ -93,50 +102,77 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         },
         {
           "name": "side",
           "type": "Side",
-          "optional": true
+          "optional": true,
+          "description": "Which side of its trigger it opens on; it flips when there's no room."
         },
         {
           "name": "align",
           "type": "Align",
-          "optional": true
+          "optional": true,
+          "description": "How it lines up along that side: start, center or end."
         },
         {
           "name": "sideOffset",
           "type": "number",
-          "optional": true
+          "optional": true,
+          "description": "The gap between it and its trigger, in px."
         },
         {
           "name": "alignOffset",
           "type": "number",
-          "optional": true
+          "optional": true,
+          "description": "How far it moves along the side from where align puts it, in px."
         },
         {
           "name": "collisionPadding",
           "type": "number",
-          "optional": true
+          "optional": true,
+          "description": "How close to the window's edge it may come before it moves, in px."
         },
         {
           "name": "avoidCollisions",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it moves to stay inside the window. Default true."
         },
         {
           "name": "onEscapeKeyDown",
           "type": "(e: KeyboardEvent) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called when Escape closes it; call preventDefault to keep it open."
         },
         {
           "name": "onPointerDownOutside",
           "type": "(e: OutsideEvent) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called on a press outside it; call preventDefault to keep it open."
         }
       ],
       "inherits": 279
+    }
+  ],
+  "types": [
+    {
+      "name": "Side",
+      "from": "behaviors",
+      "definition": "type Side = \"top\" | \"right\" | \"bottom\" | \"left\""
+    },
+    {
+      "name": "Align",
+      "from": "behaviors",
+      "definition": "type Align = \"start\" | \"center\" | \"end\""
+    },
+    {
+      "name": "OutsideEvent",
+      "from": "behaviors",
+      "definition": "type OutsideEvent = CustomEvent<{ originalEvent: PointerEvent | FocusEvent }>",
+      "description": "The event an outside press or outside focus hands to its handler; preventDefault() keeps the layer open."
     }
   ],
   "examples": [],

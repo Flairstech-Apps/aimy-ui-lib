@@ -11,6 +11,7 @@
     {
       "name": "WorkState",
       "kind": "component",
+      "description": "Where a surfaced item stands, on every item AiMY surfaces (doctrine §2.3): six claims, six hues. Sales' pill (sales.css:455), with Sales' words, Nour's choice (28 Oct): Found, Suggested, Drafted, Awaiting you, Done, Stopped. A pill can say something more specific, as Sales does beside the AiMY mark…",
       "props": [
         {
           "name": "state",
@@ -19,12 +20,14 @@
         {
           "name": "label",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -32,6 +35,14 @@
       "name": "workStateLabel",
       "kind": "function",
       "signature": "workStateLabel(s: WorkStateValue): string"
+    }
+  ],
+  "types": [
+    {
+      "name": "WorkStateValue",
+      "from": "ai-types",
+      "definition": "type WorkStateValue = \"detected\" | \"recommended\" | \"drafted\" | \"staged\" | \"completed\" | \"failed\"",
+      "description": "Where a surfaced item stands (doctrine §2.3). Every item declares one. detected: AiMY noticed it · recommended: AiMY has an opinion · drafted: AiMY wrote it · staged: your turn · completed: it ran · failed: it did not."
     }
   ],
   "examples": [

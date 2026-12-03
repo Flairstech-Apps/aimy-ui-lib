@@ -25,16 +25,23 @@ import { cn } from "@/lib/utils"
 type Outcome = { prompt: string; meta?: string }
 
 type DecisionZoneProps = {
+  /** What AiMY proposes, as the question the person answers. */
   prompt: string
+  /** What happens if they accept, said before they do. */
   consequence?: React.ReactNode
+  /** Short facts under the prompt: ["Based on 3 calls", "Expires Friday"]. */
   meta?: string[]
+  /** Takes the proposal as it is. */
   onAccept: () => void
   /** Required: a proposal you cannot edit is a proposal you can only take or leave. */
   onEdit: () => void
+  /** Turns it down; the zone then says rejected's words. */
   onReject: () => void
+  /** The edit button's words. Default "Edit". */
   editLabel?: string
   /** What it says once accepted, and the line under it. */
   accepted: Outcome
+  /** What it says once turned down, and the line under it. */
   rejected: Outcome
   /** Takes an accepted decision back while it is still reversible. */
   onUndo?: () => void

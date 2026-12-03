@@ -11,6 +11,7 @@
     {
       "name": "Activity",
       "kind": "component",
+      "description": "What happened, who did it and when: Sales' activity rows (campTouchRow, bdr.js:5678), the trail both products keep instead of the design system's audit list, Nour's choice (28 Oct). Each row names the person or account it was about, what happened in the outcome's colour, then who did it and when, w…",
       "props": [
         {
           "name": "items",
@@ -24,9 +25,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ActivityItem",
+      "from": "activity",
+      "definition": "type ActivityItem = {\n  id: string\n  /** Who or what it was about. */\n  subject: string\n  /** What happened: \"Meeting set\", \"Missed call\". */\n  outcome: string\n  tone?: \"ok\" | \"warn\" | \"err\"\n  /** The person who did it, or \"aimy\". */\n  by: string\n  when: string\n  note?: string\n}"
     }
   ],
   "examples": [

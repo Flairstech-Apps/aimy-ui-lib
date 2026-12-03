@@ -15,27 +15,32 @@
         {
           "name": "open",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it starts open, when it holds its own state (uncontrolled)."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "modal",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether the rest of the page is inert while it is open."
         },
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         }
       ]
     },
@@ -46,7 +51,8 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         }
       ],
       "inherits": 290
@@ -58,7 +64,8 @@
         {
           "name": "asChild",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger)."
         }
       ],
       "inherits": 290
@@ -66,20 +73,24 @@
     {
       "name": "SheetContent",
       "kind": "component",
+      "description": "A panel that slides in from the side over the page: Knowledge's rail drawer below the rail rung and its settings and Connect sheets. Glass ground with a blur, an edge on the inner side, a deep shadow; the page behind is scrimmed. Focus moves in and returns; Escape or the scrim closes. Slides with t…",
       "props": [
         {
           "name": "title",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "description",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "One line under the title that says more."
         },
         {
           "name": "side",
           "type": "\"left\" | \"right\"",
-          "optional": true
+          "optional": true,
+          "description": "Which side of its trigger it opens on; it flips when there's no room."
         },
         {
           "name": "width",
@@ -90,12 +101,14 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         }
       ]
     }

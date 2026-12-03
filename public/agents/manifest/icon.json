@@ -10,15 +10,18 @@
     {
       "name": "Icon",
       "kind": "component",
+      "description": "Every AiMY icon is a Lucide glyph on the 24 grid with stroke 2 and round caps (Nour's rule). Sizes are square and come from this scale only.",
       "props": [
         {
           "name": "icon",
-          "type": "LucideIcon"
+          "type": "LucideIcon",
+          "description": "A Lucide icon drawn before its words."
         },
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\"",
-          "optional": true
+          "optional": true,
+          "description": "Which size, from the sizes it lists."
         },
         {
           "name": "label",
@@ -29,7 +32,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

@@ -10,6 +10,7 @@
     {
       "name": "AimyMark",
       "kind": "component",
+      "description": "The AiMY mark and lockup. Path data is copied verbatim from Sales' inline <symbol id=\"aimy-logo-small\"> and <symbol id=\"aimy-logo-full\">, the canonical logo (design-system/assets has the same shapes under swapped file names).",
       "props": [
         {
           "name": "variant",
@@ -26,7 +27,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },

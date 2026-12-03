@@ -11,30 +11,36 @@
     {
       "name": "SearchField",
       "kind": "component",
+      "description": "Find-as-you-type. \"line\" is Knowledge's .k-search (the underline that won over its boxed form); \"box\" is Sales' .b-find. A clear button appears only when there is something to clear, and Escape clears too. The field names itself with `label` because a search box usually has no visible label.",
       "props": [
         {
           "name": "label",
-          "type": "string"
+          "type": "string",
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "value",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "defaultValue",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "The value it starts with, when it holds its own (uncontrolled)."
         },
         {
           "name": "onValueChange",
           "type": "(value: string) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with the new value when the person changes it."
         },
         {
           "name": "variant",
           "type": "\"box\" | \"line\"",
-          "optional": true
+          "optional": true,
+          "description": "Which look, from the variants it lists."
         }
       ],
       "inherits": 306

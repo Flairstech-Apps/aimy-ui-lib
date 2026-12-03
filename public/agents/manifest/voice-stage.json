@@ -10,10 +10,12 @@
     {
       "name": "VoiceStage",
       "kind": "component",
+      "description": "A voice conversation is a place, not a row (both products' voice.js): the page goes away and one orb stays, with a line saying what it is doing and two round buttons, mute and end. No transcript on screen; the thread keeps the record behind the stage, so ending it lands you on what was said.",
       "props": [
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "phase",
@@ -72,9 +74,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "VoicePhase",
+      "from": "use-voice",
+      "definition": "type VoicePhase = \"connecting\" | \"listening\" | \"thinking\" | \"speaking\" | \"muted\" | \"error\""
     }
   ],
   "examples": [

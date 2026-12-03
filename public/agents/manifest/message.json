@@ -11,6 +11,7 @@
     {
       "name": "Message",
       "kind": "component",
+      "description": "One turn in a conversation, in Sales' shape (Nour, 28 Oct, and again 11 Nov) with the Knowledge gate's see-through ground for AiMY: 16px text, 12px corners with the square one on the speaker's side. Your turn is a bubble up to 540px on the accent's dim ground beside your 28px round face. The bubble…",
       "props": [
         {
           "name": "speaker",
@@ -54,14 +55,35 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Speaker",
+      "from": "ai-types",
+      "definition": "type Speaker = \"user\" | \"aimy\"",
+      "description": "Who said it. AiMY's turns are never drawn with a person's face."
+    },
+    {
+      "name": "TurnStatus",
+      "from": "ai-types",
+      "definition": "type TurnStatus = \"thinking\" | \"streaming\" | \"done\" | \"stopped\" | \"failed\" | \"cut\" | \"refused\"",
+      "description": "Where an AiMY turn is in its life. - thinking: asked, nothing written yet (the think-mark shows) - streaming: words are arriving - done: complete - stopped: the person stopped it; whatever was written stays - failed: it could not answer; s…"
+    },
+    {
+      "name": "Person",
+      "from": "ai-types",
+      "definition": "type Person = { name: string; src?: string }"
     }
   ],
   "examples": [

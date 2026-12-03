@@ -11,19 +11,23 @@
     {
       "name": "ScoreTile",
       "kind": "component",
+      "description": "QA's quality-score summary (.slv-score): the score in its tone, how far it is from the goal, how it moved since the last period, and a small line of the period under it. The line is also the button that opens the full trend (a TrendChart in the panel it controls), so the way in is the picture of wh…",
       "props": [
         {
           "name": "label",
-          "type": "string"
+          "type": "string",
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "value",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "tone",
           "type": "\"ok\" | \"warn\" | \"err\"",
-          "optional": true
+          "optional": true,
+          "description": "Which tone it says the moment in: none for plain, or the tones it lists."
         },
         {
           "name": "sub",
@@ -74,7 +78,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

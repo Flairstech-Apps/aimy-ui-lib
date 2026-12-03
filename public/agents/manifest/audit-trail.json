@@ -11,6 +11,7 @@
     {
       "name": "AuditTrail",
       "kind": "component",
+      "description": "A governed record of changes: the design system's .audit-trail (aimy-ds.css:3285), built from the spec because neither product draws it. Each entry names the action, the actor and how it came about, the time, and whether it can be reverted; every entry says one or the other. AiMY's actions carry it…",
       "props": [
         {
           "name": "entries",
@@ -19,9 +20,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "AuditEntry",
+      "from": "audit-trail",
+      "definition": "type AuditEntry = {\n  id: string\n  /** What changed: \"P1 first-response SLA changed from 4h to 2h\". */\n  action: string\n  who: string\n  /** How it came about: \"accepted an AiMY change request · 4 teams affected\". */\n  how?: string\n  time: string\n  tone?: \"ok\" | \"warn\" | \"err\" | \"ai\"\n  /** Reverts it. Leave out, with `irreversible`, when it cannot be. */\n  onRevert?: () => void\n  /** Says Irreversible instead of offering Revert. */\n  irreversible?: boolean\n  /** A status in place of Revert: \"Not yet applied\". */\n  note?: string\n}"
     }
   ],
   "examples": [

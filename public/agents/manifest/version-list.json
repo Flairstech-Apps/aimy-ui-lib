@@ -11,6 +11,7 @@
     {
       "name": "VersionList",
       "kind": "component",
+      "description": "A document's versions: Knowledge's versionList (knowledge.js:4837). An edit AiMY made is an ordinary version with AiMY as its author and its mark in the margin, marked, not set apart, and it says who accepted it. Restoring is additive: it adds a new version and deletes nothing, so the trail never g…",
       "props": [
         {
           "name": "versions",
@@ -30,9 +31,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Version",
+      "from": "version-list",
+      "definition": "type Version = {\n  id: string\n  n: number\n  label: string\n  author: string\n  /** How it came about: \"accepted by Dana Whitfield\", \"first ingestion\". */\n  how?: string\n  time: string\n  /** AiMY wrote it. */\n  ai?: boolean\n  current?: boolean\n}"
     }
   ],
   "examples": [

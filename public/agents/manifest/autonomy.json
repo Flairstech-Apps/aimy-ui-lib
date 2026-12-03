@@ -11,6 +11,7 @@
     {
       "name": "Autonomy",
       "kind": "component",
+      "description": "How much AiMY may do without asking, and per kind of work. Neither product nor the design system has this; it is built from the doctrine. Trust grows by evidence: the setting says what AiMY has done and how often it was taken back, so a person can give it more room when it has earned it.",
       "props": [
         {
           "name": "title",
@@ -19,11 +20,13 @@
         },
         {
           "name": "value",
-          "type": "AutonomyLevel"
+          "type": "AutonomyLevel",
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "onValueChange",
-          "type": "(value: AutonomyLevel) => void"
+          "type": "(value: AutonomyLevel) => void",
+          "description": "Called with the new value when the person changes it."
         },
         {
           "name": "evidence",
@@ -34,7 +37,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -53,9 +57,23 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "AutonomyLevel",
+      "from": "behaviors-agent",
+      "definition": "type AutonomyLevel = Exclude<ActionLevel, \"over\">",
+      "description": "The level once a limit is applied to one call: what actually happens."
+    },
+    {
+      "name": "AskPolicyItem",
+      "from": "autonomy",
+      "definition": "type AskPolicyItem = {\n  id: string\n  label: string\n  description?: string\n  value: \"ask\" | \"act\"\n  /** Why this one always asks: shown instead of the choice. */\n  locked?: string\n}"
     }
   ],
   "examples": [

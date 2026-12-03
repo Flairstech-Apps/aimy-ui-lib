@@ -30,7 +30,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -39,6 +40,13 @@
       "kind": "function",
       "signature": "trimJourney(steps: JourneyStep[], max?: number): Shown[]",
       "description": "Sales' storyTrim: the first step, the hidden stretch in words, and the last max - 2."
+    }
+  ],
+  "types": [
+    {
+      "name": "JourneyStep",
+      "from": "journey",
+      "definition": "type JourneyStep = {\n  label: string\n  /** When, and by whom: \"11 Jul · Engy\". */\n  detail?: React.ReactNode\n  tone?: JourneyTone\n}"
     }
   ],
   "examples": [

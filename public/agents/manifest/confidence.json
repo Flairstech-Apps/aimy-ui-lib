@@ -11,6 +11,7 @@
     {
       "name": "Confidence",
       "kind": "component",
+      "description": "How sure AiMY is about a group of facts, and why: Sales' .b-conf (bdr.js:21110), Nour's choice (28 Oct). Not a score: a word that says what limits it, and one hover or focus away, where the facts came from and when, with the way to fix it. The doctrine asks this of every medium or low confidence: s…",
       "props": [
         {
           "name": "level",
@@ -58,9 +59,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ConfidenceLevel",
+      "from": "confidence",
+      "definition": "type ConfidenceLevel = \"ok\" | \"old\" | \"gap\" | \"none\" | \"busy\""
     }
   ],
   "examples": [

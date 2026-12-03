@@ -11,6 +11,7 @@
     {
       "name": "Leaderboard",
       "kind": "component",
+      "description": "QA's achievers list (.lead-*): ranked, no bars. A rank badge, in medal inks for the first three, the name, and each measure right-aligned in a column shared by every row, so the figures compare down it. When every row names the same measures they are named once, over their columns. A row with `onOp…",
       "props": [
         {
           "name": "rows",
@@ -24,9 +25,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "LeaderRow",
+      "from": "leaderboard",
+      "definition": "type LeaderRow = { name: string; metrics: LeaderMetric[]; onOpen?: () => void }"
     }
   ],
   "examples": [

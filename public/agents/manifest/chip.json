@@ -11,6 +11,7 @@
     {
       "name": "Chip",
       "kind": "component",
+      "description": "Sales' .chip (the filter cuts in bdr.js): a control, so it has an edge. 12px, 500, 28px tall, a pill. Selected takes the accent; the words stay readable in both states (no faded text for the unselected ones). A chip is a toggle: it reports its state with aria-pressed.",
       "props": [
         {
           "name": "selected",
@@ -20,7 +21,8 @@
         {
           "name": "onClick",
           "type": "MouseEventHandler<HTMLButtonElement>",
-          "optional": true
+          "optional": true,
+          "description": "Called when it is pressed."
         },
         {
           "name": "onRemove",

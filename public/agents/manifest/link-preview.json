@@ -18,12 +18,14 @@
         },
         {
           "name": "title",
-          "type": "string"
+          "type": "string",
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "description",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "One line under the title that says more."
         },
         {
           "name": "site",
@@ -39,7 +41,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },

@@ -33,20 +33,25 @@ type ChangeReviewProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   title: string
+  /** What there is now, in a few words: "12 documents on the surface". */
   now: React.ReactNode
+  /** What there will be after it: "9 archived". */
   after: React.ReactNode
   /** Why, and what AiMY resolved the request to. */
   rationale?: React.ReactNode
+  /** What the change does and what it leaves alone, a line each, toned ok, warn or skip. */
   effects?: Effect[]
   /** The closing line of "What this will do". False when it cannot be undone. */
   reversible?: React.ReactNode | false
   /** Typed to confirm a destructive or governed change. */
   word?: string
+  /** The confirm button's verb: "Archive". */
   confirmLabel: string
   /** What the toast says once it runs: "9 documents archived". Defaults to the title. */
   done?: string
   /** Destructive: the confirm button is the error button. */
   danger?: boolean
+  /** Runs the change, once the person confirms (and has typed the word, when there is one). */
   onConfirm: () => void
   /** Offered in the toast after it runs. */
   onUndo?: () => void

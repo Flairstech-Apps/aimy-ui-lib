@@ -11,6 +11,7 @@
     {
       "name": "Sparkline",
       "kind": "component",
+      "description": "Knowledge's before-and-after sparkline (.agv-spark): a small line that shows whether a change worked. The line before the change is in the reading ink, after it in the brand, and the change itself is a dashed line in the action ink. The labels under it name the start, the change and the end. The tw…",
       "props": [
         {
           "name": "before",
@@ -44,7 +45,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

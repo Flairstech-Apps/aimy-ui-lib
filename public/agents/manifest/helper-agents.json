@@ -11,6 +11,7 @@
     {
       "name": "HelperAgents",
       "kind": "component",
+      "description": "Work AiMY hands to helper agents (Deep Agents' subagents), as cards under the step that started them. Each card names the helper and what it was asked, says where it is in words (Working, Done, Didn't finish), and shows its newest words while it works or its result when done. A helper that fails sa…",
       "props": [
         {
           "name": "helpers",
@@ -25,9 +26,18 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Helper",
+      "from": "agent-run",
+      "definition": "type Helper = {\n  /** The id of the tool call that started it, so its card sits under that step. */\n  id: string\n  name: string\n  /** What it was asked to do. */\n  task?: string\n  status: HelperStatus\n  /** Its newest words while it works, or its result when done. */\n  latest?: string\n}",
+      "description": "One helper agent (a Deep Agents subagent): what it was asked, where it is, and what it said."
     }
   ],
   "examples": [

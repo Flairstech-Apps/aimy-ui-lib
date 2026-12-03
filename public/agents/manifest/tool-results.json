@@ -11,6 +11,7 @@
     {
       "name": "ToolResults",
       "kind": "component",
+      "description": "What each tool call found, drawn as the right part: LangChain's tool-call cards, joined to the library's chat widgets. Give a renderer per tool name (a candidate search draws CandidateCards, a table tool draws ChatTable); it gets the call once it has finished. Any other call, and any call still run…",
       "props": [
         {
           "name": "calls",
@@ -31,9 +32,24 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ToolCallLike",
+      "from": "agent-run",
+      "definition": "type ToolCallLike = {\n  name: string\n  callId?: string\n  id?: string\n  input?: unknown\n  args?: unknown\n  output?: unknown\n  status?: \"running\" | \"finished\" | \"error\" | string\n  /** The shared lifecycle (ai-types), when an adapter gives it; it wins over status. */\n  state?: ToolCallState\n  error?: unknown\n}",
+      "description": "LangChain's assembled tool call (useStream's `toolCalls`), or anything shaped like it."
+    },
+    {
+      "name": "DescribeTool",
+      "from": "agent-run",
+      "definition": "type DescribeTool = (call: {\n  name: string\n  args: Record<string, unknown>\n  output: unknown\n  status: \"running\" | \"finished\" | \"error\"\n}) => { label: string; result?: string } | null",
+      "description": "A tool call in words. Return null to leave it out of the steps (a call the person needn't see)."
     }
   ],
   "examples": [

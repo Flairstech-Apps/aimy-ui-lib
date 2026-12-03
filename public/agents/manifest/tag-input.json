@@ -11,26 +11,31 @@
     {
       "name": "TagInput",
       "kind": "component",
+      "description": "Values typed in as tags: Knowledge's .tag-input (aimy-ds.css 2780-2797): a field on the raised ground with tokens on the accent's dim ground, each with its own remove control, and the text box after them. Enter or a comma adds what was typed; Backspace in an empty box takes the last tag back; pasti…",
       "props": [
         {
           "name": "value",
           "type": "string[]",
-          "optional": true
+          "optional": true,
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "defaultValue",
           "type": "string[]",
-          "optional": true
+          "optional": true,
+          "description": "The value it starts with, when it holds its own (uncontrolled)."
         },
         {
           "name": "onValueChange",
           "type": "(value: string[]) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with the new value when the person changes it."
         },
         {
           "name": "placeholder",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "An example of what to type. Never a label."
         },
         {
           "name": "label",
@@ -53,12 +58,14 @@
         {
           "name": "disabled",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Turns it off: it can't be used, and says so to screen readers."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

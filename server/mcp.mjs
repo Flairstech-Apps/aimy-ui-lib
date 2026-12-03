@@ -263,8 +263,17 @@ const propLines = (e, max = 12) =>
     .concat((e.props ?? []).length > max ? [`  - … ${(e.props ?? []).length - max} more (detail: "detailed")`] : [])
     .concat(e.inherits ? [`  - and the element's own attributes (${e.inherits})`] : [])
 
+/** The types a part's props and signatures name, as written, so a prop that takes ReviewAction[] says what one is. */
+const typeBlock = (m, max) =>
+  (m.types ?? []).length
+    ? `## Types it uses\n\n\`\`\`ts\n${(m.types ?? [])
+        .slice(0, max)
+        .map((t) => `${t.from !== m.name ? `// from ${t.from}\n` : ""}${t.definition}`)
+        .join("\n\n")}\n\`\`\`${(m.types ?? []).length > max ? `\n\n${(m.types ?? []).length - max} more: detail: "detailed".` : ""}`
+    : ""
+
 /** What an agent needs to use a part without its source: the main exports with their props, one example. */
-function usage(m, { exports = 3, props = 12, examples = 1, functions } = {}) {
+function usage(m, { exports = 3, props = 12, examples = 1, functions, types = 3 } = {}) {
   const out = []
   const comps = m.exports.filter((e) => e.kind === "component").slice(0, exports)
   for (const e of comps) out.push(`- <${e.name}>${e.description ? `: ${e.description}` : ""}`, ...propLines(e, props))
@@ -273,7 +282,7 @@ function usage(m, { exports = 3, props = 12, examples = 1, functions } = {}) {
   const left = m.exports.length - comps.length - fns.length
   if (left > 0) out.push(`- … ${left} more exports (detail: "detailed")`)
   const ex = m.examples.slice(0, examples).map((x) => `\`\`\`tsx\n${x}\n\`\`\``)
-  return [out.length ? `## Use it\n\n${out.join("\n")}` : "", ...ex].filter(Boolean).join("\n\n")
+  return [out.length ? `## Use it\n\n${out.join("\n")}` : "", typeBlock(m, types), ...ex].filter(Boolean).join("\n\n")
 }
 
 async function searchComponents(ctx, { query = "", limit = 10, offset = 0, detail = "concise" } = {}) {
@@ -307,7 +316,7 @@ async function searchComponents(ctx, { query = "", limit = 10, offset = 0, detai
     try {
       const m = await manifestOf(ctx, page[0].name)
       const instead = m.instead?.length ? `\n\nIts docs point to these instead, for some jobs: ${m.instead.join(", ")}.` : ""
-      top = `\n\n# Best match: ${m.title} (\`${m.name}\`)\n\n${usage(m, { exports: 1, props: 8 })}${instead}`
+      top = `\n\n# Best match: ${m.title} (\`${m.name}\`)\n\n${usage(m, { exports: 1, props: 8, types: 1 })}${instead}`
     } catch {
       // No manifest for it: the list is still the answer.
     }
@@ -391,7 +400,7 @@ async function getComponent(ctx, { name, detail = "concise", source = false, fil
     m.deprecated ? `**Deprecated:** ${m.deprecated}${m.replacedBy ? ` Use ${m.replacedBy}.` : ""}` : "",
     detailed ? m.description : firstOf(m.description) + (m.description.length > firstOf(m.description).length ? " …" : ""),
     m.docs ? `Docs, with previews and rules: ${m.docs}` : "",
-    usage(m, detailed ? { exports: 12, props: 40, examples: 2, functions: 40 } : { exports: 3, props: 12, examples: 1 }),
+    usage(m, detailed ? { exports: 12, props: 40, examples: 2, functions: 40, types: 8 } : { exports: 3, props: 12, examples: 1, types: 2 }),
     m.do.length || m.dont.length
       ? `## Do and don't\n\n${m.do.slice(0, detailed ? 10 : 3).map((x) => `- Do: ${x}`).join("\n")}${m.dont.length ? "\n" : ""}${m.dont.slice(0, detailed ? 10 : 3).map((x) => `- Don't: ${x}`).join("\n")}`
       : "",

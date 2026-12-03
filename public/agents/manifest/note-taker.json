@@ -11,6 +11,7 @@
     {
       "name": "NoteTaker",
       "kind": "component",
+      "description": "The note taker: AiMY takes notes in a meeting (Knowledge's notetaker.js, AIMY-2684; drawn by notetaker.css). It is started from a voice session (\"Take meeting notes\" on VoiceStage), asks once for consent on the stage (NoteTakerConsent), and then the orb floats in the corner, still listening.",
       "props": [
         {
           "name": "meeting",
@@ -159,6 +160,38 @@
       "kind": "value",
       "type": "Omit<NoteStep, \"state\">[]",
       "description": "The products' three steps, ready to fill in with what each found."
+    }
+  ],
+  "types": [
+    {
+      "name": "NotePhase",
+      "from": "note-taker",
+      "definition": "type NotePhase = \"live\" | \"ended\" | \"writing\" | \"ready\" | \"short\" | \"failed\""
+    },
+    {
+      "name": "NoteView",
+      "from": "note-taker",
+      "definition": "type NoteView = \"fold\" | \"card\""
+    },
+    {
+      "name": "NoteItem",
+      "from": "note-taker",
+      "definition": "type NoteItem =\n  /** Something you said, at a second into the meeting. */\n  | { type: \"line\"; id: string; at: number; text: string }\n  /** A note you wrote. Only you see it. */\n  | { type: \"mine\"; id: string; at: number; text: string }\n  /** A question you asked, and AiMY's answer from what you said and noted. */\n  | { type: \"ask\"; id: string; question: string; answer: string }\n  /** The three steps after the meeting (drawn from `steps`). */\n  | { type: \"steps\"; id: string }\n  /** The finished notes (drawn from `summary`). */\n  | { type: \"result\"; id: string }\n  | { type: \"fail\"; id: string }\n  | { type: \"short\"; id: string }"
+    },
+    {
+      "name": "NoteStep",
+      "from": "note-taker",
+      "definition": "type NoteStep = { state: StepState; run: string; done: string; sub?: string }"
+    },
+    {
+      "name": "MeetingSummary",
+      "from": "note-taker",
+      "definition": "type MeetingSummary = {\n  text: string\n  decided: string[]\n  /** Yours only: AiMY heard what you took on, not what the others did. */\n  todos: { text: string; when?: string }[]\n}"
+    },
+    {
+      "name": "NoteTab",
+      "from": "note-taker",
+      "definition": "type NoteTab = \"chat\" | \"notes\""
     }
   ],
   "examples": [

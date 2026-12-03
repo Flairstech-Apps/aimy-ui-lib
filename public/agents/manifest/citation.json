@@ -11,6 +11,7 @@
     {
       "name": "Citation",
       "kind": "component",
+      "description": "A numbered marker in an answer that points at its source, and the preview that shows what it stands on. Knowledge's .cite and .cite-preview (knowledge.js:9569, 15330): the preview opens on hover and on keyboard focus, because a preview reachable only by mouse is not a way to verify. It shows the do…",
       "props": [
         {
           "name": "n",
@@ -27,6 +28,14 @@
           "description": "Flags this citation as wrong. Opening the source to correct it is up to you."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Source",
+      "from": "ai-types",
+      "definition": "type Source = {\n  id: string\n  title: string\n  status?: TrustStatus\n  /** The status was set by a person, not computed. */\n  setByHand?: boolean\n  /** The cited passage, quoted in the preview. */\n  passage?: string\n  /** What kind of document: \"Article\", \"Policy\". */\n  type?: string\n  /** Where it came from: \"Confluence\", \"Zendesk\". */\n  connector?: string\n  collection?: string\n  /** Its address, when it is a page: SourceList opens it when no onOpen is given. */\n  url?: string\n}",
+      "description": "A document an answer stands on."
     }
   ],
   "examples": [

@@ -10,10 +10,12 @@
     {
       "name": "MemoryList",
       "kind": "component",
+      "description": "Everything AiMY remembers about a person or an account, and the way to make it forget. Neither product nor the design system has this; it is built from the plan's forgetting control and the memory rule (memory the person cannot decline is surveillance). Each fact says where it came from and when; e…",
       "props": [
         {
           "name": "title",
-          "type": "string"
+          "type": "string",
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "facts",
@@ -31,9 +33,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "MemoryFact",
+      "from": "memory-list",
+      "definition": "type MemoryFact = { id: string; text: string; from: string }"
     }
   ],
   "examples": [

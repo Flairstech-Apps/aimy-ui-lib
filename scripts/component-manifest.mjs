@@ -70,6 +70,52 @@ export function readDocs() {
   return pages
 }
 
+// What the props every overlay and control repeats mean, for a prop with no doc of its own. A prop's own
+// doc comment always wins.
+const COMMON_PROPS = {
+  className: "Extra classes for its outer element.",
+  children: "What it holds.",
+  asChild: "Renders its one child as the element instead of its own, passing its behaviour and props on (a Link as a trigger).",
+  value: "The current value, when the app holds it (controlled).",
+  defaultValue: "The value it starts with, when it holds its own (uncontrolled).",
+  onValueChange: "Called with the new value when the person changes it.",
+  open: "Whether it is open, when the app holds it (controlled).",
+  defaultOpen: "Whether it starts open, when it holds its own state (uncontrolled).",
+  onOpenChange: "Called with true or false as it opens or closes.",
+  disabled: "Turns it off: it can't be used, and says so to screen readers.",
+  title: "Its title, said first and shown as its heading.",
+  label: "Its name, shown and said by screen readers.",
+  description: "One line under the title that says more.",
+  placeholder: "An example of what to type. Never a label.",
+  variant: "Which look, from the variants it lists.",
+  size: "Which size, from the sizes it lists.",
+  side: "Which side of its trigger it opens on; it flips when there's no room.",
+  align: "How it lines up along that side: start, center or end.",
+  sideOffset: "The gap between it and its trigger, in px.",
+  alignOffset: "How far it moves along the side from where align puts it, in px.",
+  collisionPadding: "How close to the window's edge it may come before it moves, in px.",
+  avoidCollisions: "Whether it moves to stay inside the window. Default true.",
+  modal: "Whether the rest of the page is inert while it is open.",
+  forceMount: "Keeps it in the page while closed, for an animation library to run its exit.",
+  onEscapeKeyDown: "Called when Escape closes it; call preventDefault to keep it open.",
+  onPointerDownOutside: "Called on a press outside it; call preventDefault to keep it open.",
+  onInteractOutside: "Called on a press or focus outside it; call preventDefault to keep it open.",
+  onOpenAutoFocus: "Called as focus moves in on opening; call preventDefault to keep focus where it is.",
+  onCloseAutoFocus: "Called as focus goes back on closing; call preventDefault to put it elsewhere.",
+  container: "The element it portals into. Default document.body.",
+  textValue: "The words typeahead matches on, when the item's content isn't plain text.",
+  dir: "Reading direction, ltr or rtl. Default: the page's.",
+  checked: "Whether it is on, when the app holds it (controlled).",
+  defaultChecked: "Whether it starts on, when it holds its own state.",
+  onCheckedChange: "Called with the new on or off state.",
+  onClick: "Called when it is pressed.",
+  name: "The field's name in a form's data.",
+  id: "Its id; Field passes one to the control it wraps.",
+  style: "Inline styles for its outer element.",
+  icon: "A Lucide icon drawn before its words.",
+  tone: "Which tone it says the moment in: none for plain, or the tones it lists.",
+}
+
 /** Props and signatures from the types, per registry item. */
 export async function readTypes(registry) {
   const ts = (await import("typescript")).default
@@ -94,20 +140,51 @@ export async function readTypes(registry) {
   const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s)
   const doc = (sym) => ts.displayPartsToString(sym.getDocumentationComment(checker)).replace(/\s+/g, " ").trim()
   const out = new Map()
+  // Every exported type and interface, as written (its members' comments included), so a manifest can
+  // say what ReviewAction is when a prop takes ReviewAction[].
+  const typeDefs = new Map()
+  // A file's own header comment: the first block of // lines, past the registry's header line.
+  const header = (sf) => {
+    const lines = sf.getFullText().split(/\r?\n/)
+    let i = lines.findIndex((l) => /^\/\/ (?!From AiMY UI|eslint|aimy-allow)\S/.test(l) && !/^\/\/\s*$/.test(l))
+    if (i < 0) return ""
+    const para = []
+    for (; i < lines.length && /^\/\/ \S/.test(lines[i]); i++) para.push(lines[i].replace(/^\/\/ /, ""))
+    return para.join(" ").replace(/\s+/g, " ").trim()
+  }
   for (const [file, item] of files) {
     const sf = program.getSourceFile(file)
     const mod = sf && checker.getSymbolAtLocation(sf)
     if (!mod) continue
     const list = out.get(item) ?? []
+    let described = false
     for (let sym of checker.getExportsOfModule(mod)) {
       if (sym.flags & ts.SymbolFlags.Alias) sym = checker.getAliasedSymbol(sym)
       const decl = sym.valueDeclaration ?? sym.declarations?.[0]
       if (!decl || !ours(decl)) continue
       const name = sym.getName()
+      if (sym.flags & (ts.SymbolFlags.TypeAlias | ts.SymbolFlags.Interface)) {
+        if (!typeDefs.has(name)) {
+          const text = decl
+            .getText()
+            .replace(/^export\s+/, "")
+            .split("\n")
+            .map((l) => l.replace(/\s+$/, ""))
+            .join("\n")
+          typeDefs.set(name, { name, from: item, definition: clip(text, 900), ...(doc(sym) ? { description: clip(doc(sym), 240) } : {}) })
+        }
+        continue
+      }
       if (!(sym.flags & (ts.SymbolFlags.Function | ts.SymbolFlags.Variable))) continue
+      // The file's first export with no doc comment of its own is the one its header describes.
+      if (!described && !doc(sym) && sym.flags & ts.SymbolFlags.Function) {
+        const h = header(sf)
+        if (h) sym.__header = h
+      }
+      described = true
       const type = checker.getTypeOfSymbolAtLocation(sym, decl)
       const sig = type.getCallSignatures()[0]
-      const description = doc(sym)
+      const description = doc(sym) || sym.__header || ""
       if (sig && /^[A-Z]/.test(name)) {
         // A component: its props, as declared in the library; React's own attributes are counted.
         const param = sig.getParameters()[0]
@@ -123,9 +200,9 @@ export async function readTypes(registry) {
             }
             props.push({
               name: p.getName(),
-              type: clip(checker.typeToString(checker.getTypeOfSymbolAtLocation(p, pd), undefined, ts.TypeFormatFlags.NoTruncation).replace(/^\((.*)\) \| undefined$/, "$1").replace(/ \| undefined$/, ""), 160),
+              type: clip(checker.typeToString(checker.getTypeOfSymbolAtLocation(p, pd), undefined, ts.TypeFormatFlags.NoTruncation).replace(/^\((.*)\) \| undefined$/, "$1").replace(/ \| undefined$/, ""), 400),
               ...(p.flags & ts.SymbolFlags.Optional ? { optional: true } : {}),
-              ...(doc(p) ? { description: clip(doc(p), 240) } : {}),
+              ...(doc(p) ? { description: clip(doc(p), 240) } : Object.hasOwn(COMMON_PROPS, p.getName()) ? { description: COMMON_PROPS[p.getName()] } : {}),
             })
           }
         }
@@ -138,6 +215,7 @@ export async function readTypes(registry) {
     }
     out.set(item, list)
   }
+  out.typeDefs = typeDefs
   return out
 }
 
@@ -180,6 +258,20 @@ export async function buildManifest({ registry, nav, synonyms, site }) {
     // Lead with what the docs page installs, in its order; the rest after.
     const named = found?.exports ?? []
     if (named.length) exports = [...named.map((e) => exports.find((x) => x.name === e)).filter(Boolean), ...exports.filter((x) => !named.includes(x.name))]
+    // The types its props and signatures name (ReviewAction in actions: ReviewAction[]), one level deep, in
+    // the order they are first named; a component's own Props type is its props, listed already.
+    const named_ = exports
+      .slice(0, 40)
+      .flatMap((e) => [...(e.props ?? []).map((p) => p.type), e.signature ?? "", e.type ?? ""])
+      .join(" ")
+    const typeList = []
+    let typeChars = 0
+    for (const m of named_.matchAll(/\b[A-Z][A-Za-z0-9]+\b/g)) {
+      const t = types.typeDefs.get(m[0])
+      if (!t || /Props$/.test(t.name) || typeList.includes(t) || typeList.length >= 8 || typeChars + t.definition.length > 4000) continue
+      typeList.push(t)
+      typeChars += t.definition.length
+    }
     // A host page's examples and rules are about its own part, not this one.
     const rules = found?.host ? [] : (page?.rules ?? [])
     // The parts a Don't line names as the better choice ("Use Segmented"), when they are library items.
@@ -199,6 +291,7 @@ export async function buildManifest({ registry, nav, synonyms, site }) {
       ...(href ? { docs: `${site}${href}` } : {}),
       install: `npx shadcn@latest add ${site}/r/${item.name}.json`,
       exports: exports.slice(0, 40),
+      ...(typeList.length ? { types: typeList } : {}),
       // On a host page, only the examples that use this part.
       examples: (found?.host
         ? (page?.examples ?? []).filter((x) => exports.slice(0, 3).some((e) => new RegExp(`\\b${e.name}\\b`).test(x)))

@@ -11,26 +11,31 @@
     {
       "name": "Select",
       "kind": "component",
+      "description": "The only select control (never a native <select>). Knowledge's .v2-dropdown as the products draw it after Knowledge's override: a pill with an inset ring, a brand ring while open, a raised panel, and the chosen option in the AI ink with its dot. The select primitive supplies the keyboard model the …",
       "props": [
         {
           "name": "value",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "defaultValue",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "The value it starts with, when it holds its own (uncontrolled)."
         },
         {
           "name": "onValueChange",
           "type": "(value: string) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with the new value when the person changes it."
         },
         {
           "name": "placeholder",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "An example of what to type. Never a label."
         },
         {
           "name": "label",
@@ -41,17 +46,20 @@
         {
           "name": "disabled",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Turns it off: it can't be used, and says so to screen readers."
         },
         {
           "name": "name",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "The field's name in a form's data."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "agent",
@@ -61,7 +69,8 @@
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -71,16 +80,19 @@
       "props": [
         {
           "name": "value",
-          "type": "string"
+          "type": "string",
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Turns it off: it can't be used, and says so to screen readers."
         }
       ]
     }

@@ -11,6 +11,7 @@
     {
       "name": "TrustState",
       "kind": "component",
+      "description": "The trust condition of a source, said on the source itself. Knowledge's statusBadge (knowledge.js:207-250): seven statuses it computes from owner, use, freshness and agreement, drawn on the tone classes in grounding.css. A superseded source is excluded from answers, and the badge says so in words, …",
       "props": [
         {
           "name": "status",
@@ -25,7 +26,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -34,6 +36,14 @@
       "kind": "function",
       "signature": "trustLabel(s: TrustStatus): string",
       "description": "The words for a status, for places that need them without the badge."
+    }
+  ],
+  "types": [
+    {
+      "name": "TrustStatus",
+      "from": "ai-types",
+      "definition": "type TrustStatus = \"current\" | \"outdated\" | \"conflicting\" | \"draft\" | \"unowned\" | \"unused\" | \"superseded\"",
+      "description": "The trust condition of a source, as Knowledge computes it. Superseded sources are excluded from answers; every other status still answers, and an answer citing one says so."
     }
   ],
   "examples": [

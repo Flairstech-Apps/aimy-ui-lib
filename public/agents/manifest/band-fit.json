@@ -14,7 +14,8 @@
       "props": [
         {
           "name": "value",
-          "type": "number"
+          "type": "number",
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "min",
@@ -60,7 +61,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -75,6 +77,18 @@
       "kind": "function",
       "signature": "bandFitPercent(share: number): string",
       "description": "The share as people read it: \"5%\", or \"Under 1%\" for a small miss that would round to nothing."
+    }
+  ],
+  "types": [
+    {
+      "name": "HoverCardAction",
+      "from": "hover-card",
+      "definition": "type HoverCardAction = { label: string; onClick: () => void }"
+    },
+    {
+      "name": "BandFitResult",
+      "from": "band-fit",
+      "definition": "type BandFitResult = {\n  state: BandFitState\n  /** How far outside, as a share of the edge it passed: 0.05 for 5%. 0 in band; null without a band or when the edge is 0. */\n  share: number | null\n  /** The edge it passed (the top when above, the bottom when below). */\n  edge?: number\n  /** How far past that edge, in the value's own unit. */\n  gap?: number\n}"
     }
   ],
   "examples": [],

@@ -11,6 +11,7 @@
     {
       "name": "StatTiles",
       "kind": "component",
+      "description": "Sales' figure strip (.s-afs / .s-af): a caption, one figure, and a sub-line that says what the figure means. Divided by a hairline above, never boxed. There is no delta arrow: the change is said in words in the sub-line (\"was 41 at signing\"). A tone recolours the figure only. A tile with `onClick` …",
       "props": [
         {
           "name": "rising",
@@ -21,11 +22,13 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -35,11 +38,13 @@
       "props": [
         {
           "name": "label",
-          "type": "string"
+          "type": "string",
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "value",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "sub",
@@ -50,7 +55,8 @@
         {
           "name": "tone",
           "type": "Tone",
-          "optional": true
+          "optional": true,
+          "description": "Which tone it says the moment in: none for plain, or the tones it lists."
         },
         {
           "name": "onClick",
@@ -61,7 +67,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

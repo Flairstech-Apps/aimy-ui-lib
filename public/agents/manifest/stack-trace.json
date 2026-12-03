@@ -25,7 +25,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -34,6 +35,13 @@
       "kind": "function",
       "signature": "parseStack(stack: string): Frame[]",
       "description": "V8 and Firefox stack lines as frames. Lines that aren't frames are left out."
+    }
+  ],
+  "types": [
+    {
+      "name": "Frame",
+      "from": "stack-trace",
+      "definition": "type Frame = { fn: string; file: string; line?: number; column?: number; library: boolean }"
     }
   ],
   "examples": [

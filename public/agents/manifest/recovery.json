@@ -11,6 +11,7 @@
     {
       "name": "RecoveryState",
       "kind": "component",
+      "description": "Error and recovery states, AIMY-2979. One component for every failure the ticket names, in the presentation that fits: a blocking page, a section or a dashboard widget that keeps the rest of the page usable, an inline note, or a persistent banner. Knowledge's .error-state (a tinted icon tile, a tit…",
       "props": [
         {
           "name": "kind",
@@ -41,7 +42,8 @@
         {
           "name": "title",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "message",
@@ -126,7 +128,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -159,7 +162,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -175,7 +179,8 @@
         {
           "name": "title",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "message",
@@ -190,7 +195,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -201,11 +207,13 @@
       "props": [
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "onOpenChange",
-          "type": "(open: boolean) => void"
+          "type": "(open: boolean) => void",
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "kind",
@@ -214,7 +222,8 @@
         {
           "name": "title",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "message",
@@ -243,7 +252,8 @@
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         }
       ]
     },
@@ -263,6 +273,33 @@
       "name": "RECOVERY_COPY",
       "kind": "value",
       "type": "Record<RecoveryKind, RecoveryCopy>"
+    }
+  ],
+  "types": [
+    {
+      "name": "RecoveryKind",
+      "from": "recovery",
+      "definition": "type RecoveryKind =\n  | \"session\"\n  | \"permission\"\n  | \"workspace\"\n  | \"workspace-removed\"\n  | \"offline\"\n  | \"connection\"\n  | \"timeout\"\n  | \"uncertain\"\n  | \"service\"\n  | \"maintenance\"\n  | \"rate-limit\"\n  | \"missing\"\n  | \"deleted\"\n  | \"expired\"\n  | \"validation\"\n  | \"save\"\n  | \"upload\"\n  | \"file-too-large\"\n  | \"file-type\"\n  | \"conflict\"\n  | \"load\"\n  | \"action\""
+    },
+    {
+      "name": "RecoveryDisplay",
+      "from": "recovery",
+      "definition": "type RecoveryDisplay = \"screen\" | \"page\" | \"section\" | \"widget\" | \"inline\" | \"banner\""
+    },
+    {
+      "name": "ErrorSummaryItem",
+      "from": "recovery",
+      "definition": "type ErrorSummaryItem = {\n  /** The id of the field's control: <Field id=\"email\">. */\n  id: string\n  message: string\n}"
+    },
+    {
+      "name": "ClassifiedError",
+      "from": "recovery",
+      "definition": "type ClassifiedError = {\n  kind: RecoveryKind\n  /** HTTP status, when there was a response. For logs, never for the screen. */\n  status?: number\n  /** Seconds before a retry is allowed, from Retry-After. */\n  retryAfter?: number\n  /** A correlation or request ID to show as a support reference. */\n  reference?: string\n}"
+    },
+    {
+      "name": "RecoveryCopy",
+      "from": "recovery",
+      "definition": "type RecoveryCopy = {\n  title: string\n  message: string\n  /** The recovery the main button performs. Never \"OK\". */\n  action?: string\n  /** A second way out, when there is one. */\n  secondary?: string\n  tone: RecoveryTone\n}"
     }
   ],
   "examples": [

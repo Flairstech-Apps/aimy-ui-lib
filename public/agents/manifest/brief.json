@@ -11,6 +11,7 @@
     {
       "name": "Brief",
       "kind": "component",
+      "description": "What AiMY has to say at the top of a page, built from parts so each product can say it its own way (Nour, 28 Oct: \"used as it is in Sales or as it is in Knowledge or for AiMY info\"). Every form is the products' own:",
       "props": [
         {
           "name": "ground",
@@ -32,11 +33,13 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -46,7 +49,8 @@
       "props": [
         {
           "name": "title",
-          "type": "string"
+          "type": "string",
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "meta",
@@ -95,7 +99,8 @@
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -106,7 +111,8 @@
       "props": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -116,7 +122,8 @@
       "props": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -132,7 +139,8 @@
         {
           "name": "label",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its name, shown and said by screen readers."
         }
       ]
     },
@@ -144,11 +152,13 @@
         {
           "name": "label",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -167,7 +177,8 @@
         {
           "name": "title",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "date",
@@ -190,9 +201,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "BriefStart",
+      "from": "brief",
+      "definition": "type BriefStart = { label: string; n?: number; why: React.ReactNode; onClick: () => void }"
     }
   ],
   "examples": [

@@ -15,7 +15,8 @@
         {
           "name": "title",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "lines",
@@ -41,22 +42,26 @@
         {
           "name": "side",
           "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
-          "optional": true
+          "optional": true,
+          "description": "Which side of its trigger it opens on; it flips when there's no room."
         },
         {
           "name": "align",
           "type": "\"end\" | \"start\" | \"center\"",
-          "optional": true
+          "optional": true,
+          "description": "How it lines up along that side: start, center or end."
         },
         {
           "name": "label",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "openDelay",
@@ -78,7 +83,8 @@
         {
           "name": "title",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "lines",
@@ -98,11 +104,13 @@
         },
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "onOpenChange",
-          "type": "(open: boolean) => void"
+          "type": "(open: boolean) => void",
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "onHold",
@@ -121,12 +129,14 @@
         {
           "name": "side",
           "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
-          "optional": true
+          "optional": true,
+          "description": "Which side of its trigger it opens on; it flips when there's no room."
         },
         {
           "name": "align",
           "type": "\"end\" | \"start\" | \"center\"",
-          "optional": true
+          "optional": true,
+          "description": "How it lines up along that side: start, center or end."
         },
         {
           "name": "label",
@@ -137,7 +147,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -146,6 +157,13 @@
       "kind": "function",
       "signature": "useHoverIntent({ openDelay, closeDelay, }?: { openDelay?: number | undefined; closeDelay?: number | undefined; }): { open: boolean; setOpen: (v: boolean) => void; show: () => void; hide: () => void; hold: () => void; bind: { onPointerEnter: (e: PointerEvent<Element>) => void; onPointerLeave: (e: Po…",
       "description": "Open after a short rest, close after a short leave; one timer, so the latest intent wins."
+    }
+  ],
+  "types": [
+    {
+      "name": "HoverCardAction",
+      "from": "hover-card",
+      "definition": "type HoverCardAction = { label: string; onClick: () => void }"
     }
   ],
   "examples": [

@@ -38,6 +38,18 @@
       "description": "m:ss, as both products show a recording's length."
     }
   ],
+  "types": [
+    {
+      "name": "DictationState",
+      "from": "use-voice",
+      "definition": "type DictationState = \"idle\" | \"rec\" | \"note\""
+    },
+    {
+      "name": "VoicePhase",
+      "from": "use-voice",
+      "definition": "type VoicePhase = \"connecting\" | \"listening\" | \"thinking\" | \"speaking\" | \"muted\" | \"error\""
+    }
+  ],
   "examples": [
     "const voice = useVoiceSession({ ask: (question) => askAimy(question) })  // resolves with the answer text\n\n<Composer onSubmit={ask} onVoice={voice.start} />\n<VoiceStage open={voice.active} phase={voice.phase} heard={voice.heard} error={voice.error}\n  level={voice.level} seconds={voice.seconds}\n  onEnd={voice.end} onMute={voice.toggleMute} onInterrupt={voice.interrupt} />"
   ],

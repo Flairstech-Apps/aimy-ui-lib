@@ -11,6 +11,7 @@
     {
       "name": "ScrollDot",
       "kind": "component",
+      "description": "QA's scroll dot (aimy-scroll.js), opt-in per scrolling area: a translucent accent dot in place of the native bar. While the area scrolls the dot trails a flame sized by how fast the content moves; 130ms after it stops, the flame pulls in and the dot lands with a squash. Drag the dot to scroll; with…",
       "props": [
         {
           "name": "label",
@@ -44,7 +45,8 @@
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     }

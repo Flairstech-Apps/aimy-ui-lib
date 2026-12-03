@@ -11,16 +11,19 @@
     {
       "name": "IconButton",
       "kind": "component",
+      "description": "Knowledge and the design system's .icon-btn: a square control on the raised surface with an edge; hover lifts the edge and turns the glyph to the accent. The toolbar form (.toolbar .icon-btn) drops the box until hovered, and an on state takes the accent tint. An icon alone needs a name, so `label` …",
       "props": [
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\" | null",
-          "optional": true
+          "optional": true,
+          "description": "Which size, from the sizes it lists."
         },
         {
           "name": "variant",
           "type": "\"default\" | \"toolbar\" | null",
-          "optional": true
+          "optional": true,
+          "description": "Which look, from the variants it lists."
         },
         {
           "name": "label",

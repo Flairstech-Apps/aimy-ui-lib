@@ -11,26 +11,32 @@
     {
       "name": "ChangeReview",
       "kind": "component",
+      "description": "A change with consequences, reviewed before it runs: Knowledge's commit surface (knowledge.js:10262). What it is now and what it will be, why, and \"What this will do\": what changes, what needs care, and what is skipped and why. The doctrine's ladder puts governed and irreversible changes here; a de…",
       "props": [
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "onOpenChange",
-          "type": "(open: boolean) => void"
+          "type": "(open: boolean) => void",
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "title",
-          "type": "string"
+          "type": "string",
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "now",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What there is now, in a few words: \"12 documents on the surface\"."
         },
         {
           "name": "after",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What there will be after it: \"9 archived\"."
         },
         {
           "name": "rationale",
@@ -41,7 +47,8 @@
         {
           "name": "effects",
           "type": "Effect[]",
-          "optional": true
+          "optional": true,
+          "description": "What the change does and what it leaves alone, a line each, toned ok, warn or skip."
         },
         {
           "name": "reversible",
@@ -57,7 +64,8 @@
         },
         {
           "name": "confirmLabel",
-          "type": "string"
+          "type": "string",
+          "description": "The confirm button's verb: \"Archive\"."
         },
         {
           "name": "done",
@@ -73,7 +81,8 @@
         },
         {
           "name": "onConfirm",
-          "type": "() => void"
+          "type": "() => void",
+          "description": "Runs the change, once the person confirms (and has typed the word, when there is one)."
         },
         {
           "name": "onUndo",
@@ -82,6 +91,13 @@
           "description": "Offered in the toast after it runs."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Effect",
+      "from": "change-review",
+      "definition": "type Effect = { tone: \"ok\" | \"warn\" | \"skip\"; children: React.ReactNode }"
     }
   ],
   "examples": [

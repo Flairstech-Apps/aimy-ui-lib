@@ -11,10 +11,12 @@
     {
       "name": "Disclosure",
       "kind": "component",
+      "description": "Show or hide a section in place: Sales' <details> sections (the call transcript .s-trace, the crew list, the agent's steps) and Knowledge's rail blocks. A header row with an optional count and a chevron; the body slides open with transitions.dev's accordion (21), where Knowledge's snapped open. Use…",
       "props": [
         {
           "name": "title",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "count",
@@ -25,26 +27,31 @@
         {
           "name": "open",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it is open, when the app holds it (controlled)."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether it starts open, when it holds its own state (uncontrolled)."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     }

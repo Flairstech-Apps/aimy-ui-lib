@@ -14,7 +14,8 @@
       "props": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -75,7 +76,8 @@
         },
         {
           "name": "onClick",
-          "type": "() => void"
+          "type": "() => void",
+          "description": "Called when it is pressed."
         }
       ]
     },
@@ -86,13 +88,15 @@
       "props": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
     {
       "name": "Rail",
       "kind": "component",
+      "description": "The rail: Sales' left column (.app-rail), the standing facts beside every page. Above 1040 of the shell it is a column; below, Knowledge's drawer, over the page with a scrim behind it, opened from the topnav's toggle, closed by the scrim, the toggle or Escape. Opening it moves focus in and closing …",
       "props": [
         {
           "name": "label",
@@ -109,11 +113,13 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     },
@@ -125,7 +131,8 @@
         {
           "name": "icon",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "A Lucide icon drawn before its words."
         },
         {
           "name": "href",
@@ -135,11 +142,13 @@
         {
           "name": "onClick",
           "type": "() => void",
-          "optional": true
+          "optional": true,
+          "description": "Called when it is pressed."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         }
       ]
     }

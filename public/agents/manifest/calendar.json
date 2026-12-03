@@ -10,6 +10,7 @@
     {
       "name": "Calendar",
       "kind": "component",
+      "description": "Knowledge's mini calendar (.cal in the date filter and settings): a month grid, today outlined, the chosen day in the accent, a range on an accent wash. Adds what Knowledge's lacked: a real grid for screen readers and the keyboard model (arrows by day and week, Home and End, Page Up and Down by mon…",
       "props": [
         {
           "name": "mode",
@@ -19,12 +20,14 @@
         {
           "name": "value",
           "type": "Date | DateRange",
-          "optional": true
+          "optional": true,
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "onValueChange",
           "type": "(d: Date) => void) | ((r: DateRange) => void",
-          "optional": true
+          "optional": true,
+          "description": "Called with the new value when the person changes it."
         },
         {
           "name": "disableFuture",
@@ -40,9 +43,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "DateRange",
+      "from": "calendar",
+      "definition": "type DateRange = { from: Date; to?: Date }"
     }
   ],
   "examples": [

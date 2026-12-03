@@ -10,10 +10,12 @@
     {
       "name": "Score",
       "kind": "component",
+      "description": "A rating out of 100 with a three-bar meter: Knowledge's .conf-badge on ICP cards (knowledge.js:3897), \"Fit 82\". High from 75, medium from 50, low below. A score says how well something matches; to say how sure AiMY is about a fact, and why, use Confidence.",
       "props": [
         {
           "name": "value",
-          "type": "number"
+          "type": "number",
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "label",
@@ -23,7 +25,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

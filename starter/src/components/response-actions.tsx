@@ -29,10 +29,15 @@ type ResponseActionsProps = {
   retryRepeats?: string[]
   /** How many sources the answer stands on. Shows the sources button. */
   sources?: number
+  /** Whether the sources drawer under the answer is open, when the app holds it. */
   sourcesOpen?: boolean
+  /** Called with true or false as the person opens or closes the sources. */
   onSourcesChange?: (open: boolean) => void
+  /** The person's verdict on the answer, when the app holds it: up, down or null. */
   rating?: Rating
+  /** The verdict it starts with, when it holds its own. */
   defaultRating?: Rating
+  /** Called with the new verdict; null when the person takes theirs back. */
   onRate?: (rating: Rating) => void
   className?: string
 }

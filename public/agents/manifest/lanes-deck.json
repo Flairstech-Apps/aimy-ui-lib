@@ -20,7 +20,8 @@
         {
           "name": "label",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "onProblems",
@@ -31,9 +32,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "LanesStory",
+      "from": "lanes-deck",
+      "definition": "type LanesStory = {\n  cover: DeckCover\n  moments: LanesMoment[]\n  close: DeckClose\n  /** The lanes' names in the rail. Knowledge and Action unless you say otherwise. */\n  lanes?: { up: { name: string; holds: string }; down: { name: string; holds: string } }\n}"
     }
   ],
   "examples": [

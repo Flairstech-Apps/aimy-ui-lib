@@ -77,12 +77,14 @@
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "description": "What it holds."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -109,12 +111,14 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         }
       ]
     },
@@ -135,7 +139,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -173,7 +178,8 @@
       "props": [
         {
           "name": "value",
-          "type": "number"
+          "type": "number",
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "n",
@@ -198,7 +204,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -239,7 +246,8 @@
       "props": [
         {
           "name": "name",
-          "type": "\"close\" | \"cover\""
+          "type": "\"close\" | \"cover\"",
+          "description": "The field's name in a form's data."
         }
       ]
     },
@@ -281,6 +289,24 @@
       "kind": "function",
       "signature": "cssEase(name: string): string",
       "description": "A motion token's curve, for the Web Animations API."
+    }
+  ],
+  "types": [
+    {
+      "name": "DeckCover",
+      "from": "deck",
+      "definition": "type DeckCover = {\n  /** A short line above the title: what the deck is. */\n  kicker: string\n  title: string\n  sub?: string\n  /** When, on the header's right. */\n  when?: string\n  /** What the presenter says here, in the speaker view. Never on the slide. */\n  notes?: string\n}"
+    },
+    {
+      "name": "DeckClose",
+      "from": "deck",
+      "definition": "type DeckClose = {\n  title: string\n  /** The turn of the phrase, set in AiMY blue after the title: \"Knowledge to\" + \"Action.\" */\n  turn?: string\n  sub?: string\n  action?: { label: string; href?: string }\n  /** Where to find it, beside the action. */\n  where?: string\n  /** What the presenter says here, in the speaker view. Never on the slide. */\n  notes?: string\n}"
+    },
+    {
+      "name": "DeckFigure",
+      "from": "deck",
+      "definition": "type DeckFigure = {\n  value: number\n  /** What it counts and what it is against, from the brief only: \"win rate in the pilot teams, up from 18%\". */\n  means: string\n  /** Before the number: \"$\", \"£\". */\n  prefix?: string\n  /** After it, a symbol or short unit: \"%\", \"M\", \"K\", \"h\", \"x\", \"/5\". */\n  suffix?: string\n}",
+      "description": "A number that earns its place: the value, and what it means. It counts up when its slide arrives, keeping the value's decimals (92.5 stays 92.5) and grouping thousands (1,240)."
     }
   ],
   "examples": [],

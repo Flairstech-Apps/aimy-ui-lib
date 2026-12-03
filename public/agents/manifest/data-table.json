@@ -82,7 +82,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -93,7 +94,8 @@
       "props": [
         {
           "name": "label",
-          "type": "string"
+          "type": "string",
+          "description": "Its name, shown and said by screen readers."
         },
         {
           "name": "dir",
@@ -103,12 +105,14 @@
         },
         {
           "name": "onClick",
-          "type": "() => void"
+          "type": "() => void",
+          "description": "Called when it is pressed."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -119,12 +123,14 @@
       "props": [
         {
           "name": "title",
-          "type": "string"
+          "type": "string",
+          "description": "Its title, said first and shown as its heading."
         },
         {
           "name": "children",
           "type": "ReactNode",
-          "optional": true
+          "optional": true,
+          "description": "What it holds."
         },
         {
           "name": "action",
@@ -138,6 +144,23 @@
       "kind": "function",
       "signature": "nextSort(sort: SortState, key: string): SortState",
       "description": "The next of the three states."
+    }
+  ],
+  "types": [
+    {
+      "name": "Column",
+      "from": "data-table",
+      "definition": "type Column<T> = {\n  key: string\n  header: string\n  /** Table form: a line under the header, e.g. where the column comes from. */\n  sub?: React.ReactNode\n  cell: (row: T) => React.ReactNode\n  /** Makes the column sortable. */\n  sort?: (a: T, b: T) => number\n  /** Right-aligned: figures and states. */\n  end?: boolean\n  /** Rows form: the column's track, e.g. \"5.5rem\" or \"auto\". */\n  width?: string\n}"
+    },
+    {
+      "name": "SortState",
+      "from": "data-table",
+      "definition": "type SortState = { key: string; dir: SortDir } | null"
+    },
+    {
+      "name": "SortDir",
+      "from": "data-table",
+      "definition": "type SortDir = \"asc\" | \"desc\""
     }
   ],
   "examples": [

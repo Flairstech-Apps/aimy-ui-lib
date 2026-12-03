@@ -33,9 +33,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "VoicePhase",
+      "from": "use-voice",
+      "definition": "type VoicePhase = \"connecting\" | \"listening\" | \"thinking\" | \"speaking\" | \"muted\" | \"error\""
     }
   ],
   "examples": [

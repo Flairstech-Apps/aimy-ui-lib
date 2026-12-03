@@ -11,6 +11,7 @@
     {
       "name": "TestResults",
       "kind": "component",
+      "description": "What a test run found (AI Elements' Test Results): a head that says it in words (\"1 failed, 41 passed, 2 skipped\") with what to do, failures first and open with their message, then the suites that passed, folded. Each test says passed, failed or skipped in words beside its mark, never colour alone.",
       "props": [
         {
           "name": "suites",
@@ -19,9 +20,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "TestSuite",
+      "from": "test-results",
+      "definition": "type TestSuite = { name: string; tests: TestCase[] }"
     }
   ],
   "examples": [

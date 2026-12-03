@@ -11,6 +11,7 @@
     {
       "name": "BarList",
       "kind": "component",
+      "description": "A bar per category: how much each one has, against the others or against a goal. Two forms the products draw: - \"stacked\", QA's audit panel (.eval-bar-row, QA index.html 5134-5233): the name and its figures on",
       "props": [
         {
           "name": "rows",
@@ -54,9 +55,17 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "BarRow",
+      "from": "bar-list",
+      "definition": "type BarRow = {\n  id?: string\n  label: React.ReactNode\n  /** The bar's value, in the list's units. */\n  value: number\n  /** What the value is, beside the bar: \"411 tickets · ↓ 3\". */\n  figure?: React.ReactNode\n  /** The value as people read it (\"79.2%\"); the number itself by default. */\n  shown?: React.ReactNode\n  /** stacked: the dot, the bar and the value's ink. Default brand. */\n  tone?: BarTone\n  /** Opens what the row counts. */\n  onClick?: () => void\n}"
     }
   ],
   "examples": [

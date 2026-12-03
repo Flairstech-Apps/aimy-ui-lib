@@ -10,7 +10,8 @@
     {
       "name": "createStore",
       "kind": "function",
-      "signature": "createStore<T extends object>(initial: T): Store<T>"
+      "signature": "createStore<T extends object>(initial: T): Store<T>",
+      "description": "AiMY behaviours: everything a part needs to behave (keyboard, focus, selection, dragging, layers, gestures) written once, in plain TypeScript, with React hooks in behaviors-react.ts. The parts' look comes from the tokens; their behaviour comes from here. Modelled on UI SDK (vercel-labs/ui, Apache-2…"
     },
     {
       "name": "on",
@@ -234,6 +235,49 @@
       "name": "treeReorderMessage",
       "kind": "function",
       "signature": "treeReorderMessage(phase: ReorderPhase, label: string, where: { parent: string | null; position: number; total: number; }): string"
+    }
+  ],
+  "types": [
+    {
+      "name": "Store",
+      "from": "behaviors",
+      "definition": "type Store<T> = {\n  get(): T\n  set(patch: Partial<T> | ((state: T) => Partial<T>)): void\n  subscribe(listener: Listener<T>): Cleanup\n}",
+      "description": "A tiny observable state holder. Behaviours keep their state in one."
+    },
+    {
+      "name": "Cleanup",
+      "from": "behaviors",
+      "definition": "type Cleanup = () => void"
+    },
+    {
+      "name": "Rect",
+      "from": "behaviors",
+      "definition": "type Rect = { x: number; y: number; width: number; height: number }"
+    },
+    {
+      "name": "FocusTrapOptions",
+      "from": "behaviors",
+      "definition": "type FocusTrapOptions = {\n  /** Where focus goes on activate. Default: the first field, else the first tabbable, else the container. */\n  initialFocus?: HTMLElement | (() => HTMLElement | null | undefined)\n  /** Called before focus moves in; preventDefault() keeps focus where it is. */\n  onMountFocus?: (e: Event) => void\n  /** Called before focus returns; preventDefault() leaves focus alone. */\n  onUnmountFocus?: (e: Event) => void\n  /** Return focus to what had it before. Default true. */\n  returnFocus?: boolean\n  /**\n   * Return focus on the next tick. React puts focus back where it was when\n   * it moves during a commit, so the React hooks set this.\n   */\n  deferReturn?: boolean\n}"
+    },
+    {
+      "name": "RovingFocusOptions",
+      "from": "behaviors",
+      "definition": "type RovingFocusOptions = {\n  /** The items, in order. Called on every key so the list can change. */\n  items: () => HTMLElement[]\n  orientation?: Orientation\n  /** Wrap from the last item to the first. Default true. */\n  loop?: boolean\n  /** Moving focus also activates (tabs, radio groups). */\n  onMove?: (el: HTMLElement, index: number) => void\n  /** Skip items for which this is true (aria-disabled ones by default). */\n  skip?: (el: HTMLElement) => boolean\n}"
+    },
+    {
+      "name": "GridFocusOptions",
+      "from": "behaviors",
+      "definition": "type GridFocusOptions = {\n  rows: () => number\n  cols: () => number\n  /** The cell's element, or null when it isn't rendered (a virtual row). */\n  cell: (row: number, col: number) => HTMLElement | null\n  /** Called before focusing, so a virtual list can scroll the cell into existence. */\n  onMove?: (to: GridCell) => void\n  /** Rows a Page Up or Page Down moves. Default 10. */\n  pageSize?: number\n}"
+    },
+    {
+      "name": "GridCell",
+      "from": "behaviors",
+      "definition": "type GridCell = { row: number; col: number }"
+    },
+    {
+      "name": "Direction",
+      "from": "behaviors",
+      "definition": "type Direction = \"up\" | \"down\" | \"left\" | \"right\""
     }
   ],
   "examples": [],

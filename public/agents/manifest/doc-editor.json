@@ -53,12 +53,14 @@
         {
           "name": "placeholder",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "An example of what to type. Never a label."
         },
         {
           "name": "label",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Its name, shown and said by screen readers."
         }
       ]
     },
@@ -89,12 +91,14 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "style",
           "type": "CSSProperties",
-          "optional": true
+          "optional": true,
+          "description": "Inline styles for its outer element."
         }
       ]
     },
@@ -136,12 +140,14 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "style",
           "type": "CSSProperties",
-          "optional": true
+          "optional": true,
+          "description": "Inline styles for its outer element."
         }
       ]
     },
@@ -166,12 +172,14 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "style",
           "type": "CSSProperties",
-          "optional": true
+          "optional": true,
+          "description": "Inline styles for its outer element."
         }
       ]
     },
@@ -207,6 +215,13 @@
       "kind": "function",
       "signature": "cleanHtml(html: string): Node[]",
       "description": "Parses html inertly (nothing runs or loads) and keeps only the editor's own tags."
+    }
+  ],
+  "types": [
+    {
+      "name": "Format",
+      "from": "doc-editor",
+      "definition": "type Format = \"bold\" | \"italic\" | \"underline\" | \"h3\" | \"h4\" | \"ul\" | \"ol\" | \"quote\" | \"code\" | \"p\""
     }
   ],
   "examples": [

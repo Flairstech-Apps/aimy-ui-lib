@@ -11,10 +11,12 @@
     {
       "name": "Progress",
       "kind": "component",
+      "description": "How much of something is done or used: Knowledge's settings progress bar (.set2-prog, 3px) and its usage meters (.set2-us-m, 6px or 8px, brand, then warn and err as a limit nears). Always with words beside it, such as \"1,284 of 2,000 credits\"; the bar backs the words up, never replaces them.",
       "props": [
         {
           "name": "value",
-          "type": "number"
+          "type": "number",
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "max",
@@ -41,7 +43,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

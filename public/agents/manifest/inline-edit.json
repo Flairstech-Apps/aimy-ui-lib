@@ -11,10 +11,12 @@
     {
       "name": "InlineEdit",
       "kind": "component",
+      "description": "Rename or change one value where it sits: a list's name, a deal's title, a note. At rest it reads as the text it is, with a pencil on hover and focus; pressed, it becomes the box field in the same type size. Enter or leaving the field saves; Escape puts it back. A check can refuse a value with a re…",
       "props": [
         {
           "name": "value",
-          "type": "string"
+          "type": "string",
+          "description": "The current value, when the app holds it (controlled)."
         },
         {
           "name": "onSave",
@@ -52,12 +54,14 @@
         {
           "name": "disabled",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Turns it off: it can't be used, and says so to screen readers."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         },
         {
           "name": "agent",

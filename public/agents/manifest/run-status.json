@@ -11,16 +11,19 @@
     {
       "name": "RunStatus",
       "kind": "component",
+      "description": "Two ways to know where a run stands without disturbing it.",
       "props": [
         {
           "name": "plan",
           "type": "PlanItem[]",
-          "optional": true
+          "optional": true,
+          "description": "The agent's plan (planFromTodos), so the answer says how far along it is."
         },
         {
           "name": "steps",
           "type": "{ label: string; state: \"done\" | \"live\" | \"fail\" | \"wait\"; }[]",
-          "optional": true
+          "optional": true,
+          "description": "Its steps so far, each with its state, so the answer names what it is doing now."
         },
         {
           "name": "waiting",
@@ -31,12 +34,14 @@
         {
           "name": "running",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Whether the run is still going; false says it has stopped."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -46,7 +51,8 @@
       "props": [
         {
           "name": "state",
-          "type": "\"waiting\" | \"failed\" | \"done\" | \"working\""
+          "type": "\"waiting\" | \"failed\" | \"done\" | \"working\"",
+          "description": "Where the run stands: working, waiting for the person, done or failed. It picks the words, the colour and the one action."
         },
         {
           "name": "quietSince",
@@ -79,14 +85,23 @@
         },
         {
           "name": "onOpen",
-          "type": "() => void"
+          "type": "() => void",
+          "description": "Takes the person to the run: the banner's one action."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "PlanItem",
+      "from": "agent-run",
+      "definition": "type PlanItem = {\n  text: string\n  status: PlanStatus\n  /** Why an open item is waiting: \"The CRM didn't answer\". Said under it. */\n  note?: string\n}"
     }
   ],
   "examples": [

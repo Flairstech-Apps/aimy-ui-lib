@@ -11,6 +11,7 @@
     {
       "name": "RunRecap",
       "kind": "component",
+      "description": "What a run did while the person was away, read in the order that matters: what can't be undone first, then what changed (each with Undo), then what waits on them, then how it was checked. Shown once, when they come back to a run that finished, stopped or failed without them; RunBanner says where a …",
       "props": [
         {
           "name": "task",
@@ -60,7 +61,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

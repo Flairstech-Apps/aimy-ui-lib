@@ -11,6 +11,7 @@
     {
       "name": "StreamingText",
       "kind": "component",
+      "description": "Text that arrives over time. Pass the text so far; each new word resolves out of a 1px blur, one every 60ms, with transitions.dev's streaming text (30), Nour's choice (28 Oct). Words that arrive faster than that queue and catch up; text that was already there when it mounted (an earlier answer in t…",
       "props": [
         {
           "name": "text",
@@ -25,7 +26,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

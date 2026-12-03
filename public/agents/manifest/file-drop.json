@@ -11,6 +11,7 @@
     {
       "name": "FileDrop",
       "kind": "component",
+      "description": "Where files come in: drop them, or press to choose. Knowledge's settings drop (.set2-drop, settings.css 1476-1486: card ground, a dashed edge that turns brand on hover and while files are over it, the icon and the words centred) with QA's words and its accepted-formats line (.di-dropzone, data-inge…",
       "props": [
         {
           "name": "accept",
@@ -50,12 +51,14 @@
         {
           "name": "disabled",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "description": "Turns it off: it can't be used, and says so to screen readers."
         },
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

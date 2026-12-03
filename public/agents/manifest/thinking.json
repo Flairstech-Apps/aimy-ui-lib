@@ -27,7 +27,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
@@ -39,14 +40,23 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     },
     {
       "name": "sampleMark",
       "kind": "function",
-      "signature": "sampleMark(): Pt[]"
+      "signature": "sampleMark(): Pt[]",
+      "description": "AiMY at work, before any words: the think-mark and a line saying what it is doing. Both products draw the same thing (Knowledge knowledge.js:15444, copied verbatim into Sales bdr.js:29242): the AiMY mark comes apart into about ninety dots, orbits, and gathers back, each dot keeping the colour of th…"
+    }
+  ],
+  "types": [
+    {
+      "name": "Pt",
+      "from": "thinking",
+      "definition": "type Pt = {\n  x: number\n  y: number\n  c: string\n  ox: number\n  oy: number\n  sp: number\n  sz: number\n}"
     }
   ],
   "examples": [

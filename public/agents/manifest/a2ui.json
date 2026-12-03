@@ -85,6 +85,40 @@
       "type": "\"1.0\""
     }
   ],
+  "types": [
+    {
+      "name": "UiCatalog",
+      "from": "generative-ui-core",
+      "definition": "type UiCatalog = Record<string, UiPart>"
+    },
+    {
+      "name": "A2uiFunctions",
+      "from": "a2ui",
+      "definition": "type A2uiFunctions = Record<string, A2uiFunction>"
+    },
+    {
+      "name": "A2uiSurfaces",
+      "from": "a2ui",
+      "definition": "type A2uiSurfaces = Record<string, A2uiSurface>"
+    },
+    {
+      "name": "A2uiSurface",
+      "from": "a2ui",
+      "definition": "type A2uiSurface = {\n  surfaceId: string\n  catalogId?: string\n  /** Send the data model with every action (createSurface's sendDataModel). */\n  sendDataModel?: boolean\n  /** The root component's id: \"root\" (0.8's beginRendering named its own). */\n  root?: string\n  components: Record<string, A2uiComponent>\n  dataModel: Record<string, unknown>\n  /** What was wrong in what the agent sent, as sentences to send back. */\n  problems?: string[]\n}"
+    },
+    {
+      "name": "UiNode",
+      "from": "generative-ui-core",
+      "definition": "type UiNode = { type: string; props: Record<string, unknown>; children?: UiNode[]; bind?: Record<string, string> }",
+      "description": "One part of an answer. bind names the props that stand for a value in a data model (an A2UI surface's JSON Pointer path), so an input the person changes writes back there."
+    },
+    {
+      "name": "A2uiFunctionResponse",
+      "from": "a2ui",
+      "definition": "type A2uiFunctionResponse = {\n  version: string\n  rendererFunctionResponse: { functionCallId: string; value?: unknown; error?: { code: \"INVALID_FUNCTION_CALL\" | \"EXECUTION_ERROR\"; message: string } }\n}",
+      "description": "The renderer's answer to callRendererFunction: the value, or an error with the spec's code."
+    }
+  ],
   "examples": [
     "const a2ui = useA2ui({ functions: bridgeFunctions(bridge), send: (msg) => agent.send(msg) })\nagent.on(\"a2ui\", (message) => a2ui.apply(message))   // AG-UI CUSTOM events, MCP tool results, A2A\n<A2uiSurfaceView surfaces={a2ui.surfaces} surfaceId=\"renewals\"\n  onSend={(msg) => agent.send(msg)} onDataChange={a2ui.apply} />\n\n// Tell the agent which catalog to build from: createSurface's catalogId\nconst catalog = a2uiCatalog(AIMY_UI)   // or fetch https://aimy-ui-lib.aimy.flairstech.com/a2ui/catalog/v2.json"
   ],

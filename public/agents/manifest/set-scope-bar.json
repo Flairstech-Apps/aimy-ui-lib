@@ -11,6 +11,7 @@
     {
       "name": "SetScopeBar",
       "kind": "component",
+      "description": "Bulk work states its scope before it acts: how many are selected, of what, filtered how, and the actions that apply to all of them. The design system's .set-scope-bar (aimy-ds.css:3538); neither product draws one yet, so it is built from the spec. The action button names the operation and its count…",
       "props": [
         {
           "name": "count",
@@ -39,7 +40,8 @@
         {
           "name": "className",
           "type": "string",
-          "optional": true
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }
