@@ -22,6 +22,7 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { NOT_CHECKED, allowsIn, checkSource } from "./doctrine-rules.mjs"
 import { checkNames } from "./names-check.mjs"
+import { suggestToken, suggestionFor } from "./suggest-token.mjs"
 
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
 // The one argument each skill takes as a prompt. The skills themselves, with their descriptions, are read
@@ -110,6 +111,20 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: { topic: { type: "string", description: 'A topic or family from the core\'s list: its title ("An agent at work", "AI: actions") or its file name without .md ("rules-phones").' } },
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "suggest_token",
+    description:
+      "The AiMY token for a raw value: a colour (#1f6feb, rgb()) or a length (13px, 0.75rem), with the property it is for (background-color, color, border, padding, gap, radius; or a Tailwind prefix: bg, text, border, p, gap). An exact match is a replacement; spacing within 2px of a step snaps to it; a colour is only ever a suggestion, nearest in OKLab, from the tokens meant for that property.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        value: { type: "string", description: 'The raw value: "#1f6feb", "rgb(31 111 235)", "13px", "0.75rem".' },
+        property: { type: "string", description: 'What it paints or spaces: "background-color", "color", "border-color", "padding", "gap", "border-radius", or "bg", "text", "p".' },
+      },
+      required: ["value", "property"],
     },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
@@ -468,6 +483,21 @@ async function namesOf(ctx) {
   return namesIndex.get(ctx.root)
 }
 
+// The tokens as suggest_token reads them (public/agents/tokens.json, from the DTCG export).
+const tokenIndex = new Map()
+async function tokensOf(ctx) {
+  if (!tokenIndex.has(ctx.root)) tokenIndex.set(ctx.root, await load(ctx, "agents/tokens.json").then(JSON.parse, () => []))
+  return tokenIndex.get(ctx.root)
+}
+
+async function suggest(ctx, { value, property } = {}) {
+  if (!value || !property) return fail("Give the raw value and the property it is for, such as { value: \"#1f6feb\", property: \"background-color\" }.")
+  const s = suggestToken(String(value), String(property), await tokensOf(ctx))
+  const list = s.tokens.map((t) => `- ${t.class}${t.cssVar ? ` (${t.cssVar})` : ""}`).join("\n")
+  const head = s.action === "replace" ? "Replace it with:" : s.action === "suggest" ? "The nearest, to check by eye:" : "No token fits."
+  return { content: [{ type: "text", text: `${head}${list ? `\n${list}` : ""}\n\n${s.why}` }], structuredContent: s }
+}
+
 async function checkCode(ctx, { files } = {}) {
   if (!Array.isArray(files) || !files.length) return fail("Give files: [{ path, content }], at least one.")
   if (files.length > 20) return fail("Check at most 20 files at a time.")
@@ -483,6 +513,9 @@ async function checkCode(ctx, { files } = {}) {
     exceptions.push(...allowsIn(f.content).map((a) => ({ file: path, ...a })))
   }
   problems.sort((a, b) => (a.file === b.file ? a.line - b.line : 0))
+  // Name the replacement, don't only forbid: a raw colour or off-scale size gets its nearest token.
+  const tokens = await tokensOf(ctx)
+  for (const p of problems) p.use += suggestionFor(p.rule, p.code, tokens)
   const CAP = 25
   const breaks = problems.slice(0, CAP).map((p) => ({ ...p, code: p.code.slice(0, 200) }))
   const n = (k, word) => `${k} ${word}${k === 1 ? "" : "s"}`
@@ -657,6 +690,7 @@ export async function call(ctx, method, params = {}) {
         if (params.name === "get_component") return getComponent(ctx, args)
         if (params.name === "get_rules") return getRules(ctx, args)
         if (params.name === "check_code") return checkCode(ctx, args)
+        if (params.name === "suggest_token") return suggest(ctx, args)
         if (params.name === "show_component") return showComponent(ctx, args)
         if (params.name === "get_skill") {
           const s = await getSkill(ctx, args.name)

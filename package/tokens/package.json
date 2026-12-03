@@ -36,7 +36,8 @@
   },
   "files": [
     "*.css",
-    "fonts/*.woff2"
+    "fonts/*.woff2",
+    "dtcg/*.json"
   ],
   "repository": {
     "type": "git",

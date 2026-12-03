@@ -1,0 +1,36 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "AiMY UI",
+  "version": "2025.10",
+  "description": "AiMY's tokens: dark is the default; the theme modifier's light context applies what the light theme changes.",
+  "sets": {
+    "base": {
+      "sources": [
+        {
+          "$ref": "aimy.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "theme": {
+      "contexts": {
+        "dark": [],
+        "light": [
+          {
+            "$ref": "aimy.light.tokens.json"
+          }
+        ]
+      },
+      "default": "dark"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/modifiers/theme"
+    }
+  ]
+}

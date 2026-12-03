@@ -1,0 +1,3443 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "transparent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "text-transparent",
+            "bg-transparent",
+            "border-transparent"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "body": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0588,
+          0.0706,
+          0.0824
+        ],
+        "hex": "#0f1215"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--body-bg",
+          "classes": [
+            "bg-body"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "card": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0784,
+          0.1059,
+          0.1412
+        ],
+        "hex": "#141b24"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--card-bg",
+          "classes": [
+            "bg-card"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "raised": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1098,
+          0.149,
+          0.1882
+        ],
+        "hex": "#1c2630"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--card-bg-raised",
+          "classes": [
+            "bg-raised"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "panel": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1098,
+          0.149,
+          0.1882
+        ],
+        "hex": "#1c2630"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--panel-bg",
+          "classes": [
+            "bg-panel"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "deep": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0824,
+          0.1137,
+          0.1569
+        ],
+        "hex": "#151d28"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--surface-deep",
+          "classes": [
+            "bg-deep"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "float": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1176,
+          0.1412,
+          0.1569
+        ],
+        "hex": "#1e2428"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--surface-float",
+          "classes": [
+            "bg-float"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "sunken": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.102,
+          0.1373,
+          0.1882
+        ],
+        "hex": "#1a2330"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--surface-sunken",
+          "classes": [
+            "bg-sunken"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "glass": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1098,
+          0.149,
+          0.1882
+        ],
+        "hex": "#1c2630"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--glass-bg",
+          "classes": [
+            "bg-glass"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "glass-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1098,
+          0.149,
+          0.1882
+        ],
+        "hex": "#1c2630"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--glass-strong",
+          "classes": [
+            "bg-glass-strong"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "glass-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1098,
+          0.149,
+          0.1882
+        ],
+        "hex": "#1c2630"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--glass-soft",
+          "classes": [
+            "bg-glass-soft"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "topbar": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0588,
+          0.0706,
+          0.0824
+        ],
+        "hex": "#0f1215"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--topbar-bg",
+          "classes": [
+            "bg-topbar"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "veil": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0588,
+          0.0706,
+          0.0824
+        ],
+        "hex": "#0f1215"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--panel-veil",
+          "classes": [
+            "bg-veil"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "well": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0.12,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--well",
+          "classes": [
+            "bg-well"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "well-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0.25,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--well-strong",
+          "classes": [
+            "bg-well-strong"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0235,
+          0.0353,
+          0.051
+        ],
+        "alpha": 0.66,
+        "hex": "#06090d"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--scrim",
+          "classes": [
+            "bg-scrim"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "code": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.051,
+          0.0667,
+          0.0902
+        ],
+        "hex": "#0d1117"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--code-bg",
+          "classes": [
+            "bg-code"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9608,
+          0.9686,
+          0.9843
+        ],
+        "hex": "#f5f7fb"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--ink-primary",
+          "classes": [
+            "text-ink"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "ink-secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8706,
+          0.898,
+          0.9294
+        ],
+        "hex": "#dee5ed"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--ink-secondary",
+          "classes": [
+            "text-ink-secondary"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "ink-quiet": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7647,
+          0.8078,
+          0.8549
+        ],
+        "hex": "#c3ceda"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--ink-quiet",
+          "classes": [
+            "text-ink-quiet"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "ink-placeholder": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7647,
+          0.8078,
+          0.8549
+        ],
+        "hex": "#c3ceda"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--ink-placeholder",
+          "classes": [
+            "text-ink-placeholder"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "ink-action": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6275,
+          0.4353,
+          0.9686
+        ],
+        "hex": "#a06ff7"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--ink-action",
+          "classes": [
+            "text-ink-action"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "ink-faint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5843,
+          0.6431,
+          0.7098
+        ],
+        "hex": "#95a4b5"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--ink-faint",
+          "classes": [
+            "text-ink-faint",
+            "border-ink-faint"
+          ],
+          "for": [
+            "icon",
+            "border"
+          ]
+        }
+      }
+    },
+    "ink-rule": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4863,
+          0.5569,
+          0.6431
+        ],
+        "hex": "#7c8ea4"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--ink-rule",
+          "classes": [
+            "text-ink-rule",
+            "border-ink-rule"
+          ],
+          "for": [
+            "icon",
+            "border"
+          ]
+        }
+      }
+    },
+    "link": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4941,
+          0.6549,
+          1
+        ],
+        "hex": "#7ea7ff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--text-link",
+          "classes": [
+            "text-link"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "on-status": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.051,
+          0.0667,
+          0.0902
+        ],
+        "hex": "#0d1117"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--text-on-status",
+          "classes": [
+            "text-on-status"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "on-brand": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--on-brand",
+          "classes": [
+            "text-on-brand"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "badge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.851,
+          0.1765,
+          0.1255
+        ],
+        "hex": "#d92d20"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--badge-ground",
+          "classes": [
+            "bg-badge"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "hairline": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.16,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w07",
+          "classes": [
+            "border-hairline"
+          ],
+          "for": [
+            "border"
+          ]
+        }
+      }
+    },
+    "edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.18,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--card-border",
+          "classes": [
+            "border-edge"
+          ],
+          "for": [
+            "border"
+          ]
+        }
+      }
+    },
+    "edge-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.32,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--card-border-hover",
+          "classes": [
+            "border-edge-hover"
+          ],
+          "for": [
+            "border"
+          ]
+        }
+      }
+    },
+    "edge-focus": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2,
+          0.4118,
+          1
+        ],
+        "alpha": 0.4,
+        "hex": "#3369ff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--card-border-focus",
+          "classes": [
+            "border-edge-focus"
+          ],
+          "for": [
+            "border"
+          ]
+        }
+      }
+    },
+    "glass-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.18,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--glass-border",
+          "classes": [
+            "border-glass-edge"
+          ],
+          "for": [
+            "border"
+          ]
+        }
+      }
+    },
+    "brand": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2,
+          0.4118,
+          1
+        ],
+        "hex": "#3369ff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--brand",
+          "classes": [
+            "text-brand",
+            "bg-brand",
+            "border-brand"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "brand-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2902,
+          0.4824,
+          1
+        ],
+        "hex": "#4a7bff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--brand-hover",
+          "classes": [
+            "text-brand-hover",
+            "bg-brand-hover",
+            "border-brand-hover"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "brand-dim": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2,
+          0.4118,
+          1
+        ],
+        "alpha": 0.15,
+        "hex": "#3369ff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--brand-dim",
+          "classes": [
+            "bg-brand-dim"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5451,
+          0.3098,
+          0.9569
+        ],
+        "hex": "#8b4ff4"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--accent",
+          "classes": [
+            "text-accent",
+            "bg-accent",
+            "border-accent"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "accent-dim": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5451,
+          0.3098,
+          0.9569
+        ],
+        "alpha": 0.15,
+        "hex": "#8b4ff4"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--accent-dim",
+          "classes": [
+            "bg-accent-dim"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "accent-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6275,
+          0.4353,
+          0.9686
+        ],
+        "hex": "#a06ff7"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--accent-text",
+          "classes": [
+            "text-accent-text"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "accent-label": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6706,
+          0.498,
+          0.9843
+        ],
+        "hex": "#ab7ffb"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--accent-label",
+          "classes": [
+            "text-accent-label",
+            "bg-accent-label",
+            "border-accent-label"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "cyan": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2706,
+          0.8275,
+          0.902
+        ],
+        "hex": "#45d3e6"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--cyan",
+          "classes": [
+            "text-cyan",
+            "bg-cyan",
+            "border-cyan"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "cyan-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2706,
+          0.8275,
+          0.902
+        ],
+        "alpha": 0.12,
+        "hex": "#45d3e6"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--cyan-bg",
+          "classes": [
+            "bg-cyan-bg"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "cyan-border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2706,
+          0.8275,
+          0.902
+        ],
+        "alpha": 0.3,
+        "hex": "#45d3e6"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--cyan-border",
+          "classes": [
+            "border-cyan-border"
+          ],
+          "for": [
+            "border"
+          ]
+        }
+      }
+    },
+    "cyan-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2706,
+          0.8275,
+          0.902
+        ],
+        "hex": "#45d3e6"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--cyan-text",
+          "classes": [
+            "text-cyan-text"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "cyan-label": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5176,
+          0.702,
+          0.6902
+        ],
+        "hex": "#84b3b0"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--cyan-label",
+          "classes": [
+            "text-cyan-label",
+            "bg-cyan-label",
+            "border-cyan-label"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "ai-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3804,
+          0.6784,
+          0.9451
+        ],
+        "hex": "#61adf1"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--ai-ink",
+          "classes": [
+            "text-ai-ink"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "ai-ink-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6588,
+          0.8,
+          1
+        ],
+        "hex": "#a8ccff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--ai-ink-soft",
+          "classes": [
+            "text-ai-ink-soft"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "ok": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3059,
+          0.8392,
+          0.6314
+        ],
+        "hex": "#4ed6a1"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--ok",
+          "classes": [
+            "text-ok",
+            "bg-ok",
+            "border-ok"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "ok-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3059,
+          0.8392,
+          0.6314
+        ],
+        "alpha": 0.12,
+        "hex": "#4ed6a1"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--ok-bg",
+          "classes": [
+            "bg-ok-bg"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "ok-border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3059,
+          0.8392,
+          0.6314
+        ],
+        "alpha": 0.3,
+        "hex": "#4ed6a1"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--ok-border",
+          "classes": [
+            "border-ok-border"
+          ],
+          "for": [
+            "border"
+          ]
+        }
+      }
+    },
+    "ok-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3059,
+          0.8392,
+          0.6314
+        ],
+        "hex": "#4ed6a1"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--ok-text",
+          "classes": [
+            "text-ok-text"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "warn": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9686,
+          0.7882,
+          0.3608
+        ],
+        "hex": "#f7c95c"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--warn",
+          "classes": [
+            "text-warn",
+            "bg-warn",
+            "border-warn"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "warn-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9686,
+          0.7882,
+          0.3608
+        ],
+        "alpha": 0.13,
+        "hex": "#f7c95c"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--warn-bg",
+          "classes": [
+            "bg-warn-bg"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "warn-border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9686,
+          0.7882,
+          0.3608
+        ],
+        "alpha": 0.32,
+        "hex": "#f7c95c"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--warn-border",
+          "classes": [
+            "border-warn-border"
+          ],
+          "for": [
+            "border"
+          ]
+        }
+      }
+    },
+    "warn-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9686,
+          0.7882,
+          0.3608
+        ],
+        "hex": "#f7c95c"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--warn-text",
+          "classes": [
+            "text-warn-text"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "err": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.4471,
+          0.5098
+        ],
+        "hex": "#ff7282"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--err",
+          "classes": [
+            "text-err",
+            "bg-err",
+            "border-err"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "err-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.3216,
+          0.4078
+        ],
+        "hex": "#ff5268"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--err-strong",
+          "classes": [
+            "text-err-strong",
+            "bg-err-strong",
+            "border-err-strong"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "err-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.4471,
+          0.5098
+        ],
+        "alpha": 0.12,
+        "hex": "#ff7282"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--err-bg",
+          "classes": [
+            "bg-err-bg"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "err-border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.4471,
+          0.5098
+        ],
+        "alpha": 0.3,
+        "hex": "#ff7282"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--err-border",
+          "classes": [
+            "border-err-border"
+          ],
+          "for": [
+            "border"
+          ]
+        }
+      }
+    },
+    "err-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.4471,
+          0.5098
+        ],
+        "hex": "#ff7282"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--err-text",
+          "classes": [
+            "text-err-text"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4941,
+          0.6549,
+          1
+        ],
+        "hex": "#7ea7ff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--info",
+          "classes": [
+            "text-info",
+            "bg-info",
+            "border-info"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "info-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4941,
+          0.6549,
+          1
+        ],
+        "alpha": 0.12,
+        "hex": "#7ea7ff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--info-bg",
+          "classes": [
+            "bg-info-bg"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
+    "info-border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4941,
+          0.6549,
+          1
+        ],
+        "alpha": 0.28,
+        "hex": "#7ea7ff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--info-border",
+          "classes": [
+            "border-info-border"
+          ],
+          "for": [
+            "border"
+          ]
+        }
+      }
+    },
+    "info-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4941,
+          0.6549,
+          1
+        ],
+        "hex": "#7ea7ff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--info-text",
+          "classes": [
+            "text-info-text"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w015": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.015,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w015",
+          "classes": [
+            "text-w015",
+            "bg-w015",
+            "border-w015"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w02": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.02,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w02",
+          "classes": [
+            "text-w02",
+            "bg-w02",
+            "border-w02"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w025": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.025,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w025",
+          "classes": [
+            "text-w025",
+            "bg-w025",
+            "border-w025"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w03": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.03,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w03",
+          "classes": [
+            "text-w03",
+            "bg-w03",
+            "border-w03"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w04": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.04,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w04",
+          "classes": [
+            "text-w04",
+            "bg-w04",
+            "border-w04"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w05": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.05,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w05",
+          "classes": [
+            "text-w05",
+            "bg-w05",
+            "border-w05"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w055": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.055,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w055",
+          "classes": [
+            "text-w055",
+            "bg-w055",
+            "border-w055"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w06": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.06,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w06",
+          "classes": [
+            "text-w06",
+            "bg-w06",
+            "border-w06"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w07": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.16,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w07",
+          "classes": [
+            "text-w07",
+            "bg-w07",
+            "border-w07"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w08": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.18,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w08",
+          "classes": [
+            "text-w08",
+            "bg-w08",
+            "border-w08"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w09": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.09,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w09",
+          "classes": [
+            "text-w09",
+            "bg-w09",
+            "border-w09"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w10": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.1,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w10",
+          "classes": [
+            "text-w10",
+            "bg-w10",
+            "border-w10"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w11": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.11,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w11",
+          "classes": [
+            "text-w11",
+            "bg-w11",
+            "border-w11"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w12": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.12,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w12",
+          "classes": [
+            "text-w12",
+            "bg-w12",
+            "border-w12"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w13": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.13,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w13",
+          "classes": [
+            "text-w13",
+            "bg-w13",
+            "border-w13"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w14": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.14,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w14",
+          "classes": [
+            "text-w14",
+            "bg-w14",
+            "border-w14"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w15": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.15,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w15",
+          "classes": [
+            "text-w15",
+            "bg-w15",
+            "border-w15"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w16": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.16,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w16",
+          "classes": [
+            "text-w16",
+            "bg-w16",
+            "border-w16"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w18": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.18,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w18",
+          "classes": [
+            "text-w18",
+            "bg-w18",
+            "border-w18"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w20": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.2,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w20",
+          "classes": [
+            "text-w20",
+            "bg-w20",
+            "border-w20"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w22": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.22,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w22",
+          "classes": [
+            "text-w22",
+            "bg-w22",
+            "border-w22"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w25": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.25,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w25",
+          "classes": [
+            "text-w25",
+            "bg-w25",
+            "border-w25"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w40": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.4,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w40",
+          "classes": [
+            "text-w40",
+            "bg-w40",
+            "border-w40"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "w50": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.5,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--w50",
+          "classes": [
+            "text-w50",
+            "bg-w50",
+            "border-w50"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "d50": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9608,
+          0.9686,
+          0.9843
+        ],
+        "hex": "#f5f7fb"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--d50",
+          "classes": [
+            "text-d50",
+            "bg-d50",
+            "border-d50"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "d100": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8706,
+          0.898,
+          0.9294
+        ],
+        "hex": "#dee5ed"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--d100",
+          "classes": [
+            "text-d100",
+            "bg-d100",
+            "border-d100"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "d200": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7647,
+          0.8078,
+          0.8549
+        ],
+        "hex": "#c3ceda"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--d200",
+          "classes": [
+            "text-d200",
+            "bg-d200",
+            "border-d200"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "d300": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6588,
+          0.7098,
+          0.7725
+        ],
+        "hex": "#a8b5c5"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--d300",
+          "classes": [
+            "text-d300",
+            "bg-d300",
+            "border-d300"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "d400": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5843,
+          0.6431,
+          0.7098
+        ],
+        "hex": "#95a4b5"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--d400",
+          "classes": [
+            "text-d400",
+            "bg-d400",
+            "border-d400"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "d500": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5333,
+          0.5961,
+          0.6745
+        ],
+        "hex": "#8898ac"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--d500",
+          "classes": [
+            "text-d500",
+            "bg-d500",
+            "border-d500"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "d600": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4863,
+          0.5569,
+          0.6431
+        ],
+        "hex": "#7c8ea4"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--d600",
+          "classes": [
+            "text-d600",
+            "bg-d600",
+            "border-d600"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "d700": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1804,
+          0.2392,
+          0.3137
+        ],
+        "hex": "#2e3d50"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--d700",
+          "classes": [
+            "text-d700",
+            "bg-d700",
+            "border-d700"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "d750": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1373,
+          0.1882,
+          0.251
+        ],
+        "hex": "#233040"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--d750",
+          "classes": [
+            "text-d750",
+            "bg-d750",
+            "border-d750"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "d800": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1098,
+          0.149,
+          0.1882
+        ],
+        "hex": "#1c2630"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--d800",
+          "classes": [
+            "text-d800",
+            "bg-d800",
+            "border-d800"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "d850": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0784,
+          0.1059,
+          0.1412
+        ],
+        "hex": "#141b24"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--d850",
+          "classes": [
+            "text-d850",
+            "bg-d850",
+            "border-d850"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "d900": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.051,
+          0.0667,
+          0.0902
+        ],
+        "hex": "#0d1117"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--d900",
+          "classes": [
+            "text-d900",
+            "bg-d900",
+            "border-d900"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "d950": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0314,
+          0.0431,
+          0.0627
+        ],
+        "hex": "#080b10"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--d950",
+          "classes": [
+            "text-d950",
+            "bg-d950",
+            "border-d950"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    }
+  },
+  "radius": {
+    "xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--r-xs",
+          "classes": [
+            "rounded-xs"
+          ]
+        }
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.375,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--r-sm",
+          "classes": [
+            "rounded-sm"
+          ]
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--r-md",
+          "classes": [
+            "rounded-md"
+          ]
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.625,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--r-lg",
+          "classes": [
+            "rounded-lg"
+          ]
+        }
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--r-xl",
+          "classes": [
+            "rounded-xl"
+          ]
+        }
+      }
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--r-2xl",
+          "classes": [
+            "rounded-2xl"
+          ]
+        }
+      }
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--r-pill",
+          "classes": [
+            "rounded-pill"
+          ]
+        }
+      }
+    }
+  },
+  "font-size": {
+    "2xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fs-2xs",
+          "classes": [
+            "text-2xs"
+          ]
+        }
+      }
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fs-xs",
+          "classes": [
+            "text-xs"
+          ]
+        }
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fs-sm",
+          "classes": [
+            "text-sm"
+          ]
+        }
+      }
+    },
+    "base": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fs-base",
+          "classes": [
+            "text-base"
+          ]
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.125,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fs-lg",
+          "classes": [
+            "text-lg"
+          ]
+        }
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fs-xl",
+          "classes": [
+            "text-xl"
+          ]
+        }
+      }
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fs-2xl",
+          "classes": [
+            "text-2xl"
+          ]
+        }
+      }
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.875,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fs-3xl",
+          "classes": [
+            "text-3xl"
+          ]
+        }
+      }
+    },
+    "4xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2.375,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fs-4xl",
+          "classes": [
+            "text-4xl"
+          ]
+        }
+      }
+    },
+    "5xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2.875,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fs-5xl",
+          "classes": [
+            "text-5xl"
+          ]
+        }
+      }
+    },
+    "micro": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fs-2xs",
+          "classes": [
+            "text-micro"
+          ]
+        }
+      }
+    },
+    "meta": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fs-xs",
+          "classes": [
+            "text-meta"
+          ]
+        }
+      }
+    },
+    "body": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fs-base",
+          "classes": [
+            "text-body"
+          ]
+        }
+      }
+    },
+    "title": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fs-xl",
+          "classes": [
+            "text-title"
+          ]
+        }
+      }
+    }
+  },
+  "font-weight": {
+    "light": {
+      "$type": "fontWeight",
+      "$value": 200,
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fw-light",
+          "classes": [
+            "font-light"
+          ]
+        }
+      }
+    },
+    "regular": {
+      "$type": "fontWeight",
+      "$value": 300,
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fw-regular",
+          "classes": [
+            "font-regular"
+          ]
+        }
+      }
+    },
+    "medium": {
+      "$type": "fontWeight",
+      "$value": 400,
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fw-medium",
+          "classes": [
+            "font-medium"
+          ]
+        }
+      }
+    },
+    "semibold": {
+      "$type": "fontWeight",
+      "$value": 500,
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fw-semibold",
+          "classes": [
+            "font-semibold"
+          ]
+        }
+      }
+    },
+    "bold": {
+      "$type": "fontWeight",
+      "$value": 600,
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fw-bold",
+          "classes": [
+            "font-bold"
+          ]
+        }
+      }
+    },
+    "extrabold": {
+      "$type": "fontWeight",
+      "$value": 700,
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--fw-extrabold",
+          "classes": [
+            "font-extrabold"
+          ]
+        }
+      }
+    }
+  },
+  "font-family": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Poppins",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--font-sans",
+          "classes": [
+            "font-sans"
+          ]
+        }
+      }
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "JetBrains Mono",
+        "monospace"
+      ],
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--font-mono",
+          "classes": [
+            "font-mono"
+          ]
+        }
+      }
+    }
+  },
+  "duration": {
+    "stagger": {
+      "$type": "duration",
+      "$value": {
+        "value": 40,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--t-stagger",
+          "classes": [
+            "duration-(--t-stagger)"
+          ]
+        }
+      }
+    },
+    "intent": {
+      "$type": "duration",
+      "$value": {
+        "value": 80,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--t-intent",
+          "classes": [
+            "duration-(--t-intent)"
+          ]
+        }
+      }
+    },
+    "press": {
+      "$type": "duration",
+      "$value": {
+        "value": 90,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--t-press",
+          "classes": [
+            "duration-(--t-press)"
+          ]
+        }
+      }
+    },
+    "fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--t-fast",
+          "classes": [
+            "duration-(--t-fast)"
+          ]
+        }
+      }
+    },
+    "base": {
+      "$type": "duration",
+      "$value": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--t-base",
+          "classes": [
+            "duration-(--t-base)"
+          ]
+        }
+      }
+    },
+    "medium": {
+      "$type": "duration",
+      "$value": {
+        "value": 350,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--t-medium",
+          "classes": [
+            "duration-(--t-medium)"
+          ]
+        }
+      }
+    },
+    "slow": {
+      "$type": "duration",
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--t-slow",
+          "classes": [
+            "duration-(--t-slow)"
+          ]
+        }
+      }
+    },
+    "emphasis": {
+      "$type": "duration",
+      "$value": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--t-emphasis",
+          "classes": [
+            "duration-(--t-emphasis)"
+          ]
+        }
+      }
+    }
+  },
+  "spacing": {
+    "0": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-0",
+            "m-0",
+            "gap-0"
+          ]
+        }
+      }
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-1",
+            "m-1",
+            "gap-1"
+          ]
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-2",
+            "m-2",
+            "gap-2"
+          ]
+        }
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-3",
+            "m-3",
+            "gap-3"
+          ]
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-4",
+            "m-4",
+            "gap-4"
+          ]
+        }
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-5",
+            "m-5",
+            "gap-5"
+          ]
+        }
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-6",
+            "m-6",
+            "gap-6"
+          ]
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-8",
+            "m-8",
+            "gap-8"
+          ]
+        }
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-10",
+            "m-10",
+            "gap-10"
+          ]
+        }
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-12",
+            "m-12",
+            "gap-12"
+          ]
+        }
+      }
+    },
+    "15": {
+      "$type": "dimension",
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-15",
+            "m-15",
+            "gap-15"
+          ]
+        }
+      }
+    },
+    "px": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-px",
+            "m-px",
+            "gap-px"
+          ]
+        }
+      }
+    },
+    "0-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-0.5",
+            "m-0.5",
+            "gap-0.5"
+          ]
+        }
+      }
+    },
+    "1-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-1.5",
+            "m-1.5",
+            "gap-1.5"
+          ]
+        }
+      }
+    },
+    "2-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-2.5",
+            "m-2.5",
+            "gap-2.5"
+          ]
+        }
+      }
+    },
+    "3-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "classes": [
+            "p-3.5",
+            "m-3.5",
+            "gap-3.5"
+          ]
+        }
+      }
+    }
+  }
+}

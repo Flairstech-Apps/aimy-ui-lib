@@ -312,6 +312,18 @@ for (const [f, text] of Object.entries(refFiles)) {
 out["public/agents/components.json"] = JSON.stringify(components, null, 2) + "\n"
 // What every module exports and every component takes, so check_code can say when a name or prop is invented.
 out["public/agents/names.json"] = JSON.stringify(manifest.names) + "\n"
+// The tokens as DTCG 2025.10 (dark by default, a theme resolver for light), generated from the CSS itself, in
+// the tokens package and on the site; and the compact index the server's suggest_token reads.
+{
+  const { buildTokens } = await import("./tokens-dtcg.mjs")
+  const t = buildTokens()
+  for (const dir of ["public/tokens", "package/tokens/dtcg"]) {
+    out[`${dir}/aimy.tokens.json`] = JSON.stringify(t.tokens, null, 2) + "\n"
+    out[`${dir}/aimy.light.tokens.json`] = JSON.stringify(t.light, null, 2) + "\n"
+    out[`${dir}/aimy.resolver.json`] = JSON.stringify(t.resolver, null, 2) + "\n"
+  }
+  out["public/agents/tokens.json"] = JSON.stringify(t.index) + "\n"
+}
 for (const m of manifest) out[`public/agents/manifest/${m.name}.json`] = JSON.stringify(m, null, 2) + "\n"
 // The library's own files, so the doctrine checks know a copied-in one by what it holds: its name and the
 // fingerprint of its current source (for a copy made before the registry wrote its header line).
