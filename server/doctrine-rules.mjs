@@ -14,7 +14,7 @@
 
 import { LIBRARY_FILES } from "./library-files.mjs"
 
-/** @typedef {{ id: string, why: string, use: string, ref: string, test: RegExp, app?: boolean, css?: boolean, onlyIf?: RegExp, unlessLine?: RegExp }} Rule */
+/** @typedef {{ id: string, why: string, use: string, ref: string, test: RegExp, app?: boolean, css?: boolean, onlyIf?: RegExp, unlessLine?: RegExp, unless?: (hit: string, line: string) => boolean }} Rule */
 
 /** @type {Rule[]} */
 export const RULES = [
@@ -31,7 +31,7 @@ export const RULES = [
     why: "No coloured stripe down a card's start edge (left, or right in a right-to-left page).",
     use: "A tinted ground (bg-warn-bg, bg-brand-dim) or a Tag that says the state in words.",
     ref: "Never",
-    test: /\bborder-[ls]-(?:[2-9]|\[)|border-(?:left|inline-start)(?:-width)?:\s*[2-9]px|border(?:Left|InlineStart)(?:Width)?:\s*["'`]?[2-9]/,
+    test: /\bborder-[ls]-(?:[2-9]|\[(?:[2-9]|\d{2,})(?:\.\d+)?px\])|border-(?:left|inline-start)(?:-width)?:\s*[2-9]px|border(?:Left|InlineStart)(?:Width)?:\s*["'`]?[2-9]/,
     css: true,
   },
   {
@@ -54,8 +54,9 @@ export const RULES = [
     use: "text-ink for words, text-ink-secondary for secondary words, a Tag (@aimy/tag) for a state.",
     ref: "Accessibility",
     test: /\btext-[a-z0-9-]+\/\d{1,2}\b|\btext-opacity-|(?<![\w:-])opacity-(?:[1-9]\d?|\[0?\.\d+\])(?![\w-])/,
-    // A disabled control may fade: WCAG exempts it, and the library's controls do it at 38%.
-    unlessLine: /\bdisabled\b/,
+    // A disabled control may fade (WCAG exempts it, and the library's controls do it at 38%): the
+    // disabled attribute or a disabled flag on the line, not the word in text. An image or icon isn't text.
+    unlessLine: /(?:^|[\s{(,.!])(?:disabled|isDisabled)(?:\s*(?:=|&&|\?|\}|\/?>)|\s+[\w-]+=)|\baria-disabled\b|<(?:img|svg|Image|video|picture)\b/,
   },
   {
     id: "faint-text",
@@ -85,6 +86,8 @@ export const RULES = [
     use: "ms-/me-, ps-/pe-, start-/end-, text-start/text-end, border-s/border-e, rounded-s/rounded-e.",
     ref: "Moving between pages",
     test: /(?<![\w-])-?(?:ml|mr|pl|pr|left|right|scroll-ml|scroll-mr)-(?:\d|\[|px\b|auto\b|full\b)|\btext-(?:left|right)\b|\bfloat-(?:left|right)\b|\brounded-(?:l|r|tl|tr|bl|br)(?![\w-])|\brounded-(?:l|r|tl|tr|bl|br)-|\bborder-[lr](?![\w-])|\bborder-[lr]-(?:0|edge|hairline|transparent)\b/,
+    // Centring (left-1/2 with -translate-x-1/2) reads the same in either direction.
+    unless: (hit, line) => /^-?left-1$/.test(hit) && /(?<![\w-])left-1\/2\b/.test(line) && /-translate-x-1\/2\b/.test(line),
     app: true,
   },
   {
@@ -108,7 +111,7 @@ export const RULES = [
     why: "Every colour is a token; no hex, rgb(), hsl() or oklch() in components.",
     use: "A theme token: text-ink, bg-card, border-edge, text-ok-text, bg-warn-bg …",
     ref: "Doctrine",
-    test: /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(/,
+    test: /(?<!\b(?:href|to|id|htmlFor|hash)=["'\x60{]*)(?:(?<=[[:(,=]\s*|["'\x60])#(?![0-9]{4}(?:[0-9]{4})?(?![\w-]))|(?<=\s)#(?=[0-9]*[a-fA-F])|(?<=\b(?:solid|dashed|dotted|double)\s+)#)(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])|\brgba?\(|\bhsla?\(|\boklch\(/,
     css: true,
   },
   {
@@ -123,7 +126,7 @@ export const RULES = [
     why: "AI is marked with the AiMY mark, never with sparkles.",
     use: "AimyMark (@aimy/aimy-mark).",
     ref: "Doctrine",
-    test: /\bSparkles?(?:Icon)?\b|✨/,
+    test: /<Sparkles?(?:Icon)?\b|\bimport\s*(?:type\s*)?\{[^}]*\bSparkles?(?:Icon)?\b[^}]*\}\s*from|✨/,
   },
   {
     id: "other-icons",
@@ -158,14 +161,15 @@ export const RULES = [
     why: "No plain \"Are you sure?\": act at once with Undo, and ask with a typed confirmation only for what can't be undone.",
     use: "toast(…, { onUndo }) or useUndoable (@aimy/feedback); TypeToConfirm (@aimy/dialog) for the irreversible.",
     ref: "Doctrine",
-    test: /\b(?:window\.)?confirm\(|["'`>][^"'`<\n]*\bAre you sure\b/,
+    // The browser's confirm(), not a method or prop of that name (onConfirm, dialog.confirm()).
+    test: /\bwindow\.confirm\(|(?<![\w.$]|function\s+)confirm\(|["'`>][^"'`<\n]*\bAre you sure\b/,
   },
   {
     id: "hand-built-overlay",
     why: "Never build a dialog, menu or list box by hand, or straight on Radix: the library's carry the keyboard model and ARIA.",
     use: "Dialog, Menu, Popover, Select or Tooltip from the library, or its primitives (@aimy/dialog-primitive, menu-primitive, popover-primitive).",
     ref: "Never",
-    test: /\brole=["'{]+(?:dialog|alertdialog|menu|listbox)["'}]|from\s+["'](?:radix-ui|@radix-ui\/react-[a-z-]+)["']/,
+    test: /\brole=["'{]+(?:dialog|alertdialog|menu|listbox)["'}]|\bimport\s*(?:type\s*)?\{[^}]*\b(?:Dialog|AlertDialog|DropdownMenu|ContextMenu|Menubar|NavigationMenu|Popover|Select|HoverCard|Tooltip|Toast|Toolbar|OneTimePasswordField)\b[^}]*\}\s*from\s+["']radix-ui["']|from\s+["']@radix-ui\/react-(?:dialog|alert-dialog|dropdown-menu|context-menu|menubar|navigation-menu|popover|select|hover-card|tooltip|toast)["']/,
     app: true,
   },
   {
@@ -173,7 +177,7 @@ export const RULES = [
     why: "A hand-styled button, field or pill misses the library's states, focus ring and sizes.",
     use: "Button (@aimy/button), Input or Textarea inside a Field (@aimy/field), Tag (@aimy/tag) for a pill.",
     ref: "Doctrine",
-    test: /<(?:button|input|textarea)\b|<span\b[^>]*\bclassName=[^>]*\brounded-full\b[^>]*\bp[xy]?-/,
+    test: /<(?:button|textarea)\b|<input\b(?![^>]*\btype=["']hidden["'])|<span\b[^>]*\bclassName=[^>]*\brounded-full\b[^>]*\bp[xy]?-/,
     app: true,
   },
   {
@@ -362,12 +366,17 @@ export function checkSource(text, file = "code", skip = {}, opts = {}) {
   const code = blankComments(src, css)
   const lines = src.split(/\r?\n/)
   const starts = lineStarts(code)
+  const codeLines = code.split(/\r?\n/)
+  // What each line's comments say: the characters blanking removed. A mark is read only from there, never
+  // from a string that happens to hold the words.
+  const said = lines.map((line, i) => [...line].map((ch, j) => (codeLines[i]?.[j] === ch ? " " : ch)).join(""))
   // Marked exceptions by line: the rule ids allowed on it, and the bad marks.
   const allowed = new Map()
   const problems = []
   const wantBad = !opts.only || opts.only === "bad-allow"
-  lines.forEach((line, i) => {
-    const m = line.match(ALLOW)
+  said.forEach((comment, i) => {
+    const line = lines[i]
+    const m = comment.match(ALLOW)
     if (!m) return
     if (opts.only && opts.only !== "bad-allow" && (m[1] ?? m[3]) !== opts.only) return
     const id = m[1] ?? m[3]
@@ -381,7 +390,7 @@ export function checkSource(text, file = "code", skip = {}, opts = {}) {
       return
     }
     // A mark on a line of its own covers the next line; on a line of code, that line.
-    const target = line.replace(/\/\/.*$|\/\*.*?\*\/|\{\s*\/\*.*?\*\/\s*\}/g, "").trim() ? i : i + 1
+    const target = (codeLines[i] ?? "").replace(/\{\s*\}/g, "").trim() ? i : i + 1
     if (!allowed.has(target)) allowed.set(target, new Set())
     allowed.get(target).add(id)
   })
@@ -401,7 +410,8 @@ export function checkSource(text, file = "code", skip = {}, opts = {}) {
       if (seen.has(key)) continue
       seen.add(key)
       if (allowed.get(ln)?.has(rule.id)) continue
-      if (rule.unlessLine?.test(lines[ln] ?? "")) continue
+      if (rule.unlessLine?.test(codeLines[ln] ?? "")) continue
+      if (rule.unless?.(m[0], codeLines[ln] ?? "")) continue
       problems.push({ file, line: ln + 1, column: at - starts[ln] + 1, rule: rule.id, why: rule.why, use: rule.use, ref: rule.ref, code: (lines[ln] ?? "").trim() })
     }
   }

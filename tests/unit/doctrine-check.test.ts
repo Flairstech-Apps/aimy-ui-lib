@@ -48,6 +48,58 @@ describe("check_code's rules", () => {
     expect(checkSource(PROBE, "App.tsx").some((p) => p.line === 4)).toBe(false)
   })
 
+  it("raise no false alarm on ordinary code (each rule's near misses)", () => {
+    const clean: [string, string][] = [
+      ["raw-colour", `<p>Order #1234 shipped</p>`],
+      ["raw-colour", `<a href="#add">Add</a>`],
+      ["raw-colour", `<p>&#123; and &#x7B;</p>`],
+      ["raw-colour", `const id = "#1234"`],
+      ["hand-built-overlay", `import { Slot } from "radix-ui"`],
+      ["hand-built-overlay", `import { Label, VisuallyHidden } from "radix-ui"`],
+      ["raw-control", `<input type="hidden" name="id" value={id} />`],
+      ["physical-side", `<div className="absolute left-1/2 -translate-x-1/2" />`],
+      ["plain-confirm", `onConfirm(); dialog.confirm(); props.confirm()`],
+      ["plain-confirm", `function confirm(x) { return x }`],
+      ["muted-text", `<img className="opacity-60" src={src} alt="" />`],
+      ["muted-text", `<svg className="opacity-40" />`],
+      ["sparkles", `const sparklesCount = 3; <p>No Sparkles here, only words</p>`],
+      ["left-stripe", `<div className="border-s border-l-[1px]" />`],
+    ]
+    for (const [rule, code] of clean) expect(rulesIn(code), `${rule}: ${code}`).not.toContain(rule)
+  })
+
+  it("still catch the real break beside each near miss", () => {
+    const bad: [string, string][] = [
+      ["raw-colour", `<div className="bg-[#1a2b3c]" />`],
+      ["raw-colour", `<div style={{ color: "#fff" }} />`],
+      ["raw-colour", `<div style={{ border: "1px solid #000" }} />`],
+      ["raw-colour", `<path fill="#e11d48" />`],
+      ["hand-built-overlay", `import { Dialog } from "radix-ui"`],
+      ["hand-built-overlay", `import * as Popover from "@radix-ui/react-popover"`],
+      ["raw-control", `<input type="text" />`],
+      ["physical-side", `<div className="absolute left-2" />`],
+      ["plain-confirm", `if (confirm("Delete?")) go()`],
+      ["plain-confirm", `if (window.confirm("Delete?")) go()`],
+      ["muted-text", `<p className="opacity-50">Draft</p>`],
+      ["sparkles", `import { Sparkles } from "lucide-react"`],
+      ["sparkles", `<SparklesIcon />`],
+      ["left-stripe", `<div className="border-l-[3px] border-warn" />`],
+    ]
+    for (const [rule, code] of bad) expect(rulesIn(code), `${rule}: ${code}`).toContain(rule)
+  })
+
+  it("let a fade pass only for the disabled attribute or flag, never a comment or the word", () => {
+    expect(rulesIn(`<button disabled className="opacity-50">Send</button>`)).not.toContain("muted-text")
+    expect(rulesIn(`<span className={cn(disabled && "opacity-50")}>Send</span>`)).not.toContain("muted-text")
+    expect(rulesIn(`<p className="opacity-50">Disabled</p> {/* disabled */}`)).toContain("muted-text")
+    expect(rulesIn(`<p className="opacity-50">This account is disabled now</p>`)).toContain("muted-text")
+  })
+
+  it("read an aimy-allow mark from a comment, never from a string", () => {
+    expect(rulesIn(`const note = "aimy-allow physical-side: a string, not a mark"; <div className="ml-2" />`)).toContain("physical-side")
+    expect(rulesIn(`<div className="ml-2" /> // aimy-allow physical-side: the chart's axis is drawn left to right`)).not.toContain("physical-side")
+  })
+
   it("see a class list that runs over two lines", () => {
     const p = checkSource(PROBE, "App.tsx").find((x) => x.rule === "transition-all")
     expect(p?.line).toBe(14)
