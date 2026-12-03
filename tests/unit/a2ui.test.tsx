@@ -87,6 +87,25 @@ describe("A2UI messages", () => {
     expect(a2uiUpgrade({ dataModelUpdate: { surfaceId: "y", contents: [] } })).toMatchObject({ version: "1.0", updateDataModel: { surfaceId: "y", path: "/" } })
   })
 
+  it("passes a 1.0 message through unchanged: a literal { path } and an \"@/…\" string stay literals", () => {
+    const message = {
+      version: "1.0",
+      updateComponents: {
+        surfaceId: "w",
+        components: [
+          { id: "doc", component: "Text", text: "@/team", file: { path: "/docs/a.pdf" } },
+          { id: "name", component: "Text", text: { "@path": "/name" } },
+        ],
+      },
+    }
+    const copy = structuredClone(message)
+    expect(a2uiUpgrade(message)).toBe(message)
+    expect(message).toEqual(copy)
+    const s = applyA2ui({}, message)
+    expect(s.w!.components.doc).toMatchObject({ text: "@/team", file: { path: "/docs/a.pdf" } })
+    expect(s.w!.components.name).toMatchObject({ text: { "@path": "/name" } })
+  })
+
   it("refuses unknown @ keys and a 1.0 theme, and says so", () => {
     let s: A2uiSurfaces = {}
     s = applyA2ui(s, { version: "1.0", createSurface: { surfaceId: "z", theme: { primary: "#f00" }, components: [{ id: "root", component: "Text", text: "Hi", "@style": "x" }] } })

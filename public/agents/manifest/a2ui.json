@@ -29,7 +29,7 @@
       "name": "a2uiUpgrade",
       "kind": "function",
       "signature": "a2uiUpgrade(message: unknown): unknown",
-      "description": "A message from any version as the 1.0 one. 1.0 messages come back unchanged."
+      "description": "A message from any version as the 1.0 one. 1.0 messages come back unchanged, values and all."
     },
     {
       "name": "applyA2ui",

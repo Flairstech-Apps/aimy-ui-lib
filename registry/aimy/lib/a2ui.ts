@@ -211,10 +211,14 @@ function upContents(contents: unknown): unknown {
   return out
 }
 
-/** A message from any version as the 1.0 one. 1.0 messages come back unchanged. */
+/** Whether a message says it is A2UI 1.x. Its values are then 1.0's: { path: "…" } and "@/…" are literals. */
+const isOne = (m: Record<string, unknown>) => typeof m.version === "string" && /^v?1(?:\.|$)/.test(m.version)
+
+/** A message from any version as the 1.0 one. 1.0 messages come back unchanged, values and all. */
 export function a2uiUpgrade(message: unknown): unknown {
   if (!isObj(message)) return message
   const m = message
+  if (isOne(m)) return m
   if (isObj(m.beginRendering)) {
     const b = m.beginRendering
     return { version: A2UI_VERSION, createSurface: { surfaceId: b.surfaceId, ...(typeof b.root === "string" ? { root: b.root } : {}), ...(b.catalogId ? { catalogId: b.catalogId } : {}) } }
