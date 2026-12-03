@@ -12,7 +12,7 @@
 // audit's findings ("Fix" or "Check", with where) and any error the page logged.
 
 /* global window, document -- these lines run in the page, through playwright */
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { PREFIXES, ROOT } from "../bench/agent/paths.mjs"
 
@@ -70,7 +70,8 @@ else window.__failed = "No Screen.tsx for " + task
     configFile: false,
     logLevel: "error",
     plugins: [answerPaths],
-    server: { port: 0, fs: { allow: [ROOT] } },
+    // node_modules may be a link (a worktree sharing the main checkout's): allow where it really is, or the fonts are refused.
+    server: { port: 0, fs: { allow: [ROOT, realpathSync(path.join(ROOT, "node_modules"))] } },
   })
   await server.listen()
   const origin = server.resolvedUrls.local[0].replace(/\/$/, "")
