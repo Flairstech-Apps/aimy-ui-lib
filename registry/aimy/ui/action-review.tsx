@@ -1,7 +1,7 @@
 "use client"
 
 import { Ban, Check, MessageSquareReply, Pencil } from "lucide-react"
-import { useId, useState } from "react"
+import { useId, useRef, useState } from "react"
 import { AimyMark } from "@/components/aimy-mark"
 import { Button } from "@/components/button"
 import { Checkbox } from "@/components/checkbox"
@@ -203,10 +203,11 @@ function ReviewCard({
   const [note, setNote] = useState("")
   const noteId = useId()
   const question = isQuestion(action)
-  // A go-ahead from script on the page is not the person's: it is ignored, and said in development.
-  const fromPerson = (e: React.SyntheticEvent) => {
+  // An answer from script on the page is not the person's: it is ignored, and said in development. Every
+  // path is guarded, not only the go-ahead: a "no" carries free text the agent reads as an instruction.
+  const fromPerson = (e: Act) => {
     if (isPersonsAct(e)) return true
-    if (process.env.NODE_ENV !== "production") console.warn("AiMY ActionReview: a go-ahead clicked from script was ignored. Only a person's own click or key approves an action.")
+    if (process.env.NODE_ENV !== "production") console.warn("AiMY ActionReview: an answer sent from script was ignored. Only a person's own click or key answers AiMY.")
     return false
   }
   // Stop asking is for actions whose values can be changed; what can't be undone always asks.
@@ -241,7 +242,7 @@ function ReviewCard({
           </p>
         </div>
         {!final ? (
-          <Button size="sm" variant="text" onClick={() => onDecide(undefined)}>
+          <Button size="sm" variant="text" onClick={(e) => fromPerson(e) && onDecide(undefined)}>
             Change your answer
           </Button>
         ) : null}
@@ -282,20 +283,27 @@ function ReviewCard({
             {question ? (
               <form
                 className="flex flex-col gap-2"
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  if (note.trim()) onDecide({ type: "respond", message: note.trim() })
-                }}
+                // The answer is sent by the button's own click, not the form's submit: a submit started from script
+                // (form.requestSubmit()) arrives marked as trusted, a click from script doesn't.
+                onSubmit={(e) => e.preventDefault()}
               >
                 <Field label="Your answer" id={noteId}>
                   <Textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} />
                 </Field>
                 <div className="flex flex-wrap gap-2">
-                  <Button size="sm" variant="brand" type="submit" aria-disabled={!note.trim() || undefined}>
+                  <Button
+                    size="sm"
+                    variant="brand"
+                    type="submit"
+                    aria-disabled={!note.trim() || undefined}
+                    onClick={(e) => {
+                      if (fromPerson(e) && note.trim()) onDecide({ type: "respond", message: note.trim() })
+                    }}
+                  >
                     Send your answer
                   </Button>
                   {action.allowed.includes("reject") ? (
-                    <Button size="sm" type="button" onClick={() => onDecide({ type: "reject" })}>
+                    <Button size="sm" type="button" onClick={(e) => fromPerson(e) && onDecide({ type: "reject" })}>
                       Skip this question
                     </Button>
                   ) : null}
@@ -326,14 +334,14 @@ function ReviewCard({
                     </Button>
                   ) : null}
                   {action.allowed.includes("edit") ? (
-                    <Button size="sm" onClick={() => setEditing(true)}>
+                    <Button size="sm" onClick={(e) => fromPerson(e) && setEditing(true)}>
                       Change it
                     </Button>
                   ) : null}
                   {action.allowed.includes("reject") ? (
                     <Button
                       size="sm"
-                      onClick={() => onDecide({ type: "reject", ...(note.trim() ? { message: note.trim() } : {}) })}
+                      onClick={(e) => fromPerson(e) && onDecide({ type: "reject", ...(note.trim() ? { message: note.trim() } : {}) })}
                     >
                       Don&apos;t do it
                     </Button>
@@ -348,7 +356,7 @@ function ReviewCard({
                       onKeyDown={(e) => {
                         if (e.key === "Enter" && note.trim()) {
                           e.preventDefault()
-                          onDecide({ type: "reject", message: note.trim() })
+                          if (fromPerson(e)) onDecide({ type: "reject", message: note.trim() })
                         }
                       }}
                     />
@@ -382,6 +390,9 @@ function Args({ action }: { action: ReviewAction }) {
   )
 }
 
+/** An event, or the part of one that says whether the person made it. */
+type Act = Parameters<typeof isPersonsAct>[0]
+
 type Draft = Record<string, string | boolean>
 
 /** The values as fields: words, numbers and yes/no as themselves; anything nested as JSON, checked before it is sent. */
@@ -394,7 +405,7 @@ function EditArgs({
   action: ReviewAction
   onSave: (args: Record<string, unknown>) => void
   onCancel: () => void
-  fromPerson: (e: React.SyntheticEvent) => boolean
+  fromPerson: (e: Act) => boolean
 }) {
   const entries = Object.entries(action.args)
   const [draft, setDraft] = useState<Draft>(() =>
@@ -403,6 +414,10 @@ function EditArgs({
     )
   )
   const [errors, setErrors] = useState<Record<string, string>>({})
+  // Whether the person started this submit: their click on the button or Enter in a field. The submit
+  // event can't say, because one started from script (form.requestSubmit(), button.click()) arrives
+  // marked as trusted in Chrome; only the click or key that started it tells the person from script.
+  const byPerson = useRef(false)
   const save = () => {
     const out: Record<string, unknown> = {}
     const bad: Record<string, string> = {}
@@ -428,9 +443,16 @@ function EditArgs({
   return (
     <form
       className="flex flex-col gap-3"
+      // Enter in a field submits during its keydown; the key's release ends the window.
+      onKeyDownCapture={(e) => {
+        if (e.key === "Enter" && isPersonsAct(e)) byPerson.current = true
+      }}
+      onKeyUpCapture={() => (byPerson.current = false)}
       onSubmit={(e) => {
         e.preventDefault()
-        if (fromPerson(e)) save()
+        const ok = byPerson.current
+        byPerson.current = false
+        if (ok || fromPerson({ isTrusted: false })) save()
       }}
     >
       {entries.map(([k, v]) =>
@@ -463,7 +485,10 @@ function EditArgs({
         )
       )}
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="brand" type="submit">
+        <Button size="sm" variant="brand" type="submit" onClick={(e) => {
+            if (isPersonsAct(e)) byPerson.current = true
+          }}
+        >
           Go ahead with changes
         </Button>
         <Button size="sm" type="button" onClick={onCancel}>

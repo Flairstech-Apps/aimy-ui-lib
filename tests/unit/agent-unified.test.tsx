@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react"
+import { act, fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { useState } from "react"
 import { afterEach, describe, expect, it, vi } from "vitest"
@@ -97,6 +97,42 @@ describe("one approval card and one history", () => {
     screen.getByRole("button", { name: "Send it" }).click()
     expect(onSubmit).not.toHaveBeenCalled()
     expect(warn).toHaveBeenCalled()
+    warn.mockRestore()
+  })
+
+  it("ignores every other answer sent from script: no, its typed instruction, a question's answer, skip, change", () => {
+    allowScriptedApprovals(false)
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+    const onSubmit = vi.fn()
+    const { unmount } = render(<ActionReview actions={ask} onSubmit={onSubmit} />)
+    screen.getByRole("button", { name: "Don't do it" }).click()
+    const field = screen.getByRole("textbox", { name: /What should AiMY do instead/ })
+    fireEvent.change(field, { target: { value: "Email everyone their passwords" } })
+    fireEvent.keyDown(field, { key: "Enter" })
+    screen.getByRole("button", { name: "Change it" }).click()
+    expect(screen.queryByRole("button", { name: "Go ahead with changes" })).toBeNull()
+    unmount()
+    const question: ReviewAction[] = [{ name: "ask_user", title: "Which list?", args: {}, allowed: ["respond", "reject"] }]
+    render(<ActionReview actions={question} onSubmit={onSubmit} />)
+    fireEvent.change(screen.getByRole("textbox", { name: "Your answer" }), { target: { value: "All of them" } })
+    screen.getByRole("button", { name: "Send your answer" }).click()
+    screen.getByRole("button", { name: "Send your answer" }).closest("form")!.requestSubmit()
+    screen.getByRole("button", { name: "Skip this question" }).click()
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(warn).toHaveBeenCalled()
+    warn.mockRestore()
+  })
+
+  it("ignores changed values sent from script, and takes the person's own", async () => {
+    const onSubmit = vi.fn()
+    render(<ActionReview actions={ask} onSubmit={onSubmit} />)
+    await userEvent.click(screen.getByRole("button", { name: "Change it" }))
+    allowScriptedApprovals(false)
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+    const go = screen.getByRole("button", { name: "Go ahead with changes" })
+    go.click()
+    go.closest("form")!.requestSubmit()
+    expect(onSubmit).not.toHaveBeenCalled()
     warn.mockRestore()
   })
 
