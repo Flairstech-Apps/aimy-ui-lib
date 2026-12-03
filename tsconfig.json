@@ -43,6 +43,7 @@
     "starter-next",
     "package",
     "out",
-    "bench"
+    "bench",
+    "answers"
   ]
 }

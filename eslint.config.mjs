@@ -13,6 +13,7 @@ export default tseslint.config(
       "public/agents/visual-audit.js", // generated from registry/aimy/lib/visual-audit.ts, which is linted
       "next-env.d.ts",
       "demo/",
+      "answers/", // agents' bench answers (gitignored): scored, not linted
       "bench/", // agents' answers and their references: scored by scripts/agent-bench.mjs, not linted
       "starter/",
       "starter-next/",
