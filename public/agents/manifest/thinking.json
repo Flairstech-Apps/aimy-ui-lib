@@ -1,0 +1,75 @@
+{
+  "name": "thinking",
+  "title": "Thinking",
+  "group": "AI: conversation",
+  "kind": "component",
+  "description": "AiMY at work before any words: the particle think-mark (the AiMY mark scattering and gathering, ported from the products) and a line saying what it does. Pass one label or several beats to step through; the line shimmers and swaps with transitions.dev thinking states (28). Under reduced motion the mark is drawn once, at rest. Use while a turn's status is thinking; never a spinner. The think-mark draws only while on screen in a visible tab.",
+  "lead": "AiMY at work before any words: the think-mark and a line saying what it is doing.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/thinking/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/thinking.json",
+  "exports": [
+    {
+      "name": "ThinkingIndicator",
+      "kind": "component",
+      "props": [
+        {
+          "name": "label",
+          "type": "string | string[]",
+          "optional": true,
+          "description": "One line, or the beats to step through (each held 2s, the last kept)."
+        },
+        {
+          "name": "variant",
+          "type": "\"pill\" | \"bare\"",
+          "optional": true,
+          "description": "\"pill\" in a thread; \"bare\" inside a peek card or a message bubble."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "ThinkMark",
+      "kind": "component",
+      "description": "The particle mark on its own (26px; 22px in a peek card).",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "sampleMark",
+      "kind": "function",
+      "signature": "sampleMark(): Pt[]"
+    }
+  ],
+  "examples": [
+    "<ThinkingIndicator label={[\"Searching the corpus\", \"Reading 3 documents\", \"Composing the answer\"]} />\n<ThinkingIndicator label=\"Reading the record…\" />"
+  ],
+  "do": [
+    "Say what AiMY is doing: Reading 3 documents."
+  ],
+  "dont": [
+    "Write Loading, or show a spinner."
+  ],
+  "synonyms": [
+    "loading spinner",
+    "ai thinking",
+    "typing indicator",
+    "working",
+    "spinner",
+    "loader"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark",
+    "use-on-screen"
+  ]
+}

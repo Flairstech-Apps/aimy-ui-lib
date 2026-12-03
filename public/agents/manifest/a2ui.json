@@ -1,0 +1,65 @@
+{
+  "name": "a2ui",
+  "title": "A2UI",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "A2UI (Google's open agent-to-user interface standard, 1.0 and v0.9) for the library: a2uiCatalog exports the generative UI catalogue as an A2UI catalog (prop schemas, children rules, rules text, catalog id); applyA2ui folds createSurface, updateComponents, updateDataModel and deleteSurface (and v0.8 names); surfaceToUi turns a surface into the tree GenerativeUI draws, resolving data bindings; a2uiAction writes what a person did back to the agent.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/a2ui-surface/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/a2ui.json",
+  "exports": [
+    {
+      "name": "a2uiCatalog",
+      "kind": "function",
+      "signature": "a2uiCatalog(catalog: UiCatalog, catalogId?: string): { catalogId: string; version: string; components: Record<string, unknown>; rules: string; }",
+      "description": "The catalogue as an A2UI catalog: components with their prop schemas, rules for the model, and its id."
+    },
+    {
+      "name": "readPointer",
+      "kind": "function",
+      "signature": "readPointer(root: unknown, path: string): unknown",
+      "description": "JSON Pointer (\"/a/0/b\") read."
+    },
+    {
+      "name": "writePointer",
+      "kind": "function",
+      "signature": "writePointer(root: Record<string, unknown>, path: string | undefined, value: unknown): Record<string, unknown>",
+      "description": "JSON Pointer write, making objects on the way; returns a new root."
+    },
+    {
+      "name": "applyA2ui",
+      "kind": "function",
+      "signature": "applyA2ui(surfaces: A2uiSurfaces, message: unknown): A2uiSurfaces",
+      "description": "One message from the agent, with or without the version wrapper; v0.8 names are read too."
+    },
+    {
+      "name": "surfaceToUi",
+      "kind": "function",
+      "signature": "surfaceToUi(surface: A2uiSurface | undefined): UiNode | null",
+      "description": "One surface as the tree GenerativeUI draws, from its \"root\" component. Cycles and missing ids are skipped."
+    },
+    {
+      "name": "a2uiAction",
+      "kind": "function",
+      "signature": "a2uiAction(surface: A2uiSurface, name: string, context?: Record<string, unknown>, sourceComponentId?: string | undefined): { version: string; action: { dataModel?: Record<string, unknown> | undefined; timestamp: string; context: Record<string, unknown>; sourceComponentId?: string | undefined; name:…",
+      "description": "What a person did on a surface, as the message back to the agent (1.0's action; v0.8 called it userAction)."
+    },
+    {
+      "name": "AIMY_CATALOG_ID",
+      "kind": "value",
+      "type": "\"https://aimy-ui-lib.aimy.flairstech.com/a2ui/catalog.json\""
+    }
+  ],
+  "examples": [
+    "const a2ui = useA2ui()\nagent.on(\"a2ui\", (message) => a2ui.apply(message))   // AG-UI CUSTOM events, MCP tool results, A2A\n<A2uiSurfaceView surfaces={a2ui.surfaces} surfaceId=\"renewals\" onSend={(msg) => agent.send(msg)} />\n\n// Tell the agent which catalog to build from: createSurface's catalogId\nconst catalog = a2uiCatalog(AIMY_UI)   // or fetch https://aimy-ui-lib.aimy.flairstech.com/a2ui/catalog.json"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "a2ui",
+    "catalog",
+    "agent to user interface"
+  ],
+  "dependsOn": [
+    "generative-ui-core"
+  ]
+}

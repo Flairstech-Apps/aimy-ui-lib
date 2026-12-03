@@ -1,0 +1,74 @@
+{
+  "name": "reasoning",
+  "title": "Reasoning",
+  "group": "AI: conversation",
+  "kind": "component",
+  "description": "How AiMY got to an answer, folded under it: 'How this was answered' with steps that say what AiMY did and why (Knowledge's act-log; Sales' 'Why AiMY wrote it this way'). Opens with the accordion (21). Not a 'Thought for Ns' timer: neither product uses one. With text and streaming, it shows a model provider's reasoning summary above the answer, folded, with the newest sentence in full while it streams; never raw chain-of-thought.",
+  "lead": "How AiMY got to an answer, folded under it, step by step.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/reasoning/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/reasoning.json",
+  "exports": [
+    {
+      "name": "Reasoning",
+      "kind": "component",
+      "props": [
+        {
+          "name": "steps",
+          "type": "ReasoningStep[]",
+          "optional": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "optional": true,
+          "description": "A reasoning summary from the model provider, in place of steps."
+        },
+        {
+          "name": "streaming",
+          "type": "boolean",
+          "optional": true,
+          "description": "True while the summary is still arriving."
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "optional": true,
+          "description": "The fold's label. Sales' drafts use \"Why AiMY wrote it this way\"."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Reasoning steps={[{ what: \"Searched 214 documents\", why: \"Your question named refunds\" }]} />\n<Reasoning text={reasoningFrom(message)} streaming={busy} />"
+  ],
+  "do": [
+    "Write each step as something AiMY did, and why.",
+    "Show only the summary the provider sends, folded above the answer; one per model call."
+  ],
+  "dont": [
+    "Show raw model reasoning or a token count.",
+    "Send raw thinking or encrypted reasoning to the browser, or open the summary by default."
+  ],
+  "synonyms": [
+    "chain of thought",
+    "thinking",
+    "how this was answered",
+    "reasoning summary"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "disclosure",
+    "ai-types"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "name": "score-tile",
+  "title": "Score tile",
+  "group": "Charts",
+  "kind": "component",
+  "description": "QA's quality-score summary: the score in its tone, how far from the goal, how it moved with a Lucide arrow, and a small curve of the period that is also the button opening the full trend (aria-expanded, aria-controls), with the data's source under it.",
+  "lead": "A score, how far it is from its goal, how it moved, and the way into its trend.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/score-tile/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/score-tile.json",
+  "exports": [
+    {
+      "name": "ScoreTile",
+      "kind": "component",
+      "props": [
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "ReactNode"
+        },
+        {
+          "name": "tone",
+          "type": "\"ok\" | \"warn\" | \"err\"",
+          "optional": true
+        },
+        {
+          "name": "sub",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "How far from the goal, in words."
+        },
+        {
+          "name": "trend",
+          "type": "{ dir: \"up\" | \"down\"; amount: string; vs?: string | undefined; good?: boolean | undefined; }",
+          "optional": true,
+          "description": "How it moved: the arrow, the amount, against what. Up is good unless `good` says otherwise."
+        },
+        {
+          "name": "series",
+          "type": "number[]",
+          "optional": true,
+          "description": "The period's scores, drawn small."
+        },
+        {
+          "name": "goal",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "source",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Where the scores come from."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "The full trend is open."
+        },
+        {
+          "name": "onToggle",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "controls",
+          "type": "string",
+          "optional": true,
+          "description": "The id of the panel the line opens."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<ScoreTile label=\"Quality score\" value=\"87.3%\" tone=\"warn\"\n  sub={<><strong>2.7</strong> under the <strong>90%</strong> goal</>}\n  trend={{ dir: \"up\", amount: \"5.2%\", vs: \"vs last period\" }}\n  series={scores} goal={90} source=\"Real audit data · YTD\"\n  open={open} onToggle={() => setOpen((o) => !o)} controls=\"trend-panel\" />"
+  ],
+  "do": [
+    "Make the way into the trend the picture of the trend."
+  ],
+  "dont": [
+    "Hide the full chart behind an unlabelled icon."
+  ],
+  "synonyms": [
+    "score",
+    "rating"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

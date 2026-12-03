@@ -1,0 +1,78 @@
+{
+  "name": "virtual-list",
+  "title": "Windowed list",
+  "group": "Data display",
+  "kind": "component",
+  "description": "Sales' windowed list for long lists: only the rows near the view exist, about thirty at a time. The row height is measured from a row laid out out of sight, again on resize. Scrolls with the nearest scrolling ancestor or the page. A cursor row is tinted and kept in view. Positioning only; the row's content decides its look.",
+  "lead": "Thousands of rows, with only the ones near the view drawn.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/virtual-list/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/virtual-list.json",
+  "exports": [
+    {
+      "name": "VirtualList",
+      "kind": "component",
+      "props": [
+        {
+          "name": "items",
+          "type": "T[]"
+        },
+        {
+          "name": "rowKey",
+          "type": "(item: T) => string"
+        },
+        {
+          "name": "renderRow",
+          "type": "(item: T, index: number) => ReactNode"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the list for screen readers."
+        },
+        {
+          "name": "overscan",
+          "type": "number",
+          "optional": true,
+          "description": "Rows drawn beyond the view at each end."
+        },
+        {
+          "name": "cursor",
+          "type": "number",
+          "optional": true,
+          "description": "The index of the row the keyboard is on."
+        },
+        {
+          "name": "empty",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Shown when there are no items."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<VirtualList label=\"Queue\" items={people} rowKey={(p) => p.id}\n  cursor={at} renderRow={(p) => <QueueRow person={p} />} />"
+  ],
+  "do": [
+    "Use it past a few hundred rows of one height."
+  ],
+  "dont": [
+    "Use it for rows of different heights."
+  ],
+  "synonyms": [
+    "long list",
+    "infinite list",
+    "virtualized",
+    "windowing",
+    "thousands of rows"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

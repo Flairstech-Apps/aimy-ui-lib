@@ -1,0 +1,59 @@
+{
+  "name": "question-flow",
+  "title": "Question flow",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "Several questions from AiMY, one at a time, where an answer can lead to a different next question: choices move on in one click, Back keeps every answer, the last sends them all; answered, it reads back as questions and answers.",
+  "lead": "Several questions from AiMY, one at a time, sent together.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/question-flow/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/question-flow.json",
+  "exports": [
+    {
+      "name": "QuestionFlow",
+      "kind": "component",
+      "props": [
+        {
+          "name": "questions",
+          "type": "Question[]"
+        },
+        {
+          "name": "onSubmit",
+          "type": "(answers: Record<string, string | string[]>) => void"
+        },
+        {
+          "name": "answered",
+          "type": "Record<string, string | string[]>",
+          "optional": true,
+          "description": "Already answered (from history): shown as the record."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<QuestionFlow questions={questions} onSubmit={(answers) => stream.submit(null, { command: { resume: answers } })} />"
+  ],
+  "do": [
+    "Ask one question at a time and keep every answer when going back."
+  ],
+  "dont": [
+    "Put every question in one long form."
+  ],
+  "synonyms": [
+    "questionnaire",
+    "several questions",
+    "wizard",
+    "form in chat"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button",
+    "textarea",
+    "option-list"
+  ]
+}

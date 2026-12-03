@@ -1,0 +1,59 @@
+{
+  "name": "lanes-deck",
+  "title": "Two lanes deck",
+  "group": "Presentations",
+  "kind": "component",
+  "description": "A presentation told in two lanes on one time axis: what we learned above, what we did below, an arrow drawn between, past columns kept at full strength, and a glass rail with the legend (Knowledge to Action) and the chapter. For reviews, retrospectives and updates, where every insight needs its next step. Pass a story: cover, moments (chapter, an optional when, learned or a figure with its unit, did, notes), close.",
+  "lead": "A presentation told in two lanes on one time axis: what we learned above it, what we did below it, and an arrow drawn between. Knowledge to Action as a layout. For reviews, retrospectives and updates.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/lanes-deck/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/lanes-deck.json",
+  "exports": [
+    {
+      "name": "LanesDeck",
+      "kind": "component",
+      "description": "A deck told in two lanes on one time axis: what we learned above, what we did below.",
+      "props": [
+        {
+          "name": "story",
+          "type": "LanesStory"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onProblems",
+          "type": "(problems: string[]) => void",
+          "optional": true,
+          "description": "Gets what deckProblems finds and what runs over on the drawn slides. Without it they go to the console in development."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<LanesDeck\n  story={{\n    cover: { kicker: \"Q4 review\", title: \"From two products to one system.\", sub: \"What we learned, and what we did about it.\" },\n    moments: [\n      { when: \"27 Oct\", chapter: \"The plan\", learned: \"Two products solve the same problems.\", did: \"One plan, nine disagreements settled.\" },\n      { when: \"29 Oct\", chapter: \"1.0.0\", figure: { value: 113, means: \"parts\" }, did: \"Built what the products draw.\" },\n      { when: \"Nov\", chapter: \"Trust\", figure: { value: 4.2, suffix: \"/5\", means: \"trust score, up from 3.1\" }, did: \"Next: citations everywhere.\", notes: \"Say where the score comes from.\" },\n    ],\n    close: { title: \"Knowledge to\", turn: \"Action.\", action: { label: \"Browse the parts\", href: \"/start/\" } },\n  }}\n/>"
+  ],
+  "do": [
+    "Pair every insight with what was done about it. A moment without a next step is a note, not a slide.",
+    "Keep both cards to a sentence or two, so the past columns stay readable beside the current one."
+  ],
+  "dont": [
+    "Leave a lane empty to fill later, or put two insights in one card.",
+    "Shrink the cards to fit more in. Add a moment instead."
+  ],
+  "synonyms": [
+    "slides",
+    "review deck",
+    "retrospective",
+    "quarterly review"
+  ],
+  "dependsOn": [
+    "deck"
+  ]
+}

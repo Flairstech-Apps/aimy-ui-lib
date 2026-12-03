@@ -1,0 +1,61 @@
+{
+  "name": "search-field",
+  "title": "Search field",
+  "group": "Forms",
+  "kind": "component",
+  "description": "Find-as-you-type with a search icon, a clear button that appears only when there is text, and Escape to clear. variant box or line. label names the field for screen readers and is the default placeholder.",
+  "lead": "Find as you type. The clear button appears only when there is something to clear; Escape clears too.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/search-field/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/search-field.json",
+  "exports": [
+    {
+      "name": "SearchField",
+      "kind": "component",
+      "props": [
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": true
+        },
+        {
+          "name": "variant",
+          "type": "\"box\" | \"line\"",
+          "optional": true
+        }
+      ],
+      "inherits": 306
+    }
+  ],
+  "examples": [
+    "<SearchField label=\"Search contacts\" value={q} onValueChange={setQ} />\n<SearchField label=\"Search documents\" variant=\"line\" />"
+  ],
+  "do": [
+    "Filter as people type, and keep their place and focus."
+  ],
+  "dont": [
+    "Make people press Enter or a Search button to filter a short list."
+  ],
+  "synonyms": [
+    "search box",
+    "search bar",
+    "filter box"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

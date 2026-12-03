@@ -1,0 +1,59 @@
+{
+  "name": "trust-disclosure",
+  "title": "Trust disclosure",
+  "group": "AI: trust",
+  "kind": "component",
+  "description": "What an answer is grounded on, said under it (Knowledge's .trust-disclosure): rows in ok, warn, err or none tone, and the warm exclusion ground when nothing could answer, with DisclosureAction for the way forward. Every answer states its grounding; the exclusion case is never silent.",
+  "lead": "Every answer says what it is grounded on, and never stays silent when nothing could answer.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/trust-disclosure/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/trust-disclosure.json",
+  "exports": [
+    {
+      "name": "TrustDisclosure",
+      "kind": "component",
+      "props": [
+        {
+          "name": "rows",
+          "type": "{ tone: Tone; icon?: ReactNode; children: ReactNode; }[]"
+        },
+        {
+          "name": "exclusion",
+          "type": "boolean",
+          "optional": true,
+          "description": "Nothing grounded the answer, or a source was excluded: the warm ground."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "DisclosureAction",
+      "kind": "component",
+      "description": "A way forward from a disclosure: \"Raise it as a coverage gap →\".",
+      "props": [],
+      "inherits": 290
+    }
+  ],
+  "examples": [
+    "<TrustDisclosure rows={[{ tone: \"err\", children: <><strong>One cited source is behind Confluence</strong> — …</> }]} />\n\n<TrustDisclosure exclusion rows={[{ tone: \"none\", children: <><strong>0 sources matched.</strong> …</> }]}\n  actions={<DisclosureAction onClick={raise}>Raise it as a coverage gap →</DisclosureAction>} />"
+  ],
+  "do": [
+    "Say why nothing answered, and offer the way forward."
+  ],
+  "dont": [
+    "Show an empty answer with no reason."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

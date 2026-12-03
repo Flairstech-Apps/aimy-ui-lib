@@ -1,0 +1,188 @@
+{
+  "name": "note-taker",
+  "title": "Note taker",
+  "group": "AI: voice",
+  "kind": "component",
+  "description": "AiMY takes notes in a meeting, hearing only you. fold: the Silk orb in the corner (drag it; it settles on the nearer side) with who is speaking and a count. card: Transcription and Notes tabs, End notes, and one bar that asks AiMY or adds a private note. Phases live, ended, writing (three steps tick off), ready (summary, decisions, your to-dos), short, failed (Try again; the transcript is safe). NoteTakerConsent asks on the voice stage first. layout=\"canvas\" lays the meeting out full height in the AiMY Canvas (Knowledge's canvas view): tabs in the header, Back to the meeting, a 42rem reading column.",
+  "lead": "AiMY takes notes in a meeting. It hears only you; your notes bring in everyone else.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/note-taker/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/note-taker.json",
+  "exports": [
+    {
+      "name": "NoteTaker",
+      "kind": "component",
+      "props": [
+        {
+          "name": "meeting",
+          "type": "string",
+          "description": "The meeting, from your calendar: \"Upland weekly check-in\"."
+        },
+        {
+          "name": "phase",
+          "type": "NotePhase"
+        },
+        {
+          "name": "view",
+          "type": "NoteView",
+          "optional": true
+        },
+        {
+          "name": "defaultView",
+          "type": "NoteView",
+          "optional": true
+        },
+        {
+          "name": "onViewChange",
+          "type": "(view: NoteView) => void",
+          "optional": true
+        },
+        {
+          "name": "seconds",
+          "type": "number",
+          "description": "Seconds since notes started."
+        },
+        {
+          "name": "speaking",
+          "type": "boolean",
+          "optional": true,
+          "description": "True while you are talking: the orb swells and the line says so."
+        },
+        {
+          "name": "endedBy",
+          "type": "\"calendar\" | \"you\"",
+          "optional": true,
+          "description": "Who ended notes: you, or the meeting's time on your calendar."
+        },
+        {
+          "name": "items",
+          "type": "NoteItem[]"
+        },
+        {
+          "name": "steps",
+          "type": "NoteStep[]",
+          "optional": true
+        },
+        {
+          "name": "summary",
+          "type": "MeetingSummary",
+          "optional": true
+        },
+        {
+          "name": "unread",
+          "type": "number",
+          "optional": true,
+          "description": "New results while folded, shown as a count on the orb."
+        },
+        {
+          "name": "quickAsks",
+          "type": "string[]",
+          "optional": true,
+          "description": "Questions to ask in one click while the meeting runs."
+        },
+        {
+          "name": "onSend",
+          "type": "(text: string, tab: NoteTab) => void",
+          "description": "A question (tab \"chat\") or a note (tab \"notes\")."
+        },
+        {
+          "name": "onEnd",
+          "type": "() => void",
+          "description": "End notes now. Otherwise they end when the meeting's time is up."
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": true,
+          "description": "Close the widget after the meeting."
+        },
+        {
+          "name": "onOpenCanvas",
+          "type": "() => void",
+          "optional": true,
+          "description": "Shows \"Open in the canvas\" in the card's header."
+        },
+        {
+          "name": "onOpenDocument",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onMakeTasks",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "layout",
+          "type": "\"canvas\" | \"widget\"",
+          "optional": true,
+          "description": "\"canvas\": the meeting laid out full height in the AiMY Canvas (Knowledge's canvas view), the reading column 42rem, the tabs in the header."
+        },
+        {
+          "name": "onBack",
+          "type": "() => void",
+          "optional": true,
+          "description": "Canvas layout: back to the widget beside the page."
+        }
+      ]
+    },
+    {
+      "name": "NoteTakerConsent",
+      "kind": "component",
+      "description": "The question asked on the voice stage before notes start (VoiceStage `asking`).",
+      "props": [
+        {
+          "name": "meeting",
+          "type": "string"
+        },
+        {
+          "name": "when",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onStart",
+          "type": "() => void"
+        },
+        {
+          "name": "onNotNow",
+          "type": "() => void"
+        }
+      ]
+    },
+    {
+      "name": "NOTE_STEPS",
+      "kind": "value",
+      "type": "Omit<NoteStep, \"state\">[]",
+      "description": "The products' three steps, ready to fill in with what each found."
+    }
+  ],
+  "examples": [
+    "<VoiceStage … onTakeNotes={() => setAsking(true)}\n  asking={asking && <NoteTakerConsent meeting={meeting.title} onStart={start} onNotNow={() => setAsking(false)} />} />\n\n<NoteTaker meeting={meeting.title} phase={phase} seconds={secs} speaking={speaking}\n  items={items} steps={steps} summary={summary}\n  onSend={(text, tab) => (tab === \"notes\" ? addNote(text) : ask(text))}\n  onEnd={endNotes} onRetry={retry} onClose={close} />"
+  ],
+  "do": [
+    "Ask before taking notes, and say what AiMY will and won't hear.",
+    "Keep the transcript safe when the summary fails, and say so."
+  ],
+  "dont": [
+    "Start recording when the voice session starts.",
+    "Lose what was said because a step failed."
+  ],
+  "synonyms": [
+    "meeting notes",
+    "transcript",
+    "recording"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark",
+    "button",
+    "orb",
+    "use-voice"
+  ]
+}

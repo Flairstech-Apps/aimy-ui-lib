@@ -1,0 +1,106 @@
+{
+  "name": "trend-chart",
+  "title": "Trend chart",
+  "group": "Charts",
+  "kind": "component",
+  "description": "QA's quality-score trend: ranges (Segmented), Compare (Chip), average/peak/low figures, a smooth accent curve over a fading area, the previous period dashed, a dashed goal with its pill, peak/low/latest written at their points, flagged dips banded in red, and a pointer or arrow-key readout. QA's mis-scaled grid and hand-placed marks are fixed; an empty range says so.",
+  "lead": "A score over a range you choose, against its goal, beside the period before.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/trend-chart/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/trend-chart.json",
+  "exports": [
+    {
+      "name": "TrendChart",
+      "kind": "component",
+      "props": [
+        {
+          "name": "ranges",
+          "type": "TrendRange[]"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "goal",
+          "type": "{ value: number; label: string; }",
+          "optional": true
+        },
+        {
+          "name": "domain",
+          "type": "[number, number]",
+          "optional": true,
+          "description": "The scale; fitted to the data if left out. QA's was 0 to 100."
+        },
+        {
+          "name": "tick",
+          "type": "number",
+          "optional": true,
+          "description": "A tick every this many units; chosen from the span if left out."
+        },
+        {
+          "name": "format",
+          "type": "(v: number) => string",
+          "optional": true
+        },
+        {
+          "name": "pointNote",
+          "type": "(range: TrendRange, i: number) => ReactNode",
+          "optional": true,
+          "description": "A line in the readout under a point, e.g. what AiMY did about it."
+        },
+        {
+          "name": "pointAction",
+          "type": "(range: TrendRange, i: number) => HoverCardAction",
+          "optional": true,
+          "description": "An action in the readout of a point. The readout then stays open while the pointer travels into it."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Extra controls after Compare, e.g. Ask AiMY."
+        },
+        {
+          "name": "defaultRange",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "arriving",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<TrendChart title=\"Quality score\" goal={{ value: 90, label: \"SLA 90%\" }} ranges={[\n  { key: \"ytd\", label: \"YTD\", labels: months, scores, prev, flags: [10] },\n  { key: \"30d\", label: \"30D\", labels: [\"W1\", \"W2\", \"W3\", \"W4\"], scores: [85, 88, 86, 87] },\n]} pointNote={(r, i) => (r.flags?.includes(i) ? \"AiMY looked into this dip\" : undefined)} />"
+  ],
+  "do": [
+    "Write the peak, the low and the latest at their points."
+  ],
+  "dont": [
+    "Leave the reader to read figures off a gridline."
+  ],
+  "synonyms": [
+    "line chart",
+    "chart over time",
+    "time series",
+    "graph",
+    "revenue chart",
+    "trend"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "chip",
+    "segmented",
+    "hover-card"
+  ]
+}

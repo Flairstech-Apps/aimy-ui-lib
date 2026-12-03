@@ -1,0 +1,63 @@
+{
+  "name": "notification-bell",
+  "title": "Notification bell",
+  "group": "Feedback & overlays",
+  "kind": "component",
+  "description": "The topbar bell with its micro-interactions: the count slides on and pops (transitions.dev 03); a new ping rocks the bell from its top, three swings in 600ms, and drops one line under it saying what finished, gone after 1.4s (Knowledge's ring and tip). Quiet while its panel is open; still under reduced motion.",
+  "lead": "The bell says something landed: the count pops, the bell rocks, one line says what.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/notification-bell/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/notification-bell.json",
+  "exports": [
+    {
+      "name": "NotificationBell",
+      "kind": "component",
+      "props": [
+        {
+          "name": "count",
+          "type": "number"
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "The bell's panel is open: no ring, no tip."
+        },
+        {
+          "name": "ping",
+          "type": "BellPing",
+          "optional": true,
+          "description": "A new id rings the bell and shows the tip."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<NotificationBell count={unread} open={panelOpen} onClick={toggle}\n  ping={{ id: n.id, text: <b>Recording processed</b> }} />"
+  ],
+  "do": [
+    "Ring for something the person was waiting on."
+  ],
+  "dont": [
+    "Ring the bell for every background event."
+  ],
+  "synonyms": [
+    "bell",
+    "notifications icon"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark",
+    "icon-button"
+  ]
+}

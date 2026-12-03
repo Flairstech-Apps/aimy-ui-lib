@@ -1,0 +1,128 @@
+{
+  "name": "kpi-widget",
+  "title": "KPI widget",
+  "group": "Charts",
+  "kind": "component",
+  "description": "Sales' floor widget: one measure over time against what was promised. Name and verdict word, the figure now, where it began and what was promised, then an 88px line (the recent stretch the figure averages in the accent, a dashed goal with its word), a pointer or arrow-key readout snapping to the nearest point with a value, and AiMY's reading at the foot. KpiWidgets lays them two across.",
+  "lead": "One measure over time, against what was promised, with AiMY's reading of it.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/kpi-widget/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/kpi-widget.json",
+  "exports": [
+    {
+      "name": "KpiWidget",
+      "kind": "component",
+      "props": [
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "ReactNode",
+          "description": "The figure now."
+        },
+        {
+          "name": "sub",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Where it started, and what was promised, in words."
+        },
+        {
+          "name": "state",
+          "type": "{ word: string; tone?: \"ok\" | \"warn\" | \"err\" | undefined; }",
+          "optional": true,
+          "description": "The verdict, in a word and its tone."
+        },
+        {
+          "name": "series",
+          "type": "(number | null)[]",
+          "description": "One value a period; null where there is none, which breaks the line."
+        },
+        {
+          "name": "recent",
+          "type": "number",
+          "optional": true,
+          "description": "How many of the last points the figure stands for, drawn in the accent."
+        },
+        {
+          "name": "goal",
+          "type": "{ value: number; label?: string | undefined; }",
+          "optional": true
+        },
+        {
+          "name": "format",
+          "type": "(v: number) => string",
+          "optional": true
+        },
+        {
+          "name": "pointName",
+          "type": "(i: number) => string",
+          "optional": true,
+          "description": "What a point is called in the readout."
+        },
+        {
+          "name": "start",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The axis under the plot: its left end, and the key on the right."
+        },
+        {
+          "name": "keyLabel",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "description": "The whole chart in one sentence, for screen readers."
+        },
+        {
+          "name": "note",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "AiMY's reading, at the foot (an AimyNote)."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "KpiWidgets",
+      "kind": "component",
+      "description": "Widgets two across, one below 620px of their own width.",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<KpiWidget label=\"Calls answered\" value=\"64%\" sub=\"51% at signing · 70% promised\"\n  state={{ word: \"behind\", tone: \"warn\" }} series={weeks} goal={{ value: 70 }}\n  format={(v) => `${v}%`} start=\"Signing\" keyLabel=\"Now · 4 weeks averaged\"\n  summary=\"Calls answered: 51% at signing, 64% now, 70% promised, behind.\"\n  note={<AimyNote variant=\"quiet\">Six points short, and closing about one a week.</AimyNote>} />"
+  ],
+  "do": [
+    "Say the verdict in a word beside the name."
+  ],
+  "dont": [
+    "Colour the line red or green to say how it is going."
+  ],
+  "synonyms": [
+    "kpi",
+    "metric over time",
+    "goal",
+    "scorecard"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

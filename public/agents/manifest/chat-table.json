@@ -1,0 +1,117 @@
+{
+  "name": "chat-table",
+  "title": "Chat table",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "A tool's table in a chat reply: the DataTable with sentence-case headers and three-state sorting, placeholder rows while the tool runs, and the rows form instead of sideways scrolling when the widget is narrow. wrapCell wraps long text.",
+  "lead": "A tool's table inside a chat reply, sortable, that changes form when it runs out of room instead of scrolling sideways.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/chat-table/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/chat-table.json",
+  "exports": [
+    {
+      "name": "ChatTable",
+      "kind": "component",
+      "props": [
+        {
+          "name": "columns",
+          "type": "Column<T>[]"
+        },
+        {
+          "name": "sort",
+          "type": "SortState",
+          "optional": true,
+          "description": "Controlled sort; leave out to let the table keep its own."
+        },
+        {
+          "name": "selected",
+          "type": "string[]",
+          "optional": true,
+          "description": "Turns on the checkbox column."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the table for screen readers."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "empty",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Shown in place of the rows when there are none."
+        },
+        {
+          "name": "rows",
+          "type": "T[]"
+        },
+        {
+          "name": "rowKey",
+          "type": "(row: T) => string"
+        },
+        {
+          "name": "stickyHead",
+          "type": "boolean",
+          "optional": true,
+          "description": "Table form: the head stays put while the body scrolls. Give it a maxHeight."
+        },
+        {
+          "name": "maxHeight",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(keys: string[]) => void",
+          "optional": true
+        },
+        {
+          "name": "rowName",
+          "type": "(row: T) => string",
+          "optional": true,
+          "description": "What each row's box is called: \"Select Kestrel Logistics\"."
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sort: SortState) => void",
+          "optional": true
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": "Placeholder rows while the tool runs."
+        }
+      ]
+    },
+    {
+      "name": "wrapCell",
+      "kind": "function",
+      "signature": "wrapCell(text: ReactNode, minWidth?: string): Element",
+      "description": "Long text that wraps in its cell instead of widening the table."
+    }
+  ],
+  "examples": [],
+  "do": [
+    "Wrap long text with wrapCell.",
+    "Use the Ranked list when each row needs its reason read."
+  ],
+  "dont": [
+    "Cut text at a set number of characters.",
+    "Hide the reason in a narrow column."
+  ],
+  "synonyms": [
+    "table in chat",
+    "tool table",
+    "results table"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "data-table",
+    "skeleton"
+  ]
+}

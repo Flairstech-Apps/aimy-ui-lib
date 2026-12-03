@@ -1,0 +1,166 @@
+{
+  "name": "rail",
+  "title": "Rail",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "Sales' left column of standing facts, Knowledge's drawer below 1040 (scrim, Escape, focus in and back). RailDoors/RailDoor are Sales' doors: a standing fact (the diary today, Financials against target, the year left) and the page it opens, each one button. RailLink is the foot row.",
+  "lead": "The standing facts beside every page, each a way into the page that holds it.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/rail-door/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/rail.json",
+  "exports": [
+    {
+      "name": "RailDoors",
+      "kind": "component",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "RailDoor",
+      "kind": "component",
+      "props": [
+        {
+          "name": "cap",
+          "type": "string",
+          "description": "What it is: \"Today\", \"Financials\", \"Your journey\"."
+        },
+        {
+          "name": "fig",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The standing figure: a time, an amount, days left."
+        },
+        {
+          "name": "of",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "After the figure: \"gained\", \"signed\", \"days left\"."
+        },
+        {
+          "name": "clock",
+          "type": "boolean",
+          "optional": true,
+          "description": "The figure is a time: a clock before it."
+        },
+        {
+          "name": "who",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Who or what it is about, and a word for its kind."
+        },
+        {
+          "name": "kind",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "bar",
+          "type": "{ value: number; open?: number | undefined; target: number; }",
+          "optional": true,
+          "description": "A bar of the figure against its target: what is in, what is open, the target mark."
+        },
+        {
+          "name": "say",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "One sentence, which may hold a part in the error ink (RailDoorMiss)."
+        },
+        {
+          "name": "go",
+          "type": "string",
+          "description": "Where it opens: \"Open\" when the caption already names the page (Diary), otherwise in words: \"Open the report\"."
+        },
+        {
+          "name": "onClick",
+          "type": "() => void"
+        }
+      ]
+    },
+    {
+      "name": "RailDoorMiss",
+      "kind": "component",
+      "description": "The part of a door's sentence that is bad news, in the error ink.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "Rail",
+      "kind": "component",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Names the rail for screen readers."
+        },
+        {
+          "name": "foot",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "At the foot, under everything: RailLink rows."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "RailLink",
+      "kind": "component",
+      "description": "Sales' foot row: an icon and a name, a link to somewhere else.",
+      "props": [
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<RailDoors>\n  <RailDoor cap=\"Diary\" clock fig=\"10:30\" who=\"Dana Whitfield\" kind=\"Demo\" go=\"Open\" onClick={openDiary} />\n  <RailDoor cap=\"Financials\" fig=\"€182k\" of=\"gained\" bar={{ value: 182, target: 300 }}\n    say={<>€11k behind, and <RailDoorMiss>3 calls missed</RailDoorMiss>.</>} go=\"Open the report\" onClick={openReport} />\n</RailDoors>"
+  ],
+  "do": [
+    "Make a standing fact the way into its page."
+  ],
+  "dont": [
+    "Open a panel off the rail across the page."
+  ],
+  "synonyms": [
+    "sidebar",
+    "side rail",
+    "left column"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "app-shell"
+  ]
+}

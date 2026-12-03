@@ -1,0 +1,58 @@
+{
+  "name": "ranked-list",
+  "title": "Ranked list",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "Results best first, one per row, each with its reason in two lines and the Fit badge; the row opens the result. For matched positions and any ranking that needs its why.",
+  "lead": "Results best first, one per row, each with its reason in view.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/ranked-list/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/ranked-list.json",
+  "exports": [
+    {
+      "name": "RankedList",
+      "kind": "component",
+      "props": [
+        {
+          "name": "items",
+          "type": "RankedItem[]"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the list for screen readers."
+        },
+        {
+          "name": "onOpen",
+          "type": "(item: RankedItem) => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<WidgetFrame icon={<Briefcase />} title=\"Matched positions for Omar Nabil\" meta=\"Best match first\" flush>\n  <RankedList label=\"Matched positions\" onOpen={openRole} items={[\n    { id, title: \"PHP Developer\", details: \"Cairo / Alexandria, 2 years needed\", reason, match: 95 },\n  ]} />\n</WidgetFrame>"
+  ],
+  "do": [
+    "Keep the reason in view, two lines at most.",
+    "Order best first and say so in the frame."
+  ],
+  "dont": [
+    "Put the reason in a column that is cut off at the edge.",
+    "Mix orders without saying which."
+  ],
+  "synonyms": [
+    "ranking",
+    "top matches",
+    "recommendations list"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "score"
+  ]
+}

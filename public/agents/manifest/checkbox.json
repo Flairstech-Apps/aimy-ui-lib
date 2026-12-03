@@ -1,0 +1,54 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "group": "Forms",
+  "kind": "component",
+  "description": "A 17px box: brand fill and a white tick when on, a dash for some (checked=\"indeterminate\"). The tick draws in (transitions.dev 25). label puts clickable words beside it.",
+  "lead": "On or off for one item, or some for a group.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/checkbox/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/checkbox.json",
+  "exports": [
+    {
+      "name": "Checkbox",
+      "kind": "component",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Words beside the box. Clicking them toggles it."
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "optional": true,
+          "description": "Shows this to AiMY under this id (inside an AgentProvider), so it can read it and turn it on or off."
+        }
+      ],
+      "inherits": 293
+    }
+  ],
+  "examples": [
+    "<Checkbox label=\"Only my calls\" checked={mine} onCheckedChange={setMine} />\n<Checkbox label=\"All teams\" checked=\"indeterminate\" />"
+  ],
+  "do": [
+    "Use a checkbox when the choice applies on Save."
+  ],
+  "dont": [
+    "Use a checkbox for something that takes effect at once. Use a Switch."
+  ],
+  "synonyms": [
+    "tick box",
+    "check box"
+  ],
+  "instead": [
+    "switch"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "field",
+    "behaviors",
+    "behaviors-agent"
+  ]
+}

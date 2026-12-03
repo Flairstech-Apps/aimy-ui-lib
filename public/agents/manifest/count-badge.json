@@ -1,0 +1,50 @@
+{
+  "name": "count-badge",
+  "title": "Count badge",
+  "group": "Components",
+  "kind": "component",
+  "description": "An unread count pinned to the top right of a control (put it in a relative parent). White on #d92d20 so it reads in both themes. label says what is counted, for screen readers. Over max shows as 99+.",
+  "lead": "How many unread things wait behind a control. White on AiMY red, ringed in the page colour, pinned to the top right.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/count-badge/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/count-badge.json",
+  "exports": [
+    {
+      "name": "CountBadge",
+      "kind": "component",
+      "props": [
+        {
+          "name": "count",
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "Counts above this show as \"max+\"."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "What is being counted, for screen readers: \"unread notifications\"."
+        }
+      ],
+      "inherits": 279
+    }
+  ],
+  "examples": [
+    "<span className=\"relative\">\n  <IconButton label=\"Notifications\"><Bell /></IconButton>\n  <CountBadge count={unread} label=\"unread notifications\" />\n</span>"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "badge",
+    "counter",
+    "unread count",
+    "notification count",
+    "number badge"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

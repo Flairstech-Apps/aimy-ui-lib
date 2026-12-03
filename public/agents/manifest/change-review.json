@@ -1,0 +1,111 @@
+{
+  "name": "change-review",
+  "title": "Change review",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "A governed or irreversible change, reviewed before it runs (Knowledge's commit surface): Now → After, why, 'What this will do' (changes, cautions, what is skipped), Reversible for 24h, and a typed word for destructive changes. Confirming toasts with Undo, logged to the audit trail.",
+  "lead": "A change with consequences, shown before it runs: now and after, why, and exactly what it will do.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/change-review/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/change-review.json",
+  "exports": [
+    {
+      "name": "ChangeReview",
+      "kind": "component",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "now",
+          "type": "ReactNode"
+        },
+        {
+          "name": "after",
+          "type": "ReactNode"
+        },
+        {
+          "name": "rationale",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Why, and what AiMY resolved the request to."
+        },
+        {
+          "name": "effects",
+          "type": "Effect[]",
+          "optional": true
+        },
+        {
+          "name": "reversible",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The closing line of \"What this will do\". False when it cannot be undone."
+        },
+        {
+          "name": "word",
+          "type": "string",
+          "optional": true,
+          "description": "Typed to confirm a destructive or governed change."
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string"
+        },
+        {
+          "name": "done",
+          "type": "string",
+          "optional": true,
+          "description": "What the toast says once it runs: \"9 documents archived\". Defaults to the title."
+        },
+        {
+          "name": "danger",
+          "type": "boolean",
+          "optional": true,
+          "description": "Destructive: the confirm button is the error button."
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void"
+        },
+        {
+          "name": "onUndo",
+          "type": "() => void",
+          "optional": true,
+          "description": "Offered in the toast after it runs."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<ChangeReview open={open} onOpenChange={setOpen} title=\"Archive documents\"\n  now=\"12 documents on the surface\" after=\"9 archived\" word=\"archive\" confirmLabel=\"Archive\" danger\n  effects={[{ tone: \"ok\", children: <><strong>9</strong> documents will be archived.</> },\n            { tone: \"skip\", children: <><strong>3</strong> are already excluded…</> }]}\n  onConfirm={archive} onUndo={unarchive} done=\"9 documents archived\" />"
+  ],
+  "do": [
+    "Say how many it acts on and what it leaves alone."
+  ],
+  "dont": [
+    "Run a bulk change straight from a chat message."
+  ],
+  "synonyms": [
+    "accept reject",
+    "diff review",
+    "suggested change",
+    "track changes"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button",
+    "dialog",
+    "field",
+    "input",
+    "toast"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "name": "toast",
+  "title": "Toast",
+  "group": "Feedback & overlays",
+  "kind": "component",
+  "description": "The confirmation every action ends with: act at once, then toast what happened with Undo. toast(title, { sub, onUndo }). One at a time; 6s with Undo, 4s without; waits while hovered or focused; announced politely. Render <Toaster /> once at the root (offset lifts it above a composer bar; it also rises above a phone's home indicator). Rises and leaves with transitions.dev toast (22). A receipt, not a message: a title of a few words (TOAST_LIMITS: 40 characters), at most one short line (60) and an action of a few words (20); longer is reported in development. The tone says the moment: celebrate when a target someone set is reached (party popper, green), warn when it's done but needs a look (warning sign, amber, 8s, with the action that fixes it), err for a failed action (alert icon, red, announced at once, 8s, with Try again).",
+  "lead": "Act at once, then say what happened, with Undo. The confirmation every AiMY action ends with.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/toast/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/toast.json",
+  "exports": [
+    {
+      "name": "toast",
+      "kind": "function",
+      "signature": "toast(title: string, options?: ToastInput): number"
+    },
+    {
+      "name": "Toaster",
+      "kind": "component",
+      "props": [
+        {
+          "name": "offset",
+          "type": "string",
+          "optional": true,
+          "description": "Distance from the bottom of the window, e.g. above a composer bar."
+        }
+      ]
+    },
+    {
+      "name": "TOAST_LIMITS",
+      "kind": "value",
+      "type": "{ readonly title: 40; readonly sub: 60; readonly action: 20; }",
+      "description": "The longest title, second line and action label, in characters: a toast is read at a glance."
+    }
+  ],
+  "examples": [
+    "// once, at the root\n<Toaster />\n\n// after any reversible action\nconst was = contact.owner\nassign(contact, \"Lina\")\ntoast(\"Assigned to Lina\", { onUndo: () => assign(contact, was) })\n\n// a target someone set was reached\ntoast(\"Week's call target reached\", { tone: \"celebrate\", sub: \"40 calls, the target Engy set.\" })\n\n// done, but something needs a look: amber, with the action that fixes it\ntoast(\"Sent to 48 of 50 contacts\", { tone: \"warn\", sub: \"2 have no email address.\", action: { label: \"Show them\", onClick: showMissing } })\n\n// when a one-off action failed: red, announced at once, with the recovery\ntoast(\"We couldn't export the report\", { tone: \"err\", sub: \"Nothing changed.\", action: { label: \"Try again\", onClick: exportIt } })"
+  ],
+  "do": [
+    "Act, then toast with Undo, for anything reversible.",
+    "Write what happened: Assigned to Lina.",
+    "Keep it a receipt: a title of a few words (40 characters at most) and, only if needed, one short line (60 at most).",
+    "Pick the tone for the moment: celebrate when a target someone set is reached, warn when it's done but something needs a look, with the action that fixes it.",
+    "When an action failed, say so with tone err and offer the recovery: Try again."
+  ],
+  "dont": [
+    "Ask Are you sure? before something Undo can take back.",
+    "Write Success! or Action completed.",
+    "Write two sentences, explain the rule, or repeat what the screen already shows. In development a longer toast is reported in the console.",
+    "Celebrate an ordinary save, or send a plain toast when 2 of 50 didn't go.",
+    "Use a toast for a failure that blocks the page; use RecoveryState."
+  ],
+  "synonyms": [
+    "snackbar",
+    "notification",
+    "receipt",
+    "undo toast",
+    "flash message",
+    "alert"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark"
+  ]
+}

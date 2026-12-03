@@ -1,0 +1,42 @@
+{
+  "name": "audit-trail",
+  "title": "Audit trail",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "A governed record of changes (design system spec): what changed, who and how, when, and Revert or Irreversible on every entry. AiMY's entries carry its mark. For contact activity use Activity.",
+  "lead": "A record of governed changes: what, who, when, and whether it can be reverted.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/audit-trail/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/audit-trail.json",
+  "exports": [
+    {
+      "name": "AuditTrail",
+      "kind": "component",
+      "props": [
+        {
+          "name": "entries",
+          "type": "AuditEntry[]"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<AuditTrail entries={[{ id: \"1\", tone: \"ai\", action: \"18 unowned tickets reassigned\", who: \"AiMY\",\n  how: \"direct action under the overnight backlog rule\", time: \"06:14\", onRevert: revert }]} />"
+  ],
+  "do": [
+    "Say whether each change can be reverted."
+  ],
+  "dont": [
+    "Leave an entry without its actor."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark"
+  ]
+}

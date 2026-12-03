@@ -1,0 +1,55 @@
+{
+  "name": "memory-list",
+  "title": "MemoryList",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "Everything AiMY remembers about a person or account, with where each came from; forget one in a click with Undo, or all of it after one inline confirm.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/memory/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/memory-list.json",
+  "exports": [
+    {
+      "name": "MemoryList",
+      "kind": "component",
+      "props": [
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "facts",
+          "type": "MemoryFact[]"
+        },
+        {
+          "name": "onForget",
+          "type": "(ids: string[]) => void"
+        },
+        {
+          "name": "onRestore",
+          "type": "(ids: string[]) => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<MemoryPanel age=\"Yesterday, 16:40\" lines={lines} onForget={forget} onRestore={restore} onDrop={answerWithout} />\n<MemoryList title=\"What AiMY remembers about Dana\" facts={facts} onForget={forget} onRestore={restore} />"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "memories",
+    "what ai remembers",
+    "saved facts"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button",
+    "toast"
+  ]
+}

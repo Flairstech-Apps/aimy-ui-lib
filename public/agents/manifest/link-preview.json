@@ -1,0 +1,71 @@
+{
+  "name": "link-preview",
+  "title": "Link preview",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "A link in AiMY's reply as what it is: title, a line about it, the site always shown, its image when it has one; the whole card is the link and says it opens in a new tab.",
+  "lead": "A link shown as what it is, with the site it goes to.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/link-preview/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/link-preview.json",
+  "exports": [
+    {
+      "name": "LinkPreview",
+      "kind": "component",
+      "props": [
+        {
+          "name": "url",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "site",
+          "type": "string",
+          "optional": true,
+          "description": "The site's name; the address's host when left out."
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "isSafeLink",
+      "kind": "function",
+      "signature": "isSafeLink(url: string): boolean",
+      "description": "Whether an address may be followed: http, https or mailto only."
+    }
+  ],
+  "examples": [
+    "<LinkPreview url={url} title=\"Kestrel pricing\" description=\"Plans and what they include\" />"
+  ],
+  "do": [
+    "Always show the site."
+  ],
+  "dont": [
+    "Hide where a link goes behind its title."
+  ],
+  "synonyms": [
+    "unfurl",
+    "link card",
+    "url preview"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

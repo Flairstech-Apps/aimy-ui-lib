@@ -1,0 +1,67 @@
+{
+  "name": "option-list",
+  "title": "Option list",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "AiMY offers choices and the person picks, in the thread: one press picks and sends a single choice; several are ticked then sent; each can say what it means; picked, it stays as the record.",
+  "lead": "AiMY offers choices in the thread; the person picks.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/option-list/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/option-list.json",
+  "exports": [
+    {
+      "name": "OptionList",
+      "kind": "component",
+      "props": [
+        {
+          "name": "question",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "options",
+          "type": "Option[]"
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onPick",
+          "type": "(values: string[]) => void"
+        },
+        {
+          "name": "picked",
+          "type": "string[]",
+          "optional": true,
+          "description": "Already picked (from history): shown as the record."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<OptionList question=\"Which deal should I update?\" options={deals} onPick={(values) => answer(values)} />"
+  ],
+  "do": [
+    "Send a single choice in one press."
+  ],
+  "dont": [
+    "Ask the person to choose in a dropdown or a modal."
+  ],
+  "synonyms": [
+    "choices",
+    "multiple choice",
+    "pick one",
+    "ask the user to choose"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button"
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "name": "deck",
+  "title": "Deck",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "The engine both presentation templates share: a fixed 1920x1080 stage scaled whole to its frame (letterboxed when presenting), keys (arrows, Space, Page Up and Down, Home, End), click to go on or back, Present full screen, a speaker view in its own window (each slide's notes, what comes next, a clock), words set smaller until they fit their room with deckProblems and onProblems saying what to cut, and the motion borrowed from the Chrome extension: the logo flying between the cover, the header and the close, the header mark's dots thinking between moments, drifting blooms and rising dust, figures counting up, titles word by word. Use HorizonDeck or LanesDeck; build on Deck, useDeck and its parts only for a new template.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/horizon-deck/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/deck.json",
+  "exports": [
+    {
+      "name": "formatFigure",
+      "kind": "function",
+      "signature": "formatFigure(value: number, decimals?: number): string",
+      "description": "The figure's number as it is shown: its own decimals, thousands grouped."
+    },
+    {
+      "name": "deckProblems",
+      "kind": "function",
+      "signature": "deckProblems(story: { cover: DeckCover; moments: AnyMoment[]; close: DeckClose; }, kind: \"horizon\" | \"lanes\"): string[]",
+      "description": "What is wrong with a story before it is drawn, in sentences an agent can act on: too many moments, a figure with a bare unit in its words, text a template drops, lines long enough to run over. The deck also measures every slide once it is drawn and reports what really runs over."
+    },
+    {
+      "name": "fitDeck",
+      "kind": "function",
+      "signature": "fitDeck(stage: HTMLElement): string[]",
+      "description": "Makes every slide's words fit their room, and says what it had to do. Each [data-fit=\"top,bottom\"] holds its children between those stage lines; when they run over, the words step down in size (--fit, to 70% at most) until they fit, so a long title never runs into the horizon or off the slide. Meas…"
+    },
+    {
+      "name": "useDeck",
+      "kind": "function",
+      "signature": "useDeck(): DeckState"
+    },
+    {
+      "name": "Deck",
+      "kind": "component",
+      "description": "The engine: the 16:9 stage, the keys, the controls, Present and the speaker view. Its slides read where they are with useDeck().",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The deck's name, for screen readers."
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "description": "Every slide: the cover, each moment, the close."
+        },
+        {
+          "name": "titles",
+          "type": "string[]",
+          "optional": true,
+          "description": "Each slide's name, for the speaker view."
+        },
+        {
+          "name": "notes",
+          "type": "(string | undefined)[]",
+          "optional": true,
+          "description": "What the presenter says on each slide. Any notes add Speaker view to the bar."
+        },
+        {
+          "name": "problems",
+          "type": "string[]",
+          "optional": true,
+          "description": "What deckProblems found in the story, reported with what the slides measure."
+        },
+        {
+          "name": "checkKey",
+          "type": "string",
+          "optional": true,
+          "description": "Changes whenever the story does, so the slides are measured again."
+        },
+        {
+          "name": "onProblems",
+          "type": "(problems: string[]) => void",
+          "optional": true,
+          "description": "Gets every problem (the story's and what runs over). Without it they go to the console in development."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "DeckLine",
+      "kind": "component",
+      "description": "A line that rises into place when its slide arrives; i orders it. pop lands it with a spring.",
+      "props": [
+        {
+          "name": "i",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "as",
+          "type": "Tag",
+          "optional": true
+        },
+        {
+          "name": "pop",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "DeckWords",
+      "kind": "component",
+      "description": "Words that arrive one after another (transitions.dev 30).",
+      "props": [
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "from",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "CloseTitle",
+      "kind": "component",
+      "description": "The close's title: the phrase, then its turn in AiMY blue.",
+      "props": [
+        {
+          "name": "close",
+          "type": "DeckClose"
+        }
+      ]
+    },
+    {
+      "name": "CloseAction",
+      "kind": "component",
+      "description": "The close's action and where to find it. A link works even while presenting.",
+      "props": [
+        {
+          "name": "close",
+          "type": "DeckClose"
+        },
+        {
+          "name": "center",
+          "type": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "DeckCount",
+      "kind": "component",
+      "description": "A figure that counts up to itself when slide n arrives, then holds: in its own decimals with thousands grouped, the prefix and suffix standing still.",
+      "props": [
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "n",
+          "type": "number"
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "unitClassName",
+          "type": "string",
+          "optional": true,
+          "description": "Sets the prefix and suffix apart (a template may draw units smaller)."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "DeckField",
+      "kind": "component",
+      "description": "Two blooms drifting on coprime cycles, and dust rising through the slide.",
+      "props": [
+        {
+          "name": "blooms",
+          "type": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "runComet",
+      "kind": "function",
+      "signature": "runComet(el: HTMLElement | null, points: { x: number; y: number; r: number; }[], ms: number): void",
+      "description": "A light run along a path of stage points, head first (the comet both templates send to the next moment)."
+    },
+    {
+      "name": "DeckHead",
+      "kind": "component",
+      "description": "The deck's header: the mark and word top left, what you pass as meta on the right. The mark rests large on the cover and the close (DeckSpot) and flies between them and the header; between moments it thinks.",
+      "props": [
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "DeckSpot",
+      "kind": "component",
+      "description": "Where the mark rests large: on the cover or the close, with its halo.",
+      "props": [
+        {
+          "name": "name",
+          "type": "\"close\" | \"cover\""
+        }
+      ]
+    },
+    {
+      "name": "figureText",
+      "kind": "function",
+      "signature": "figureText(f: DeckFigure): string",
+      "description": "The whole figure in words, for the speaker view and screen readers: \"$1.4M\"."
+    },
+    {
+      "name": "stateOf",
+      "kind": "function",
+      "signature": "stateOf(n: number, i: number): \"done\" | \"now\" | \"ahead\"",
+      "description": "now, done or ahead: how slide n stands while slide i is showing."
+    },
+    {
+      "name": "isMoment",
+      "kind": "function",
+      "signature": "isMoment(k: number, count: number): boolean",
+      "description": "A moment is any slide between the cover and the close."
+    },
+    {
+      "name": "reducedMotion",
+      "kind": "function",
+      "signature": "reducedMotion(): boolean"
+    },
+    {
+      "name": "easeInOutCubic",
+      "kind": "function",
+      "signature": "easeInOutCubic(t: number): number"
+    },
+    {
+      "name": "easeOutCubic",
+      "kind": "function",
+      "signature": "easeOutCubic(t: number): number"
+    },
+    {
+      "name": "cssEase",
+      "kind": "function",
+      "signature": "cssEase(name: string): string",
+      "description": "A motion token's curve, for the Web Animations API."
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "slides",
+    "presentation"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark",
+    "button",
+    "icon-button",
+    "thinking",
+    "toast"
+  ]
+}

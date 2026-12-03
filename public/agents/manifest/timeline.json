@@ -1,0 +1,141 @@
+{
+  "name": "timeline",
+  "title": "Timeline",
+  "group": "Data display",
+  "kind": "component",
+  "description": "Sales' history of one record on a rail: a dot per touchpoint in the tone of how it went, a larger accent node where a step was climbed, month headings, an end cap saying where it began. Each row is a disclosure: when, who, how it went, the step reached, how long ago; open, the whole record. Use Activity for a list across many subjects.",
+  "lead": "One record's history on a rail: what happened, who did it, how it went.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/timeline/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/timeline.json",
+  "exports": [
+    {
+      "name": "Timeline",
+      "kind": "component",
+      "props": [
+        {
+          "name": "end",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The cap at the foot of the rail: where it began."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "TimelineMonth",
+      "kind": "component",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "TimelineItem",
+      "kind": "component",
+      "props": [
+        {
+          "name": "when",
+          "type": "ReactNode"
+        },
+        {
+          "name": "by",
+          "type": "ReactNode",
+          "description": "Who did it."
+        },
+        {
+          "name": "ai",
+          "type": "boolean",
+          "optional": true,
+          "description": "AiMY did it: its name in the AI ink."
+        },
+        {
+          "name": "outcome",
+          "type": "ReactNode",
+          "description": "How it went: the one fact on the line that is news, in its tone."
+        },
+        {
+          "name": "tone",
+          "type": "Tone",
+          "optional": true
+        },
+        {
+          "name": "kind",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "A word beside the outcome, e.g. how a meeting went."
+        },
+        {
+          "name": "move",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The step it reached, shown as \"→ step\"."
+        },
+        {
+          "name": "moveOut",
+          "type": "boolean",
+          "optional": true,
+          "description": "The move was out of the pipeline: in the error ink."
+        },
+        {
+          "name": "milestone",
+          "type": "boolean",
+          "optional": true,
+          "description": "A step was climbed: the node is larger, in accent."
+        },
+        {
+          "name": "ago",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Timeline end=\"First called 24 Jun · 3 steps climbed\">\n  <TimelineMonth>October</TimelineMonth>\n  <TimelineItem when=\"28 Oct, 10:42\" by=\"Engy Hassan\" outcome=\"Meeting set\" tone=\"ok\"\n    move=\"Meeting\" milestone ago=\"today\" defaultOpen>…</TimelineItem>\n</Timeline>"
+  ],
+  "do": [
+    "Put the newest first and open it."
+  ],
+  "dont": [
+    "Colour a row without saying how it went."
+  ],
+  "synonyms": [
+    "history",
+    "events",
+    "activity feed"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

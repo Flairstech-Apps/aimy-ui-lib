@@ -1,0 +1,56 @@
+{
+  "name": "helper-agents",
+  "title": "Helper agents",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "Work AiMY hands to helper agents (Deep Agents' subagents) as cards under the step that started them: name, what it was asked, Working, Done or Didn't finish, its newest words or result, its own steps. A head counts how many are done; with five or more, finished cards fold.",
+  "lead": "Work AiMY hands to helper agents, each on its own card, under the step that started it.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/helper-agents/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/helper-agents.json",
+  "exports": [
+    {
+      "name": "HelperAgents",
+      "kind": "component",
+      "props": [
+        {
+          "name": "helpers",
+          "type": "Helper[]"
+        },
+        {
+          "name": "renderSteps",
+          "type": "(helper: Helper) => ReactNode",
+          "optional": true,
+          "description": "The helper's own steps, inside its card."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<HelperAgents helpers={helpersFrom(stream.subagents)}\n  renderSteps={(h) => <AgentSteps … />} />"
+  ],
+  "do": [
+    "Name each helper and what it was asked; say a failure on its own card.",
+    "Fold finished helpers when there are five or more."
+  ],
+  "dont": [
+    "Let one helper's failure stop the others, or hide it.",
+    "Draw a wall of cards that all look alike."
+  ],
+  "synonyms": [
+    "subagents",
+    "sub agents",
+    "parallel agents",
+    "multi agent"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "progress",
+    "agent-run"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "name": "popper-primitive",
+  "title": "Popper primitive",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "The floating panel the popup parts sit in: placed beside its control, flipped and shifted to stay on screen, with --available-height, --anchor-width and --transform-origin for the panel and data-side and data-align for its transition.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/popper-primitive.json",
+  "exports": [
+    {
+      "name": "PopperContent",
+      "kind": "component",
+      "props": [
+        {
+          "name": "side",
+          "type": "Side",
+          "optional": true
+        },
+        {
+          "name": "align",
+          "type": "Align",
+          "optional": true
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "optional": true,
+          "description": "Space kept clear of the window's edges. Default 8."
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "optional": true,
+          "description": "Flip to the other side and shift along the edge to stay on screen. Default true."
+        },
+        {
+          "name": "anchor",
+          "type": "Element | null"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "positioning",
+    "floating position"
+  ],
+  "dependsOn": [
+    "behaviors"
+  ]
+}

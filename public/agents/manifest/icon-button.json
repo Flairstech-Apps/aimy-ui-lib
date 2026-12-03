@@ -1,0 +1,59 @@
+{
+  "name": "icon-button",
+  "title": "Icon button",
+  "group": "Components",
+  "kind": "component",
+  "description": "A square control for an icon alone, with a required label that becomes its accessible name and tooltip. default sits on the raised surface with an edge; toolbar has no box until hovered and shows its on state (aria-pressed) in the accent. Sizes sm 28, md 32, lg 36.",
+  "lead": "A square control for an icon on its own. Because there are no words, it always carries a label: the name screen readers read and the tooltip people see.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/icon-button/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/icon-button.json",
+  "exports": [
+    {
+      "name": "IconButton",
+      "kind": "component",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | null",
+          "optional": true
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"toolbar\" | null",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "What the button does, in words. Read by screen readers and shown as the tooltip."
+        }
+      ],
+      "inherits": 289
+    },
+    {
+      "name": "iconButtonVariants",
+      "kind": "function",
+      "signature": "iconButtonVariants(props?: (ConfigVariants<{ variant: { default: string; toolbar: string; }; size: { sm: string; md: string; lg: string; }; }> & ClassProp) | undefined): string"
+    }
+  ],
+  "examples": [
+    "<IconButton label=\"Copy the summary\" onClick={copy}><Copy /></IconButton>\n<IconButton variant=\"toolbar\" label=\"Bold\" aria-pressed={isBold} onClick={toggleBold}><Bold /></IconButton>"
+  ],
+  "do": [
+    "Use an icon button only where the icon is unmistakable and space is short. Write the label as the action: Copy the summary."
+  ],
+  "dont": [
+    "Use an icon button for an important or unusual action. Give it words: use a Button."
+  ],
+  "synonyms": [
+    "icon only button",
+    "toolbar button"
+  ],
+  "instead": [
+    "button"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

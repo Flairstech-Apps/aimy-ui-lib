@@ -61,20 +61,37 @@ for (const g of groups) {
 }
 const others = registry.items.filter((i) => !listed.has(i.name) && i.type === "registry:component")
 
-// The same, as data: every component with its group and docs page.
-const components = []
+// The libraries and hooks no docs nav entry names (agent-mock, behaviors, a2ui …), so agents can find them too.
+const libs = registry.items.filter((i) => !listed.has(i.name) && (i.type === "registry:lib" || i.type === "registry:hook"))
+
+// The manifest: every registry item with its props (from the types), examples and Do/Don't lines (from its
+// docs page) and other words for it (agents/synonyms.json). One file per item for get_component; the search
+// fields fold into components.json.
+const navOf = new Map()
 for (const g of groups) {
   if (g.label === "Start here" || g.label === "Foundations") continue
-  for (const it of g.items) {
-    const name = it.href.replace(/^\/components\//, "").replace(/\/$/, "")
-    const item = byName.get(name)
-    if (item)
-      components.push({ name, title: it.label, group: g.label, description: item.description, docs: SITE + it.href })
-  }
+  for (const it of g.items) navOf.set(it.href.replace(/^\/components\//, "").replace(/\/$/, ""), { title: it.label, group: g.label, href: it.href })
 }
-for (const i of others) {
-  components.push({ name: i.name, title: i.title, group: "Also in the registry", description: i.description })
-}
+const { buildManifest } = await import("./component-manifest.mjs")
+const synonyms = JSON.parse(read("agents/synonyms.json"))
+delete synonyms.$comment
+for (const k of Object.keys(synonyms))
+  if (!byName.has(k)) delete synonyms[k] // words kept for a part not built yet
+const manifest = await buildManifest({ registry, nav: navOf, synonyms, site: SITE })
+// Nav order first (as the docs list them), then the rest.
+const order = [...navOf.keys()]
+manifest.sort((a, b) => (order.includes(a.name) ? order.indexOf(a.name) : 1e4) - (order.includes(b.name) ? order.indexOf(b.name) : 1e4))
+const components = manifest.map((m) => ({
+  name: m.name,
+  title: m.title,
+  group: m.group,
+  kind: m.kind,
+  description: m.description,
+  ...(m.docs ? { docs: m.docs } : {}),
+  words: [...m.synonyms, ...m.exports.slice(0, 12).map((e) => e.name)],
+  ...(m.do.length ? { use: m.do.slice(0, 2) } : {}),
+  ...(m.instead ? { instead: m.instead } : {}),
+}))
 
 if (others.length) {
   index.push("### Also in the registry", "")
@@ -160,6 +177,16 @@ if (others.length)
     slug: "also-in-the-registry",
     count: others.length,
     lines: others.map((i) => `- **${i.title}** (\`@aimy/${i.name}\`): ${firstSentence(i.description)}`),
+  })
+if (libs.length)
+  families.push({
+    title: "Libraries and hooks",
+    slug: "libraries-and-hooks",
+    count: libs.length,
+    lines: libs.map((i) => {
+      const docs = manifest.find((m) => m.name === i.name)?.docs
+      return `- **${i.title}** (\`@aimy/${i.name}\`): ${firstSentence(i.description)}${docs ? ` ${docs}` : ""}`
+    }),
   })
 
 const refFiles = {}
@@ -257,6 +284,7 @@ for (const [f, text] of Object.entries(refFiles)) {
   out[`package/ui/agents/reference/${f}`] = text
 }
 out["public/agents/components.json"] = JSON.stringify(components, null, 2) + "\n"
+for (const m of manifest) out[`public/agents/manifest/${m.name}.json`] = JSON.stringify(m, null, 2) + "\n"
 // The library's own file names, so the doctrine checks read a copied-in component as library code.
 {
   const names = new Set()

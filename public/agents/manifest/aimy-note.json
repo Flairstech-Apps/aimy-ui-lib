@@ -1,0 +1,59 @@
+{
+  "name": "aimy-note",
+  "title": "AiMY note",
+  "group": "AI: memory",
+  "kind": "component",
+  "description": "A sentence from AiMY on a record or card with where it came from (Sales' .b-aimy): the mark, one useful sentence, the source line, one optional control. Variants quiet, gap, lead.",
+  "lead": "One useful sentence from AiMY on a record, and what it read it from.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/aimy-note/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/aimy-note.json",
+  "exports": [
+    {
+      "name": "AimyNote",
+      "kind": "component",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode"
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "optional": true,
+          "description": "What AiMY read this from. Leave out on a board card."
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "One control under it."
+        },
+        {
+          "name": "variant",
+          "type": "\"gap\" | \"default\" | \"quiet\" | \"lead\"",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<AimyNote from=\"this record’s own history\">3 attempts and nobody has picked up.</AimyNote>"
+  ],
+  "do": [
+    "Say what AiMY read it from."
+  ],
+  "dont": [
+    "Put an AI sentence on a record with no source."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark"
+  ]
+}

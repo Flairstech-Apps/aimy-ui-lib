@@ -1,0 +1,122 @@
+{
+  "name": "field",
+  "title": "Inputs",
+  "group": "Forms",
+  "kind": "component",
+  "description": "Wraps a form control with its label above and help or an error below, and wires them up: the control gets the id, aria-describedby and aria-invalid. A new error makes the control shake once (transitions.dev 12); the message stays until fixed. Never use a placeholder as a label. Pass id to link an ErrorSummary to the control. FieldRow lays fields side by side on shared rows (subgrid), so every control on a line starts at the same height whatever its label or help wraps to.",
+  "lead": "A label above, the control, then help or the error below. Two looks: a box for settings and pages, a line for forms inside dialogs and AiMY panels.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/field/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/field.json",
+  "exports": [
+    {
+      "name": "useField",
+      "kind": "function",
+      "signature": "useField(): FieldContextValue | null",
+      "description": "Inside a Field, gives a control its id, aria-describedby and aria-invalid."
+    },
+    {
+      "name": "useShake",
+      "kind": "function",
+      "signature": "useShake<T extends HTMLElement>(error: string | undefined): RefObject<T | null>",
+      "description": "Shakes the control once each time a new error message appears (transitions.dev 12). Returns a ref for the element that should move."
+    },
+    {
+      "name": "Field",
+      "kind": "component",
+      "props": [
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "help",
+          "type": "string",
+          "optional": true,
+          "description": "Shown under the control while there is no error."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "optional": true,
+          "description": "Shown under the control in the error ink; also marks the control invalid."
+        },
+        {
+          "name": "optional",
+          "type": "boolean",
+          "optional": true,
+          "description": "Adds \"Optional\" after the label. Required is the default and needs no mark."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": "The control's id, so an ErrorSummary can link to it. Generated when left out."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "FieldRow",
+      "kind": "component",
+      "description": "Fields side by side. Each Field's label, control and help sit on rows shared across the line (CSS subgrid), so a label or help that wraps in one field never pushes its control below its neighbours': every control on a line starts at the same height. Lays out as many columns as fit at `min` wide, an…",
+      "props": [
+        {
+          "name": "min",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "controlStyles",
+      "kind": "value",
+      "type": "{ readonly base: readonly [\"t-input w-full min-w-0 font-sans text-base text-ink placeholder:text-ink-placeholder\", \"dis…",
+      "description": "Shared look for text controls. box: Knowledge's .set2-fld. line: the underline both products use in forms."
+    }
+  ],
+  "examples": [
+    "<Field label=\"Contact name\" error={errors.name}>\n  <Input value={name} onChange={e => setName(e.target.value)} />\n</Field>\n<Field label=\"Notes\" help=\"AiMY drafts the reply from this.\" optional>\n  <Textarea rows={2} />\n</Field>\n\n// side by side: every box on a line starts at one height\n<FieldRow>\n  <Field label=\"Monthly base Gross (EGP)\"><Input /></Field>\n  <Field label=\"Paid days\" help=\"Of the 30 in the month.\"><Input /></Field>\n</FieldRow>\n<Field label=\"Auth token\">\n  <PasswordField secretName=\"the token\" />\n</Field>"
+  ],
+  "do": [
+    "Put the label above the field and say what is wrong and how to fix it: It still needs a name.",
+    "Mark the optional fields and leave required ones plain.",
+    "Put fields side by side in a FieldRow, so every box on a line starts at the same height whatever its label or help wraps to.",
+    "Keep a label short enough for one line, and put the unit or the rule in help: Insured wage, help Per month, in EGP."
+  ],
+  "dont": [
+    "Use the placeholder as the label, or write Invalid input.",
+    "Put a red asterisk on every required field.",
+    "Lay Fields out in your own grid or flex row: one label that wraps to two lines drops its box below its neighbours'.",
+    "Load the label with the unit and the period until it wraps: Other deductions (EGP per month)."
+  ],
+  "synonyms": [
+    "form field",
+    "label",
+    "help text",
+    "error message",
+    "form row",
+    "fields side by side",
+    "form grid"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

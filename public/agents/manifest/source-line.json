@@ -1,0 +1,36 @@
+{
+  "name": "source-line",
+  "title": "SourceLine",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "Where an answer's facts came from, in one plain line under it (Sales' .s-ans-cite): 'From your last 3 calls'. For numbered citations use SourceList.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/citation/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/source-line.json",
+  "exports": [
+    {
+      "name": "SourceLine",
+      "kind": "component",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<p>Not once the licence is activated<Citation n={1} source={docs[0]} onFlag={flag} />.</p>\n<SourceList sources={docs} onOpen={openDoc} />\n<SourceList variant=\"drawer\" sources={docs} onOpen={openDoc} />\n<SourceLine>From your last 3 calls</SourceLine>"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "streaming-text",
+  "title": "Streaming text",
+  "group": "AI: conversation",
+  "kind": "component",
+  "description": "Text that arrives over time: pass the text so far and streaming. Each new word resolves from a 1px blur, 60ms apart (transitions.dev streaming text, 30); text present at mount shows at once. No caret. Reduced motion shows words as they come.",
+  "lead": "An answer arriving word by word, each word resolving into place.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/streaming-text/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/streaming-text.json",
+  "exports": [
+    {
+      "name": "StreamingText",
+      "kind": "component",
+      "props": [
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "streaming",
+          "type": "boolean",
+          "optional": true,
+          "description": "True while more text may still arrive."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<StreamingText text={partial} streaming={!done} />"
+  ],
+  "do": [
+    "Pass the text so far and let the component pace it."
+  ],
+  "dont": [
+    "Animate characters with a typing caret."
+  ],
+  "synonyms": [
+    "typing effect",
+    "streaming answer",
+    "token stream"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

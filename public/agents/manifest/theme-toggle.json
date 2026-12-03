@@ -1,0 +1,38 @@
+{
+  "name": "theme-toggle",
+  "title": "ThemeToggle",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "The one-click light/dark switch from the AiMY topnav. Sun and moon cross-fade with the transitions.dev icon swap. Has an accessible name that says which theme it switches to.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/app-shell/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/theme-toggle.json",
+  "exports": [
+    {
+      "name": "ThemeToggle",
+      "kind": "component",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<AppShell\n  topnav={<Topnav logo={<AimyMark variant=\"lockup\" />} products={products}\n    actions={<><ThemeToggle /><NotificationCenter items={items} /><UserMenu name=\"Engy Hassan\" role=\"Account executive\">…</UserMenu></>} />}\n  rail={<Rail foot={<RailLink icon={<Settings />} href=\"/console\">Console</RailLink>}>…</Rail>}>\n  <Page><PageHead title=\"Today\" stamp=\"Read 09:12\" /></Page>\n</AppShell>"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "dark mode",
+    "light mode",
+    "theme switch"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "use-theme",
+    "icon-button"
+  ]
+}

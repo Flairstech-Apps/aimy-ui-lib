@@ -1,0 +1,56 @@
+{
+  "name": "entry-action",
+  "title": "Entry action",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "An action that declares how it behaves (doctrine §3); mode is required so an unclassified action does not compile. direct = primary (completes in place, offers Undo; one per surface), review = secondary (shows a proposal), investigate and prompt = tertiary text (open a conversation). aimy puts the AiMY mark on actions AiMY carries out.",
+  "lead": "Every action says how it will behave: do it now, show a proposal, or open a conversation.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/entry-action/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/entry-action.json",
+  "exports": [
+    {
+      "name": "EntryAction",
+      "kind": "component",
+      "props": [
+        {
+          "name": "mode",
+          "type": "EntryMode"
+        },
+        {
+          "name": "aimy",
+          "type": "boolean",
+          "optional": true,
+          "description": "AiMY carries the action out: its mark leads the label."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "A Lucide icon before the label, when the action has one."
+        }
+      ],
+      "inherits": 290
+    }
+  ],
+  "examples": [
+    "<EntryAction mode=\"direct\" onClick={archive}>Archive it</EntryAction>\n<EntryAction mode=\"review\" onClick={propose}>Re-sync</EntryAction>\n<EntryAction mode=\"investigate\" aimy onClick={compare}>Compare</EntryAction>"
+  ],
+  "do": [
+    "Classify every action, and keep one direct action per surface."
+  ],
+  "dont": [
+    "Make a reviewed change look like a direct one."
+  ],
+  "synonyms": [
+    "action types",
+    "investigate",
+    "prompt",
+    "direct action"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark",
+    "ai-types"
+  ]
+}

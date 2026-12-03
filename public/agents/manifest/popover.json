@@ -1,0 +1,165 @@
+{
+  "name": "popover",
+  "title": "Popover",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "A small panel tied to a control, for a few fields or an explanation with a button. Moves focus inside; Escape or an outside click closes and returns focus. Opens with transitions.dev menu dropdown (05).",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tooltip/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/popover.json",
+  "exports": [
+    {
+      "name": "PopoverContent",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "forceMount",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "side",
+          "type": "Side",
+          "optional": true
+        },
+        {
+          "name": "align",
+          "type": "Align",
+          "optional": true
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenAutoFocus",
+          "type": "(e: Event) => void",
+          "optional": true
+        },
+        {
+          "name": "onCloseAutoFocus",
+          "type": "(e: Event) => void",
+          "optional": true
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "(e: KeyboardEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "(e: OutsideEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onFocusOutside",
+          "type": "(e: OutsideEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onInteractOutside",
+          "type": "(e: OutsideEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Names the panel for screen readers when it has no visible heading."
+        }
+      ],
+      "inherits": 279
+    },
+    {
+      "name": "Popover",
+      "kind": "component",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "PopoverTrigger",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 290
+    },
+    {
+      "name": "PopoverClose",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 290
+    }
+  ],
+  "examples": [
+    "<Tooltip content=\"Call Kestrel Logistics\">\n  <IconButton label=\"Call\"><Phone /></IconButton>\n</Tooltip>\n<InfoTip label=\"About relevance\" content=\"How closely a document matches…\" />\n<Popover>\n  <PopoverTrigger asChild><Button>Why this score</Button></PopoverTrigger>\n  <PopoverContent label=\"About this score\">…</PopoverContent>\n</Popover>"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "popup",
+    "flyout",
+    "floating panel",
+    "callout"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "popover-primitive"
+  ]
+}

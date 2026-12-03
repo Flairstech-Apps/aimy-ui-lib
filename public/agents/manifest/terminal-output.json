@@ -1,0 +1,61 @@
+{
+  "name": "terminal-output",
+  "title": "Terminal output",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "A command AiMY ran and what it printed: the command with Copy, Running, Finished or Failed with its exit code in words, and the output in mono, wrapping, held to a height.",
+  "lead": "A command AiMY ran and what it printed.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/terminal-output/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/terminal-output.json",
+  "exports": [
+    {
+      "name": "TerminalOutput",
+      "kind": "component",
+      "props": [
+        {
+          "name": "command",
+          "type": "string"
+        },
+        {
+          "name": "output",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "\"failed\" | \"running\" | \"finished\""
+        },
+        {
+          "name": "exitCode",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<TerminalOutput command=\"pnpm test\" output={log} status=\"failed\" exitCode={1} />"
+  ],
+  "do": [
+    "Say in words whether it is running, finished or failed."
+  ],
+  "dont": [
+    "Leave the colour codes in the output."
+  ],
+  "synonyms": [
+    "console",
+    "logs",
+    "command output",
+    "shell"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "copy-button",
+    "button"
+  ]
+}

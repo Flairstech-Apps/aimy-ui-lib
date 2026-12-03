@@ -1,0 +1,91 @@
+{
+  "name": "choice-slider",
+  "title": "Choice slider",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "A number AiMY asks the person to choose, on the browser's own range control, with the value and what it means in words beside it and a button named with the value.",
+  "lead": "A number AiMY asks the person to choose, with what each value means.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/choice-slider/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/choice-slider.json",
+  "exports": [
+    {
+      "name": "ChoiceSlider",
+      "kind": "component",
+      "props": [
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "min",
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "type": "number"
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": "Shown after the value: \"%\", \" contacts\". Prefix units go in format."
+        },
+        {
+          "name": "format",
+          "type": "(v: number) => string",
+          "optional": true
+        },
+        {
+          "name": "means",
+          "type": "(v: number) => string",
+          "optional": true,
+          "description": "What this value means, in words."
+        },
+        {
+          "name": "onPick",
+          "type": "(v: number) => void"
+        },
+        {
+          "name": "picked",
+          "type": "number",
+          "optional": true,
+          "description": "Already chosen (from history)."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<ChoiceSlider label=\"Discount\" min={0} max={30} step={5} defaultValue={10} unit=\"%\"\n  means={(v) => `About £${v * 420} off`} onPick={(v) => answer(v)} />"
+  ],
+  "do": [
+    "Say what the value means beside it."
+  ],
+  "dont": [
+    "Show a bare number."
+  ],
+  "synonyms": [
+    "slider",
+    "range",
+    "pick a number"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button"
+  ]
+}

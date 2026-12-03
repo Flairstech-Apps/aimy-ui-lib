@@ -1,0 +1,86 @@
+{
+  "name": "staged-changes",
+  "title": "Staged changes",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "AiMY's suggested values tried on the real fields: StagingProvider, useStaged per field, useStaging().stage(changes) to fill them; StagedNote under each changed field (\"AiMY changed this from Draft\", Keep, Put back) and StagedBar for the form (Keep all, Put all back with Undo). The person's own edit to a staged field keeps it.",
+  "lead": "AiMY's suggested values tried on the real fields, each one yours to keep or put back.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/staged-changes/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/staged-changes.json",
+  "exports": [
+    {
+      "name": "StagingProvider",
+      "kind": "component",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "useStaged",
+      "kind": "function",
+      "signature": "useStaged(id: string, field: Field): { id: string; value: unknown; staged: Entry | undefined; set: (v: unknown) => void; keep: () => void | undefined; putBack: () => void | undefined; show: (v: unknown) => string; }",
+      "description": "One field that AiMY can fill. Pass the field's value and setter; use the returned `set` for the person's own edits, so staging knows the person took the value."
+    },
+    {
+      "name": "useStaging",
+      "kind": "function",
+      "signature": "useStaging(): { entries: Entry[]; stage: (changes: { id: string; value: unknown; }[]) => number; keepAll: () => void; putAllBack: () => void; }",
+      "description": "Staging for the whole form: stage AiMY's values, keep or put back all of them."
+    },
+    {
+      "name": "StagedNote",
+      "kind": "component",
+      "description": "Under a field AiMY changed: what it was, and Keep or Put back. Draws nothing when the field isn't staged.",
+      "props": [
+        {
+          "name": "field",
+          "type": "{ id: string; value: unknown; staged: Entry | undefined; set: (v: unknown) => void; keep: () => void | undefined; putBack: () => void | undefined; show: (v: un…"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "StagedBar",
+      "kind": "component",
+      "description": "Above the form while AiMY's values are on it: how many, and Keep all or Put all back (with Undo).",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<StagingProvider>\n  <StagedBar />\n  <Input value={stage.value} onChange={(e) => stage.set(e.target.value)} />\n  <StagedNote field={stage} />\n</StagingProvider>\nconst stage = useStaged(\"stage\", { label: \"Stage\", value, onChange: setValue })\nuseStaging().stage([{ id: \"stage\", value: \"Negotiation\" }])"
+  ],
+  "do": [
+    "Show AiMY's values on the fields they change, saying what each was before.",
+    "Let the person edit a staged field: their edit keeps it."
+  ],
+  "dont": [
+    "Save AiMY's values before the person keeps them.",
+    "Lock a field while AiMY's value is on it."
+  ],
+  "synonyms": [
+    "suggested edits",
+    "preview changes",
+    "try on fields",
+    "keep or put back"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark",
+    "button",
+    "toast"
+  ]
+}

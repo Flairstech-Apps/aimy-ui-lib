@@ -1,0 +1,57 @@
+{
+  "name": "shortcuts",
+  "title": "Shortcuts",
+  "group": "Components",
+  "kind": "lib",
+  "description": "Keyboard shortcuts written once and shown right on every platform: formatShortcut (\"Ctrl K\", \"⌘K\"), ariaKeyshortcuts, matchesShortcut, useShortcut (skips unmodified keys while typing), and useAvoidKeyboard, which keeps bottom bars above a phone's on-screen keyboard through --keyboard-inset.",
+  "lead": "Keyboard shortcuts written once, shown and announced right everywhere.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/shortcuts/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/shortcuts.json",
+  "exports": [
+    {
+      "name": "formatShortcut",
+      "kind": "function",
+      "signature": "formatShortcut(shortcut: string, mac?: boolean): string",
+      "description": "\"mod+k\" as a person reads it: \"Ctrl K\" on Windows and Linux, \"⌘K\" on a Mac."
+    },
+    {
+      "name": "ariaKeyshortcuts",
+      "kind": "function",
+      "signature": "ariaKeyshortcuts(shortcut: string, mac?: boolean): string",
+      "description": "The aria-keyshortcuts value: \"Control+K\" or \"Meta+K\"."
+    },
+    {
+      "name": "matchesShortcut",
+      "kind": "function",
+      "signature": "matchesShortcut(e: Pick<KeyboardEvent, \"key\" | \"ctrlKey\" | \"metaKey\" | \"altKey\" | \"shiftKey\">, shortcut: string, mac?: boolean): boolean",
+      "description": "Whether a key event is the shortcut."
+    },
+    {
+      "name": "useShortcut",
+      "kind": "function",
+      "signature": "useShortcut(shortcut: string, run: (e: KeyboardEvent) => void, enabled?: boolean): void",
+      "description": "Runs on the shortcut anywhere on the page. A shortcut without a modifier is skipped while the person types in a field."
+    },
+    {
+      "name": "useAvoidKeyboard",
+      "kind": "function",
+      "signature": "useAvoidKeyboard(): void",
+      "description": "Keeps what is fixed to the bottom of a phone's screen above the on-screen keyboard (Vercel UI SDK's bindAvoidKeyboard): sets --keyboard-inset on the page to the keyboard's height while it is open, 0 otherwise. Add it to the offset of a float bar: bottom: calc(1rem + var(--safe-bottom) + var(--keybo…"
+    }
+  ],
+  "examples": [
+    "useShortcut(\"mod+k\", () => setOpen(true))\n<button aria-keyshortcuts={ariaKeyshortcuts(\"mod+k\")}>Search <Kbd keys={formatShortcut(\"mod+k\").split(\" \")} /></button>\nuseAvoidKeyboard()   // then: bottom: calc(1rem + var(--safe-bottom) + var(--keyboard-inset, 0px))"
+  ],
+  "do": [
+    "Write mod for Command or Ctrl, once."
+  ],
+  "dont": [
+    "Show Ctrl on a Mac."
+  ],
+  "synonyms": [
+    "keyboard shortcut",
+    "hotkeys",
+    "keybinding"
+  ],
+  "dependsOn": []
+}

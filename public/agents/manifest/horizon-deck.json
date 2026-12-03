@@ -1,0 +1,61 @@
+{
+  "name": "horizon-deck",
+  "title": "Horizon deck",
+  "group": "Presentations",
+  "kind": "component",
+  "description": "A presentation told on the orb's horizon: the orb rises on the cover, then hops along the horizon from moment to moment, drawing its path in the sky, rippling the ground where it lands and raising that date onto a glass chip. A headline and a line or two per slide, for keynotes, launches and all-hands. Pass a story: cover, two to seven moments (chapter, an optional when, title and body or a figure with its unit, notes), close.",
+  "lead": "A presentation told on the orb's horizon. The orb rises on the cover, then hops along the horizon from moment to moment, and the AiMY mark flies to the header and back for the close. For keynotes, launches and all-hands.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/horizon-deck/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/horizon-deck.json",
+  "exports": [
+    {
+      "name": "HorizonDeck",
+      "kind": "component",
+      "description": "A deck told on the orb's horizon: cover, moments along the timeline, close.",
+      "props": [
+        {
+          "name": "story",
+          "type": "HorizonStory"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onProblems",
+          "type": "(problems: string[]) => void",
+          "optional": true,
+          "description": "Gets what deckProblems finds and what runs over on the drawn slides. Without it they go to the console in development."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<HorizonDeck\n  story={{\n    cover: { kicker: \"Q4 review\", title: \"From two products to one system.\", when: \"November 2026\", notes: \"Open with the problem.\" },\n    moments: [\n      { when: \"27 Oct\", chapter: \"The plan\", title: \"We started with a plan, not code.\", body: \"Every decision written down first.\" },\n      { when: \"29 Oct\", chapter: \"1.0.0\", figure: { value: 113, means: \"parts, each naming the product it came from\" } },\n      { chapter: \"Pilot\", figure: { value: 1.4, prefix: \"$\", suffix: \"M\", means: \"pipeline added in six weeks, against none before\" } },\n      { when: \"11 Nov\", chapter: \"Patches\", title: \"Production found what the docs missed.\", notes: \"Name the three fixes.\" },\n    ],\n    close: { title: \"Knowledge to\", turn: \"Action.\", sub: \"Every insight comes with a next step.\", action: { label: \"Browse the parts\", href: \"/start/\" } },\n  }}\n/>"
+  ],
+  "do": [
+    "Give each slide one headline and at most two lines under it. When there is more to say, add a moment.",
+    "Make every figure say what it means: the number, then what it counts."
+  ],
+  "dont": [
+    "Fill a slide with a list. The horizon is for a story told aloud; a deck people read alone is the Two lanes deck.",
+    "Put a bare number on a slide, or one nobody can act on."
+  ],
+  "synonyms": [
+    "slides",
+    "presentation",
+    "deck",
+    "keynote",
+    "story deck"
+  ],
+  "dependsOn": [
+    "deck",
+    "orb"
+  ]
+}

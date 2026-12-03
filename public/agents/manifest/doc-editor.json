@@ -1,0 +1,233 @@
+{
+  "name": "doc-editor",
+  "title": "Writing tools",
+  "group": "Documents",
+  "kind": "component",
+  "description": "Knowledge's writing tools: SelectionMenu (Bold, Italic, Underline, then what AiMY can do with the selected words), WritingToolbar (add a block, formats, headings, lists, quote, undo, redo, AiMY), BlockMenu ('+' or '/' on an empty line) and AiMenu (AiMY for the whole document), wired together in DocEditor over a contenteditable body. Menus stay on the page, flip above a selection with no room below, close on Escape and move with the arrow keys. AiMY's proposals go to Suggestion, never into the text directly.",
+  "lead": "The tools for writing a document: on a selection, above the line you are on, and for the whole document.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/doc-editor/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/doc-editor.json",
+  "exports": [
+    {
+      "name": "DocEditor",
+      "kind": "component",
+      "props": [
+        {
+          "name": "html",
+          "type": "string",
+          "description": "The body to start from, as HTML. The editor owns it after that; read changes from onChange."
+        },
+        {
+          "name": "onChange",
+          "type": "(html: string) => void",
+          "optional": true
+        },
+        {
+          "name": "selectionActions",
+          "type": "string[]",
+          "optional": true,
+          "description": "What AiMY can do with selected words; the first is the primary."
+        },
+        {
+          "name": "onSelectionAction",
+          "type": "(label: string, text: string) => void",
+          "optional": true
+        },
+        {
+          "name": "docActions",
+          "type": "string[]",
+          "optional": true,
+          "description": "What AiMY can do with the whole document, under the toolbar's AiMY."
+        },
+        {
+          "name": "onDocAction",
+          "type": "(label: string) => void",
+          "optional": true
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "optional": true,
+          "description": "Reading an old version: no tools, no editing."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "SelectionMenu",
+      "kind": "component",
+      "props": [
+        {
+          "name": "active",
+          "type": "Partial<Record<Format, boolean>>",
+          "optional": true
+        },
+        {
+          "name": "onFormat",
+          "type": "(f: Format) => void"
+        },
+        {
+          "name": "actions",
+          "type": "string[]",
+          "optional": true,
+          "description": "What AiMY can do with the selected words; the first is the primary."
+        },
+        {
+          "name": "onAction",
+          "type": "(label: string) => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "WritingToolbar",
+      "kind": "component",
+      "props": [
+        {
+          "name": "active",
+          "type": "Partial<Record<Format, boolean>>",
+          "optional": true
+        },
+        {
+          "name": "onFormat",
+          "type": "(f: Format) => void"
+        },
+        {
+          "name": "onUndo",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onRedo",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onAdd",
+          "type": "() => void",
+          "optional": true,
+          "description": "\"+\": opens the block menu."
+        },
+        {
+          "name": "ai",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The AiMY button: an AiMenu goes here."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "BlockMenu",
+      "kind": "component",
+      "props": [
+        {
+          "name": "onPick",
+          "type": "(f: Format) => void"
+        },
+        {
+          "name": "onClose",
+          "type": "() => void"
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "optional": true,
+          "description": "Opened by a key or a press: focus goes to the first block."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "AiMenu",
+      "kind": "component",
+      "description": "What AiMY can do with the whole document, opening from its trigger (the toolbar's AiMY, or \"Draft with AiMY\").",
+      "props": [
+        {
+          "name": "items",
+          "type": "string[]"
+        },
+        {
+          "name": "onPick",
+          "type": "(label: string) => void"
+        },
+        {
+          "name": "trigger",
+          "type": "\"start\" | \"toolbar\"",
+          "optional": true,
+          "description": "toolbar: the toolbar's AiMY button. start: \"Draft with AiMY\" on a blank document."
+        }
+      ]
+    },
+    {
+      "name": "applyFormat",
+      "kind": "function",
+      "signature": "applyFormat(f: Format): void",
+      "description": "Runs a format on the current selection, the way Knowledge does (the browser's editing commands)."
+    },
+    {
+      "name": "cleanHtml",
+      "kind": "function",
+      "signature": "cleanHtml(html: string): Node[]",
+      "description": "Parses html inertly (nothing runs or loads) and keeps only the editor's own tags."
+    }
+  ],
+  "examples": [
+    "<DocEditor html={body} onChange={save}\n  selectionActions={[\"Rewrite\", \"Shorten\", \"Find a source\"]} onSelectionAction={(label, text) => propose(label, text)}\n  docActions={[\"Rewrite for support agents\", \"Shorten\", \"Fill the gaps\"]} onDocAction={propose} />"
+  ],
+  "do": [
+    "Show what AiMY proposes as a change to accept."
+  ],
+  "dont": [
+    "Let AiMY rewrite the body in place."
+  ],
+  "synonyms": [
+    "rich text",
+    "editor",
+    "wysiwyg",
+    "text editor"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark",
+    "popover-primitive"
+  ]
+}

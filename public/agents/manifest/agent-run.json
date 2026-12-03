@@ -1,0 +1,138 @@
+{
+  "name": "agent-run",
+  "title": "Agent runs",
+  "group": "AI: actions",
+  "kind": "lib",
+  "description": "What an agent run shows a person, and adapters from LangChain (LangChain 1.x, LangGraph, Deep Agents) to it: planFromTodos (write_todos), stepsFromToolCalls (running, finished, error into AgentSteps rows, never blank), reviewFromInterrupt and toResume (human-in-the-loop approve, edit, reject, respond, camelCase or snake_case), reasoningFrom (provider reasoning summaries only, empty blocks dropped), textFrom, refusalFrom and endedAs (normalized_finish_reason into a Message status). Also planToTodos, describeRun, helpersFrom, shouldAsk, toInterruptOn and since.",
+  "lead": "An agent at work, the way a person follows it: its plan, what it is doing, what it is thinking, what it needs you to decide, and how it ended.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-run/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/agent-run.json",
+  "exports": [
+    {
+      "name": "planFromTodos",
+      "kind": "function",
+      "signature": "planFromTodos(todos: unknown): PlanItem[]",
+      "description": "`stream.values.todos` (Deep Agents, TodoListMiddleware) as plan items. Empty or malformed entries are dropped."
+    },
+    {
+      "name": "stepsFromToolCalls",
+      "kind": "function",
+      "signature": "stepsFromToolCalls(calls: ToolCallLike[], describe?: DescribeTool | undefined): { id: string; label: string; result?: string | undefined; state: \"done\" | \"live\" | \"fail\"; }[]",
+      "description": "Tool calls as AgentSteps rows: running is live, finished is done with what it found, an error fails with its reason. The same call changes in place, so key by its id. Never a blank row: with no describe, the tool's name is said in words (\"Search contacts\")."
+    },
+    {
+      "name": "reviewFromInterrupt",
+      "kind": "function",
+      "signature": "reviewFromInterrupt(value: unknown, words?: ((name: string, args: Record<string, unknown>) => Partial<Pick<ReviewAction, \"title\" | \"verb\" | \"labels\">>) | undefined): ReviewAction[]",
+      "description": "LangChain's interrupt (`stream.interrupt.value` in React, or `result[\"__interrupt__\"][0].value` in Python) as review actions. Takes camelCase (actionRequests, reviewConfigs, allowedDecisions) or snake_case (action_requests, review_configs, allowed_decisions). Returns [] for an interrupt that isn't …"
+    },
+    {
+      "name": "toResume",
+      "kind": "function",
+      "signature": "toResume(decisions: ReviewDecision[], actions: ReviewAction[], opts?: { case?: \"camel\" | \"snake\" | undefined; }): { decisions: ({ type: string; message?: undefined; edited_action?: undefined; editedAction?: undefined; } | { type: \"reject\" | \"respond\"; message: string; edited_action?: undefined; edi…",
+      "description": "The decisions as LangChain's resume value, one per action in the same order: `stream.submit(null, { command: { resume: toResume(d, a) } })`, or `Command(resume=to_resume)` with `case: \"snake\"` for a Python backend."
+    },
+    {
+      "name": "reasoningFrom",
+      "kind": "function",
+      "signature": "reasoningFrom(message: unknown): string",
+      "description": "The reasoning summary the model provider sent, from a message or its content blocks: standard `reasoning` blocks, and OpenAI's `summary_text` parts. Empty blocks are dropped; several are joined as paragraphs. Only what the provider sends as a summary is meant to be shown: keep raw thinking and encr…"
+    },
+    {
+      "name": "textFrom",
+      "kind": "function",
+      "signature": "textFrom(message: unknown): string",
+      "description": "The answer's words, from a message or its content blocks."
+    },
+    {
+      "name": "refusalFrom",
+      "kind": "function",
+      "signature": "refusalFrom(message: unknown): string | undefined",
+      "description": "The provider's refusal, if the model refused: its text, which may be empty. Undefined when it didn't refuse."
+    },
+    {
+      "name": "endedAs",
+      "kind": "function",
+      "signature": "endedAs(reason: unknown): { status: TurnStatus; note?: string | undefined; }",
+      "description": "How a turn ended, from LangChain's `response_metadata.normalized_finish_reason` (stop, length, context_exceeded, tool_call, content_filter, refusal, error, other): the Message status, and the sentence to say when it isn't plain."
+    },
+    {
+      "name": "planProgress",
+      "kind": "function",
+      "signature": "planProgress(items: PlanItem[]): { done: number; total: number; current: PlanItem | undefined; }",
+      "description": "How far the plan is: done items, all items, and the one in progress."
+    },
+    {
+      "name": "planToTodos",
+      "kind": "function",
+      "signature": "planToTodos(items: PlanItem[]): { content: string; status: PlanStatus; }[]",
+      "description": "A plan a person changed, as write_todos' list, to send back with the next message or as the agent's state."
+    },
+    {
+      "name": "describeRun",
+      "kind": "function",
+      "signature": "describeRun(run: { plan?: PlanItem[] | undefined; steps?: { label: string; state: \"done\" | \"live\" | \"fail\" | \"wait\"; }[] | undefined; waiting?: number | undefined; running?: boolean | undefined; }): string",
+      "description": "The sentence a person reads when they ask what AiMY is doing: from the plan, the steps and what waits on them. Never a guess."
+    },
+    {
+      "name": "helpersFrom",
+      "kind": "function",
+      "signature": "helpersFrom(subagents: unknown): Helper[]",
+      "description": "`stream.subagents` (Deep Agents' discovery snapshots, a Map or an array) as helpers."
+    },
+    {
+      "name": "shouldAsk",
+      "kind": "function",
+      "signature": "shouldAsk(rules: ActionRule[], name: string, args?: Record<string, unknown>): boolean",
+      "description": "Whether AiMY must ask before this call. Unknown tools and locked rules always ask."
+    },
+    {
+      "name": "toInterruptOn",
+      "kind": "function",
+      "signature": "toInterruptOn(rules: ActionRule[]): Record<string, false | { allowed_decisions: ReviewDecisionType[]; limit?: { arg: string; over: number; } | undefined; }>",
+      "description": "The rules as LangChain's `interrupt_on` (HumanInTheLoopMiddleware, Deep Agents): \"tell\" tools don't interrupt; the rest allow approve, edit and reject (locked ones approve and reject only). Rules with a limit carry it as `limit`, for the backend's `when` predicate: ask only when `args[limit.arg] > …"
+    },
+    {
+      "name": "since",
+      "kind": "function",
+      "signature": "since(then: number | Date, now?: number): string",
+      "description": "\"2 hours\", \"5 minutes\", \"a moment\": how long since then, in words."
+    },
+    {
+      "name": "asArgs",
+      "kind": "function",
+      "signature": "asArgs(v: unknown): Record<string, unknown>",
+      "description": "A tool call's arguments as an object; anything else reads as none."
+    },
+    {
+      "name": "actionWords",
+      "kind": "function",
+      "signature": "actionWords(name: string): string",
+      "description": "The tool name as words, for an action with no title: \"send_email\" reads \"Send email\"."
+    }
+  ],
+  "examples": [],
+  "do": [
+    "Show the whole run in the canvas, above AiMY's words: plan, reasoning summary, steps, then anything waiting on the person.",
+    "Ask before anything with side effects, in the thread, with the exact values.",
+    "Say a step failed or a source didn't answer, first and plainly, and leave its plan item open.",
+    "Show the summary the model provider sends."
+  ],
+  "dont": [
+    "Put the run in a side sheet or a panel of its own, or hide it behind a spinner.",
+    "Ask before reading. Read-only calls run without asking, so people only see what needs a decision.",
+    "Say AiMY did something without the tool result to show for it, or tick a step that didn't finish.",
+    "Show raw chain-of-thought, encrypted reasoning or a token count."
+  ],
+  "synonyms": [
+    "langchain",
+    "langgraph",
+    "usestream",
+    "agent adapter",
+    "interrupt",
+    "deep agents"
+  ],
+  "dependsOn": [
+    "ai-types"
+  ]
+}

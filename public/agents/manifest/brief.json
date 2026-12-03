@@ -1,0 +1,213 @@
+{
+  "name": "brief",
+  "title": "Brief",
+  "group": "AI: memory",
+  "kind": "component",
+  "description": "What AiMY has to say at the top of a page, from parts: Brief (wash, accent or plain ground), BriefHead (Sales' large Today title, or the small AiMY label with a work state), BriefLines with BriefLink numbers, BriefFigure (one large figure and its sentence), BriefDeck, BriefActions, BriefStarts (ways to start with counts and reasons), BriefNext (Knowledge's 'Worth asking'). DayBrief is Sales' Today, ready made.",
+  "lead": "What AiMY has to say at the top of a page, in the shape each product says it.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/brief/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/brief.json",
+  "exports": [
+    {
+      "name": "Brief",
+      "kind": "component",
+      "props": [
+        {
+          "name": "ground",
+          "type": "\"accent\" | \"plain\" | \"wash\"",
+          "optional": true,
+          "description": "wash: the AiMY wash (Sales' Today); accent: a light accent tint; plain: a card."
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Names the region for screen readers."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "BriefHead",
+      "kind": "component",
+      "props": [
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "On the right: the date, or when it was read."
+        },
+        {
+          "name": "size",
+          "type": "\"label\" | \"large\"",
+          "optional": true,
+          "description": "\"large\": Sales' Today title. \"label\": the small AiMY line, with a work state."
+        },
+        {
+          "name": "state",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "A WorkState, in the label head."
+        }
+      ]
+    },
+    {
+      "name": "BriefLines",
+      "kind": "component",
+      "description": "One sentence a line.",
+      "props": [
+        {
+          "name": "lines",
+          "type": "ReactNode[]"
+        }
+      ]
+    },
+    {
+      "name": "BriefFigure",
+      "kind": "component",
+      "description": "The one figure the block is about, and the sentence it belongs to.",
+      "props": [
+        {
+          "name": "n",
+          "type": "ReactNode"
+        },
+        {
+          "name": "of",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "BriefDeck",
+      "kind": "component",
+      "description": "What the figure means: the loudest sentence in the block.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "BriefActions",
+      "kind": "component",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "BriefStarts",
+      "kind": "component",
+      "description": "Ways to start: a verb, how many are behind it, and why.",
+      "props": [
+        {
+          "name": "starts",
+          "type": "BriefStart[]"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "BriefNext",
+      "kind": "component",
+      "description": "Knowledge's \"Worth asking\": a label on its own line, then questions (Suggestions).",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "BriefLink",
+      "kind": "component",
+      "description": "A number in a briefing sentence that opens the set it counts.",
+      "props": [],
+      "inherits": 290
+    },
+    {
+      "name": "DayBrief",
+      "kind": "component",
+      "description": "Sales' Today, ready made.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "date",
+          "type": "string"
+        },
+        {
+          "name": "lines",
+          "type": "ReactNode[]"
+        },
+        {
+          "name": "starts",
+          "type": "BriefStart[]",
+          "optional": true
+        },
+        {
+          "name": "startLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Brief ground=\"wash\">\n  <BriefHead title=\"Today\" meta=\"28 Oct\" />\n  <BriefLines lines={[<><BriefLink onClick={open}>4 callbacks</BriefLink> are past the day they asked for.</>]} />\n  <BriefStarts starts={[{ label: \"Call the next one\", n: 107, why: \"Amelia Taylor is top of the queue\", onClick: next }]} />\n</Brief>"
+  ],
+  "do": [
+    "Put the numbers in the sentence and make each one open what it counts."
+  ],
+  "dont": [
+    "Show a row of numbers with no sentence."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark"
+  ]
+}

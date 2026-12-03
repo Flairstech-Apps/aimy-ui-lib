@@ -1,0 +1,45 @@
+{
+  "name": "step-list",
+  "title": "Step list",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "The compact step list (design system spec): done with what it found ('3 matches · 1.2s'), running, pending with its number, failed. For a long watched run use AgentSteps.",
+  "lead": "AiMY's steps in a compact list, with what each found.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/step-list/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/step-list.json",
+  "exports": [
+    {
+      "name": "StepList",
+      "kind": "component",
+      "props": [
+        {
+          "name": "steps",
+          "type": "ListStep[]"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<StepList steps={[{ label: \"Searched connected sources\", meta: \"3 matches · 1.2s\", state: \"done\" },\n  { label: \"Drafting the summary\", state: \"running\" }, { label: \"Propose actions\", state: \"pending\" }]} />"
+  ],
+  "do": [
+    "Say what each step found."
+  ],
+  "dont": [
+    "List steps with no results."
+  ],
+  "synonyms": [
+    "checklist",
+    "steps",
+    "to do"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

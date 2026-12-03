@@ -1,0 +1,36 @@
+{
+  "name": "conflict-pair",
+  "title": "ConflictPair",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "Two sources that disagree, side by side, each with trust state, what it says, how it is used and 'Make this the one' (a review action into ChangeReview).",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/change-review/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/conflict-pair.json",
+  "exports": [
+    {
+      "name": "ConflictPair",
+      "kind": "component",
+      "props": [
+        {
+          "name": "sides",
+          "type": "[Side, Side]"
+        },
+        {
+          "name": "onPick",
+          "type": "(side: Side) => void"
+        }
+      ]
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "entry-action",
+    "trust-state",
+    "ai-types"
+  ]
+}

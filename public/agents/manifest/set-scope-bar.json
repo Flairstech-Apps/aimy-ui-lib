@@ -1,0 +1,61 @@
+{
+  "name": "set-scope-bar",
+  "title": "Set-scope bar",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "Bulk work states its scope: N selected, of what, filtered how, the actions that apply, and Clear (the design system's set-scope bar; neither product draws one). The action names the operation and count, never 'Apply'.",
+  "lead": "Bulk work says what it is about to act on: how many, of what, filtered how.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/set-scope-bar/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/set-scope-bar.json",
+  "exports": [
+    {
+      "name": "SetScopeBar",
+      "kind": "component",
+      "props": [
+        {
+          "name": "count",
+          "type": "number"
+        },
+        {
+          "name": "scope",
+          "type": "ReactNode",
+          "description": "Of what, and filtered how. Strong the parts that narrow it."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "onClear",
+          "type": "() => void"
+        },
+        {
+          "name": "clearLabel",
+          "type": "string",
+          "optional": true,
+          "description": "What Clear says: \"Clear\", or \"Select only this page (18)\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<SetScopeBar count={18} scope={<>of <strong>240 cards</strong> · filtered to <strong>Policies</strong></>}\n  actions={<EntryAction mode=\"review\" onClick={review}>Request verification</EntryAction>} onClear={clear} />"
+  ],
+  "do": [
+    "Say how many and of what, before acting on them."
+  ],
+  "dont": [
+    "Act on a selection the person can't see."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

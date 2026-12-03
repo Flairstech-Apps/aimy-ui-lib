@@ -1,0 +1,39 @@
+{
+  "name": "text-match",
+  "title": "Text match",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "Forgiving search: fuzzyScore ranks results (\"kstrl\" finds Kestrel Logistics; whole words and starts of words count most; case and accents ignored), matchRanges and matchSegments say which letters matched, for Highlight.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/highlight/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/text-match.json",
+  "exports": [
+    {
+      "name": "fuzzyScore",
+      "kind": "function",
+      "signature": "fuzzyScore(query: string, text: string): number",
+      "description": "How well the query fits the text: 0 when it doesn't, higher is better. A whole substring beats scattered letters; letters at the start of words and next to each other count more; shorter texts win ties."
+    },
+    {
+      "name": "matchRanges",
+      "kind": "function",
+      "signature": "matchRanges(query: string, text: string): [number, number][]",
+      "description": "The matched letters as [start, end) ranges, merged, for highlighting."
+    },
+    {
+      "name": "matchSegments",
+      "kind": "function",
+      "signature": "matchSegments(query: string, text: string): { text: string; match: boolean; }[]",
+      "description": "The text cut into plain and matched pieces."
+    }
+  ],
+  "examples": [
+    "const hits = items.map((i) => ({ i, s: fuzzyScore(query, i.name) })).filter((h) => h.s > 0).sort((a, b) => b.s - a.s)\n<Highlight text={hit.i.name} query={query} />"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "fuzzy search",
+    "fuzzy match"
+  ],
+  "dependsOn": []
+}

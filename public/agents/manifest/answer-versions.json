@@ -1,0 +1,55 @@
+{
+  "name": "answer-versions",
+  "title": "Answer versions",
+  "group": "AI: conversation",
+  "kind": "component",
+  "description": "Every answer a question has had: \"2 of 3\" with the earlier and later versions beside it, so retrying or changing the question never loses an earlier answer. Draws nothing for one answer.",
+  "lead": "Every answer a question has had, kept: retrying never loses a better first answer.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/answer-versions/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/answer-versions.json",
+  "exports": [
+    {
+      "name": "AnswerVersions",
+      "kind": "component",
+      "props": [
+        {
+          "name": "count",
+          "type": "number"
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "description": "Which version shows, from 0."
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Message speaker=\"aimy\" after={<AnswerVersions count={versions.length} index={shown} onIndexChange={setShown} />}>…</Message>"
+  ],
+  "do": [
+    "Keep each version with the thread that followed it."
+  ],
+  "dont": [
+    "Replace an answer when the person retries."
+  ],
+  "synonyms": [
+    "regenerate",
+    "retry versions",
+    "2 of 3"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "icon-button"
+  ]
+}

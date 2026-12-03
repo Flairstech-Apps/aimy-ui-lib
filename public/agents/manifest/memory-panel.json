@@ -1,0 +1,69 @@
+{
+  "name": "memory-panel",
+  "title": "MemoryPanel",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "What AiMY carries into this conversation from an earlier thread (Knowledge's memory panel), with Answer without it always present, and each line forgettable with Undo.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/memory/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/memory-panel.json",
+  "exports": [
+    {
+      "name": "MemoryPanel",
+      "kind": "component",
+      "props": [
+        {
+          "name": "lines",
+          "type": "MemoryLine[]"
+        },
+        {
+          "name": "age",
+          "type": "string",
+          "optional": true,
+          "description": "When the earlier thread was: \"Yesterday, 16:40\"."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onForget",
+          "type": "(line: MemoryLine) => void",
+          "optional": true,
+          "description": "Forget one line. Offer it back with onRestore."
+        },
+        {
+          "name": "onRestore",
+          "type": "(line: MemoryLine) => void",
+          "optional": true
+        },
+        {
+          "name": "onDrop",
+          "type": "() => void",
+          "description": "Answer without any of it."
+        },
+        {
+          "name": "onContinue",
+          "type": "() => void",
+          "optional": true,
+          "description": "Optional: carry it on explicitly (the design system's \"Continue this thread\")."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<MemoryPanel age=\"Yesterday, 16:40\" lines={lines} onForget={forget} onRestore={restore} onDrop={answerWithout} />\n<MemoryList title=\"What AiMY remembers about Dana\" facts={facts} onForget={forget} onRestore={restore} />"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "memory",
+    "what ai knows about me"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button",
+    "toast"
+  ]
+}

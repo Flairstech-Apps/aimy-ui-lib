@@ -1,0 +1,74 @@
+{
+  "name": "usage-limit",
+  "title": "Usage limits",
+  "group": "AI: memory",
+  "kind": "component",
+  "description": "What a person is told at a usage limit, in the products' words: past your share (You can keep going), limit reached (when it starts again), stopped by an admin (who can turn it back on); always what still works. Pair with the Composer's unavailable sentence and red usage ring.",
+  "lead": "What a person is told at a limit, and what still works.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/usage-limit/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/usage-limit.json",
+  "exports": [
+    {
+      "name": "UsageLimit",
+      "kind": "component",
+      "props": [
+        {
+          "name": "state",
+          "type": "\"stopped\" | \"past\" | \"reached\""
+        },
+        {
+          "name": "what",
+          "type": "string",
+          "description": "What is counted, plural: \"chats\"."
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "optional": true,
+          "description": "For past: the cost, in a sentence."
+        },
+        {
+          "name": "resets",
+          "type": "string",
+          "optional": true,
+          "description": "For reached: when it starts again."
+        },
+        {
+          "name": "stillWorks",
+          "type": "string",
+          "optional": true,
+          "description": "What still works while it is stopped."
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<UsageLimit state=\"past\" what=\"chats\" detail=\"36 chats past your share, $10.80 extra this month.\" />\n<UsageLimit state=\"stopped\" what=\"chats\" stillWorks=\"Filters still work.\" action={<Button size=\"sm\">Ask your admin</Button>} />\n<Composer unavailable=\"Chats are stopped. Filters still work.\" usage={{ fill: 1, tone: \"err\", label: \"Your usage: chats are stopped\", content: … }} />"
+  ],
+  "do": [
+    "Say what still works, and who can lift the limit."
+  ],
+  "dont": [
+    "Grey out the product with no sentence."
+  ],
+  "synonyms": [
+    "limit reached",
+    "out of credits",
+    "quota"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "notice"
+  ]
+}

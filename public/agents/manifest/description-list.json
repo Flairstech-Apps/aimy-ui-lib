@@ -1,0 +1,110 @@
+{
+  "name": "description-list",
+  "title": "Description list",
+  "group": "Data display",
+  "kind": "component",
+  "description": "Label and value pairs in the products' two shapes: beside (Sales' record facts, the label in an 8rem column; stacks when narrow) and stacked (Knowledge's facts, a small upper-case label over the value, a note, a hairline between rows, one control on the right). An unknown value says 'Not known' in words. FactGroup is Sales' titled card around a list; FactGroups lays them out.",
+  "lead": "Labels and values, beside each other or stacked, with unknowns said in words.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/description-list/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/description-list.json",
+  "exports": [
+    {
+      "name": "DescriptionList",
+      "kind": "component",
+      "props": [
+        {
+          "name": "items",
+          "type": "Fact[]"
+        },
+        {
+          "name": "form",
+          "type": "\"beside\" | \"stacked\"",
+          "optional": true
+        },
+        {
+          "name": "unknown",
+          "type": "string",
+          "optional": true,
+          "description": "What an unknown value says."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "FactGroup",
+      "kind": "component",
+      "props": [
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "On the right of the title: how sure AiMY is, or a control."
+        },
+        {
+          "name": "checking",
+          "type": "boolean",
+          "optional": true,
+          "description": "Being checked again: the card breathes."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "FactGroups",
+      "kind": "component",
+      "description": "Groups side by side; `four` lays four out two by two, not three and a stray.",
+      "props": [
+        {
+          "name": "four",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<FactGroup title=\"Company\" action={<Confidence level=\"ok\" group=\"Company\" when=\"3 weeks ago\" />}>\n  <DescriptionList items={[{ term: \"Size\", detail: \"140 people\" }, { term: \"Founded\", detail: null }]} />\n</FactGroup>\n<DescriptionList form=\"stacked\" items={[{ term: \"Pace\", detail: \"On track\", tone: \"ok\", note: \"62% used\" }]} />"
+  ],
+  "do": [
+    "Say “Not known” when a value is missing."
+  ],
+  "dont": [
+    "Leave a dash or an empty cell."
+  ],
+  "synonyms": [
+    "key value",
+    "details",
+    "properties",
+    "facts",
+    "record fields"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "theme-constants",
+  "title": "Theme constants",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "THEME_KEY (aimy-ds-theme) and themeScript, the pre-paint script, in a plain module so a Next.js server component can render it in <head>.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/theme-constants.json",
+  "exports": [
+    {
+      "name": "THEME_KEY",
+      "kind": "value",
+      "type": "\"aimy-ds-theme\"",
+      "description": "The localStorage key every AiMY product already uses."
+    },
+    {
+      "name": "themeScript",
+      "kind": "value",
+      "type": "\"(function(){try{var t=localStorage.getItem(\\\"aimy-ds-theme\\\");document.documentElement.setAttribute(\\\"data-theme\\\",t==…",
+      "description": "Runs before first paint (put it in <head>) so a saved light theme never flashes dark. Dark is the default; light is <html data-theme=\"light\">."
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": []
+}

@@ -1,0 +1,46 @@
+{
+  "name": "test-results",
+  "title": "Test results",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "What a test run found: the counts in words with what to do, failing suites first and open with their messages, passed suites folded; passed, failed or skipped in words beside each mark.",
+  "lead": "What a test run found, failures first.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/test-results/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/test-results.json",
+  "exports": [
+    {
+      "name": "TestResults",
+      "kind": "component",
+      "props": [
+        {
+          "name": "suites",
+          "type": "TestSuite[]"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<TestResults suites={suites} />"
+  ],
+  "do": [
+    "Lead with the failures and their messages."
+  ],
+  "dont": [
+    "Bury a failure among passes."
+  ],
+  "synonyms": [
+    "tests",
+    "test run",
+    "passing failing"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button"
+  ]
+}

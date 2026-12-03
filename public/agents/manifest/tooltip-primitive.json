@@ -1,0 +1,152 @@
+{
+  "name": "tooltip-primitive",
+  "title": "Tooltip primitive",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "Provider, Root, Trigger, Portal and Content for a hint on hover (after a delay) or keyboard focus (at once); moving between tooltips skips the delay.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/tooltip-primitive.json",
+  "exports": [
+    {
+      "name": "Provider",
+      "kind": "component",
+      "props": [
+        {
+          "name": "delayDuration",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "skipDelayDuration",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Root",
+      "kind": "component",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "delayDuration",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Trigger",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 290
+    },
+    {
+      "name": "Portal",
+      "kind": "component",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "container",
+          "type": "Element | null",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "side",
+          "type": "Side",
+          "optional": true
+        },
+        {
+          "name": "align",
+          "type": "Align",
+          "optional": true
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "(e: KeyboardEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "(e: OutsideEvent) => void",
+          "optional": true
+        }
+      ],
+      "inherits": 279
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "build a tooltip"
+  ],
+  "dependsOn": [
+    "behaviors",
+    "popper-primitive"
+  ]
+}

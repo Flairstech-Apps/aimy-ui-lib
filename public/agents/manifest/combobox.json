@@ -1,0 +1,125 @@
+{
+  "name": "combobox",
+  "title": "Combobox",
+  "group": "Forms",
+  "kind": "component",
+  "description": "Choose one option by typing to narrow a long list (an owner, a company, a product). The box field with Select's raised panel and rows; focus stays in the field, aria-activedescendant follows the highlight, each option can have a second line. Arrows, Enter, Escape; says when nothing matches. Built on the listbox behaviour.",
+  "lead": "Choose one option by typing to narrow a long list: an owner, a company, a product. Focus stays in the field while you move through what matches.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/combobox/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/combobox.json",
+  "exports": [
+    {
+      "name": "Combobox",
+      "kind": "component",
+      "props": [
+        {
+          "name": "options",
+          "type": "ComboboxOption[]"
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string | null) => void",
+          "optional": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name when the combobox is not inside a Field."
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "optional": true,
+          "description": "What the list says when nothing matches."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Adds a hidden input with the value, for a form."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "optional": true,
+          "description": "Shows this part to AiMY under this id (inside an AgentProvider), so it can read it and act on it."
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "optional": true,
+          "description": "Puts focus in the field when it first shows."
+        },
+        {
+          "name": "onQueryChange",
+          "type": "(query: string) => void",
+          "optional": true,
+          "description": "The words as they are typed, for a server search: fetch with them and pass what comes back as options."
+        },
+        {
+          "name": "filter",
+          "type": "boolean",
+          "optional": true,
+          "description": "false when the options are already narrowed (by a server search), so the typed words don't narrow them again."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Field label=\"Company\">\n  <Combobox\n    options={[{ value: \"kestrel\", label: \"Kestrel Logistics\", description: \"Freight, 1,200 people\" }]}\n    value={company}\n    onValueChange={setCompany}\n  />\n</Field>",
+    "<Combobox label=\"Person\" options={people} filter={false}\n  onQueryChange={(q) => search(q).then(setPeople)} onValueChange={setPerson} />"
+  ],
+  "do": [
+    "Use a combobox when the list is long enough that people would rather type: more than about fifteen options.",
+    "Match on more than the name: the description is searched too, so “freight” finds Kestrel."
+  ],
+  "dont": [
+    "Use it for five options. Use Select, or Segmented for two or three.",
+    "Make people remember the exact spelling of the first word."
+  ],
+  "synonyms": [
+    "autocomplete",
+    "typeahead",
+    "search select",
+    "dropdown",
+    "lookup",
+    "type to filter"
+  ],
+  "instead": [
+    "select"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "behaviors",
+    "field",
+    "popper-primitive",
+    "behaviors-agent"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "name": "donut",
+  "title": "Donut",
+  "group": "Charts",
+  "kind": "component",
+  "description": "QA's pass/borderline/fail ring: contiguous arcs from twelve o'clock; pointing at a part or its key row (or focusing the row) thickens it with a glow, dims the rest and says it in the centre in its ink. The key gives each part's count and share.",
+  "lead": "The parts of a whole, with each part said in the centre when you point at it.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/donut/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/donut.json",
+  "exports": [
+    {
+      "name": "Donut",
+      "kind": "component",
+      "props": [
+        {
+          "name": "parts",
+          "type": "DonutPart[]"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the chart for screen readers."
+        },
+        {
+          "name": "center",
+          "type": "{ value?: string | undefined; label: string; }",
+          "optional": true,
+          "description": "The centre at rest: the first part's share, under this label."
+        },
+        {
+          "name": "onPick",
+          "type": "(key: string) => void",
+          "optional": true,
+          "description": "A part was chosen from the key."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Donut label=\"How 412 evaluations went\" center={{ label: \"Pass rate\" }} parts={[\n  { key: \"pass\", label: \"Pass\", value: 297, tone: \"ok\", center: \"Pass rate\" },\n  { key: \"fail\", label: \"Fail\", value: 70, tone: \"err\", center: \"Fail rate\" },\n]} onPick={askWhy} />"
+  ],
+  "do": [
+    "Put the count and share beside each part in the key."
+  ],
+  "dont": [
+    "Rely on the colour of an arc alone."
+  ],
+  "synonyms": [
+    "pie chart",
+    "donut chart",
+    "share",
+    "split",
+    "breakdown"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "hover-card"
+  ]
+}

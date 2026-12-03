@@ -1,0 +1,92 @@
+{
+  "name": "formula",
+  "title": "Formula",
+  "group": "Data display",
+  "kind": "component",
+  "description": "How a number is worked out, as an equation instead of a paragraph: the result, =, then each quantity with its label above its figure and the operators between (−, ×, ÷, brackets). Give the person's own figures for a worked example they can check, or leave them out for the rule; a condition (rounding, a floor) goes in rule, under it. Figures share one line; a long one wraps between quantities. Negative figures are written as maths writes them (formulaSigns: minus a negative is plus, plus a negative is minus, a negative after × or ÷ is bracketed). Read out as a sentence. Formulas stacks several with a hairline between. formulaProblems(parts) says what is malformed (two signs in a row, a bracket that never closes); Formula reports it in development, and draws nothing when there is nothing after =.",
+  "lead": "How a number is worked out, written as an equation a person can check, not a paragraph they have to decode.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/formula/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/formula.json",
+  "exports": [
+    {
+      "name": "Formula",
+      "kind": "component",
+      "props": [
+        {
+          "name": "result",
+          "type": "FormulaTerm",
+          "description": "What the equation works out."
+        },
+        {
+          "name": "parts",
+          "type": "FormulaToken[]"
+        },
+        {
+          "name": "rule",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "A condition on the result, under the equation: \"Rounded down to the nearest 10; never below zero.\""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Formulas",
+      "kind": "component",
+      "description": "Several formulas, one per row, with a hairline between: how an estimate is worked out, step by step.",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "formulaProblems",
+      "kind": "function",
+      "signature": "formulaProblems(parts: FormulaToken[]): string[]",
+      "description": "What is wrong with an equation's parts, as sentences; empty when it reads right. A quantity and a sign take turns, brackets open before they close and every one closes. Formula reports these in development; call it in a test to keep a formula honest."
+    },
+    {
+      "name": "formulaSigns",
+      "kind": "function",
+      "signature": "formulaSigns(parts: FormulaToken[]): FormulaToken[]",
+      "description": "The parts with negative figures written as maths writes them: minus a negative is plus (\"− −1,837\" becomes \"+ 1,837\"), plus a negative is minus, a negative after × or ÷ is bracketed (\"× (−3)\"), and every minus is the real sign, not a hyphen. Only figures given as text are read."
+    }
+  ],
+  "examples": [
+    "<Formulas>\n  <Formula\n    result={{ label: \"Take-home\", value: \"22,576.44\" }}\n    parts={[{ label: \"Gross\", value: \"30,000.00\" }, \"−\", { label: \"Employee insurance\", value: \"1,837.00\" }, \"−\", { label: \"Withholding\", value: \"5,586.56\" }]}\n  />\n  <Formula\n    result={{ label: \"Annual taxable income\", value: \"337,950\" }}\n    parts={[\"(\", { label: \"Monthly Gross\", value: \"30,000.00\" }, \"−\", { label: \"Employee insurance\", value: \"1,837.00\" }, \")\", \"×\", { label: \"Months\", value: \"12\" }]}\n    rule=\"Rounded down to the nearest 10, and never below zero.\"\n  />\n</Formulas>"
+  ],
+  "do": [
+    "Explain a calculation as an equation, one per result, with the person's own figures under each name, so they can check it against their own numbers.",
+    "Put a condition on the result (rounding, a floor, a cap) in rule, in plain words under the equation.",
+    "Pass figures as they are, negatives included: Formula writes them as maths does (minus a negative is plus, a negative after × or ÷ goes in brackets).",
+    "Name each quantity as the screen does (Monthly Gross, Paid days), and show the figure as the screen formats it."
+  ],
+  "dont": [
+    "Write it as prose: Subtract insurance from monthly Gross, multiply by 12, and subtract the personal exemption.",
+    "Fold the condition into the equation, or put it in small faint text at the foot of the section.",
+    "Flip signs by hand, or leave a minus sign next to a negative figure: − −1,837.00.",
+    "Use symbols or variable names (G, ins, d) a person has to look up."
+  ],
+  "synonyms": [
+    "equation",
+    "calculation",
+    "how it is worked out",
+    "maths",
+    "breakdown of a number"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

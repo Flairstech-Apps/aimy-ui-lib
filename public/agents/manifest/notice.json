@@ -1,0 +1,63 @@
+{
+  "name": "notice",
+  "title": "Notice",
+  "group": "Feedback & overlays",
+  "kind": "component",
+  "description": "A notice in the page: neutral, info, ok, warn or err. A tinted ground with an icon and words, an optional title and an action that resolves it (Try again, Open the new version). Never a coloured left stripe. err is announced at once.",
+  "lead": "Something worth knowing about what's on the page, with the way to resolve it.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/notice/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/notice.json",
+  "exports": [
+    {
+      "name": "Notice",
+      "kind": "component",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"ok\" | \"warn\" | \"err\" | \"neutral\" | \"info\"",
+          "optional": true
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "A button or link that resolves it: \"Try again\", \"Open the new version\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Notice tone=\"err\" title=\"The last sync failed.\" action={<Button size=\"sm\" onClick={retry}>Try again</Button>}>\n  Nothing was changed.\n</Notice>"
+  ],
+  "do": [
+    "Say what happened and give the fix as a button."
+  ],
+  "dont": [
+    "Show a red box with no way out."
+  ],
+  "synonyms": [
+    "banner",
+    "alert",
+    "callout",
+    "inline message",
+    "warning box"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

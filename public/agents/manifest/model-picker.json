@@ -1,0 +1,48 @@
+{
+  "name": "model-picker",
+  "title": "Model picker",
+  "group": "AI: memory",
+  "kind": "component",
+  "description": "Which AiMY model answers (design system spec): the AI dot, the name and tag, and a menu where each model says what it is for.",
+  "lead": "Which AiMY model answers, and what each is for.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/model-picker/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/model-picker.json",
+  "exports": [
+    {
+      "name": "ModelPicker",
+      "kind": "component",
+      "props": [
+        {
+          "name": "models",
+          "type": "Model[]"
+        },
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(id: string) => void"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<ModelPicker value={model} onValueChange={setModel} models={models} />"
+  ],
+  "do": [
+    "Say what each model is for."
+  ],
+  "dont": [
+    "List models by internal name."
+  ],
+  "synonyms": [
+    "choose model",
+    "model select"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "menu"
+  ]
+}

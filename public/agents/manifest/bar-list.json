@@ -1,0 +1,83 @@
+{
+  "name": "bar-list",
+  "title": "Bar list",
+  "group": "Charts",
+  "kind": "component",
+  "description": "A bar per category, as QA's audit panel and the operations hub draw them. stacked: the name and its figures over a 6px bar, toned ok, warn or err, with an optional goal mark and a narrowed scale explained in a note. inline: name, short bar, value and share on one line. Rows with onClick open what they count.",
+  "lead": "A bar per category: how much each one has, against the others or against a goal. Each row says what its number means.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/bar-list/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/bar-list.json",
+  "exports": [
+    {
+      "name": "BarList",
+      "kind": "component",
+      "props": [
+        {
+          "name": "rows",
+          "type": "BarRow[]"
+        },
+        {
+          "name": "form",
+          "type": "\"inline\" | \"stacked\"",
+          "optional": true
+        },
+        {
+          "name": "scale",
+          "type": "[number, number]",
+          "optional": true,
+          "description": "The scale the bars run on. Default 0 to the largest value."
+        },
+        {
+          "name": "goal",
+          "type": "number",
+          "optional": true,
+          "description": "A goal marked on every bar (stacked form)."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": "Added to the goal in the note under the list: \"%\"."
+        },
+        {
+          "name": "share",
+          "type": "boolean",
+          "optional": true,
+          "description": "inline: each row's share of the total, after its value. Default true."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "The list's name for screen readers."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<BarList goal={85} scale={[75, 100]} unit=\"%\" label=\"Quality by product\"\n  rows={[{ label: \"Objectif Lune\", value: 79.2, figure: \"411 tickets\", tone: \"warn\", onClick: () => open(\"objectif-lune\") }]} />\n\n<BarList form=\"inline\" label=\"What AiMY did\" rows={[{ label: \"Tickets AiMY created\", value: 388 }]} />"
+  ],
+  "do": [
+    "Narrow the scale only with a goal on it, and let the note say so: the line is what keeps a short scale honest.",
+    "Give each row its figure (411 tickets) and open what it counts on a press."
+  ],
+  "dont": [
+    "Start the bars above zero with nothing to compare against; small gaps then look like big ones.",
+    "Show bars with no number, or a number that leads nowhere."
+  ],
+  "synonyms": [
+    "bar chart",
+    "horizontal bars",
+    "ranking bars",
+    "top list"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

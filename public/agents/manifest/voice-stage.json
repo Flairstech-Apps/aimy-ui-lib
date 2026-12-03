@@ -1,0 +1,98 @@
+{
+  "name": "voice-stage",
+  "title": "VoiceStage",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "A voice conversation as a place: the page goes away, one orb stays with a line saying what it does (Listening, Thinking, Answering, You're muted, or the error in words), the session clock, and mute and end. The orb is a button only while AiMY answers (tap to interrupt). Pair with useVoiceSession. onTakeNotes adds Take meeting notes; asking replaces the state line (NoteTakerConsent).",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/voice-mode/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/voice-stage.json",
+  "exports": [
+    {
+      "name": "VoiceStage",
+      "kind": "component",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "phase",
+          "type": "VoicePhase"
+        },
+        {
+          "name": "heard",
+          "type": "string",
+          "optional": true,
+          "description": "What you are saying, or what AiMY is doing, under the state line."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "optional": true,
+          "description": "Shown in place of the state when phase is \"error\"."
+        },
+        {
+          "name": "level",
+          "type": "number",
+          "optional": true,
+          "description": "Your voice, 0 to 1, for the orb."
+        },
+        {
+          "name": "seconds",
+          "type": "number",
+          "optional": true,
+          "description": "Session length in seconds."
+        },
+        {
+          "name": "onEnd",
+          "type": "() => void"
+        },
+        {
+          "name": "onMute",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onInterrupt",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onTakeNotes",
+          "type": "() => void",
+          "optional": true,
+          "description": "Shows \"Take meeting notes\" under mute and end (Knowledge's note taker)."
+        },
+        {
+          "name": "asking",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Replaces the state line, e.g. the note taker's consent (NoteTakerConsent)."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "const voice = useVoiceSession({ ask: (question) => askAimy(question) })  // resolves with the answer text\n\n<Composer onSubmit={ask} onVoice={voice.start} />\n<VoiceStage open={voice.active} phase={voice.phase} heard={voice.heard} error={voice.error}\n  level={voice.level} seconds={voice.seconds}\n  onEnd={voice.end} onMute={voice.toggleMute} onInterrupt={voice.interrupt} />"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "voice mode",
+    "talk",
+    "speech"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark",
+    "orb",
+    "use-voice",
+    "dialog-primitive"
+  ]
+}

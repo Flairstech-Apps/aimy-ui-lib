@@ -1,0 +1,110 @@
+{
+  "name": "empty-state",
+  "title": "Empty & error states",
+  "group": "Feedback & overlays",
+  "kind": "component",
+  "description": "EmptyState: why there is nothing here and the way forward (Clear filters, New document), with an icon tile and an optional fine line; dashed or plain. ErrorState: what failed, that nothing was lost, and Try again.",
+  "lead": "When there's nothing to show, say why and offer the way forward. When something fails, say nothing was lost.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/empty-state/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/empty-state.json",
+  "exports": [
+    {
+      "name": "EmptyState",
+      "kind": "component",
+      "props": [
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "title",
+          "type": "ReactNode"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The way forward: one or two buttons."
+        },
+        {
+          "name": "fine",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "A small line under the actions: which file types, how long it takes."
+        },
+        {
+          "name": "variant",
+          "type": "\"dashed\" | \"plain\"",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "ErrorState",
+      "kind": "component",
+      "description": "Something failed to load (Knowledge's .error-state): what happened, that nothing was lost, and Try again.",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Say what is safe: nothing changed, filters kept."
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<EmptyState icon={<SearchX />} title=\"No matches\"\n  description=\"134 contacts, none of them matching all of these filters.\"\n  actions={<Button size=\"sm\" onClick={clear}>Clear filters</Button>} />\n<ErrorState onRetry={load} />"
+  ],
+  "do": [
+    "Count what's there and name the fix: 134 contacts, none matching. Clear filters.",
+    "For a session, access, connection or any other failure, use RecoveryState (Recovery)."
+  ],
+  "dont": [
+    "Write No data.",
+    "Show an empty state when the load failed."
+  ],
+  "synonyms": [
+    "no results",
+    "nothing here",
+    "zero state",
+    "blank state",
+    "empty list"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button"
+  ]
+}

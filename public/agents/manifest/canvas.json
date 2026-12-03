@@ -1,0 +1,106 @@
+{
+  "name": "canvas",
+  "title": "Canvas",
+  "group": "AI: conversation",
+  "kind": "component",
+  "description": "The AiMY canvas, where AI lives in a product: every conversation, answer, draft, workflow confirmation and drill-through opens here, never in a Sheet or side panel unless the brief explicitly asks for one. Glass over the page from under the topbar, with 'Based on' (what the conversation is about), a chats column that becomes a drawer below 900px, the thread (a polite live log, 53rem wide) and the canvas Composer on the same edges. Focus goes to the composer; Escape or × closes and returns focus. 400ms in, 350ms out. Keeps the backdrop-filter, as the doctrine requires. The meeting slot holds a NoteTaker with layout=\"canvas\" in place of the thread and composer (Knowledge's meeting view). On a phone it keeps clear of a landscape notch and its composer rises above the home indicator (needs viewport-fit=cover).",
+  "lead": "Where a briefing item or a question opens into a full conversation, over the work it is about.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/canvas/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/canvas.json",
+  "exports": [
+    {
+      "name": "Canvas",
+      "kind": "component",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The control that opens it (rendered as is)."
+        },
+        {
+          "name": "basis",
+          "type": "Basis",
+          "optional": true,
+          "description": "What the conversation is about, shown as \"Based on\"."
+        },
+        {
+          "name": "chats",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The list of earlier chats."
+        },
+        {
+          "name": "composer",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Usually <Composer variant=\"canvas\" />."
+        },
+        {
+          "name": "meeting",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Knowledge's meeting view: a NoteTaker with layout=\"canvas\". It takes the canvas in place of the thread, its basis and its composer."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "The accessible name. Sales removed the visible \"AiMY Canvas\" badge."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The thread: Messages, Suggestions."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Canvas open={open} onOpenChange={setOpen} basis={[\"Kestrel Logistics\", \"Contact\"]}\n  chats={<ChatList />} composer={<Composer variant=\"canvas\" onSubmit={ask} generating={busy} onStop={stop} />}>\n  {turns.map((t) => <Message key={t.id} … />)}\n</Canvas>"
+  ],
+  "do": [
+    "Open everything AiMY says or makes here: a conversation, an answer, a draft, confirmation of a workflow, a drill-through. The canvas is where AI lives in a product.",
+    "Say what the conversation is based on."
+  ],
+  "dont": [
+    "Put AI on a new page, in a Sheet or in a side panel. Use a side sheet only when the brief explicitly asks for one.",
+    "Open a conversation with no context, or move the work behind it."
+  ],
+  "synonyms": [
+    "ai panel",
+    "chat panel",
+    "assistant",
+    "copilot panel",
+    "ai workspace",
+    "side chat"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "sheet",
+    "ai-types",
+    "dialog-primitive"
+  ]
+}

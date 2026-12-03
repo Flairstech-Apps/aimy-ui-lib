@@ -1,0 +1,82 @@
+{
+  "name": "file-drop",
+  "title": "File drop",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "Where files come in: drop them or press to choose. Knowledge's settings drop with QA's words: card ground, a dashed edge that turns brand on hover and drag-over, what it takes (types, size) on it. Files that don't fit are named with the reason in an alert; the rest go to onFiles.",
+  "lead": "Where files come in: drop them, or press to choose. Files that don't fit are named with the reason; the rest go through.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/file-drop/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/file-drop.json",
+  "exports": [
+    {
+      "name": "FileDrop",
+      "kind": "component",
+      "props": [
+        {
+          "name": "accept",
+          "type": "string[]",
+          "optional": true,
+          "description": "What it takes, as extensions or types: [\".csv\", \"audio/*\"]. Everything by default."
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "optional": true,
+          "description": "Bytes per file."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "optional": true,
+          "description": "One file or many. Default many."
+        },
+        {
+          "name": "onFiles",
+          "type": "(files: File[]) => void",
+          "description": "The files that fit, as soon as they are dropped or chosen."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "The headline: \"Drop files to upload\"."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "What the files are, for screen readers: \"Upload voice files\"."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<FileDrop accept={[\".csv\", \".xlsx\"]} maxSize={10_000_000} label=\"Upload contacts\"\n  onFiles={(files) => upload(files)} />"
+  ],
+  "do": [
+    "Say what it takes (types and size) on it, and say why a file was left out, by name."
+  ],
+  "dont": [
+    "Refuse a file silently, or only after it has uploaded."
+  ],
+  "synonyms": [
+    "upload",
+    "drag and drop files",
+    "file input",
+    "dropzone"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

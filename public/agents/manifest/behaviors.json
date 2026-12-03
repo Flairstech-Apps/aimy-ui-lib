@@ -1,0 +1,254 @@
+{
+  "name": "behaviors",
+  "title": "Behaviours",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "How AiMY parts behave, written once: focus and keys (focus trap, roving focus, grid focus, typeahead, focus recovery, input hints), selection (ranges, lasso, cell ranges, copy and paste as spreadsheet text), drag and drop (reorder lists, grids and trees by pointer or keyboard, move between lists, auto-scroll, announcements), move and resize, swipe actions, hold and repeat, a two-axis pad, ranges on tracks, lists (listbox, virtualizer, stick to bottom, scroll picker, inline edit), trees (collection, tri-state checks, keyboard model), transitions and gestures (panels, findable hidden content, springs, rubber band), popups and layers (placement, a layer stack for Escape and outside presses, scroll lock, hiding the page from screen readers), preferences (colour scheme, pointer kind, pre-paint script), canvas (pan, zoom, connecting ports), and feedback: action states that never flicker and optimistic values that save behind and go back, saying why, when a save fails. Plain TypeScript with React hooks in behaviors-react.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/foundations/behaviors/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/behaviors.json",
+  "exports": [
+    {
+      "name": "createStore",
+      "kind": "function",
+      "signature": "createStore<T extends object>(initial: T): Store<T>"
+    },
+    {
+      "name": "on",
+      "kind": "function",
+      "signature": "on<K extends keyof HTMLElementEventMap>(target: HTMLElement, type: K, fn: (e: HTMLElementEventMap[K]) => void, options?: boolean | AddEventListenerOptions | undefined): Cleanup",
+      "description": "Adds a listener and returns the function that removes it."
+    },
+    {
+      "name": "cleanups",
+      "kind": "function",
+      "signature": "cleanups(): { add(fn: void | Cleanup | undefined): void; run: Cleanup; }",
+      "description": "Runs every cleanup once, last added first."
+    },
+    {
+      "name": "reducedMotion",
+      "kind": "function",
+      "signature": "reducedMotion(): boolean"
+    },
+    {
+      "name": "tokenMs",
+      "kind": "function",
+      "signature": "tokenMs(name: string, fallback: number): number",
+      "description": "Reads a motion token (--duration-*, --t-*) as milliseconds, so behaviours time themselves from the same values as the CSS. Falls back when the token is missing (a test, or a page without the tokens)."
+    },
+    {
+      "name": "tokenEase",
+      "kind": "function",
+      "signature": "tokenEase(name: string, fallback?: string): string",
+      "description": "Reads an easing token (--ease-smooth-out, --ease-spring) for the Web Animations API."
+    },
+    {
+      "name": "announce",
+      "kind": "function",
+      "signature": "announce(message: string, politeness?: \"polite\" | \"assertive\"): void",
+      "description": "Says a message to screen readers without moving focus."
+    },
+    {
+      "name": "lastAnnouncement",
+      "kind": "function",
+      "signature": "lastAnnouncement(politeness?: \"polite\" | \"assertive\"): string",
+      "description": "Reads the current text of the announcer (for tests)."
+    },
+    {
+      "name": "isBrowser",
+      "kind": "value",
+      "type": "boolean"
+    },
+    {
+      "name": "clamp",
+      "kind": "function",
+      "signature": "clamp(v: number, min: number, max: number): number"
+    },
+    {
+      "name": "nextId",
+      "kind": "function",
+      "signature": "nextId(prefix?: string): string"
+    },
+    {
+      "name": "rectOf",
+      "kind": "function",
+      "signature": "rectOf(el: Element): Rect"
+    },
+    {
+      "name": "intersects",
+      "kind": "function",
+      "signature": "intersects(a: Rect, b: Rect): boolean"
+    },
+    {
+      "name": "isRtl",
+      "kind": "function",
+      "signature": "isRtl(el: Element): boolean"
+    },
+    {
+      "name": "readingKey",
+      "kind": "function",
+      "signature": "readingKey(e: { key: string; target?: EventTarget | null | undefined; currentTarget?: EventTarget | null | undefined; }): string",
+      "description": "The arrow key as the reading direction means it: under right to left, ArrowLeft goes forward (it reads as ArrowRight) and ArrowRight goes back. Other keys pass through."
+    },
+    {
+      "name": "tabbables",
+      "kind": "function",
+      "signature": "tabbables(root: Element): HTMLElement[]",
+      "description": "Everything inside root that Tab can reach, in Tab order."
+    },
+    {
+      "name": "focus",
+      "kind": "function",
+      "signature": "focus(el: HTMLElement | null | undefined, select?: boolean): void",
+      "description": "Focuses without scrolling the page under the user."
+    },
+    {
+      "name": "createFocusTrap",
+      "kind": "function",
+      "signature": "createFocusTrap(container: HTMLElement, options?: FocusTrapOptions): Cleanup",
+      "description": "Keeps Tab inside the container while it is the topmost trap, and returns focus to where it was when released. Traps stack: a dialog opened from a dialog traps, and closing it hands the trap back."
+    },
+    {
+      "name": "createRovingFocus",
+      "kind": "function",
+      "signature": "createRovingFocus(root: HTMLElement, options: RovingFocusOptions): { setActive: (el: HTMLElement | undefined) => void; move: (to: HTMLElement | undefined) => void; refresh: () => void; destroy: Cleanup; }",
+      "description": "One Tab stop for the whole group; arrows, Home and End move between items. The item last focused keeps tabindex 0 so Tab comes back to it."
+    },
+    {
+      "name": "createGridFocus",
+      "kind": "function",
+      "signature": "createGridFocus(root: HTMLElement, options: GridFocusOptions): { go: (to: GridCell) => void; get: () => GridCell; destroy: Cleanup; }",
+      "description": "Arrows by row and column, Home and End on the row, Ctrl+Home and End on the grid, Page Up and Down."
+    },
+    {
+      "name": "byCell",
+      "kind": "function",
+      "signature": "byCell(prev: GridCell, next: GridCell): GridCell[]",
+      "description": "Only the cells focus leaves and enters, for parts that render per cell."
+    },
+    {
+      "name": "nearestInDirection",
+      "kind": "function",
+      "signature": "nearestInDirection<T extends Element>(from: Rect, candidates: T[], dir: Direction): T | undefined",
+      "description": "The nearest candidate in a direction from a rect, by on-screen position."
+    },
+    {
+      "name": "spatialMove",
+      "kind": "function",
+      "signature": "spatialMove(from: HTMLElement, candidates: HTMLElement[], key: string): HTMLElement | undefined",
+      "description": "Moves focus to the nearest item in the arrow's direction (cards, canvases)."
+    },
+    {
+      "name": "createTypeahead",
+      "kind": "function",
+      "signature": "createTypeahead<T>(options: TypeaheadOptions<T>): { key: (char: string) => boolean; onKeyDown(e: KeyboardEvent | { key: string; ctrlKey: boolean; metaKey: boolean; altKey: boolean; preventDefault(): void; }): boolean; active: () => boolean; reset: () => string; destroy: () => void; }",
+      "description": "Typing letters jumps to the first item that starts with them. Repeating one letter cycles."
+    },
+    {
+      "name": "createFocusRecovery",
+      "kind": "function",
+      "signature": "createFocusRecovery(root: HTMLElement, items: () => HTMLElement[]): Cleanup",
+      "description": "When the focused item is removed (deleted, filtered out, archived), focus moves to the item that took its place, else the one before, else the root, instead of falling to the page."
+    },
+    {
+      "name": "keepFocus",
+      "kind": "function",
+      "signature": "keepFocus<T>(el: HTMLElement, change: () => T): T",
+      "description": "Runs a change that moves an element in the DOM and keeps its focus."
+    },
+    {
+      "name": "inputHints",
+      "kind": "function",
+      "signature": "inputHints(kind: InputKind): Record<string, string | boolean>",
+      "description": "The on-screen keyboard and autofill for a field, as attributes to spread on the input."
+    },
+    {
+      "name": "createSelection",
+      "kind": "function",
+      "signature": "createSelection<K>(options?: SelectionOptions<K>): Selection<K>"
+    },
+    {
+      "name": "createLasso",
+      "kind": "function",
+      "signature": "createLasso<K>(container: HTMLElement, options: LassoOptions<K>): { destroy: Cleanup; get(): { rect: Rect | null; }; set(patch: Partial<{ rect: Rect | null; }> | ((state: { rect: Rect | null; }) => Partial<{ rect: Rect | null; }>)): void; subscribe(listener: Listener<{ rect: Rect | null; }>): Clean…",
+      "description": "Drag on the container's empty ground to draw a rectangle; every item it touches is selected. Shift or Ctrl keeps the earlier selection. The rect is in the container's own coordinates so a part can draw it."
+    },
+    {
+      "name": "createCellRange",
+      "kind": "function",
+      "signature": "createCellRange(options: { rows: () => number; cols: () => number; onChange?: ((r: CellRange | null) => void) | undefined; }): { start: (c: Cell) => void; extend(c: Cell): void; onKeyDown(e: { key: string; shiftKey: boolean; }): boolean; contains: (row: number, col: number) => boolean; clear: () =>…",
+      "description": "A rectangle of grid cells: click sets the anchor, Shift+click or Shift+arrows extends it."
+    },
+    {
+      "name": "byCellRange",
+      "kind": "function",
+      "signature": "byCellRange(prev: CellRange | null, next: CellRange | null): Cell[]",
+      "description": "The cells that joined or left the range, so only those re-render."
+    },
+    {
+      "name": "cellRangeMessage",
+      "kind": "function",
+      "signature": "cellRangeMessage(r: CellRange | null): string",
+      "description": "What a screen reader hears when a range changes: \"3 rows by 2 columns selected, B2 to C4\"."
+    },
+    {
+      "name": "cellsToText",
+      "kind": "function",
+      "signature": "cellsToText(rows: readonly (readonly unknown[])[]): string",
+      "description": "Cells to tab-separated text, quoting values with tabs, quotes or line breaks (pastes into a spreadsheet)."
+    },
+    {
+      "name": "textToCells",
+      "kind": "function",
+      "signature": "textToCells(text: string): string[][]",
+      "description": "Pasted text (from a spreadsheet or a table) to rows of cell values."
+    },
+    {
+      "name": "bindCellClipboard",
+      "kind": "function",
+      "signature": "bindCellClipboard(el: HTMLElement, options: { copy: () => string | null; paste: (cells: string[][]) => void; }): Cleanup",
+      "description": "Wires Ctrl+C and Ctrl+V on an element to a grid's cells."
+    },
+    {
+      "name": "rangeBounds",
+      "kind": "function",
+      "signature": "rangeBounds(r: CellRange): { top: number; bottom: number; left: number; right: number; }"
+    },
+    {
+      "name": "inRange",
+      "kind": "function",
+      "signature": "inRange(r: CellRange | null, row: number, col: number): boolean"
+    },
+    {
+      "name": "bindDrag",
+      "kind": "function",
+      "signature": "bindDrag(el: HTMLElement, options: DragOptions): Cleanup",
+      "description": "Tracks one pointer from press to release. Below the threshold it is still a click; past it the pointer is captured, text selection is held off, and Escape cancels."
+    },
+    {
+      "name": "reorderMessage",
+      "kind": "function",
+      "signature": "reorderMessage(phase: ReorderPhase, label: string, position: number, total: number): string",
+      "description": "\"Picked up Budget. Position 2 of 5. Use the arrow keys to move, Space to drop, Escape to cancel.\""
+    },
+    {
+      "name": "treeReorderMessage",
+      "kind": "function",
+      "signature": "treeReorderMessage(phase: ReorderPhase, label: string, where: { parent: string | null; position: number; total: number; }): string"
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "keyboard",
+    "focus",
+    "roving tabindex",
+    "drag",
+    "selection",
+    "build a component",
+    "behaviours"
+  ],
+  "dependsOn": [
+    "theme-constants"
+  ]
+}

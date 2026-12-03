@@ -1,0 +1,56 @@
+{
+  "name": "upload-results",
+  "title": "Upload results",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "A batch counted by status (Added, Added with warnings, Not added), each a number, an icon and a word, filtering the rows below; it opens on what needs a person, and each row has its fix: Open, See warnings, Upload again.",
+  "lead": "A batch counted by status, then the items that need a person.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/upload-results/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/upload-results.json",
+  "exports": [
+    {
+      "name": "UploadResults",
+      "kind": "component",
+      "props": [
+        {
+          "name": "items",
+          "type": "UploadItem[]"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the batch for screen readers: \"CV upload\"."
+        },
+        {
+          "name": "onAction",
+          "type": "(item: UploadItem) => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [],
+  "do": [
+    "Count first, then open on what needs a person.",
+    "Say each status in words with its icon."
+  ],
+  "dont": [
+    "List every file with the problems in among them.",
+    "Show a status by colour or an emoji alone."
+  ],
+  "synonyms": [
+    "upload summary",
+    "batch results",
+    "import results"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button"
+  ]
+}

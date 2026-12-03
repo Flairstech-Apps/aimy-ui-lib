@@ -1,0 +1,106 @@
+{
+  "name": "avatar",
+  "title": "Avatar",
+  "group": "Components",
+  "kind": "component",
+  "description": "A person as their photo (with the face ring) or initials on the avatar gradient; AiMY as its mark on the AiMY tile, so AiMY is never shown with a person's face. Sizes xs 24, sm 28, md 32, lg 44. AvatarGroup overlaps faces and shows +N past max.",
+  "lead": "People and AiMY, told apart at a glance: a person is their photo, or their initials when there is none, in a circle; AiMY is its mark on its tile.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/avatar/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/avatar.json",
+  "exports": [
+    {
+      "name": "Avatar",
+      "kind": "component",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "The person's name: used for the initials and the accessible name."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "optional": true,
+          "description": "The person's photo. Without one, or when it fails to load, their initials."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"xs\"",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "AimyAvatar",
+      "kind": "component",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"xs\"",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "AvatarGroup",
+      "kind": "component",
+      "props": [
+        {
+          "name": "people",
+          "type": "{ name: string; src?: string | undefined; }[]"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "How many faces to show before \"+N\"."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"xs\"",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "initials",
+      "kind": "function",
+      "signature": "initials(name: string): string",
+      "description": "The first and last word's first letters (\"Jo\" keeps one), with suffixes such as III or Jr. and asides in brackets dropped."
+    }
+  ],
+  "examples": [
+    "<Avatar name=\"Engy Hassan\" src={photoUrl} />\n<AimyAvatar />\n<AvatarGroup people={attendees} max={4} />"
+  ],
+  "do": [
+    "Show what AiMY did with AimyAvatar, every time."
+  ],
+  "dont": [
+    "Show an AiMY action with the user's face, or a person with the AiMY mark."
+  ],
+  "synonyms": [
+    "profile picture",
+    "user photo",
+    "initials"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark"
+  ]
+}

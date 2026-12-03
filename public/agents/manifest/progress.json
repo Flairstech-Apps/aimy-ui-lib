@@ -1,0 +1,68 @@
+{
+  "name": "progress",
+  "title": "Progress",
+  "group": "Feedback & overlays",
+  "kind": "component",
+  "description": "How much is done or used: thin (3px) for work in progress, meter (6px) or large (8px) for usage. limit turns a meter warn from 80% and err from 95%. Always put the numbers in words beside it.",
+  "lead": "How much is done or used, always with the numbers in words.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/progress/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/progress.json",
+  "exports": [
+    {
+      "name": "Progress",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "type": "\"meter\" | \"thin\" | \"large\"",
+          "optional": true,
+          "description": "\"thin\" for work in progress, \"meter\" for usage against a limit."
+        },
+        {
+          "name": "limit",
+          "type": "boolean",
+          "optional": true,
+          "description": "Colours a meter by how close it is to the limit: warn from 80%, err from 95%."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "What it measures, for screen readers: \"Credits used\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<p>1,700 of 2,000 credits used</p>\n<Progress value={1700} max={2000} size=\"meter\" limit label=\"Credits used\" />"
+  ],
+  "do": [
+    "Put the numbers beside the bar: 1,700 of 2,000 credits used."
+  ],
+  "dont": [
+    "Show a bar with no numbers."
+  ],
+  "synonyms": [
+    "progress bar",
+    "loading bar",
+    "percent done",
+    "upload progress"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

@@ -93,11 +93,15 @@ export default function AiTools() {
         <ul data-ai="li" className="mt-6 flex max-w-[46rem] list-disc flex-col gap-2 pl-5 text-body text-ink-secondary">
           <li>
             <Code>search_components</Code>: finds parts by what the screen needs, such as &quot;a table that sorts&quot;
-            or &quot;AI proposes a change&quot;, ten at a time, one line each (ask for detailed to get more).
+            or &quot;AI proposes a change&quot;, ten at a time, one line each (ask for detailed to get more). It knows the
+            other words people use (a pill is a Tag, a modal is a Dialog), and the best match comes with its props and
+            an example.
           </li>
           <li>
-            <Code>get_component</Code>: one component with its docs page, install commands and what it brings with it;
-            its full source only with <Code>source: true</Code>, since installing it copies the code anyway.
+            <Code>get_component</Code>: one part with its props (read from its types), an example and its docs&apos; do
+            and don&apos;t, its install commands and what it brings with it; <Code>detail: &quot;detailed&quot;</Code> for
+            every export, and its source only with <Code>source: true</Code> (about 60,000 characters at most; one file at
+            a time with <Code>file</Code>), since installing it copies the code anyway.
           </li>
           <li>
             <Code>get_rules</Code>: the core rules every screen follows and the list of topics; ask for a topic (such as{" "}

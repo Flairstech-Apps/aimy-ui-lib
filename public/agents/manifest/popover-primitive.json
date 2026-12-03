@@ -1,0 +1,187 @@
+{
+  "name": "popover-primitive",
+  "title": "Popover primitive",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "Root, Anchor, Trigger, Portal, Content and Close for a panel tied to a control: opens beside it, focus moves in and returns, Escape, a press outside or focus leaving closes it.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/popover-primitive.json",
+  "exports": [
+    {
+      "name": "Root",
+      "kind": "component",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Anchor",
+      "kind": "component",
+      "description": "Positions the panel against something other than the trigger.",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 280
+    },
+    {
+      "name": "Trigger",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 290
+    },
+    {
+      "name": "Portal",
+      "kind": "component",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "container",
+          "type": "Element | null",
+          "optional": true
+        },
+        {
+          "name": "forceMount",
+          "type": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "forceMount",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "side",
+          "type": "Side",
+          "optional": true
+        },
+        {
+          "name": "align",
+          "type": "Align",
+          "optional": true
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenAutoFocus",
+          "type": "(e: Event) => void",
+          "optional": true
+        },
+        {
+          "name": "onCloseAutoFocus",
+          "type": "(e: Event) => void",
+          "optional": true
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "(e: KeyboardEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "(e: OutsideEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onFocusOutside",
+          "type": "(e: OutsideEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onInteractOutside",
+          "type": "(e: OutsideEvent) => void",
+          "optional": true
+        }
+      ],
+      "inherits": 279
+    },
+    {
+      "name": "Close",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 290
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "floating",
+    "build a popover"
+  ],
+  "dependsOn": [
+    "behaviors",
+    "popper-primitive"
+  ]
+}

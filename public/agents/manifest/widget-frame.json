@@ -1,0 +1,94 @@
+{
+  "name": "widget-frame",
+  "title": "Widget frame",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "What every widget in a chat reply sits in: a head that names the result and counts or orders it, with Open in the canvas and Download; the result; and a foot that opens the rest in the canvas instead of a paginator.",
+  "lead": "What every widget in a chat reply sits in: the result's name and count, the result, and the way to the rest.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/widget-frame/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/widget-frame.json",
+  "exports": [
+    {
+      "name": "WidgetFrame",
+      "kind": "component",
+      "props": [
+        {
+          "name": "icon",
+          "type": "ReactNode"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "The result's name in sentence case: \"Matched positions for Omar Nabil\"."
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "A line that counts or orders it: \"Best match first\", \"8 files\"."
+        },
+        {
+          "name": "onOpen",
+          "type": "() => void",
+          "optional": true,
+          "description": "Shows Open in the canvas."
+        },
+        {
+          "name": "onDownload",
+          "type": "() => void",
+          "optional": true,
+          "description": "Shows Download."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "More head actions, after the two above."
+        },
+        {
+          "name": "more",
+          "type": "{ label: string; onClick: () => void; }",
+          "optional": true,
+          "description": "The foot: one link that opens the rest."
+        },
+        {
+          "name": "flush",
+          "type": "boolean",
+          "optional": true,
+          "description": "No padding around the body, for rows and tables that run edge to edge."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<WidgetFrame icon={<Users />} title=\"Recommended candidates\" meta=\"Best match first\"\n  onOpen={openInCanvas} onDownload={download}\n  more={{ label: \"Show all candidates\", onClick: openInCanvas }}>\n  <CandidateCards candidates={people} onView={open} />\n</WidgetFrame>"
+  ],
+  "do": [
+    "Name the result in sentence case and count or order it: Matched positions for Omar Nabil, Best match first.",
+    "Show the best few and open the rest in the canvas with the foot."
+  ],
+  "dont": [
+    "Show a raw data type as the title (Query_results) or shout it in capitals.",
+    "Put a paginator or a sideways scroll inside a reply."
+  ],
+  "synonyms": [
+    "chat widget",
+    "result card",
+    "widget in a reply"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button",
+    "icon-button"
+  ]
+}

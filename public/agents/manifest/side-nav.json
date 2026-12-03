@@ -1,0 +1,156 @@
+{
+  "name": "side-nav",
+  "title": "Side navigation",
+  "group": "Shell",
+  "kind": "component",
+  "description": "The pages of a product down the left, in two forms. The default is Sales' tabs, for a product with a few pages: one card at the top of the Rail, a row per page with its icon and count, the current page tinted and holding AiMY's reading of it (SideNavRead). variant=\"qa\" is QA's navigation, for a product with many pages and nested flows: its own column in AppShell's nav slot, open (272px) with each page's headline figures or collapsed (64px) to icons with counts, a drawer below 1100px of the shell. here={false} drops QA's \"You're here\" word; the page stays aria-current.",
+  "lead": "The pages of a product down the left. Sales' tabs are the main form: a few pages at the top of the rail, the one you are on holding AiMY's reading of it. QA's form is the variant, for a product with many pages and nested flows.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/side-nav/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/side-nav.json",
+  "exports": [
+    {
+      "name": "SideNav",
+      "kind": "component",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"qa\" | \"sales\"",
+          "optional": true,
+          "description": "sales (the default) for a few pages, in the Rail; qa for many pages and nested flows, in its own column."
+        },
+        {
+          "name": "pages",
+          "type": "SideNavPage[]"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "qa: the head's title, in the AI ink beside the mark: \"AiMY\"."
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "optional": true,
+          "description": "qa: on the right of the head: \"6 insights\"."
+        },
+        {
+          "name": "count",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "qa: on the mark's button when collapsed: the number of insights."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "The navigation's name for screen readers."
+        },
+        {
+          "name": "storageKey",
+          "type": "string",
+          "optional": true,
+          "description": "qa: where the open or collapsed choice is kept."
+        },
+        {
+          "name": "onNavigate",
+          "type": "(href: string) => void",
+          "optional": true,
+          "description": "Called instead of following href, for an app's own router."
+        },
+        {
+          "name": "breakpoint",
+          "type": "number",
+          "optional": true,
+          "description": "qa: the shell width, in px, below which it stays collapsed and opens as a drawer. 1100, QA's."
+        },
+        {
+          "name": "order",
+          "type": "\"fixed\" | \"current-first\"",
+          "optional": true,
+          "description": "qa: \"current-first\" (the default, QA's) moves the page you are on to the top; \"fixed\" keeps the pages in the order given, in both forms, so the list never reshuffles."
+        },
+        {
+          "name": "here",
+          "type": "string | false",
+          "optional": true,
+          "description": "qa: the word on the current page's card, \"You're here\" by default; false drops it. The page is still marked aria-current=\"page\", and the collapsed form still says \"(you're here)\" to screen readers."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "SideNavRead",
+      "kind": "component",
+      "description": "AiMY's reading of the page you are on (Sales' railReadHtml): its state, a sentence, the figures and a way in.",
+      "props": [
+        {
+          "name": "state",
+          "type": "WorkStateValue",
+          "description": "Where the reading stands; its words are the work state's (\"Awaiting you\")."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Says the state more specifically, as Sales does: \"Reading\"."
+        },
+        {
+          "name": "tone",
+          "type": "\"ok\" | \"warn\" | \"err\"",
+          "optional": true,
+          "description": "The state's tone, as Sales paints it."
+        },
+        {
+          "name": "evidence",
+          "type": "{ val: ReactNode; cap: string; }[]",
+          "optional": true,
+          "description": "Figures that back the sentence: { val: 4, cap: \"steps due this week\" }."
+        },
+        {
+          "name": "action",
+          "type": "{ label: string; onClick: () => void; }",
+          "optional": true,
+          "description": "The one way in, under the sentence: \"Show the 5\"."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "The sentence. Bold the numbers that matter with <b>."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "const pages: SideNavPage[] = [\n  { id: \"today\", label: \"Today\", href: \"/\", icon: <Sun />, current: true,\n    read: (\n      <SideNavRead state=\"staged\" action={{ label: \"Show the 5\", onClick: showCallbacks }}>\n        <b>5 people</b> asked to be called back, across your 9 campaigns.\n      </SideNavRead>\n    ) },\n  { id: \"contacts\", label: \"Contacts\", href: \"/contacts\", icon: <Users />, badge: 109 },\n  { id: \"campaigns\", label: \"Campaigns\", href: \"/campaigns\", icon: <Flag />, badge: 9 },\n]\n\n<AppShell topnav={<Topnav … />} rail={\n  <Rail foot={…}>\n    <SideNav pages={pages} label=\"Sales pages\" />\n    <RailDoors>…</RailDoors>\n  </Rail>\n}>\n  <Page>…</Page>\n</AppShell>",
+    "const pages: SideNavPage[] = [\n  { id: \"dashboard\", label: \"Dashboard\", href: \"/\", icon: <LayoutGrid />, current: true,\n    badge: 2, tip: \"29 points below target\",\n    findings: [{ fig: \"29\", text: \"points below target\", active: true }] },\n  { id: \"reviews\", label: \"Reviews\", href: \"/reviews\", icon: <Settings2 />, badge: 12,\n    findings: [{ fig: \"12\", text: \"calls waiting\", href: \"/reviews\", bar: 0.62 }] },\n  { id: \"settings\", label: \"Settings\", href: \"/settings\", icon: <Settings /> },\n]\n\n<AppShell topnav={<Topnav … />} nav={<SideNav variant=\"qa\" pages={pages} summary=\"6 insights\" count={6} label=\"QA pages\" />}>\n  <Page>…</Page>\n</AppShell>"
+  ],
+  "do": [
+    "Use Sales' tabs for a few pages, at the top of the rail, with AiMY's reading of the page you are on.",
+    "Write the reading as one sentence about that page's set, with the numbers in bold and one way in.",
+    "In QA's form, give each page its one or two figures that need someone, in words: 12 calls waiting for review."
+  ],
+  "dont": [
+    "Reach for QA's column because it looks fuller. It is for many pages and nested flows.",
+    "Repeat the page's title in the reading, or fill it with every number the page has.",
+    "Hide either form on a narrow screen. Sales' goes into the rail's drawer; QA's collapses and opens as one."
+  ],
+  "synonyms": [
+    "sidebar",
+    "side navigation",
+    "left nav",
+    "menu"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark",
+    "tooltip",
+    "app-shell",
+    "work-state"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "name": "command-bar",
+  "title": "Command bar",
+  "group": "Containers & navigation",
+  "kind": "component",
+  "description": "Ctrl+K opens one bar for every action the page's parts offer (through the agent bridge) and every command the app adds with useCommand; the same set AiMY uses as tools. Choice params become one row per choice, a free value is asked for in the same field, Undo is the first row while there is something to take back, and words that match nothing become a question for AiMY (onAsk). A modal dialog with a combobox over grouped options.",
+  "lead": "One bar for everything on the page, on Ctrl+K. It finds every action the parts offer and every command the app adds, the same set AiMY works with through the agent bridge. What it can't find becomes a question for AiMY, and Ctrl+Z takes back the last change, whoever made it.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/command-bar/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/command-bar.json",
+  "exports": [
+    {
+      "name": "CommandBar",
+      "kind": "component",
+      "props": [
+        {
+          "name": "onAsk",
+          "type": "(question: string) => void",
+          "optional": true,
+          "description": "When nothing (or not the right thing) matches, the words become a question for AiMY."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "shortcut",
+          "type": "boolean",
+          "optional": true,
+          "description": "Ctrl+K and Cmd+K open it. Default true."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<AgentProvider>\n  <Combobox agent=\"deal-company\" … />\n  <CommandBar onAsk={(question) => askAimy(question)} />\n</AgentProvider>\n\n// anywhere inside: a command for people and a tool for AiMY\n// AiMY asks before running an app command; navigating is safe, so it says so.\nuseCommand(\"go-contacts\", { group: \"Go to\", label: \"Contacts\", said: \"opened Contacts\", level: \"tell\", run: () => router.push(\"/contacts\") })"
+  ],
+  "do": [
+    "Name commands as the person would say them, grouped by the part or place: Go to: Contacts.",
+    "Keep every command reachable some other way on the page too. The bar is the fast way, not the only way."
+  ],
+  "dont": [
+    "Expose internal ids or tool names: deal-company__choose.",
+    "Hide a feature so it only exists in the command bar."
+  ],
+  "synonyms": [
+    "command palette",
+    "cmd k",
+    "spotlight",
+    "quick search",
+    "launcher"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "agent-bridge",
+    "behaviors-agent",
+    "dialog-primitive",
+    "kbd",
+    "toast",
+    "aimy-mark"
+  ]
+}

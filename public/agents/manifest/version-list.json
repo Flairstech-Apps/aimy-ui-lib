@@ -1,0 +1,53 @@
+{
+  "name": "version-list",
+  "title": "Version list",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "A document's versions (Knowledge's versionList). AiMY's edits are ordinary versions with AiMY as the author and its mark, saying who accepted them. Rows can be picked to read a version; restore with ChangeReview, additively.",
+  "lead": "Every version of a document, with AiMY's edits as ordinary versions that say who accepted them.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/version-list/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/version-list.json",
+  "exports": [
+    {
+      "name": "VersionList",
+      "kind": "component",
+      "props": [
+        {
+          "name": "versions",
+          "type": "Version[]"
+        },
+        {
+          "name": "onPick",
+          "type": "(v: Version) => void",
+          "optional": true,
+          "description": "Makes each row a button, to read that version."
+        },
+        {
+          "name": "selected",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<VersionList versions={versions} selected={picked} onPick={(v) => setPicked(v.id)} />"
+  ],
+  "do": [
+    "Name the person who accepted an AI edit."
+  ],
+  "dont": [
+    "Hide AI edits in a separate history."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "link",
+  "title": "Link",
+  "group": "Components",
+  "kind": "component",
+  "description": "Coloured words for going somewhere: brand ink, underline on hover, or always underlined inside a sentence (variant inline). A link has neither fill nor edge. For an action, use Button variant text instead. asChild wraps a router link.",
+  "lead": "Coloured words for going somewhere. A link has neither a fill nor an edge; anything that does something is a button.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/link/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/link.json",
+  "exports": [
+    {
+      "name": "Link",
+      "kind": "component",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"inline\"",
+          "optional": true
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true,
+          "description": "Render your router's link (Next.js Link, React Router Link) with these styles."
+        }
+      ],
+      "inherits": 288
+    }
+  ],
+  "examples": [
+    "<Link href=\"/calls/42\">View the call record</Link>\n<Link asChild><NextLink href=\"/calls/42\">View the call record</NextLink></Link>"
+  ],
+  "do": [
+    "Use a link to go to a page or record. Inside a sentence, use variant inline."
+  ],
+  "dont": [
+    "Style an action as a link (a row of actions that reads like URLs). Use Button variant text."
+  ],
+  "synonyms": [],
+  "instead": [
+    "button"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "face-stack",
+  "title": "Face stack",
+  "group": "Components",
+  "kind": "component",
+  "description": "Sales' face stack: faces over each other as one group, the first on top, each ringed in the ground colour, the rest past four as one more circle with the count. Faces only for the people on a card; with menu, a chip with a chevron that opens the whole set named with their jobs (a menu when each name opens the person, a list to read otherwise).",
+  "lead": "A group of people as one object: faces over each other, the first on top, the rest counted. As a door it opens the whole set, named.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/face-stack/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/face-stack.json",
+  "exports": [
+    {
+      "name": "FaceStack",
+      "kind": "component",
+      "props": [
+        {
+          "name": "people",
+          "type": "FacePerson[]",
+          "description": "The faces, in order; the first sits on top."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "How many faces before the count. 4, Sales'."
+        },
+        {
+          "name": "menu",
+          "type": "{ label: string; cap?: string | undefined; people?: FacePerson[] | undefined; onOpen?: ((person: FacePerson) => void) | undefined; }",
+          "optional": true,
+          "description": "Makes it Sales' door: a chip that opens the whole set, named."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "// The people on a card\n<FaceStack people={team} />\n\n// Sales' door: the faces are whoever did not fit on the line, the menu is the roster\n<FaceStack\n  people={rest}\n  menu={{ label: \"4 more people\", cap: \"The team\", people: team, onOpen: openPerson }}\n/>"
+  ],
+  "do": [
+    "Stack faces where they stand for one group: a team, the people on a call, the rest of a crew.",
+    "Make the door's menu the whole set, so everyone can be found and opened in one place."
+  ],
+  "dont": [
+    "Stack faces that each need their own name or action; set those apart as a list.",
+    "List only the overflow in the menu, leaving the people on the line out of it."
+  ],
+  "synonyms": [
+    "avatar group",
+    "avatar stack",
+    "people stack"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "avatar",
+    "menu",
+    "popover"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "switch",
+  "title": "Switch",
+  "group": "Forms",
+  "kind": "component",
+  "description": "An on/off switch, 36 by 20: the brand when on. The thumb travels with a small bounce (transitions.dev 27). A disabled switch keeps its position readable and shows lockedReason as a tooltip. label puts words beside it.",
+  "lead": "On or off, taking effect at once.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/switch/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/switch.json",
+  "exports": [
+    {
+      "name": "Switch",
+      "kind": "component",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Words beside the switch."
+        },
+        {
+          "name": "lockedReason",
+          "type": "string",
+          "optional": true,
+          "description": "Why it can't be changed, shown as a tooltip when disabled."
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "optional": true,
+          "description": "Shows this to AiMY under this id (inside an AgentProvider), so it can read it and turn it on or off."
+        }
+      ],
+      "inherits": 293
+    }
+  ],
+  "examples": [
+    "<Switch label=\"Email me the daily summary\" checked={on} onCheckedChange={setOn} />\n<Switch label=\"Voice mode\" disabled lockedReason=\"Your plan doesn't include voice.\" />"
+  ],
+  "do": [
+    "Use a switch for a setting that applies at once, and say what it does in the label."
+  ],
+  "dont": [
+    "Fade a locked setting into the background. Say why it is locked."
+  ],
+  "synonyms": [
+    "toggle",
+    "on off"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "field",
+    "behaviors",
+    "behaviors-agent"
+  ]
+}

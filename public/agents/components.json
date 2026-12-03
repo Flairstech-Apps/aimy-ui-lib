@@ -3,1116 +3,3386 @@
     "name": "button",
     "title": "Button",
     "group": "Components",
+    "kind": "component",
     "description": "The AiMY button, a pill as both products draw it. Variants: brand (the one filled primary per surface, white words, the AiMY mark turns white), ghost (the quiet control: an edge, no fill; the default), accent (an action AiMY will take), ok, warn, err (tinted ground, readable ink), text (a quiet verb in the accent ink). Sizes sm 28, md 32, lg 40. loading shows a spinner and blocks clicks. Label every button with a verb; never Open or Learn more when the action has a name. Use asChild to style a router link.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/button/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/button/",
+    "words": [
+      "cta",
+      "action",
+      "submit",
+      "primary button",
+      "link button",
+      "Button",
+      "buttonVariants"
+    ],
+    "use": [
+      "Use one brand button per surface, for the main next step.",
+      "Name the action: Send the follow-up, Call back, Mark as won."
+    ]
   },
   {
     "name": "icon-button",
     "title": "Icon button",
     "group": "Components",
+    "kind": "component",
     "description": "A square control for an icon alone, with a required label that becomes its accessible name and tooltip. default sits on the raised surface with an edge; toolbar has no box until hovered and shows its on state (aria-pressed) in the accent. Sizes sm 28, md 32, lg 36.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/icon-button/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/icon-button/",
+    "words": [
+      "icon only button",
+      "toolbar button",
+      "IconButton",
+      "iconButtonVariants"
+    ],
+    "use": [
+      "Use an icon button only where the icon is unmistakable and space is short. Write the label as the action: Copy the summary."
+    ],
+    "instead": [
+      "button"
+    ]
   },
   {
     "name": "link",
     "title": "Link",
     "group": "Components",
+    "kind": "component",
     "description": "Coloured words for going somewhere: brand ink, underline on hover, or always underlined inside a sentence (variant inline). A link has neither fill nor edge. For an action, use Button variant text instead. asChild wraps a router link.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/link/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/link/",
+    "words": [
+      "Link"
+    ],
+    "use": [
+      "Use a link to go to a page or record. Inside a sentence, use variant inline."
+    ],
+    "instead": [
+      "button"
+    ]
   },
   {
     "name": "tag",
     "title": "Tag",
     "group": "Components",
+    "kind": "component",
     "description": "A label for a state: a soft ground of the hue and the word in the readable ink, no edge (a label has a fill, a control has an edge). Tones neutral, ok, warn, err, info, ai, accent. Write the name of the state in sentence case, two words both capitalised: Meeting Set. Never colour alone.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tag/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tag/",
+    "words": [
+      "pill",
+      "chip",
+      "badge",
+      "label",
+      "lozenge",
+      "status pill",
+      "Tag",
+      "tagVariants"
+    ],
+    "use": [
+      "Write the state as a name in sentence case: Meeting Set, Needs reply.",
+      "Pick the tone from the outcome: done is ok, wrong is err."
+    ]
   },
   {
     "name": "chip",
     "title": "Chip",
     "group": "Components",
+    "kind": "component",
     "description": "A toggle for filtering, with an edge because you can press it. selected takes the accent; unselected words stay fully readable. onRemove adds a remove control with its own name. Reports state with aria-pressed.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/chip/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/chip/",
+    "words": [
+      "filter chip",
+      "pill",
+      "token",
+      "removable tag",
+      "Chip"
+    ],
+    "use": [
+      "Keep unselected chips fully readable; the accent ground and edge say which are on."
+    ]
   },
   {
     "name": "count-badge",
     "title": "Count badge",
     "group": "Components",
+    "kind": "component",
     "description": "An unread count pinned to the top right of a control (put it in a relative parent). White on #d92d20 so it reads in both themes. label says what is counted, for screen readers. Over max shows as 99+.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/count-badge/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/count-badge/",
+    "words": [
+      "badge",
+      "counter",
+      "unread count",
+      "notification count",
+      "number badge",
+      "CountBadge"
+    ]
   },
   {
     "name": "status",
     "title": "Status",
     "group": "Components",
+    "kind": "component",
     "description": "Presence in words with a coloured dot: online, busy, away, offline. The dot never appears without the word in a product surface, and it never pulses.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/status/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/status/",
+    "words": [
+      "status dot",
+      "indicator",
+      "state",
+      "health",
+      "StatusPill",
+      "StatusDot"
+    ],
+    "use": [
+      "Use the dot for real, live presence, always with the word."
+    ]
   },
   {
     "name": "kbd",
     "title": "Kbd",
     "group": "Components",
+    "kind": "component",
     "description": "Key caps for a keyboard shortcut: <Kbd keys={[\"Ctrl\", \"K\"]} />.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/kbd/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/kbd/",
+    "words": [
+      "keyboard shortcut",
+      "key",
+      "hotkey",
+      "Kbd"
+    ]
   },
   {
     "name": "divider",
     "title": "Divider",
     "group": "Components",
+    "kind": "component",
     "description": "A 1px rule in the edge colour, horizontal or vertical. With children it becomes a labelled section marker between two rules.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/divider/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/divider/",
+    "words": [
+      "Divider"
+    ]
   },
   {
     "name": "avatar",
     "title": "Avatar",
     "group": "Components",
+    "kind": "component",
     "description": "A person as their photo (with the face ring) or initials on the avatar gradient; AiMY as its mark on the AiMY tile, so AiMY is never shown with a person's face. Sizes xs 24, sm 28, md 32, lg 44. AvatarGroup overlaps faces and shows +N past max.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/avatar/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/avatar/",
+    "words": [
+      "profile picture",
+      "user photo",
+      "initials",
+      "Avatar",
+      "AimyAvatar",
+      "AvatarGroup",
+      "initials"
+    ],
+    "use": [
+      "Show what AiMY did with AimyAvatar, every time."
+    ]
   },
   {
     "name": "face-stack",
     "title": "Face stack",
     "group": "Components",
+    "kind": "component",
     "description": "Sales' face stack: faces over each other as one group, the first on top, each ringed in the ground colour, the rest past four as one more circle with the count. Faces only for the people on a card; with menu, a chip with a chevron that opens the whole set named with their jobs (a menu when each name opens the person, a list to read otherwise).",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/face-stack/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/face-stack/",
+    "words": [
+      "avatar group",
+      "avatar stack",
+      "people stack",
+      "FaceStack"
+    ],
+    "use": [
+      "Stack faces where they stand for one group: a team, the people on a call, the rest of a crew.",
+      "Make the door's menu the whole set, so everyone can be found and opened in one place."
+    ]
   },
   {
     "name": "call-recording",
     "title": "Call recording",
     "group": "Components",
+    "kind": "component",
     "description": "Sales' recording strip from the call log: the recording of a call, or the message left on a missed one, as a voice note. Play, a waveform of 28 bars seeded by the call's id, and the time left counting down; one plays at a time across the page. It hangs under its call's row, at most 340px wide. No transcript in the strip.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/call-recording/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/call-recording/",
+    "words": [
+      "CallRecording"
+    ],
+    "use": [
+      "Hang it under the call it belongs to, so it plays without opening anything.",
+      "Show a strip only where something was said: a call somebody answered, or a message they left."
+    ]
   },
   {
     "name": "highlight",
     "title": "Search highlighting",
     "group": "Components",
+    "kind": "component",
     "description": "The letters of a result that matched the search, marked in the text's own ink on the brand's dim ground, so nothing gets fainter.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/highlight/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/highlight/",
+    "words": [
+      "search highlight",
+      "match highlight",
+      "mark",
+      "Highlight"
+    ],
+    "use": [
+      "Mark the match in the text's own ink on a tint."
+    ]
   },
   {
     "name": "shortcuts",
     "title": "Shortcuts",
     "group": "Components",
+    "kind": "lib",
     "description": "Keyboard shortcuts written once and shown right on every platform: formatShortcut (\"Ctrl K\", \"⌘K\"), ariaKeyshortcuts, matchesShortcut, useShortcut (skips unmodified keys while typing), and useAvoidKeyboard, which keeps bottom bars above a phone's on-screen keyboard through --keyboard-inset.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/shortcuts/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/shortcuts/",
+    "words": [
+      "keyboard shortcut",
+      "hotkeys",
+      "keybinding",
+      "formatShortcut",
+      "ariaKeyshortcuts",
+      "matchesShortcut",
+      "useShortcut",
+      "useAvoidKeyboard"
+    ],
+    "use": [
+      "Write mod for Command or Ctrl, once."
+    ]
   },
   {
     "name": "field",
     "title": "Inputs",
     "group": "Forms",
+    "kind": "component",
     "description": "Wraps a form control with its label above and help or an error below, and wires them up: the control gets the id, aria-describedby and aria-invalid. A new error makes the control shake once (transitions.dev 12); the message stays until fixed. Never use a placeholder as a label. Pass id to link an ErrorSummary to the control. FieldRow lays fields side by side on shared rows (subgrid), so every control on a line starts at the same height whatever its label or help wraps to.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/field/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/field/",
+    "words": [
+      "form field",
+      "label",
+      "help text",
+      "error message",
+      "form row",
+      "fields side by side",
+      "form grid",
+      "useField",
+      "useShake",
+      "Field",
+      "FieldRow",
+      "controlStyles"
+    ],
+    "use": [
+      "Put the label above the field and say what is wrong and how to fix it: It still needs a name.",
+      "Mark the optional fields and leave required ones plain."
+    ]
   },
   {
     "name": "search-field",
     "title": "Search field",
     "group": "Forms",
+    "kind": "component",
     "description": "Find-as-you-type with a search icon, a clear button that appears only when there is text, and Escape to clear. variant box or line. label names the field for screen readers and is the default placeholder.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/search-field/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/search-field/",
+    "words": [
+      "search box",
+      "search bar",
+      "filter box",
+      "SearchField"
+    ],
+    "use": [
+      "Filter as people type, and keep their place and focus."
+    ]
   },
   {
     "name": "select",
     "title": "Select",
     "group": "Forms",
+    "kind": "component",
     "description": "The only select control; never a native <select>. A pill with an inset ring that opens a raised panel; the chosen option is in the AI ink with a dot. Full keyboard model and typeahead. Opens and closes with transitions.dev menu dropdown (05). Use label when it is not inside a Field. Inside a Field it takes the text fields' height (same border, padding and line), so a row of fields shares one bottom edge; on its own it stays the 32px pill.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/select/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/select/",
+    "words": [
+      "dropdown",
+      "picker",
+      "choose one",
+      "single select",
+      "drop down",
+      "options list",
+      "Select",
+      "SelectItem"
+    ],
+    "use": [
+      "Use a select for one choice from more than four options."
+    ],
+    "instead": [
+      "segmented"
+    ]
   },
   {
     "name": "combobox",
     "title": "Combobox",
     "group": "Forms",
+    "kind": "component",
     "description": "Choose one option by typing to narrow a long list (an owner, a company, a product). The box field with Select's raised panel and rows; focus stays in the field, aria-activedescendant follows the highlight, each option can have a second line. Arrows, Enter, Escape; says when nothing matches. Built on the listbox behaviour.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/combobox/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/combobox/",
+    "words": [
+      "autocomplete",
+      "typeahead",
+      "search select",
+      "dropdown",
+      "lookup",
+      "type to filter",
+      "Combobox"
+    ],
+    "use": [
+      "Use a combobox when the list is long enough that people would rather type: more than about fifteen options.",
+      "Match on more than the name: the description is searched too, so “freight” finds Kestrel."
+    ],
+    "instead": [
+      "select"
+    ]
   },
   {
     "name": "multi-select",
     "title": "Multi-select",
     "group": "Forms",
+    "kind": "component",
     "description": "Several choices behind one trigger: Knowledge's .k-multi. The Select pill, a panel of real checkboxes (Select all from five), the chosen names on the trigger in words, each choice sent with a form.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/multi-select/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/multi-select/",
+    "words": [
+      "dropdown",
+      "choose several",
+      "multiple choice",
+      "checklist dropdown",
+      "MultiSelect"
+    ],
+    "use": [
+      "Use it to filter or assign by several known values: teams, stages, owners."
+    ]
   },
   {
     "name": "tag-input",
     "title": "Tag input",
     "group": "Forms",
+    "kind": "component",
     "description": "Values typed in as tags: Knowledge's .tag-input. Enter, a comma or a paste adds; Backspace takes the last back; each tag has a named remove button; validate refuses one with a sentence; input methods are respected.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tag-input/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tag-input/",
+    "words": [
+      "tags field",
+      "multi value input",
+      "email list input",
+      "TagInput"
+    ],
+    "use": [
+      "Say why a tag was refused, in a sentence with an example."
+    ]
   },
   {
     "name": "inline-edit",
     "title": "Inline edit",
     "group": "Forms",
+    "kind": "component",
     "description": "Rename or change one value where it sits: at rest it reads as its text with a pencil on hover and focus; pressed, it becomes the box field in the same size. Enter or leaving saves, Escape puts it back, validate refuses a value with a reason, a rejected save keeps the field open with its message, and focus comes back to the text.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/inline-edit/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/inline-edit/",
+    "words": [
+      "edit in place",
+      "click to edit",
+      "editable text",
+      "InlineEdit"
+    ],
+    "use": [
+      "Save on Enter and on leaving the field, and put it back on Escape. Say what went wrong under the field if a save fails.",
+      "Use it for one value. For several related values, use a form."
+    ]
   },
   {
     "name": "checkbox",
     "title": "Checkbox",
     "group": "Forms",
+    "kind": "component",
     "description": "A 17px box: brand fill and a white tick when on, a dash for some (checked=\"indeterminate\"). The tick draws in (transitions.dev 25). label puts clickable words beside it.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/checkbox/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/checkbox/",
+    "words": [
+      "tick box",
+      "check box",
+      "Checkbox"
+    ],
+    "use": [
+      "Use a checkbox when the choice applies on Save."
+    ],
+    "instead": [
+      "switch"
+    ]
   },
   {
     "name": "switch",
     "title": "Switch",
     "group": "Forms",
+    "kind": "component",
     "description": "An on/off switch, 36 by 20: the brand when on. The thumb travels with a small bounce (transitions.dev 27). A disabled switch keeps its position readable and shows lockedReason as a tooltip. label puts words beside it.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/switch/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/switch/",
+    "words": [
+      "toggle",
+      "on off",
+      "Switch"
+    ],
+    "use": [
+      "Use a switch for a setting that applies at once, and say what it does in the label."
+    ]
   },
   {
     "name": "segmented",
     "title": "Segmented",
     "group": "Forms",
+    "kind": "component",
     "description": "Two to five mutually exclusive options in a pill, as a radiogroup: arrow keys move and choose. The highlight slides between options (transitions.dev 16). label names the group.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/segmented/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/segmented/",
+    "words": [
+      "toggle group",
+      "tabs as buttons",
+      "radio buttons",
+      "button group",
+      "two or three options",
+      "Segmented"
+    ],
+    "use": [
+      "Use it for a view or a filter with a few options."
+    ]
   },
   {
     "name": "copy-button",
     "title": "Copy button",
     "group": "Forms",
+    "kind": "component",
     "description": "Copies a value and says so in words: Copy, then Copied for 1.4s (or Press Ctrl+C if the browser refuses), announced to screen readers. The icon swaps copy to check.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/copy-button/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/copy-button/",
+    "words": [
+      "copy to clipboard",
+      "clipboard",
+      "CopyButton"
+    ],
+    "use": [
+      "Put the copy button right next to the value."
+    ]
   },
   {
     "name": "date-picker",
     "title": "Date picker",
     "group": "Forms",
+    "kind": "component",
     "description": "A date or range filter: a pill like Select that opens quick choices and the Calendar. A quick choice or the second day of a range closes it.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/date-picker/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/date-picker/",
+    "words": [
+      "date",
+      "calendar picker",
+      "choose a date",
+      "date input",
+      "date range",
+      "formatRange",
+      "DatePicker"
+    ],
+    "use": [
+      "Offer the common ranges as quick choices."
+    ]
   },
   {
     "name": "card",
     "title": "Card",
     "group": "Containers & navigation",
+    "kind": "component",
     "description": "The record card both products draw: an article with CardHead (a state Tag and CardType), CardTitle (a real button or link whose hit area covers the card), CardSummary, CardFacts, CardBody and CardFoot (stay clickable on their own). status ok, warn or err tints the edge; never a left stripe.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/card/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/card/",
+    "words": [
+      "panel",
+      "tile",
+      "container",
+      "box",
+      "Card",
+      "CardHead",
+      "CardType",
+      "CardTitle",
+      "CardSummary",
+      "CardFacts",
+      "CardBody",
+      "CardFoot"
+    ],
+    "use": [
+      "Make the title the way in, and put one or two actions in the foot.",
+      "Say the state with a Tag and tint the edge for warn and err."
+    ]
   },
   {
     "name": "tabs",
     "title": "Tabs",
     "group": "Containers & navigation",
+    "kind": "component",
     "description": "A real tablist with arrow keys. size page (18px, counts, an ink bar: Sales view switcher) or section (14px, a hairline under the strip, a brand underline: Knowledge settings). The bar slides with transitions.dev tabs sliding (16). Use for views of one thing; not for moving between pages.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tabs/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tabs/",
+    "words": [
+      "tab bar",
+      "tabbed view",
+      "Tabs",
+      "TabsList",
+      "Tab",
+      "TabPanel"
+    ],
+    "use": [
+      "Use tabs for views of the same records."
+    ]
   },
   {
     "name": "menu",
     "title": "Menu",
     "group": "Containers & navigation",
+    "kind": "component",
     "description": "A menu of actions or choices from a control: MenuItem (acts and closes; danger for destructive), MenuRadioGroup and MenuRadioItem (one answer), MenuCheckboxItem (several answers; stays open), MenuLabel, MenuSeparator, MenuSearch (filters long lists). Items take a description line and a leading icon or avatar. Full keyboard model. Opens with transitions.dev menu dropdown (05).",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/menu/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/menu/",
+    "words": [
+      "dropdown menu",
+      "context menu",
+      "more actions",
+      "kebab",
+      "overflow menu",
+      "actions menu",
+      "Menu",
+      "MenuTrigger",
+      "MenuContent",
+      "MenuItem",
+      "MenuRadioGroup",
+      "MenuRadioItem",
+      "MenuCheckboxItem",
+      "MenuLabel",
+      "MenuSeparator",
+      "MenuSearch"
+    ],
+    "use": [
+      "Name the control after what it holds: Sells: Cloud, Data."
+    ]
   },
   {
     "name": "command-bar",
     "title": "Command bar",
     "group": "Containers & navigation",
+    "kind": "component",
     "description": "Ctrl+K opens one bar for every action the page's parts offer (through the agent bridge) and every command the app adds with useCommand; the same set AiMY uses as tools. Choice params become one row per choice, a free value is asked for in the same field, Undo is the first row while there is something to take back, and words that match nothing become a question for AiMY (onAsk). A modal dialog with a combobox over grouped options.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/command-bar/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/command-bar/",
+    "words": [
+      "command palette",
+      "cmd k",
+      "spotlight",
+      "quick search",
+      "launcher",
+      "CommandBar"
+    ],
+    "use": [
+      "Name commands as the person would say them, grouped by the part or place: Go to: Contacts.",
+      "Keep every command reachable some other way on the page too. The bar is the fast way, not the only way."
+    ]
   },
   {
     "name": "tooltip",
     "title": "Tooltip & popover",
     "group": "Containers & navigation",
+    "kind": "component",
     "description": "A short hint on hover or keyboard focus, after 80ms (transitions.dev tooltip, 17). Nothing inside can be clicked; use Popover for that. InfoTip is the small question-mark button that explains a label.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tooltip/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tooltip/",
+    "words": [
+      "hint",
+      "title",
+      "hover text",
+      "Tooltip",
+      "InfoTip"
+    ],
+    "use": [
+      "Put a button in a popover when the hint leads somewhere."
+    ]
   },
   {
     "name": "hover-card",
     "title": "Hover card",
     "group": "Containers & navigation",
+    "kind": "component",
     "description": "A card on a chart mark that you can reach: it opens beside the mark after a short rest, stays open while the pointer travels into it, and closes a moment after it leaves, so an action inside can be pressed. A tap opens and closes it on touch; Tab goes into it from the mark when it has an action; Escape closes it. title, lines and one action. Use it only for what the mark doesn't already show.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/hover-card/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/hover-card/",
+    "words": [
+      "hover preview",
+      "chart hover",
+      "mark details",
+      "preview card",
+      "HoverCard",
+      "HoverCardPanel",
+      "useHoverIntent"
+    ],
+    "use": [
+      "Use a hover card only when it adds something the mark doesn't show: a share, a comparison, a label too long for the mark, or an action.",
+      "Give it one action at most, worded as what happens: Remove their access."
+    ]
   },
   {
     "name": "disclosure",
     "title": "Disclosure",
     "group": "Containers & navigation",
+    "kind": "component",
     "description": "Show or hide one section in place: a header with an optional count and a chevron, the body sliding open with transitions.dev accordion (21). For bounded sections such as a call transcript; not for hiding open-ended data.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/disclosure/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/disclosure/",
+    "words": [
+      "accordion",
+      "collapsible",
+      "expand collapse",
+      "show more",
+      "Disclosure"
+    ],
+    "use": [
+      "Use it for a bounded section, like a transcript or a short list."
+    ]
   },
   {
     "name": "pager",
     "title": "Pager",
     "group": "Containers & navigation",
+    "kind": "component",
     "description": "Paging in words: 1–15 of 134 contacts, page 1 of 9, with Back and Next text actions that say how many. One page reads: 134 contacts, all shown.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/pager/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/pager/",
+    "words": [
+      "pagination",
+      "next page",
+      "page numbers",
+      "Pager"
+    ],
+    "use": [
+      "Say the range and the total in words."
+    ]
   },
   {
     "name": "resizable-panels",
     "title": "Resizable panels",
     "group": "Containers & navigation",
+    "kind": "component",
     "description": "Side-by-side or stacked panels with a handle between each pair: a hairline that turns brand on hover, drag and focus. Arrows (Shift for ten), Home and End resize from the keyboard; sizes are percentages inside each panel's minimum.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/resizable-panels/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/resizable-panels/",
+    "words": [
+      "split view",
+      "splitter",
+      "resize panes",
+      "ResizablePanels"
+    ],
+    "use": [
+      "Set a minimum for every panel, so nothing can be squeezed past use.",
+      "Remember the sizes per person with onSizesChange."
+    ]
   },
   {
     "name": "toast",
     "title": "Toast",
     "group": "Feedback & overlays",
+    "kind": "component",
     "description": "The confirmation every action ends with: act at once, then toast what happened with Undo. toast(title, { sub, onUndo }). One at a time; 6s with Undo, 4s without; waits while hovered or focused; announced politely. Render <Toaster /> once at the root (offset lifts it above a composer bar; it also rises above a phone's home indicator). Rises and leaves with transitions.dev toast (22). A receipt, not a message: a title of a few words (TOAST_LIMITS: 40 characters), at most one short line (60) and an action of a few words (20); longer is reported in development. The tone says the moment: celebrate when a target someone set is reached (party popper, green), warn when it's done but needs a look (warning sign, amber, 8s, with the action that fixes it), err for a failed action (alert icon, red, announced at once, 8s, with Try again).",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/toast/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/toast/",
+    "words": [
+      "snackbar",
+      "notification",
+      "receipt",
+      "undo toast",
+      "flash message",
+      "alert",
+      "toast",
+      "Toaster",
+      "TOAST_LIMITS"
+    ],
+    "use": [
+      "Act, then toast with Undo, for anything reversible.",
+      "Write what happened: Assigned to Lina."
+    ]
   },
   {
     "name": "feedback",
     "title": "Confirmation & feedback",
     "group": "Feedback & overlays",
+    "kind": "component",
     "description": "The first rung of AiMY's confirmation ladder made easy. ActionButton shows its own progress (pending only when slow, a tick and the success word, a shake and the reason on failure) at a steady width. SaveStatus is the quiet Saving…, Saved, Couldn't save · Try again line beside anything that saves itself. useUndoable acts at once with a toast and Undo and, if the save behind fails, puts it back with Try again. With useOptimisticValue any part changes the moment the person acts.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/feedback/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/feedback/",
+    "words": [
+      "optimistic update",
+      "undoable",
+      "save status",
+      "action button",
+      "ActionButton",
+      "SaveStatus",
+      "useUndoable"
+    ],
+    "use": [
+      "Show the change the moment the person acts, and save behind it.",
+      "When a save fails, put the change back, say what failed and what is safe, and offer Try again."
+    ]
   },
   {
     "name": "dialog",
     "title": "Dialog",
     "group": "Feedback & overlays",
+    "kind": "component",
     "description": "Dialog: for ordered forms and changes with consequences, never to confirm what Undo can take back. Title, optional description, a scrolling body and an end-aligned footer; focus trapped, Escape closes, focus returns (transitions.dev modal, 06). TypeToConfirm: the last rung for destructive or governed changes: the named action stays disabled until the word or number is typed.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/dialog/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/dialog/",
+    "words": [
+      "modal",
+      "popup",
+      "lightbox",
+      "confirm dialog",
+      "type to confirm",
+      "alert dialog",
+      "Dialog",
+      "DialogTrigger",
+      "DialogClose",
+      "DialogContent",
+      "TypeToConfirm"
+    ],
+    "use": [
+      "Use type-to-confirm only for destructive or governed changes, and name the action: Delete 1,284 records."
+    ]
   },
   {
     "name": "sheet",
     "title": "Sheet",
     "group": "Feedback & overlays",
+    "kind": "component",
     "description": "A panel that slides in from the side over the page, with a scrim: the rail as a drawer below the rail rung, settings and connection sheets. Never for AI: a conversation, an answer, a draft or a drill-through opens in the Canvas, unless the brief explicitly asks for a side sheet. Title, scrolling body, Escape or the scrim closes, focus returns. Slides with transitions.dev panel reveal (07). Keeps clear of a phone's status bar, home indicator and, on its side, a landscape notch.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/sheet/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/sheet/",
+    "words": [
+      "drawer",
+      "side panel",
+      "slide over",
+      "offcanvas",
+      "settings drawer",
+      "Sheet",
+      "SheetTrigger",
+      "SheetClose",
+      "SheetContent"
+    ],
+    "use": [
+      "Use a sheet for settings or detail that sits beside the work.",
+      "Open anything AiMY says or makes (a conversation, an answer, a draft, a drill-through) in the Canvas."
+    ]
   },
   {
     "name": "notice",
     "title": "Notice",
     "group": "Feedback & overlays",
+    "kind": "component",
     "description": "A notice in the page: neutral, info, ok, warn or err. A tinted ground with an icon and words, an optional title and an action that resolves it (Try again, Open the new version). Never a coloured left stripe. err is announced at once.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/notice/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/notice/",
+    "words": [
+      "banner",
+      "alert",
+      "callout",
+      "inline message",
+      "warning box",
+      "Notice"
+    ],
+    "use": [
+      "Say what happened and give the fix as a button."
+    ]
   },
   {
     "name": "empty-state",
     "title": "Empty & error states",
     "group": "Feedback & overlays",
+    "kind": "component",
     "description": "EmptyState: why there is nothing here and the way forward (Clear filters, New document), with an icon tile and an optional fine line; dashed or plain. ErrorState: what failed, that nothing was lost, and Try again.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/empty-state/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/empty-state/",
+    "words": [
+      "no results",
+      "nothing here",
+      "zero state",
+      "blank state",
+      "empty list",
+      "EmptyState",
+      "ErrorState"
+    ],
+    "use": [
+      "Count what's there and name the fix: 134 contacts, none matching. Clear filters.",
+      "For a session, access, connection or any other failure, use RecoveryState (Recovery)."
+    ]
   },
   {
     "name": "recovery",
     "title": "Recovery",
     "group": "Feedback & overlays",
+    "kind": "component",
     "description": "AIMY-2979's error and recovery patterns. RecoveryState: one component for session, permission, workspace, offline, connection, timeout, uncertain, service, maintenance, rate-limit, missing, deleted, expired, validation, save, upload, file-too-large, file-type, conflict, load and action, shown as a blocking page, a section or widget that keeps the rest of the page usable, an inline note or a persistent banner; retrying with Attempt 2 of 3, or failed with the recovery; Retry-After countdown; support reference. RecoveryStatus for background retries, ErrorSummary for forms (links to fields, takes focus), RecoveryDialog for a decision. classifyError maps HTTP status, OIDC and network codes to a kind; the codes never reach the screen.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/recovery/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/recovery/",
+    "words": [
+      "error state",
+      "error page",
+      "failed request",
+      "retry",
+      "offline",
+      "permission denied",
+      "404",
+      "500",
+      "RecoveryState",
+      "RecoveryStatus",
+      "ErrorSummary",
+      "RecoveryDialog",
+      "classifyError",
+      "retryingCopy",
+      "RECOVERY_COPY"
+    ],
+    "use": [
+      "Keep what was typed, the filters and the rest of the page.",
+      "Say no results when the search worked and found nothing."
+    ]
   },
   {
     "name": "skeleton",
     "title": "Skeleton",
     "group": "Feedback & overlays",
+    "kind": "component",
     "description": "Placeholders shaped like what is coming, pulsing while loading; Reveal cross-fades from the skeleton to the content when loading ends (transitions.dev skeleton reveal, 14). label names what is loading for screen readers.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/skeleton/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/skeleton/",
+    "words": [
+      "loading",
+      "placeholder",
+      "shimmer",
+      "loading state",
+      "spinner",
+      "Skeleton",
+      "SkeletonCard",
+      "Reveal"
+    ],
+    "use": [
+      "Shape the skeleton like the content, and show it only on a first load."
+    ]
   },
   {
     "name": "progress",
     "title": "Progress",
     "group": "Feedback & overlays",
+    "kind": "component",
     "description": "How much is done or used: thin (3px) for work in progress, meter (6px) or large (8px) for usage. limit turns a meter warn from 80% and err from 95%. Always put the numbers in words beside it.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/progress/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/progress/",
+    "words": [
+      "progress bar",
+      "loading bar",
+      "percent done",
+      "upload progress",
+      "Progress"
+    ],
+    "use": [
+      "Put the numbers beside the bar: 1,700 of 2,000 credits used."
+    ]
   },
   {
     "name": "notification-bell",
     "title": "Notification bell",
     "group": "Feedback & overlays",
+    "kind": "component",
     "description": "The topbar bell with its micro-interactions: the count slides on and pops (transitions.dev 03); a new ping rocks the bell from its top, three swings in 600ms, and drops one line under it saying what finished, gone after 1.4s (Knowledge's ring and tip). Quiet while its panel is open; still under reduced motion.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/notification-bell/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/notification-bell/",
+    "words": [
+      "bell",
+      "notifications icon",
+      "NotificationBell"
+    ],
+    "use": [
+      "Ring for something the person was waiting on."
+    ]
   },
   {
     "name": "app-shell",
     "title": "App shell",
     "group": "Shell",
+    "kind": "component",
     "description": "The frame every AiMY product sits in: topnav, rail, page. Knowledge's widths on the shell's own width (rail a drawer below 1040, products to a menu below 900); the rail width a setting, 320px by default. useShell gives the rail state. Page and PageHead are Knowledge's page and head. The products' ambient wash sits behind it all (AmbientBackground; ambient={false} leaves the plain ground). On a phone (viewport-fit=cover) the topnav clears the status bar, the shell a landscape notch, and the page leaves room above the home indicator.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/app-shell/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/app-shell/",
+    "words": [
+      "layout",
+      "app layout",
+      "page shell",
+      "frame",
+      "header and sidebar",
+      "useShell",
+      "AppShell",
+      "Page",
+      "PageHead"
+    ],
+    "use": [
+      "Change a part's form as the shell narrows: a menu, a drawer, the face alone."
+    ]
   },
   {
     "name": "ambient-background",
     "title": "Background",
     "group": "Shell",
+    "kind": "component",
     "description": "The wash Sales and Knowledge draw behind the whole app: two ellipse glows on the ground, below every surface (fixed, z-index 0, no pointer), with each theme's own alphas, and the dark ground they are calibrated on (#171a1c). It never moves. AppShell draws it by default (ambient={false} turns it off); without the shell, put it first in <body>.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/ambient-background/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/ambient-background/",
+    "words": [
+      "background",
+      "glow",
+      "wash",
+      "gradient background",
+      "AmbientBackground"
+    ],
+    "use": [
+      "Draw it once, behind the whole app, and let every surface sit on it.",
+      "Keep it still. It is the ground, not a show."
+    ]
   },
   {
     "name": "topnav",
     "title": "Top navigation",
     "group": "Shell",
+    "kind": "component",
     "description": "The bar: Knowledge's markup with Sales' values. Mark, products in a centred pill strip (current in the accent's ink and bolder; not-yet-open ones shown and named), the right-hand controls. Below 1120 the account drops its name, below 1040 a rail toggle appears, below 900 the strip becomes a chevron menu. UserMenu is the account pill and its menu.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/topnav/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/topnav/",
+    "words": [
+      "top bar",
+      "header",
+      "navbar",
+      "top navigation",
+      "Topnav",
+      "UserMenu"
+    ],
+    "use": [
+      "Show every product, and say in words when one is not open to you yet.",
+      "Let the bar change form as it narrows: the products move into a menu by the mark."
+    ]
   },
   {
     "name": "side-nav",
     "title": "Side navigation",
     "group": "Shell",
+    "kind": "component",
     "description": "The pages of a product down the left, in two forms. The default is Sales' tabs, for a product with a few pages: one card at the top of the Rail, a row per page with its icon and count, the current page tinted and holding AiMY's reading of it (SideNavRead). variant=\"qa\" is QA's navigation, for a product with many pages and nested flows: its own column in AppShell's nav slot, open (272px) with each page's headline figures or collapsed (64px) to icons with counts, a drawer below 1100px of the shell. here={false} drops QA's \"You're here\" word; the page stays aria-current.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/side-nav/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/side-nav/",
+    "words": [
+      "sidebar",
+      "side navigation",
+      "left nav",
+      "menu",
+      "SideNav",
+      "SideNavRead"
+    ],
+    "use": [
+      "Use Sales' tabs for a few pages, at the top of the rail, with AiMY's reading of the page you are on.",
+      "Write the reading as one sentence about that page's set, with the numbers in bold and one way in."
+    ]
   },
   {
     "name": "scroll-dot",
     "title": "Scroll dot",
     "group": "Shell",
+    "kind": "component",
     "description": "QA's scroll indicator, opt-in per scrolling area: a translucent accent dot in place of the native bar that trails a flame sized by scroll speed and lands with a squash when the scroll stops. Drag it to scroll; optionally click the rail to jump, and a Latest pill for threads.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/scroll-dot/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/scroll-dot/",
+    "words": [
+      "ScrollDot"
+    ],
+    "use": [
+      "Use it on a single reading area: a thread, a feed, a long list."
+    ]
   },
   {
     "name": "notification-center",
     "title": "Notification center",
     "group": "Shell",
+    "kind": "component",
     "description": "The bell and Sales' panel: Needs you with the unread count and Mark all read; a row per thing with a severity dot beside its type in words, when, one sentence and one action; a question for AiMY at the foot. Read rows keep their ink (hollow dot, 'read'). Empty says so.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/notification-center/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/notification-center/",
+    "words": [
+      "notifications",
+      "inbox",
+      "bell",
+      "NotificationCenter"
+    ],
+    "use": [
+      "Give each row the one thing to do about it."
+    ]
   },
   {
     "name": "diary",
     "title": "Diary",
     "group": "Shell",
+    "kind": "component",
     "description": "Sales' diary: the month (count, Today, the months either side; a Monday-first grid with up to three dots a day by kind, today marked) and the chosen day beside it (hour or all day, kind in words, who, what, who set the time), add one, and the next three. Arrow keys, Home/End and Page Up/Down move through the days. DiaryLoop is Missing details: meetings nobody wrote up.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/diary/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/diary/",
+    "words": [
+      "calendar",
+      "agenda",
+      "schedule",
+      "day plan",
+      "Diary",
+      "DiaryLoop"
+    ],
+    "use": [
+      "Say the kind of each thing in words beside its dot."
+    ]
   },
   {
     "name": "document",
     "title": "Document page",
     "group": "Documents",
+    "kind": "component",
     "description": "Knowledge's document page: the paper and the details beside it (one column below 1100px of its own width). The bar goes back, says whether changes are saved (SaveState), and hides or shows the details. DocHead holds a DocNotice (archived, replaced, out of date, with the way out), the DocByline (trust state, kind, owner, source with a link to the original, collection, DocVersions) and a note; DocTitle edits in place; VersionPreview says an old version is being read. DocRail holds DocInsights (AiMY noticed), RailBlocks you fold with RailActions, and DocRailFoot (Report a problem inline, Archive or Restore, Delete). DocComments mark and resolve reported problems. DocStart is a blank document's ways to start.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/document/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/document/",
+    "words": [
+      "doc",
+      "article",
+      "page",
+      "DocPage",
+      "SaveState",
+      "DocHead",
+      "DocNotice",
+      "DocByline",
+      "DocVersions",
+      "VersionPreview",
+      "DocTitle",
+      "DocStart",
+      "DocComments",
+      "DocRail",
+      "RailBlock"
+    ],
+    "use": [
+      "Say the document's state and the way out of it."
+    ]
   },
   {
     "name": "doc-editor",
     "title": "Writing tools",
     "group": "Documents",
+    "kind": "component",
     "description": "Knowledge's writing tools: SelectionMenu (Bold, Italic, Underline, then what AiMY can do with the selected words), WritingToolbar (add a block, formats, headings, lists, quote, undo, redo, AiMY), BlockMenu ('+' or '/' on an empty line) and AiMenu (AiMY for the whole document), wired together in DocEditor over a contenteditable body. Menus stay on the page, flip above a selection with no room below, close on Escape and move with the arrow keys. AiMY's proposals go to Suggestion, never into the text directly.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/doc-editor/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/doc-editor/",
+    "words": [
+      "rich text",
+      "editor",
+      "wysiwyg",
+      "text editor",
+      "DocEditor",
+      "SelectionMenu",
+      "WritingToolbar",
+      "BlockMenu",
+      "AiMenu",
+      "applyFormat",
+      "cleanHtml"
+    ],
+    "use": [
+      "Show what AiMY proposes as a change to accept."
+    ]
   },
   {
     "name": "horizon-deck",
     "title": "Horizon deck",
     "group": "Presentations",
+    "kind": "component",
     "description": "A presentation told on the orb's horizon: the orb rises on the cover, then hops along the horizon from moment to moment, drawing its path in the sky, rippling the ground where it lands and raising that date onto a glass chip. A headline and a line or two per slide, for keynotes, launches and all-hands. Pass a story: cover, two to seven moments (chapter, an optional when, title and body or a figure with its unit, notes), close.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/horizon-deck/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/horizon-deck/",
+    "words": [
+      "slides",
+      "presentation",
+      "deck",
+      "keynote",
+      "story deck",
+      "HorizonDeck"
+    ],
+    "use": [
+      "Give each slide one headline and at most two lines under it. When there is more to say, add a moment.",
+      "Make every figure say what it means: the number, then what it counts."
+    ]
   },
   {
     "name": "lanes-deck",
     "title": "Two lanes deck",
     "group": "Presentations",
+    "kind": "component",
     "description": "A presentation told in two lanes on one time axis: what we learned above, what we did below, an arrow drawn between, past columns kept at full strength, and a glass rail with the legend (Knowledge to Action) and the chapter. For reviews, retrospectives and updates, where every insight needs its next step. Pass a story: cover, moments (chapter, an optional when, learned or a figure with its unit, did, notes), close.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/lanes-deck/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/lanes-deck/",
+    "words": [
+      "slides",
+      "review deck",
+      "retrospective",
+      "quarterly review",
+      "LanesDeck"
+    ],
+    "use": [
+      "Pair every insight with what was done about it. A moment without a next step is a note, not a slide.",
+      "Keep both cards to a sentence or two, so the past columns stay readable beside the current one."
+    ]
   },
   {
     "name": "chapters-deck",
     "title": "Chapters deck",
     "group": "Presentations",
+    "kind": "component",
     "description": "A presentation organised by topic, not by date: a proposal, a plan, a pitch, a training. The talk is split into parts, each opening with a divider; the agenda is built from them and kept on screen in a glass rail whose light glides to each new part. Ten kinds of slide: cover, agenda, part, statement, points, figures, before and after, quote, choice, close. Pass a story: cover, two to five parts (title, holds, slides), close; check it with chaptersProblems.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/chapters-deck/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/chapters-deck/",
+    "words": [
+      "slides",
+      "proposal deck",
+      "pitch",
+      "training deck",
+      "ChaptersDeck",
+      "chaptersSlides",
+      "chaptersProblems"
+    ],
+    "use": [
+      "Title each slide with its point: “Agents spend a third of every call looking for the answer.”",
+      "Recommend one option on a choice slide, and say why in the notes."
+    ]
   },
   {
     "name": "stat-tile",
     "title": "Stat tiles",
     "group": "Data display",
+    "kind": "component",
     "description": "Sales' figure strip: a caption, one figure, and a sub-line that says what it means, divided by a hairline above, never boxed. The change is said in words in the sub-line, never an arrow. A tone recolours the figure. With onClick a tile is a door onto the set it counts (accent sub-line with an arrow). Up to four in a row, reflowing to two then one on the strip's own width.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/stat-tile/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/stat-tile/",
+    "words": [
+      "kpi",
+      "metric",
+      "stat card",
+      "number card",
+      "figure",
+      "StatTiles",
+      "StatTile"
+    ],
+    "use": [
+      "Say how a figure changed in words in the sub-line."
+    ]
   },
   {
     "name": "description-list",
     "title": "Description list",
     "group": "Data display",
+    "kind": "component",
     "description": "Label and value pairs in the products' two shapes: beside (Sales' record facts, the label in an 8rem column; stacks when narrow) and stacked (Knowledge's facts, a small upper-case label over the value, a note, a hairline between rows, one control on the right). An unknown value says 'Not known' in words. FactGroup is Sales' titled card around a list; FactGroups lays them out.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/description-list/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/description-list/",
+    "words": [
+      "key value",
+      "details",
+      "properties",
+      "facts",
+      "record fields",
+      "DescriptionList",
+      "FactGroup",
+      "FactGroups"
+    ],
+    "use": [
+      "Say “Not known” when a value is missing."
+    ]
   },
   {
     "name": "formula",
     "title": "Formula",
     "group": "Data display",
+    "kind": "component",
     "description": "How a number is worked out, as an equation instead of a paragraph: the result, =, then each quantity with its label above its figure and the operators between (−, ×, ÷, brackets). Give the person's own figures for a worked example they can check, or leave them out for the rule; a condition (rounding, a floor) goes in rule, under it. Figures share one line; a long one wraps between quantities. Negative figures are written as maths writes them (formulaSigns: minus a negative is plus, plus a negative is minus, a negative after × or ÷ is bracketed). Read out as a sentence. Formulas stacks several with a hairline between. formulaProblems(parts) says what is malformed (two signs in a row, a bracket that never closes); Formula reports it in development, and draws nothing when there is nothing after =.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/formula/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/formula/",
+    "words": [
+      "equation",
+      "calculation",
+      "how it is worked out",
+      "maths",
+      "breakdown of a number",
+      "Formula",
+      "Formulas",
+      "formulaProblems",
+      "formulaSigns"
+    ],
+    "use": [
+      "Explain a calculation as an equation, one per result, with the person's own figures under each name, so they can check it against their own numbers.",
+      "Put a condition on the result (rounding, a floor, a cap) in rule, in plain words under the equation."
+    ]
   },
   {
     "name": "timeline",
     "title": "Timeline",
     "group": "Data display",
+    "kind": "component",
     "description": "Sales' history of one record on a rail: a dot per touchpoint in the tone of how it went, a larger accent node where a step was climbed, month headings, an end cap saying where it began. Each row is a disclosure: when, who, how it went, the step reached, how long ago; open, the whole record. Use Activity for a list across many subjects.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/timeline/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/timeline/",
+    "words": [
+      "history",
+      "events",
+      "activity feed",
+      "Timeline",
+      "TimelineMonth",
+      "TimelineItem"
+    ],
+    "use": [
+      "Put the newest first and open it."
+    ]
   },
   {
     "name": "journey",
     "title": "Journey",
     "group": "Data display",
+    "kind": "component",
     "description": "Sales' story of a contact, left to right: a filled dot in the tone of how each step went, joined by a line, and the last step an open ring with a halo, where they stand now. A long story keeps its first step and its last ones, with the stretch between said in words on a dashed line. Wraps, never scrolls. Use Timeline for one record's full history.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/journey/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/journey/",
+    "words": [
+      "steps",
+      "stepper",
+      "progress steps",
+      "wizard steps",
+      "Journey",
+      "trimJourney"
+    ],
+    "use": [
+      "Give every step when it happened and, where it matters, who did it: 11 Jul · Engy.",
+      "Keep it to six steps; let the stretch between say how many it hides."
+    ]
   },
   {
     "name": "data-table",
     "title": "Data table",
     "group": "Data display",
+    "kind": "component",
     "description": "Records in columns, in Knowledge's two forms: rows (each row a card, one height, the first column takes its own line below 46rem) and table (a real table in one card: a head band, a hairline between rows, a wash on hover, sub-labels, scrolls sideways). Knowledge's three-state sort (up, down, back to the original order) with the arrow always drawn. From the design-system spec: a head that stays put while the body scrolls, and row selection with a select-all box. SortHeader and TableEmpty are exported for sort bars and empty states.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/data-table/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/data-table/",
+    "words": [
+      "table",
+      "grid",
+      "data grid",
+      "sortable table",
+      "spreadsheet",
+      "list view",
+      "DataTable",
+      "SortHeader",
+      "TableEmpty",
+      "nextSort"
+    ],
+    "use": [
+      "Let a sort return to the original order."
+    ]
   },
   {
     "name": "virtual-list",
     "title": "Windowed list",
     "group": "Data display",
+    "kind": "component",
     "description": "Sales' windowed list for long lists: only the rows near the view exist, about thirty at a time. The row height is measured from a row laid out out of sight, again on resize. Scrolls with the nearest scrolling ancestor or the page. A cursor row is tinted and kept in view. Positioning only; the row's content decides its look.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/virtual-list/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/virtual-list/",
+    "words": [
+      "long list",
+      "infinite list",
+      "virtualized",
+      "windowing",
+      "thousands of rows",
+      "VirtualList"
+    ],
+    "use": [
+      "Use it past a few hundred rows of one height."
+    ]
   },
   {
     "name": "tree",
     "title": "Tree",
     "group": "Data display",
+    "kind": "component",
     "description": "Nested items you open and close (folders, teams, collections). One Tab stop; arrows, Right to open or step in, Left to close or step out, * for siblings, letters to jump. Single choice on the brand wash, or checkable rows whose folders show all, some or none.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tree/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tree/",
+    "words": [
+      "tree view",
+      "folders",
+      "hierarchy",
+      "nested list",
+      "outline",
+      "Tree"
+    ],
+    "use": [
+      "Give folders a count or date in meta when it helps people choose where to look.",
+      "Use checkable for choosing many (what AiMY may read), single choice for navigating."
+    ]
   },
   {
     "name": "sortable-list",
     "title": "Sortable list",
     "group": "Data display",
+    "kind": "component",
     "description": "A list people put in their own order. Drag a row's grip, or focus it and press Space, the arrows, Space; Escape puts it back; every step is announced. The moving row lifts and the others make room; the page scrolls near its edges.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/sortable-list/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/sortable-list/",
+    "words": [
+      "drag to reorder",
+      "reorder",
+      "drag and drop list",
+      "own order",
+      "SortableList"
+    ],
+    "use": [
+      "Save the new order on drop, and let Undo in a toast take it back.",
+      "Keep the grip as the only drag handle, so text in the row can still be selected."
+    ]
   },
   {
     "name": "swipe-row",
     "title": "Swipe row",
     "group": "Data display",
+    "kind": "component",
     "description": "A row on a phone that slides to show an action behind it (archive, snooze), with fullSwipe to run it in one move. Tab reaches each action and slides the row open, so it is never pointer-only.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/swipe-row/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/swipe-row/",
+    "words": [
+      "swipe actions",
+      "swipe to delete",
+      "mobile row actions",
+      "SwipeRow"
+    ],
+    "use": [
+      "Put the same actions in the row's menu too: swiping is a shortcut, not the way.",
+      "Make destructive swipes undoable with a toast, and keep fullSwipe for actions Undo can take back."
+    ]
   },
   {
     "name": "kpi-widget",
     "title": "KPI widget",
     "group": "Charts",
+    "kind": "component",
     "description": "Sales' floor widget: one measure over time against what was promised. Name and verdict word, the figure now, where it began and what was promised, then an 88px line (the recent stretch the figure averages in the accent, a dashed goal with its word), a pointer or arrow-key readout snapping to the nearest point with a value, and AiMY's reading at the foot. KpiWidgets lays them two across.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/kpi-widget/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/kpi-widget/",
+    "words": [
+      "kpi",
+      "metric over time",
+      "goal",
+      "scorecard",
+      "KpiWidget",
+      "KpiWidgets"
+    ],
+    "use": [
+      "Say the verdict in a word beside the name."
+    ]
   },
   {
     "name": "target-bar",
     "title": "Progress to target",
     "group": "Charts",
+    "kind": "component",
     "description": "Sales' attainment bar: the figure of its target and the share in words, then one bar with what is in (solid accent), what AiMY expects could still come (hatched), the target crossing the bar and today's pace as a tick inside it. Scale is the target plus a fifth. A key names each band in plain words.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/target-bar/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/target-bar/",
+    "words": [
+      "progress to target",
+      "goal bar",
+      "quota",
+      "forecast",
+      "TargetBar"
+    ],
+    "use": [
+      "Hatch what is projected, so it never reads as already in."
+    ]
   },
   {
     "name": "bar-list",
     "title": "Bar list",
     "group": "Charts",
+    "kind": "component",
     "description": "A bar per category, as QA's audit panel and the operations hub draw them. stacked: the name and its figures over a 6px bar, toned ok, warn or err, with an optional goal mark and a narrowed scale explained in a note. inline: name, short bar, value and share on one line. Rows with onClick open what they count.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/bar-list/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/bar-list/",
+    "words": [
+      "bar chart",
+      "horizontal bars",
+      "ranking bars",
+      "top list",
+      "BarList"
+    ],
+    "use": [
+      "Narrow the scale only with a goal on it, and let the note say so: the line is what keeps a short scale honest.",
+      "Give each row its figure (411 tickets) and open what it counts on a press."
+    ]
   },
   {
     "name": "funnel",
     "title": "Funnel",
     "group": "Charts",
+    "kind": "component",
     "description": "Sales' funnel: a name, a pill bar and a right-aligned count a row. As a funnel every bar is a share of one whole, so the narrowing is the finding; as steps each row carries its own whole. Bars arrive together, never staggered.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/funnel/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/funnel/",
+    "words": [
+      "funnel chart",
+      "pipeline",
+      "conversion",
+      "stages",
+      "Funnel"
+    ],
+    "use": [
+      "Let the bars arrive together."
+    ]
   },
   {
     "name": "sparkline",
     "title": "Sparkline",
     "group": "Charts",
+    "kind": "component",
     "description": "Knowledge's before-and-after line: the line before a change in the reading ink, after it in the brand, the change a dashed line in the action ink, named underneath.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/sparkline/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/sparkline/",
+    "words": [
+      "mini chart",
+      "inline chart",
+      "tiny trend",
+      "Sparkline"
+    ],
+    "use": [
+      "Name the change under the dashed line."
+    ]
   },
   {
     "name": "score-tile",
     "title": "Score tile",
     "group": "Charts",
+    "kind": "component",
     "description": "QA's quality-score summary: the score in its tone, how far from the goal, how it moved with a Lucide arrow, and a small curve of the period that is also the button opening the full trend (aria-expanded, aria-controls), with the data's source under it.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/score-tile/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/score-tile/",
+    "words": [
+      "score",
+      "rating",
+      "ScoreTile"
+    ],
+    "use": [
+      "Make the way into the trend the picture of the trend."
+    ]
   },
   {
     "name": "trend-chart",
     "title": "Trend chart",
     "group": "Charts",
+    "kind": "component",
     "description": "QA's quality-score trend: ranges (Segmented), Compare (Chip), average/peak/low figures, a smooth accent curve over a fading area, the previous period dashed, a dashed goal with its pill, peak/low/latest written at their points, flagged dips banded in red, and a pointer or arrow-key readout. QA's mis-scaled grid and hand-placed marks are fixed; an empty range says so.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/trend-chart/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/trend-chart/",
+    "words": [
+      "line chart",
+      "chart over time",
+      "time series",
+      "graph",
+      "revenue chart",
+      "trend",
+      "TrendChart"
+    ],
+    "use": [
+      "Write the peak, the low and the latest at their points."
+    ]
   },
   {
     "name": "donut",
     "title": "Donut",
     "group": "Charts",
+    "kind": "component",
     "description": "QA's pass/borderline/fail ring: contiguous arcs from twelve o'clock; pointing at a part or its key row (or focusing the row) thickens it with a glow, dims the rest and says it in the centre in its ink. The key gives each part's count and share.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/donut/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/donut/",
+    "words": [
+      "pie chart",
+      "donut chart",
+      "share",
+      "split",
+      "breakdown",
+      "Donut"
+    ],
+    "use": [
+      "Put the count and share beside each part in the key."
+    ]
   },
   {
     "name": "heatmap",
     "title": "Heatmap",
     "group": "Charts",
+    "kind": "component",
     "description": "QA's goal-by-week grid: a row per goal, a column per period, each cell its score tinted by band, a coaching dot with its note, 'none' where there is no score. Bands are props and the key is drawn from them. Scrolls sideways before it squeezes.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/heatmap/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/heatmap/",
+    "words": [
+      "heat map",
+      "activity grid",
+      "calendar heatmap",
+      "Heatmap"
+    ],
+    "use": [
+      "Say the band in the key with its numbers."
+    ]
   },
   {
     "name": "leaderboard",
     "title": "Leaderboard",
     "group": "Charts",
+    "kind": "component",
     "description": "QA's achievers list: ranked, no bars; a rank badge in medal inks for the first three, the name, and each measure labelled and right-aligned. A row with onOpen is a button.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/leaderboard/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/leaderboard/",
+    "words": [
+      "ranking",
+      "top performers",
+      "Leaderboard"
+    ],
+    "use": [
+      "Use it where the ranking is the point."
+    ]
   },
   {
     "name": "widget-frame",
     "title": "Widget frame",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "What every widget in a chat reply sits in: a head that names the result and counts or orders it, with Open in the canvas and Download; the result; and a foot that opens the rest in the canvas instead of a paginator.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/widget-frame/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/widget-frame/",
+    "words": [
+      "chat widget",
+      "result card",
+      "widget in a reply",
+      "WidgetFrame"
+    ],
+    "use": [
+      "Name the result in sentence case and count or order it: Matched positions for Omar Nabil, Best match first.",
+      "Show the best few and open the rest in the canvas with the foot."
+    ]
   },
   {
     "name": "candidate-card",
     "title": "Candidate card",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "One candidate in a grid of cards: name, role, the Fit badge, company and location, two skills and how many more, then View profile, Email and Start outreach. CandidateCards lays them two across while there is room, one below.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/candidate-card/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/candidate-card/",
+    "words": [
+      "person card",
+      "contact card",
+      "people",
+      "profile card",
+      "candidates",
+      "people in a reply",
+      "people results",
+      "list of people",
+      "CandidateCard",
+      "CandidateCards"
+    ],
+    "use": [
+      "Name two skills and count the rest.",
+      "Use the app's actions: View profile, Email, Start outreach."
+    ]
   },
   {
     "name": "candidate-profile",
     "title": "Candidate profile",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "One candidate in full inside a reply: header with the Fit badge, contact facts, About in three lines with Read all, work experience two jobs deep with Show all, skills, and Start outreach, Download CV, Add note.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/candidate-profile/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/candidate-profile/",
+    "words": [
+      "person profile",
+      "contact details",
+      "full profile",
+      "CandidateProfile"
+    ],
+    "use": [
+      "Show About in three lines and two jobs, and open the rest in place.",
+      "Let long text wrap."
+    ]
   },
   {
     "name": "chat-table",
     "title": "Chat table",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "A tool's table in a chat reply: the DataTable with sentence-case headers and three-state sorting, placeholder rows while the tool runs, and the rows form instead of sideways scrolling when the widget is narrow. wrapCell wraps long text.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/chat-table/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/chat-table/",
+    "words": [
+      "table in chat",
+      "tool table",
+      "results table",
+      "ChatTable",
+      "wrapCell"
+    ],
+    "use": [
+      "Wrap long text with wrapCell.",
+      "Use the Ranked list when each row needs its reason read."
+    ]
   },
   {
     "name": "ranked-list",
     "title": "Ranked list",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "Results best first, one per row, each with its reason in two lines and the Fit badge; the row opens the result. For matched positions and any ranking that needs its why.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/ranked-list/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/ranked-list/",
+    "words": [
+      "ranking",
+      "top matches",
+      "recommendations list",
+      "RankedList"
+    ],
+    "use": [
+      "Keep the reason in view, two lines at most.",
+      "Order best first and say so in the frame."
+    ]
   },
   {
     "name": "file-drop",
     "title": "File drop",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "Where files come in: drop them or press to choose. Knowledge's settings drop with QA's words: card ground, a dashed edge that turns brand on hover and drag-over, what it takes (types, size) on it. Files that don't fit are named with the reason in an alert; the rest go to onFiles.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/file-drop/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/file-drop/",
+    "words": [
+      "upload",
+      "drag and drop files",
+      "file input",
+      "dropzone",
+      "FileDrop"
+    ],
+    "use": [
+      "Say what it takes (types and size) on it, and say why a file was left out, by name."
+    ]
   },
   {
     "name": "upload-results",
     "title": "Upload results",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "A batch counted by status (Added, Added with warnings, Not added), each a number, an icon and a word, filtering the rows below; it opens on what needs a person, and each row has its fix: Open, See warnings, Upload again.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/upload-results/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/upload-results/",
+    "words": [
+      "upload summary",
+      "batch results",
+      "import results",
+      "UploadResults"
+    ],
+    "use": [
+      "Count first, then open on what needs a person.",
+      "Say each status in words with its icon."
+    ]
   },
   {
     "name": "option-list",
     "title": "Option list",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "AiMY offers choices and the person picks, in the thread: one press picks and sends a single choice; several are ticked then sent; each can say what it means; picked, it stays as the record.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/option-list/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/option-list/",
+    "words": [
+      "choices",
+      "multiple choice",
+      "pick one",
+      "ask the user to choose",
+      "OptionList"
+    ],
+    "use": [
+      "Send a single choice in one press."
+    ]
   },
   {
     "name": "question-flow",
     "title": "Question flow",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "Several questions from AiMY, one at a time, where an answer can lead to a different next question: choices move on in one click, Back keeps every answer, the last sends them all; answered, it reads back as questions and answers.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/question-flow/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/question-flow/",
+    "words": [
+      "questionnaire",
+      "several questions",
+      "wizard",
+      "form in chat",
+      "QuestionFlow"
+    ],
+    "use": [
+      "Ask one question at a time and keep every answer when going back."
+    ]
   },
   {
     "name": "choice-slider",
     "title": "Choice slider",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "A number AiMY asks the person to choose, on the browser's own range control, with the value and what it means in words beside it and a button named with the value.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/choice-slider/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/choice-slider/",
+    "words": [
+      "slider",
+      "range",
+      "pick a number",
+      "ChoiceSlider"
+    ],
+    "use": [
+      "Say what the value means beside it."
+    ]
   },
   {
     "name": "link-preview",
     "title": "Link preview",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "A link in AiMY's reply as what it is: title, a line about it, the site always shown, its image when it has one; the whole card is the link and says it opens in a new tab.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/link-preview/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/link-preview/",
+    "words": [
+      "unfurl",
+      "link card",
+      "url preview",
+      "LinkPreview",
+      "isSafeLink"
+    ],
+    "use": [
+      "Always show the site."
+    ]
   },
   {
     "name": "code-diff",
     "title": "Code diff",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "A change to a file line by line: the file and lines added and removed in words, each line marked with a sign and a tint (never colour alone), long unchanged runs folded, wrapping instead of scrolling sideways. diffLines.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/code-diff/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/code-diff/",
+    "words": [
+      "diff",
+      "code changes",
+      "patch",
+      "CodeDiff",
+      "diffLines"
+    ],
+    "use": [
+      "Say added and removed in words and signs, not colour alone."
+    ]
   },
   {
     "name": "terminal-output",
     "title": "Terminal output",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "A command AiMY ran and what it printed: the command with Copy, Running, Finished or Failed with its exit code in words, and the output in mono, wrapping, held to a height.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/terminal-output/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/terminal-output/",
+    "words": [
+      "console",
+      "logs",
+      "command output",
+      "shell",
+      "TerminalOutput"
+    ],
+    "use": [
+      "Say in words whether it is running, finished or failed."
+    ]
   },
   {
     "name": "test-results",
     "title": "Test results",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "What a test run found: the counts in words with what to do, failing suites first and open with their messages, passed suites folded; passed, failed or skipped in words beside each mark.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/test-results/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/test-results/",
+    "words": [
+      "tests",
+      "test run",
+      "passing failing",
+      "TestResults"
+    ],
+    "use": [
+      "Lead with the failures and their messages."
+    ]
   },
   {
     "name": "stack-trace",
     "title": "Stack trace",
     "group": "Chat widgets",
+    "kind": "component",
     "description": "An error with where it happened, for developer products: kind and message first, the project's own frames shown (each can open the file), library frames folded and counted. parseStack reads V8 and Firefox stacks.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/stack-trace/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/stack-trace/",
+    "words": [
+      "error trace",
+      "exception",
+      "stack",
+      "StackTrace",
+      "parseStack"
+    ],
+    "use": [
+      "Show developers the project's own frames first."
+    ]
   },
   {
     "name": "composer",
     "title": "Composer",
     "group": "AI: conversation",
+    "kind": "component",
     "description": "Where a person asks AiMY, as the products' voice.js arranges it. variant float (one line over the work) or canvas (several lines). Enter sends; nothing empty is sent. The mic dictates: a red waveform and clock replace the field, cancel or keep (keep puts the words in the field). onVoice turns the empty send slot into the voice button. generating rides the beam and turns send into stop. onAttach adds the clip; a file is a row inside the bar, saying not uploaded until it is. unavailable (a sentence saying what still works) keeps the bar and the text; a question sent then goes when AiMY is back. usage puts Knowledge's ring on the AiMY mark, opening the numbers on hover, focus or press. With history, up arrow brings back earlier questions and down arrow returns to what was being typed.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/composer/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/composer/",
+    "words": [
+      "chat input",
+      "prompt box",
+      "message box",
+      "ask box",
+      "send message",
+      "Composer"
+    ],
+    "use": [
+      "Keep stop on the same button, so there is always one way out of an answer.",
+      "Write the placeholder as what the bar can do: Ask, filter, or name a contact."
+    ]
   },
   {
     "name": "message",
     "title": "Message",
     "group": "AI: conversation",
+    "kind": "component",
     "description": "One conversation turn in Sales' shape: 16px text, 12px corners with the square one on the speaker's side. Your turn is a bubble up to 540px on the accent's dim ground beside your 28px round face. AiMY's turn has no mark, takes 95% of the thread from its left edge, and sits on the Knowledge gate's see-through ground. Surfaces in ai.css (.aimy-msg-bubble). status thinking shows the think-mark instead of a bubble; stopped keeps the text and says Stopped; failed says nothing was lost. `after` holds ResponseActions or follow-up Suggestions, starting where AiMY's bubble starts. Its before slot holds AiMY's plan, steps or reasoning summary above the words; status cut keeps a turn stopped by a length limit and says so, refused says plainly that AiMY can't help.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/message/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/message/",
+    "words": [
+      "chat bubble",
+      "chat message",
+      "reply",
+      "assistant message",
+      "turn",
+      "Message"
+    ],
+    "use": [
+      "Show a stopped answer with what it had written.",
+      "Let AiMY's answer start on the thread's edge and take 95% of it."
+    ]
   },
   {
     "name": "streaming-text",
     "title": "Streaming text",
     "group": "AI: conversation",
+    "kind": "component",
     "description": "Text that arrives over time: pass the text so far and streaming. Each new word resolves from a 1px blur, 60ms apart (transitions.dev streaming text, 30); text present at mount shows at once. No caret. Reduced motion shows words as they come.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/streaming-text/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/streaming-text/",
+    "words": [
+      "typing effect",
+      "streaming answer",
+      "token stream",
+      "StreamingText"
+    ],
+    "use": [
+      "Pass the text so far and let the component pace it."
+    ]
   },
   {
     "name": "generative-ui",
     "title": "Generative UI",
     "group": "AI: conversation",
+    "kind": "component",
     "description": "AiMY answers with interface drawn only from library parts: GenerativeUI renders a model's show_ui spec (finished or streaming, each part as soon as it is whole) with WidgetFrame, StatTiles, TrendChart, KpiWidget, RankedList, DataTable, Donut, TargetBar, DescriptionList, Notice, Tag and Button. AIMY_UI is the catalogue (every figure must say what it means), AIMY_UI_RENDER how each is drawn; extend both with your own parts. No model code runs; what is left out goes to onProblems.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/generative-ui/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/generative-ui/",
+    "words": [
+      "generated ui",
+      "ai renders ui",
+      "json ui",
+      "dynamic ui",
+      "server driven ui",
+      "GenerativeUI",
+      "AIMY_UI",
+      "AIMY_UI_RENDER",
+      "ICON_NAMES",
+      "ICON_NAMES"
+    ],
+    "use": [
+      "Answer with interface when a table, figures or a chart says it better than sentences, and keep the words for what they mean.",
+      "Make every figure say what it means beside it. The catalogue needs it: a stat tile without its sub is left out."
+    ]
   },
   {
     "name": "thinking",
     "title": "Thinking",
     "group": "AI: conversation",
+    "kind": "component",
     "description": "AiMY at work before any words: the particle think-mark (the AiMY mark scattering and gathering, ported from the products) and a line saying what it does. Pass one label or several beats to step through; the line shimmers and swaps with transitions.dev thinking states (28). Under reduced motion the mark is drawn once, at rest. Use while a turn's status is thinking; never a spinner. The think-mark draws only while on screen in a visible tab.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/thinking/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/thinking/",
+    "words": [
+      "loading spinner",
+      "ai thinking",
+      "typing indicator",
+      "working",
+      "spinner",
+      "loader",
+      "ThinkingIndicator",
+      "ThinkMark",
+      "sampleMark"
+    ],
+    "use": [
+      "Say what AiMY is doing: Reading 3 documents."
+    ]
   },
   {
     "name": "response-actions",
     "title": "Response actions",
     "group": "AI: conversation",
+    "kind": "component",
     "description": "What a person can do with one answer (Knowledge's .msg-acts): Copy, Retry, the N sources it stands on, and Useful / Not useful (mutually exclusive, toggles). Each says what happened in a toast. Always shown, in secondary ink. Needs <Toaster /> at the root. With retryRepeats, Retry says it runs the run's actions again, since retrying does not undo them.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/response-actions/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/response-actions/",
+    "words": [
+      "ResponseActions"
+    ],
+    "use": [
+      "Record a rating against the answer, and say so."
+    ]
   },
   {
     "name": "suggestions",
     "title": "Suggestions",
     "group": "AI: conversation",
+    "kind": "component",
     "description": "One-click questions: openers centred in an empty conversation, follow-ups under an answer. Write them as the questions a person would ask. Chips rise in 40ms apart.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/suggestions/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/suggestions/",
+    "words": [
+      "Suggestions"
+    ],
+    "use": [
+      "Write the question a person would ask: Who is due today?"
+    ]
   },
   {
     "name": "reasoning",
     "title": "Reasoning",
     "group": "AI: conversation",
+    "kind": "component",
     "description": "How AiMY got to an answer, folded under it: 'How this was answered' with steps that say what AiMY did and why (Knowledge's act-log; Sales' 'Why AiMY wrote it this way'). Opens with the accordion (21). Not a 'Thought for Ns' timer: neither product uses one. With text and streaming, it shows a model provider's reasoning summary above the answer, folded, with the newest sentence in full while it streams; never raw chain-of-thought.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/reasoning/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/reasoning/",
+    "words": [
+      "chain of thought",
+      "thinking",
+      "how this was answered",
+      "reasoning summary",
+      "Reasoning"
+    ],
+    "use": [
+      "Write each step as something AiMY did, and why.",
+      "Show only the summary the provider sends, folded above the answer; one per model call."
+    ]
   },
   {
     "name": "canvas",
     "title": "Canvas",
     "group": "AI: conversation",
+    "kind": "component",
     "description": "The AiMY canvas, where AI lives in a product: every conversation, answer, draft, workflow confirmation and drill-through opens here, never in a Sheet or side panel unless the brief explicitly asks for one. Glass over the page from under the topbar, with 'Based on' (what the conversation is about), a chats column that becomes a drawer below 900px, the thread (a polite live log, 53rem wide) and the canvas Composer on the same edges. Focus goes to the composer; Escape or × closes and returns focus. 400ms in, 350ms out. Keeps the backdrop-filter, as the doctrine requires. The meeting slot holds a NoteTaker with layout=\"canvas\" in place of the thread and composer (Knowledge's meeting view). On a phone it keeps clear of a landscape notch and its composer rises above the home indicator (needs viewport-fit=cover).",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/canvas/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/canvas/",
+    "words": [
+      "ai panel",
+      "chat panel",
+      "assistant",
+      "copilot panel",
+      "ai workspace",
+      "side chat",
+      "Canvas"
+    ],
+    "use": [
+      "Open everything AiMY says or makes here: a conversation, an answer, a draft, confirmation of a workflow, a drill-through. The canvas is where AI lives in a product.",
+      "Say what the conversation is based on."
+    ]
   },
   {
     "name": "peek",
     "title": "Peek",
     "group": "AI: conversation",
+    "kind": "component",
     "description": "AiMY's answer in a card that rises out of the float bar (Sales' .b-peek, Knowledge's .aimy-peek): thinks, then answers; three lines then a fade; press to open the canvas; one-click questions under it. The grip folds it into the bar; drag up opens the canvas, down tucks it; a press elsewhere tucks it; × dismisses; Escape tucks. Place it before the Composer in a relative dock.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/peek/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/peek/",
+    "words": [
+      "drawer",
+      "peek drawer",
+      "quick look",
+      "Peek"
+    ],
+    "use": [
+      "Keep a quick answer above the bar, and open the canvas only when asked."
+    ]
   },
   {
     "name": "message-queue",
     "title": "Message queue",
     "group": "AI: conversation",
+    "kind": "component",
     "description": "What a person sends while AiMY is still working waits above the composer (\"Sends after this run\"), each changeable, removable with Undo, or sent now after stopping the run; useMessageQueue sends them one per run when AiMY is free.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/message-queue/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/message-queue/",
+    "words": [
+      "queued messages",
+      "send after",
+      "steer",
+      "QueuedMessages",
+      "useMessageQueue"
+    ],
+    "use": [
+      "Keep the composer open while AiMY works, and say what waits: \"Sends after this run\".",
+      "Send waiting messages one per run, in the order they were written."
+    ]
   },
   {
     "name": "answer-versions",
     "title": "Answer versions",
     "group": "AI: conversation",
+    "kind": "component",
     "description": "Every answer a question has had: \"2 of 3\" with the earlier and later versions beside it, so retrying or changing the question never loses an earlier answer. Draws nothing for one answer.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/answer-versions/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/answer-versions/",
+    "words": [
+      "regenerate",
+      "retry versions",
+      "2 of 3",
+      "AnswerVersions"
+    ],
+    "use": [
+      "Keep each version with the thread that followed it."
+    ]
   },
   {
     "name": "checkpoint",
     "title": "Checkpoint",
     "group": "AI: conversation",
+    "kind": "component",
     "description": "A point in the conversation to go back to: a hairline across the thread naming the moment, its time, and Go back to here (done at once, with Undo in a toast).",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/checkpoint/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/checkpoint/",
+    "words": [
+      "restore point",
+      "go back",
+      "rewind",
+      "Checkpoint"
+    ],
+    "use": [
+      "Go back at once and offer Undo."
+    ]
   },
   {
     "name": "context-meter",
     "title": "Context meter",
     "group": "AI: conversation",
+    "kind": "component",
     "description": "How much of the conversation AiMY can still keep in mind, said for what it means: quiet below 80%, then that AiMY may lose track of the start, with Summarise and carry on or Start a new chat with a summary; tokens behind the words.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/context-meter/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/context-meter/",
+    "words": [
+      "context window",
+      "conversation too long",
+      "token limit",
+      "ContextMeter"
+    ],
+    "use": [
+      "Say what a full conversation means and offer the way out."
+    ]
   },
   {
     "name": "citation",
     "title": "Citations & sources",
     "group": "AI: trust",
+    "kind": "component",
     "description": "A numbered marker in an answer that points at its source (Knowledge's .cite). Hover or keyboard focus opens the preview: title, trust state, the quoted passage, where it came from, and Flag (feedback per citation). Escape closes it; a tap opens it on touch. Numbers match the answer's SourceList.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/citation/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/citation/",
+    "words": [
+      "sources",
+      "references",
+      "footnotes",
+      "cite",
+      "Citation"
+    ],
+    "use": [
+      "Number citations in the order they appear, and match the source list.",
+      "Let a person flag one citation."
+    ]
   },
   {
     "name": "trust-state",
     "title": "Trust state",
     "group": "AI: trust",
+    "kind": "component",
     "description": "The trust condition of a source, on the source (Knowledge's statusBadge): current (No issues), outdated (Out of date), conflicting, draft, unowned, unused, superseded (also says Not in answers). Tone and words together; the title says why; a dot when a person set it by hand.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/trust-state/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/trust-state/",
+    "words": [
+      "trust",
+      "outdated",
+      "conflicting",
+      "source status",
+      "TrustState",
+      "trustLabel"
+    ],
+    "use": [
+      "Show the status wherever the source is cited."
+    ]
   },
   {
     "name": "trust-disclosure",
     "title": "Trust disclosure",
     "group": "AI: trust",
+    "kind": "component",
     "description": "What an answer is grounded on, said under it (Knowledge's .trust-disclosure): rows in ok, warn, err or none tone, and the warm exclusion ground when nothing could answer, with DisclosureAction for the way forward. Every answer states its grounding; the exclusion case is never silent.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/trust-disclosure/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/trust-disclosure/",
+    "words": [
+      "TrustDisclosure",
+      "DisclosureAction"
+    ],
+    "use": [
+      "Say why nothing answered, and offer the way forward."
+    ]
   },
   {
     "name": "confidence",
     "title": "Confidence & score",
     "group": "AI: trust",
+    "kind": "component",
     "description": "How sure AiMY is about a group of facts, in words, with why (Sales' .b-conf): ok (a check), old (May be out of date, Check again), gap (Partly known), none (Not known yet, Find out more), busy (Checking again). The explanation says where the facts came from and when. Not a score: use Score for ratings.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/confidence/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/confidence/",
+    "words": [
+      "certainty",
+      "how sure",
+      "confidence score",
+      "Confidence"
+    ],
+    "use": [
+      "Say what limits a fact: May be out of date. Last checked March 2025."
+    ]
   },
   {
     "name": "answer-origin",
     "title": "Answer origin",
     "group": "AI: trust",
+    "kind": "component",
     "description": "Where a part of AiMY's answer comes from, said where it is read: your sources, a tool AiMY ran, AiMY's general knowledge (warn ink, may be out of date), or a source AiMY couldn't reach.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/answer-origin/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/answer-origin/",
+    "words": [
+      "sources",
+      "provenance",
+      "where this came from",
+      "grounding",
+      "AnswerOrigin",
+      "AnswerPart"
+    ],
+    "use": [
+      "Label background knowledge as such, and say first when a source couldn't be reached."
+    ]
   },
   {
     "name": "work-state",
     "title": "Work state",
     "group": "AI: actions",
+    "kind": "component",
     "description": "Where a surfaced item stands, required on every item (doctrine §2.3): detected (Found), recommended (Suggested), drafted (Drafted), staged (Awaiting you), completed (Done), failed (Stopped). Sales' pill; a specific label may replace the word, never the state.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/work-state/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/work-state/",
+    "words": [
+      "status",
+      "detected",
+      "drafted",
+      "staged",
+      "WorkState",
+      "workStateLabel"
+    ],
+    "use": [
+      "Put a work state on every item AiMY surfaces."
+    ]
   },
   {
     "name": "entry-action",
     "title": "Entry action",
     "group": "AI: actions",
+    "kind": "component",
     "description": "An action that declares how it behaves (doctrine §3); mode is required so an unclassified action does not compile. direct = primary (completes in place, offers Undo; one per surface), review = secondary (shows a proposal), investigate and prompt = tertiary text (open a conversation). aimy puts the AiMY mark on actions AiMY carries out.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/entry-action/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/entry-action/",
+    "words": [
+      "action types",
+      "investigate",
+      "prompt",
+      "direct action",
+      "EntryAction"
+    ],
+    "use": [
+      "Classify every action, and keep one direct action per surface."
+    ]
   },
   {
     "name": "suggestion",
     "title": "Suggestion",
     "group": "AI: actions",
+    "kind": "component",
     "description": "A change AiMY proposes, shown as a change (Knowledge's editor suggestion): old wording struck through, new wording after, Accept, Edit, Reject. Never applied silently; Edit makes the new wording editable and Accept applies what is there. pending shows the steps AiMY is on. Toasts Applied (with Undo) or Rejected.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/suggestion/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/suggestion/",
+    "words": [
+      "ai suggestion",
+      "proposal",
+      "accept edit reject",
+      "Suggestion"
+    ],
+    "use": [
+      "Show what changes, and let the person edit it before accepting."
+    ]
   },
   {
     "name": "agent-run",
     "title": "Agent runs",
     "group": "AI: actions",
+    "kind": "lib",
     "description": "What an agent run shows a person, and adapters from LangChain (LangChain 1.x, LangGraph, Deep Agents) to it: planFromTodos (write_todos), stepsFromToolCalls (running, finished, error into AgentSteps rows, never blank), reviewFromInterrupt and toResume (human-in-the-loop approve, edit, reject, respond, camelCase or snake_case), reasoningFrom (provider reasoning summaries only, empty blocks dropped), textFrom, refusalFrom and endedAs (normalized_finish_reason into a Message status). Also planToTodos, describeRun, helpersFrom, shouldAsk, toInterruptOn and since.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-run/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-run/",
+    "words": [
+      "langchain",
+      "langgraph",
+      "usestream",
+      "agent adapter",
+      "interrupt",
+      "deep agents",
+      "planFromTodos",
+      "stepsFromToolCalls",
+      "reviewFromInterrupt",
+      "toResume",
+      "reasoningFrom",
+      "textFrom",
+      "refusalFrom",
+      "endedAs",
+      "planProgress",
+      "planToTodos",
+      "describeRun",
+      "helpersFrom"
+    ],
+    "use": [
+      "Show the whole run in the canvas, above AiMY's words: plan, reasoning summary, steps, then anything waiting on the person.",
+      "Ask before anything with side effects, in the thread, with the exact values."
+    ]
   },
   {
     "name": "agent-plan",
     "title": "Agent plan",
     "group": "AI: actions",
+    "kind": "component",
     "description": "AiMY's own plan for a task of several steps (LangChain write_todos): how far it is in words with a thin bar, done items ticked in full ink, the one in progress turning, waiting ones numbered, a blocked item with its reason in warn ink, \"Making a plan\" before the list exists, and a mark when the plan came from an earlier request. Sits above AiMY's words in the canvas. With onChange, people steer it: move, take out (Undo) and add the steps AiMY hasn't started; planToTodos sends the list back.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-plan/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-plan/",
+    "words": [
+      "todo list",
+      "plan",
+      "to dos",
+      "write_todos",
+      "AgentPlan"
+    ],
+    "use": [
+      "One item in progress at a time; a blocked item stays open and says why.",
+      "Put it above AiMY's words in the canvas, and say when the plan is from an earlier request."
+    ]
   },
   {
     "name": "agent-steps",
     "title": "Agent steps",
     "group": "AI: actions",
+    "kind": "component",
     "description": "AiMY's work step by step while it runs (Sales' curation trace): what it is doing with a running clock, a line saying the person can leave, steps that appear as they start, beat while live and tick with what they found. Done reads 'Curated in 6.0s'.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-steps/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-steps/",
+    "words": [
+      "tool calls",
+      "steps",
+      "what ai is doing",
+      "progress steps",
+      "AgentSteps",
+      "duration"
+    ],
+    "use": [
+      "Say what each step found."
+    ]
   },
   {
     "name": "action-review",
     "title": "Action review",
     "group": "AI: actions",
+    "kind": "component",
     "description": "AiMY asks before it acts: an agent's human-in-the-loop interrupt as cards in the thread, one per action, each with what it will do as a question, the exact values, and the answers it allows: the action's own verb to go ahead, Change it (values become fields, JSON checked), Don't do it with what to do instead, or an answer for a question tool. A batch goes to AiMY together once every card is answered; answered cards fold into the record of who decided what. Never a modal or side sheet. With askedAt, it says how long AiMY has been waiting once that passes ten minutes.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/action-review/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/action-review/",
+    "words": [
+      "approve",
+      "approval",
+      "human in the loop",
+      "hitl",
+      "confirm action",
+      "ask before acting",
+      "interrupt",
+      "ActionReview"
+    ],
+    "use": [
+      "Ask as a question that names the action, with the action's own verb on the button: Send the email.",
+      "Offer only go ahead and don't for a risky action; let people change the values when that is safe."
+    ]
   },
   {
     "name": "action-autonomy",
     "title": "Action autonomy",
     "group": "AI: actions",
+    "kind": "component",
     "description": "Which of AiMY's actions it may take without asking, tool by tool: Always ask, Ask over a limit (an amount the person sets) or Do it, then tell me; irreversible ones locked to asking with the reason; every change in a toast with Undo. The rules become LangChain's interrupt_on (toInterruptOn) or a shouldAsk check.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/action-autonomy/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/action-autonomy/",
+    "words": [
+      "permissions",
+      "autonomy",
+      "auto approve",
+      "ask before",
+      "limits",
+      "ActionAutonomy"
+    ],
+    "use": [
+      "Lock anything that can't be undone to asking, and say why.",
+      "Say each change in a toast with Undo."
+    ]
   },
   {
     "name": "agent-bridge",
     "title": "Agent bridge",
     "group": "AI: actions",
+    "kind": "component",
     "description": "AgentProvider lets AiMY see and work the parts on a page that have an agent id (Combobox, Select, InlineEdit, Tree, SortableList): bridge.tools() hands their actions to a model as tools, bridge.act runs the calls. ask puts a card in AgentAsks until the person says Go ahead; tell acts and toasts with Undo; log acts and records it in AgentLog. What AiMY touches lights up in the AI ink while it works. webmcp offers the same tools to the browser's agent.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-bridge/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-bridge/",
+    "words": [
+      "frontend tools",
+      "ai works the screen",
+      "agent tools",
+      "webmcp",
+      "tool use on the page",
+      "AgentProvider",
+      "AgentAsks",
+      "AgentLog",
+      "useAgent",
+      "useAgentSurface",
+      "useAgentActivity",
+      "useCommand"
+    ],
+    "use": [
+      "Return an undo from every action that has one. Mark actions that can't be taken back (sending, deleting) undoable: false, so they always ask.",
+      "Let the person's Autonomy setting decide: pass it to levelFor per kind of work."
+    ]
   },
   {
     "name": "tool-results",
     "title": "Tool results",
     "group": "AI: actions",
+    "kind": "component",
     "description": "What each tool call found, drawn as the right part: a renderer per tool name draws a finished call as a library part (CandidateCards, ChatTable); any other call, and any call running or failed, is a plain card saying what it does, where it is, and, folded, exactly what went in and came out. Never blank, never raw JSON in the open.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tool-results/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tool-results/",
+    "words": [
+      "tool output",
+      "tool result card",
+      "function result",
+      "ToolResults"
+    ],
+    "use": [
+      "Give the tools people care about a renderer that draws a library part.",
+      "Keep exactly what went in and came out one click away."
+    ]
   },
   {
     "name": "helper-agents",
     "title": "Helper agents",
     "group": "AI: actions",
+    "kind": "component",
     "description": "Work AiMY hands to helper agents (Deep Agents' subagents) as cards under the step that started them: name, what it was asked, Working, Done or Didn't finish, its newest words or result, its own steps. A head counts how many are done; with five or more, finished cards fold.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/helper-agents/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/helper-agents/",
+    "words": [
+      "subagents",
+      "sub agents",
+      "parallel agents",
+      "multi agent",
+      "HelperAgents"
+    ],
+    "use": [
+      "Name each helper and what it was asked; say a failure on its own card.",
+      "Fold finished helpers when there are five or more."
+    ]
   },
   {
     "name": "run-status",
     "title": "Run status",
     "group": "AI: actions",
+    "kind": "component",
     "description": "RunStatus answers \"What is AiMY doing?\" from the plan, the steps and what waits on the person, without touching the run. RunBanner shows a run that outlives the screen: still working, needs your answer, finished or couldn't finish, how long, and the one action that takes you to it.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/run-status/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/run-status/",
+    "words": [
+      "what is ai doing",
+      "run banner",
+      "background run",
+      "status",
+      "RunStatus",
+      "RunBanner"
+    ],
+    "use": [
+      "Answer from the plan, the steps and what waits on the person.",
+      "On return, say the run is still going or needs an answer, with the one action that takes the person there."
+    ]
   },
   {
     "name": "staged-changes",
     "title": "Staged changes",
     "group": "AI: actions",
+    "kind": "component",
     "description": "AiMY's suggested values tried on the real fields: StagingProvider, useStaged per field, useStaging().stage(changes) to fill them; StagedNote under each changed field (\"AiMY changed this from Draft\", Keep, Put back) and StagedBar for the form (Keep all, Put all back with Undo). The person's own edit to a staged field keeps it.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/staged-changes/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/staged-changes/",
+    "words": [
+      "suggested edits",
+      "preview changes",
+      "try on fields",
+      "keep or put back",
+      "StagingProvider",
+      "useStaged",
+      "useStaging",
+      "StagedNote",
+      "StagedBar"
+    ],
+    "use": [
+      "Show AiMY's values on the fields they change, saying what each was before.",
+      "Let the person edit a staged field: their edit keeps it."
+    ]
   },
   {
     "name": "change-history",
     "title": "Change history",
     "group": "AI: actions",
+    "kind": "component",
     "description": "One history of what changed on a screen and who changed it, AiMY or the person, each with Undo; Take back AiMY's changes undoes only AiMY's, newest first, leaving the person's edits. createChangeHistory, useChangeHistory.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/change-history/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/change-history/",
+    "words": [
+      "undo history",
+      "activity log",
+      "who changed what",
+      "ChangeHistory",
+      "createChangeHistory",
+      "useChangeHistory"
+    ],
+    "use": [
+      "Take back AiMY's changes without touching the person's own."
+    ]
   },
   {
     "name": "change-review",
     "title": "Change review",
     "group": "AI: actions",
+    "kind": "component",
     "description": "A governed or irreversible change, reviewed before it runs (Knowledge's commit surface): Now → After, why, 'What this will do' (changes, cautions, what is skipped), Reversible for 24h, and a typed word for destructive changes. Confirming toasts with Undo, logged to the audit trail.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/change-review/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/change-review/",
+    "words": [
+      "accept reject",
+      "diff review",
+      "suggested change",
+      "track changes",
+      "ChangeReview"
+    ],
+    "use": [
+      "Say how many it acts on and what it leaves alone."
+    ]
   },
   {
     "name": "version-list",
     "title": "Version list",
     "group": "AI: actions",
+    "kind": "component",
     "description": "A document's versions (Knowledge's versionList). AiMY's edits are ordinary versions with AiMY as the author and its mark, saying who accepted them. Rows can be picked to read a version; restore with ChangeReview, additively.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/version-list/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/version-list/",
+    "words": [
+      "VersionList"
+    ],
+    "use": [
+      "Name the person who accepted an AI edit."
+    ]
   },
   {
     "name": "activity",
     "title": "Activity",
     "group": "AI: actions",
+    "kind": "component",
     "description": "What happened, who did it and when (Sales' activity rows): the subject, the outcome in its tone, then who and when, with the note under it. AiMY's actions say AiMY, never the person's name.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/activity/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/activity/",
+    "words": [
+      "Activity"
+    ],
+    "use": [
+      "Say AiMY when AiMY did it."
+    ]
   },
   {
     "name": "set-scope-bar",
     "title": "Set-scope bar",
     "group": "AI: actions",
+    "kind": "component",
     "description": "Bulk work states its scope: N selected, of what, filtered how, the actions that apply, and Clear (the design system's set-scope bar; neither product draws one). The action names the operation and count, never 'Apply'.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/set-scope-bar/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/set-scope-bar/",
+    "words": [
+      "SetScopeBar"
+    ],
+    "use": [
+      "Say how many and of what, before acting on them."
+    ]
   },
   {
     "name": "audit-trail",
     "title": "Audit trail",
     "group": "AI: actions",
+    "kind": "component",
     "description": "A governed record of changes (design system spec): what changed, who and how, when, and Revert or Irreversible on every entry. AiMY's entries carry its mark. For contact activity use Activity.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/audit-trail/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/audit-trail/",
+    "words": [
+      "AuditTrail"
+    ],
+    "use": [
+      "Say whether each change can be reverted."
+    ]
   },
   {
     "name": "decision-zone",
     "title": "Decision zone",
     "group": "AI: actions",
+    "kind": "component",
     "description": "A proposal with operational consequences decided in place (design system spec): the question, its consequence and how long it stays reversible, Accept / Edit / Reject (edit required), Awaiting you, then what was decided and Undo.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/decision-zone/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/decision-zone/",
+    "words": [
+      "DecisionZone"
+    ],
+    "use": [
+      "Say what happens and how long it stays reversible."
+    ]
   },
   {
     "name": "step-list",
     "title": "Step list",
     "group": "AI: actions",
+    "kind": "component",
     "description": "The compact step list (design system spec): done with what it found ('3 matches · 1.2s'), running, pending with its number, failed. For a long watched run use AgentSteps.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/step-list/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/step-list/",
+    "words": [
+      "checklist",
+      "steps",
+      "to do",
+      "StepList"
+    ],
+    "use": [
+      "Say what each step found."
+    ]
   },
   {
     "name": "brief",
     "title": "Brief",
     "group": "AI: memory",
+    "kind": "component",
     "description": "What AiMY has to say at the top of a page, from parts: Brief (wash, accent or plain ground), BriefHead (Sales' large Today title, or the small AiMY label with a work state), BriefLines with BriefLink numbers, BriefFigure (one large figure and its sentence), BriefDeck, BriefActions, BriefStarts (ways to start with counts and reasons), BriefNext (Knowledge's 'Worth asking'). DayBrief is Sales' Today, ready made.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/brief/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/brief/",
+    "words": [
+      "Brief",
+      "BriefHead",
+      "BriefLines",
+      "BriefFigure",
+      "BriefDeck",
+      "BriefActions",
+      "BriefStarts",
+      "BriefNext",
+      "BriefLink",
+      "DayBrief"
+    ],
+    "use": [
+      "Put the numbers in the sentence and make each one open what it counts."
+    ]
   },
   {
     "name": "aimy-note",
     "title": "AiMY note",
     "group": "AI: memory",
+    "kind": "component",
     "description": "A sentence from AiMY on a record or card with where it came from (Sales' .b-aimy): the mark, one useful sentence, the source line, one optional control. Variants quiet, gap, lead.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/aimy-note/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/aimy-note/",
+    "words": [
+      "AimyNote"
+    ],
+    "use": [
+      "Say what AiMY read it from."
+    ]
   },
   {
     "name": "briefing",
     "title": "Briefing",
     "group": "AI: memory",
+    "kind": "component",
     "description": "A briefing item's Acknowledge, and Dismiss with one-click reasons in place, each with Undo (doctrine §5.9; design system spec). Aggregate summarises a cluster: stats, rows with share bars, and what the rest add up to.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/briefing/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/briefing/",
+    "words": [
+      "BriefingActions",
+      "Aggregate"
+    ],
+    "use": [
+      "Capture why something was dismissed."
+    ]
   },
   {
     "name": "autonomy",
     "title": "Autonomy",
     "group": "AI: memory",
+    "kind": "component",
     "description": "How much AiMY may do without asking, per kind of work, with the evidence it has earned it: Ask me first / Do it, then tell me / Do it, keep a log. AskPolicy sets Always ask or Just do it per category; governed categories are locked and say why. Every change toasts with Undo; anything irreversible or touching scoring always asks.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/autonomy/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/autonomy/",
+    "words": [
+      "autonomy setting",
+      "ask first",
+      "confirmation ladder",
+      "Autonomy",
+      "AskPolicy"
+    ],
+    "use": [
+      "Show what AiMY has done before giving it more room."
+    ]
   },
   {
     "name": "usage",
     "title": "Usage",
     "group": "AI: memory",
+    "kind": "component",
     "description": "How much of AiMY a person has used (Knowledge's usage popover): groups by period, rows 'N of M' with a meter and what it means. Open it from the Composer's usage ring.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/usage/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/usage/",
+    "words": [
+      "credits",
+      "usage meter",
+      "quota",
+      "UsageSummary"
+    ],
+    "use": [
+      "Say what going past a share costs, and that they can keep going."
+    ]
   },
   {
     "name": "usage-limit",
     "title": "Usage limits",
     "group": "AI: memory",
+    "kind": "component",
     "description": "What a person is told at a usage limit, in the products' words: past your share (You can keep going), limit reached (when it starts again), stopped by an admin (who can turn it back on); always what still works. Pair with the Composer's unavailable sentence and red usage ring.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/usage-limit/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/usage-limit/",
+    "words": [
+      "limit reached",
+      "out of credits",
+      "quota",
+      "UsageLimit"
+    ],
+    "use": [
+      "Say what still works, and who can lift the limit."
+    ]
   },
   {
     "name": "model-picker",
     "title": "Model picker",
     "group": "AI: memory",
+    "kind": "component",
     "description": "Which AiMY model answers (design system spec): the AI dot, the name and tag, and a menu where each model says what it is for.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/model-picker/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/model-picker/",
+    "words": [
+      "choose model",
+      "model select",
+      "ModelPicker"
+    ],
+    "use": [
+      "Say what each model is for."
+    ]
   },
   {
     "name": "orb",
     "title": "Orb",
     "group": "AI: voice",
+    "kind": "component",
     "description": "The Silk orb: hair-fine strands of light on a turning drum (ported from the products' voice.js). phase connecting, listening (your voice level swells it), thinking, speaking (breathes), muted (drains to grey), error. Fills its box; draws one still frame under reduced motion. Used by VoiceStage and NoteTaker. Its frame loop stops while it is off screen or the tab is hidden.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/orb/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/orb/",
+    "words": [
+      "voice orb",
+      "voice",
+      "audio visual",
+      "Orb"
+    ],
+    "use": [
+      "Pair the orb with words that say what it is doing."
+    ]
   },
   {
     "name": "aimy-pet",
     "title": "Pets",
     "group": "AI: voice",
+    "kind": "component",
     "description": "AiMY's desktop pet: one per product (Lilac, Wisp, Indigo, Pixel, Orb), three looks (pixel sprites, sticker, glossy), twenty-nine states driven by the product's events through a guarded state machine, her line and one-click choices in a speech bubble. Needs @flairstech-aimy/tokens/pet.css. The engine loads when a pet is first shown; pets draw when they scroll into view and pause off screen.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/aimy-pet/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/aimy-pet/",
+    "words": [
+      "pet",
+      "mascot",
+      "desktop pet",
+      "AimyPet"
+    ],
+    "use": [
+      "Give each product its own pet, and move her with the product's real events.",
+      "Let her ask in one click (Record, Upload, Copy link) in her bubble."
+    ]
   },
   {
     "name": "note-taker",
     "title": "Note taker",
     "group": "AI: voice",
+    "kind": "component",
     "description": "AiMY takes notes in a meeting, hearing only you. fold: the Silk orb in the corner (drag it; it settles on the nearer side) with who is speaking and a count. card: Transcription and Notes tabs, End notes, and one bar that asks AiMY or adds a private note. Phases live, ended, writing (three steps tick off), ready (summary, decisions, your to-dos), short, failed (Try again; the transcript is safe). NoteTakerConsent asks on the voice stage first. layout=\"canvas\" lays the meeting out full height in the AiMY Canvas (Knowledge's canvas view): tabs in the header, Back to the meeting, a 42rem reading column.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/note-taker/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/note-taker/",
+    "words": [
+      "meeting notes",
+      "transcript",
+      "recording",
+      "NoteTaker",
+      "NoteTakerConsent",
+      "NOTE_STEPS"
+    ],
+    "use": [
+      "Ask before taking notes, and say what AiMY will and won't hear.",
+      "Keep the transcript safe when the summary fails, and say so."
+    ]
   },
   {
     "name": "a2ui-surface",
     "title": "A2UI",
     "group": "AI: standards",
+    "kind": "component",
     "description": "An A2UI surface drawn with AiMY's own parts: useA2ui folds the agent's messages, A2uiSurfaceView draws a surface through GenerativeUI (catalogue parts only, anything else dropped and named) and sends a person's actions back as A2UI action messages.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/a2ui-surface/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/a2ui-surface/",
+    "words": [
+      "a2ui",
+      "agent ui",
+      "agent to user interface",
+      "A2uiSurfaceView",
+      "useA2ui"
+    ],
+    "use": [
+      "Let agents build only from the catalogue; anything else is dropped and named back to the agent.",
+      "Answer each surface's actions with the data model when the surface asks for it."
+    ]
   },
   {
     "name": "ag-ui",
     "title": "AG-UI",
     "group": "AI: standards",
+    "kind": "lib",
     "description": "AG-UI (CopilotKit's open agent-to-app protocol) folded into the shapes the AI parts read: useAgUiRun / agUiReducer take every event (runs, text, reasoning, tool calls with streamed args, state snapshots and JSON Patch deltas, activities, steps, subagents, interrupts, custom events) and give messages, reasoning, tool calls, the agent's state (its plan), helpers and how the run ended. Reads SCREAMING_SNAKE or PascalCase names and the old THINKING_* ones.",
-    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/ag-ui/"
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/ag-ui/",
+    "words": [
+      "ag-ui",
+      "agui",
+      "copilotkit",
+      "agent events",
+      "event stream",
+      "useAgUiRun",
+      "agUiReducer",
+      "agUiAnswer",
+      "applyJsonPatch",
+      "AG_UI_START",
+      "agUiType"
+    ],
+    "use": [
+      "Read the plan from the agent's shared state, and interrupts from how the run finished."
+    ]
+  },
+  {
+    "name": "theme",
+    "title": "AiMY theme",
+    "group": "Setup",
+    "kind": "style",
+    "description": "Install first. Adds the AiMY tokens (colour, type, spacing, radius, shadow, motion, layers), Poppins and JetBrains Mono, the transitions.dev snippets and base styles, and maps them to Tailwind v4 so classes read in AiMY's words (bg-card, text-ink, text-meta). Switches off Tailwind's own palette and type scale, so off-system values fail to build. Dark is the default; light is data-theme=\"light\". Installs the tokens package straight from this site, so it needs no .npmrc line.",
+    "words": []
+  },
+  {
+    "name": "aliases",
+    "title": "Old token names",
+    "group": "Setup",
+    "kind": "style",
+    "description": "Optional, for Sales and Knowledge only: maps old names (--qa-accent, --hairline, --ai-text, --err-line, --teal-label) to the library's, so a product can adopt components without renaming. A new product never needs it.",
+    "words": []
+  },
+  {
+    "name": "init",
+    "title": "Init",
+    "group": "Setup",
+    "kind": "item",
+    "description": "Starts AiMY UI in an existing React app in one command: the theme and fonts, cn, the theme toggle, toast with undo, and the rules for AI agents, for every agent and not only Claude: AGENTS.md (Codex, Copilot, Cursor, Windsurf), GEMINI.md (Gemini CLI), Copilot's instructions file, and the aimy-ui, build, review, visual review, presentations and upgrade skills in .claude/skills and .agents/skills, so the first screen any agent builds already follows AiMY's doctrine.",
+    "words": [
+      "rules",
+      "agents md",
+      "skills",
+      "set up agents"
+    ]
+  },
+  {
+    "name": "utils",
+    "title": "cn() class helper",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "Joins class names and resolves Tailwind conflicts so a className passed to any AiMY component overrides its defaults. Every AiMY component depends on it.",
+    "words": [
+      "cssDuration",
+      "cn"
+    ]
+  },
+  {
+    "name": "use-on-screen",
+    "title": "useOnScreen",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "Whether an element is worth animating: on screen (or near it) and in a tab the person can see. The orb, the think-mark and the pets stop their frame loops when it turns false.",
+    "words": [
+      "useOnScreen"
+    ]
+  },
+  {
+    "name": "behaviors",
+    "title": "Behaviours",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "How AiMY parts behave, written once: focus and keys (focus trap, roving focus, grid focus, typeahead, focus recovery, input hints), selection (ranges, lasso, cell ranges, copy and paste as spreadsheet text), drag and drop (reorder lists, grids and trees by pointer or keyboard, move between lists, auto-scroll, announcements), move and resize, swipe actions, hold and repeat, a two-axis pad, ranges on tracks, lists (listbox, virtualizer, stick to bottom, scroll picker, inline edit), trees (collection, tri-state checks, keyboard model), transitions and gestures (panels, findable hidden content, springs, rubber band), popups and layers (placement, a layer stack for Escape and outside presses, scroll lock, hiding the page from screen readers), preferences (colour scheme, pointer kind, pre-paint script), canvas (pan, zoom, connecting ports), and feedback: action states that never flicker and optimistic values that save behind and go back, saying why, when a save fails. Plain TypeScript with React hooks in behaviors-react.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/foundations/behaviors/",
+    "words": [
+      "keyboard",
+      "focus",
+      "roving tabindex",
+      "drag",
+      "selection",
+      "build a component",
+      "behaviours",
+      "createStore",
+      "on",
+      "cleanups",
+      "reducedMotion",
+      "tokenMs",
+      "tokenEase",
+      "announce",
+      "lastAnnouncement",
+      "isBrowser",
+      "clamp",
+      "nextId",
+      "rectOf"
+    ]
+  },
+  {
+    "name": "behaviors-testing",
+    "title": "Behaviour testing kit",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "For unit tests with jsdom: press keys, press Tab the way a browser does, drag with the pointer, and check a part's ARIA, Tab stops and focus return. In a real browser, visualProblems measures what a person sees: icons against the capitals, pill heights, shared edges and baselines, overflow, text under 12px, targets under 24px, contrast. Problems come back as plain sentences.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/foundations/behaviors/",
+    "words": [
+      "a11y tests",
+      "aria problems",
+      "accessibility testing",
+      "press",
+      "typeKeys",
+      "tab",
+      "pointer",
+      "drag",
+      "singleTabStopProblems",
+      "ariaProblems",
+      "focusReturnProblems",
+      "tabStops",
+      "visualProblems",
+      "describeVisualProblems"
+    ]
+  },
+  {
+    "name": "behaviors-agent",
+    "title": "Agent bridge behaviour",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "What lets AiMY see and work the screen: parts register as surfaces (state and actions), the bridge lists them as tools for a model's tool use and WebMCP, runs tool calls through the confirmation ladder (ask, tell, log; what can't be undone always asks), lights up the part it acts on, announces it, and keeps an activity list with Undo. useAgentSurface shows a part to it. beforeAct cancels any change with a sentence; noteEdit tells AiMY what the person changed by hand, shown in read_screen, and AiMY asks before changing that part again.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-bridge/",
+    "words": [
+      "agent bridge",
+      "frontend tools",
+      "webmcp",
+      "checkParams",
+      "createAgentBridge",
+      "useAgent",
+      "useAgentSurface",
+      "useCommand",
+      "useAgentActivity",
+      "setFieldValue",
+      "useAgentTextField",
+      "useAgentToggle",
+      "AgentContext"
+    ]
+  },
+  {
+    "name": "generative-ui-core",
+    "title": "Generative UI core",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "Checks a model's UI spec ({ type, props, children }) against a catalogue of parts and props, names what it leaves out, repairs half-streamed JSON so an answer can draw as it arrives, and writes the catalogue as a prompt (uiPrompt) and as a show_ui tool with a JSON Schema per part (showUiTool).",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/generative-ui/",
+    "words": [
+      "checkUi",
+      "parsePartialJson",
+      "uiPrompt",
+      "uiSchema",
+      "showUiTool",
+      "isObj"
+    ]
+  },
+  {
+    "name": "popper-primitive",
+    "title": "Popper primitive",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "The floating panel the popup parts sit in: placed beside its control, flipped and shifted to stay on screen, with --available-height, --anchor-width and --transform-origin for the panel and data-side and data-align for its transition.",
+    "words": [
+      "positioning",
+      "floating position",
+      "PopperContent"
+    ]
+  },
+  {
+    "name": "dialog-primitive",
+    "title": "Dialog primitive",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "Root, Trigger, Portal, Overlay, Content, Title, Description and Close for a modal: focus moves in and is trapped, Escape or a press outside closes, focus returns, the page behind can't scroll and is hidden from screen readers, and the panel stays until its close animation ends. Dialog, Sheet, Canvas and VoiceStage are built on it.",
+    "words": [
+      "modal primitive",
+      "build a dialog",
+      "Root",
+      "Trigger",
+      "Portal",
+      "Overlay",
+      "Content",
+      "Title",
+      "Description",
+      "Close"
+    ]
+  },
+  {
+    "name": "popover-primitive",
+    "title": "Popover primitive",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "Root, Anchor, Trigger, Portal, Content and Close for a panel tied to a control: opens beside it, focus moves in and returns, Escape, a press outside or focus leaving closes it.",
+    "words": [
+      "floating",
+      "build a popover",
+      "Root",
+      "Anchor",
+      "Trigger",
+      "Portal",
+      "Content",
+      "Close"
+    ]
+  },
+  {
+    "name": "tooltip-primitive",
+    "title": "Tooltip primitive",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "Provider, Root, Trigger, Portal and Content for a hint on hover (after a delay) or keyboard focus (at once); moving between tooltips skips the delay.",
+    "words": [
+      "build a tooltip",
+      "Provider",
+      "Root",
+      "Trigger",
+      "Portal",
+      "Content"
+    ]
+  },
+  {
+    "name": "menu-primitive",
+    "title": "Menu primitive",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "Root, Trigger, Portal, Content, Item, CheckboxItem, RadioGroup, RadioItem, ItemIndicator, Label, Separator and Group for a menu button's menu: arrows, Home, End, typeahead, Enter or Space to choose; Escape, Tab or a press outside closes and focus returns.",
+    "words": [
+      "build a menu",
+      "Root",
+      "Trigger",
+      "Portal",
+      "Content",
+      "Item",
+      "CheckboxItem",
+      "RadioGroup",
+      "RadioItem",
+      "ItemIndicator",
+      "Label",
+      "Separator",
+      "Group"
+    ]
+  },
+  {
+    "name": "select-primitive",
+    "title": "Select primitive",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "Root, Trigger, Value, Icon, Portal, Content, Viewport, Item and ItemText for a select: opens by press or keys, arrows and typeahead inside, the chosen option shows on the trigger.",
+    "words": [
+      "build a select",
+      "Root",
+      "Trigger",
+      "Value",
+      "Icon",
+      "Portal",
+      "Content",
+      "Viewport",
+      "Item",
+      "ItemText",
+      "ItemIndicator"
+    ]
+  },
+  {
+    "name": "theme-constants",
+    "title": "Theme constants",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "THEME_KEY (aimy-ds-theme) and themeScript, the pre-paint script, in a plain module so a Next.js server component can render it in <head>.",
+    "words": [
+      "THEME_KEY",
+      "themeScript"
+    ]
+  },
+  {
+    "name": "use-theme",
+    "title": "useTheme",
+    "group": "Libraries and hooks",
+    "kind": "hook",
+    "description": "Reads and sets the AiMY theme (dark or light) on <html data-theme>, saved under the localStorage key aimy-ds-theme that every AiMY product uses. Pauses colour transitions for the swap. Also exports themeScript for the pre-paint script.",
+    "words": [
+      "dark mode",
+      "theme",
+      "useTheme",
+      "THEME_KEY",
+      "themeScript"
+    ]
   },
   {
     "name": "theme-script",
     "title": "ThemeScript",
     "group": "Also in the registry",
-    "description": "Put inside <head>. Applies the saved theme before first paint so a light-theme user never sees a dark flash."
+    "kind": "component",
+    "description": "Put inside <head>. Applies the saved theme before first paint so a light-theme user never sees a dark flash.",
+    "words": [
+      "ThemeScript"
+    ]
   },
   {
     "name": "theme-toggle",
     "title": "ThemeToggle",
     "group": "Also in the registry",
-    "description": "The one-click light/dark switch from the AiMY topnav. Sun and moon cross-fade with the transitions.dev icon swap. Has an accessible name that says which theme it switches to."
+    "kind": "component",
+    "description": "The one-click light/dark switch from the AiMY topnav. Sun and moon cross-fade with the transitions.dev icon swap. Has an accessible name that says which theme it switches to.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/app-shell/",
+    "words": [
+      "dark mode",
+      "light mode",
+      "theme switch",
+      "ThemeToggle"
+    ]
   },
   {
     "name": "icon",
     "title": "Icon",
     "group": "Also in the registry",
-    "description": "Renders a lucide-react glyph at an AiMY size (xs 12, sm 14, md 16, lg 20, xl 24), stroke 2, hidden from screen readers unless given a label. Use it for every icon; never draw icon paths by hand."
+    "kind": "component",
+    "description": "Renders a lucide-react glyph at an AiMY size (xs 12, sm 14, md 16, lg 20, xl 24), stroke 2, hidden from screen readers unless given a label. Use it for every icon; never draw icon paths by hand.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/foundations/icons/",
+    "words": [
+      "Icon"
+    ]
   },
   {
     "name": "aimy-mark",
     "title": "AimyMark",
     "group": "Also in the registry",
-    "description": "The AiMY logo: the mark alone (variant icon) or with the wordmark (variant lockup), path data verbatim from the canonical logo. Set --aimy-mark: currentColor on a brand-filled control to keep the mark legible."
+    "kind": "component",
+    "description": "The AiMY logo: the mark alone (variant icon) or with the wordmark (variant lockup), path data verbatim from the canonical logo. Set --aimy-mark: currentColor on a brand-filled control to keep the mark legible.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/foundations/logo/",
+    "words": [
+      "ai icon",
+      "ai logo",
+      "sparkles",
+      "ai badge",
+      "brand mark",
+      "logo",
+      "AimyMark",
+      "MARK_ICON",
+      "MARK_GRADIENT",
+      "MARK_BOX"
+    ]
   },
   {
     "name": "input",
     "title": "Input",
     "group": "Also in the registry",
-    "description": "A one-line text field. variant box (card ground, edge, 36px; the default) or line (an underline, for forms inside dialogs and AiMY panels). 16px text, brand focus. Put it in a Field."
+    "kind": "component",
+    "description": "A one-line text field. variant box (card ground, edge, 36px; the default) or line (an underline, for forms inside dialogs and AiMY panels). 16px text, brand focus. Put it in a Field.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/field/",
+    "words": [
+      "text box",
+      "text field",
+      "textbox",
+      "form input",
+      "Input"
+    ]
   },
   {
     "name": "textarea",
     "title": "Textarea",
     "group": "Also in the registry",
-    "description": "Several lines that grow with the text up to 12 lines, then scroll. No resize handle. variant box or line. Put it in a Field."
+    "kind": "component",
+    "description": "Several lines that grow with the text up to 12 lines, then scroll. No resize handle. variant box or line. Put it in a Field.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/field/",
+    "words": [
+      "multi line",
+      "long text",
+      "comment box",
+      "Textarea"
+    ]
   },
   {
     "name": "password-field",
     "title": "PasswordField",
     "group": "Also in the registry",
-    "description": "A secret (API key, token, password), masked, in the mono face, with a show/hide control inside the field that names what it will do. variant box or line. Put it in a Field."
+    "kind": "component",
+    "description": "A secret (API key, token, password), masked, in the mono face, with a show/hide control inside the field that names what it will do. variant box or line. Put it in a Field.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/field/",
+    "words": [
+      "password",
+      "secret",
+      "show password",
+      "PasswordField"
+    ]
   },
   {
     "name": "popover",
     "title": "Popover",
     "group": "Also in the registry",
-    "description": "A small panel tied to a control, for a few fields or an explanation with a button. Moves focus inside; Escape or an outside click closes and returns focus. Opens with transitions.dev menu dropdown (05)."
+    "kind": "component",
+    "description": "A small panel tied to a control, for a few fields or an explanation with a button. Moves focus inside; Escape or an outside click closes and returns focus. Opens with transitions.dev menu dropdown (05).",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tooltip/",
+    "words": [
+      "popup",
+      "flyout",
+      "floating panel",
+      "callout",
+      "PopoverContent",
+      "Popover",
+      "PopoverTrigger",
+      "PopoverClose"
+    ]
   },
   {
     "name": "calendar",
     "title": "Calendar",
     "group": "Also in the registry",
-    "description": "A month grid, single day or range, weeks from Monday: today outlined, the choice in the accent, a range on an accent wash. Arrow keys, Home, End, Page Up and Down. disableFuture for filters on past activity."
+    "kind": "component",
+    "description": "A month grid, single day or range, weeks from Monday: today outlined, the choice in the accent, a range on an accent wash. Arrow keys, Home, End, Page Up and Down. disableFuture for filters on past activity.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/date-picker/",
+    "words": [
+      "month view",
+      "date grid",
+      "Calendar"
+    ]
+  },
+  {
+    "name": "ai-types",
+    "title": "AI data types",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "The shapes every AI component reads: Turn (speaker, text, status: thinking, streaming, done, stopped, failed), Person, Basis, Attachment, ReasoningStep, Rating. Map your stream (SignalR, the Vercel AI SDK) to these once.",
+    "words": [
+      "types",
+      "turn",
+      "message types",
+      "source type"
+    ]
+  },
+  {
+    "name": "agent-mock",
+    "title": "Mock agent stream",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "useMockStream(script): a scripted agent run shaped like LangChain's useStream (messages with reasoning and text blocks, values.todos, toolCalls changing in place, an interrupt that waits for submit(null, { command: { resume } }), how it ended, stop), so screens can be built, demoed and tested with no backend and pointed at the real stream by changing one line. streamWords splits text into word chunks.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-run/",
+    "words": [
+      "mock stream",
+      "fake agent",
+      "mock agent",
+      "test the screen before the backend",
+      "demo stream",
+      "useMockStream",
+      "streamWords"
+    ]
+  },
+  {
+    "name": "a2ui",
+    "title": "A2UI",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "A2UI (Google's open agent-to-user interface standard, 1.0 and v0.9) for the library: a2uiCatalog exports the generative UI catalogue as an A2UI catalog (prop schemas, children rules, rules text, catalog id); applyA2ui folds createSurface, updateComponents, updateDataModel and deleteSurface (and v0.8 names); surfaceToUi turns a surface into the tree GenerativeUI draws, resolving data bindings; a2uiAction writes what a person did back to the agent.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/a2ui-surface/",
+    "words": [
+      "a2ui",
+      "catalog",
+      "agent to user interface",
+      "a2uiCatalog",
+      "readPointer",
+      "writePointer",
+      "applyA2ui",
+      "surfaceToUi",
+      "a2uiAction",
+      "AIMY_CATALOG_ID"
+    ]
+  },
+  {
+    "name": "text-match",
+    "title": "Text match",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "Forgiving search: fuzzyScore ranks results (\"kstrl\" finds Kestrel Logistics; whole words and starts of words count most; case and accents ignored), matchRanges and matchSegments say which letters matched, for Highlight.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/highlight/",
+    "words": [
+      "fuzzy search",
+      "fuzzy match",
+      "fuzzyScore",
+      "matchRanges",
+      "matchSegments"
+    ]
+  },
+  {
+    "name": "use-voice",
+    "title": "useDictation and useVoiceSession",
+    "group": "Libraries and hooks",
+    "kind": "hook",
+    "description": "The microphone, ported from the products' voice.js. useDictation: the composer's mic (waveform levels, a clock, keep puts the words in the field, nothing is sent). useVoiceSession({ ask }): a spoken conversation with phases connecting, listening, thinking, speaking, muted and error; sends once you pause, reads the answer aloud, tap to interrupt. Uses the browser's own speech recognition and synthesis; where they are missing or the mic is refused it says so in words (VOICE_SAY) and never invents a sentence.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/voice-mode/",
+    "words": [
+      "useDictation",
+      "useVoiceSession",
+      "VOICE_SAY",
+      "canDictate",
+      "voiceClock"
+    ]
+  },
+  {
+    "name": "pet-engine",
+    "title": "Pet engine",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "The pets showcase engine, verbatim (aimy-pet-states, 27 Nov 2026): the state machine, every pet's drawing code, the cast, the speech bubble and movement, run once in a private scope. Loaded on demand by AimyPet.",
+    "words": [
+      "petEngine"
+    ]
+  },
+  {
+    "name": "pet",
+    "title": "Pet types",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "The pets typed: PET_CHARACTERS, PET_LOOKS, PET_STATES (29), PET_FOR_PRODUCT (Sales Lilac, Knowledge Wisp, Talent Indigo, QA Pixel, Voice Orb), PetEvent, PetHandle, petDrawing.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/aimy-pet/",
+    "words": [
+      "petDrawing",
+      "PET_CHARACTERS",
+      "PET_LOOKS",
+      "PET_FOR_PRODUCT",
+      "PET_STATES"
+    ]
   },
   {
     "name": "voice-stage",
     "title": "VoiceStage",
     "group": "Also in the registry",
-    "description": "A voice conversation as a place: the page goes away, one orb stays with a line saying what it does (Listening, Thinking, Answering, You're muted, or the error in words), the session clock, and mute and end. The orb is a button only while AiMY answers (tap to interrupt). Pair with useVoiceSession. onTakeNotes adds Take meeting notes; asking replaces the state line (NoteTakerConsent)."
+    "kind": "component",
+    "description": "A voice conversation as a place: the page goes away, one orb stays with a line saying what it does (Listening, Thinking, Answering, You're muted, or the error in words), the session clock, and mute and end. The orb is a button only while AiMY answers (tap to interrupt). Pair with useVoiceSession. onTakeNotes adds Take meeting notes; asking replaces the state line (NoteTakerConsent).",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/voice-mode/",
+    "words": [
+      "voice mode",
+      "talk",
+      "speech",
+      "VoiceStage"
+    ]
   },
   {
     "name": "source-list",
     "title": "SourceList",
     "group": "Also in the registry",
-    "description": "The sources an answer stands on (Knowledge's sourceRow): number, kind, title, where it came from, trust state; a row opens the document. inline in the answer, or drawer under it ('What this answer stands on', opened from ResponseActions). Wraps to two lines below 520px rather than lose the title."
+    "kind": "component",
+    "description": "The sources an answer stands on (Knowledge's sourceRow): number, kind, title, where it came from, trust state; a row opens the document. inline in the answer, or drawer under it ('What this answer stands on', opened from ResponseActions). Wraps to two lines below 520px rather than lose the title.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/citation/",
+    "words": [
+      "sources",
+      "references list",
+      "SourceList"
+    ]
   },
   {
     "name": "score",
     "title": "Score",
     "group": "Also in the registry",
-    "description": "A rating out of 100 with a three-bar meter (Knowledge's ICP Fit badge): high from 75, medium from 50, low below. For how well something matches; for how sure AiMY is about a fact, use Confidence."
+    "kind": "component",
+    "description": "A rating out of 100 with a three-bar meter (Knowledge's ICP Fit badge): high from 75, medium from 50, low below. For how well something matches; for how sure AiMY is about a fact, use Confidence.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/confidence/",
+    "words": [
+      "fit",
+      "match score",
+      "fit badge",
+      "percent match",
+      "Score"
+    ]
   },
   {
     "name": "source-line",
     "title": "SourceLine",
     "group": "Also in the registry",
-    "description": "Where an answer's facts came from, in one plain line under it (Sales' .s-ans-cite): 'From your last 3 calls'. For numbered citations use SourceList."
+    "kind": "component",
+    "description": "Where an answer's facts came from, in one plain line under it (Sales' .s-ans-cite): 'From your last 3 calls'. For numbered citations use SourceList.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/citation/",
+    "words": [
+      "SourceLine"
+    ]
   },
   {
     "name": "conflict-pair",
     "title": "ConflictPair",
     "group": "Also in the registry",
-    "description": "Two sources that disagree, side by side, each with trust state, what it says, how it is used and 'Make this the one' (a review action into ChangeReview)."
+    "kind": "component",
+    "description": "Two sources that disagree, side by side, each with trust state, what it says, how it is used and 'Make this the one' (a review action into ChangeReview).",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/change-review/",
+    "words": [
+      "ConflictPair"
+    ]
   },
   {
     "name": "memory-panel",
     "title": "MemoryPanel",
     "group": "Also in the registry",
-    "description": "What AiMY carries into this conversation from an earlier thread (Knowledge's memory panel), with Answer without it always present, and each line forgettable with Undo."
+    "kind": "component",
+    "description": "What AiMY carries into this conversation from an earlier thread (Knowledge's memory panel), with Answer without it always present, and each line forgettable with Undo.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/memory/",
+    "words": [
+      "memory",
+      "what ai knows about me",
+      "MemoryPanel"
+    ]
   },
   {
     "name": "memory-list",
     "title": "MemoryList",
     "group": "Also in the registry",
-    "description": "Everything AiMY remembers about a person or account, with where each came from; forget one in a click with Undo, or all of it after one inline confirm."
+    "kind": "component",
+    "description": "Everything AiMY remembers about a person or account, with where each came from; forget one in a click with Undo, or all of it after one inline confirm.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/memory/",
+    "words": [
+      "memories",
+      "what ai remembers",
+      "saved facts",
+      "MemoryList"
+    ]
   },
   {
     "name": "rail",
     "title": "Rail",
     "group": "Also in the registry",
-    "description": "Sales' left column of standing facts, Knowledge's drawer below 1040 (scrim, Escape, focus in and back). RailDoors/RailDoor are Sales' doors: a standing fact (the diary today, Financials against target, the year left) and the page it opens, each one button. RailLink is the foot row."
+    "kind": "component",
+    "description": "Sales' left column of standing facts, Knowledge's drawer below 1040 (scrim, Escape, focus in and back). RailDoors/RailDoor are Sales' doors: a standing fact (the diary today, Financials against target, the year left) and the page it opens, each one button. RailLink is the foot row.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/rail-door/",
+    "words": [
+      "sidebar",
+      "side rail",
+      "left column",
+      "RailDoors",
+      "RailDoor",
+      "RailDoorMiss",
+      "Rail",
+      "RailLink"
+    ],
+    "use": [
+      "Make a standing fact the way into its page."
+    ]
   },
   {
     "name": "deck",
     "title": "Deck",
     "group": "Also in the registry",
-    "description": "The engine both presentation templates share: a fixed 1920x1080 stage scaled whole to its frame (letterboxed when presenting), keys (arrows, Space, Page Up and Down, Home, End), click to go on or back, Present full screen, a speaker view in its own window (each slide's notes, what comes next, a clock), words set smaller until they fit their room with deckProblems and onProblems saying what to cut, and the motion borrowed from the Chrome extension: the logo flying between the cover, the header and the close, the header mark's dots thinking between moments, drifting blooms and rising dust, figures counting up, titles word by word. Use HorizonDeck or LanesDeck; build on Deck, useDeck and its parts only for a new template."
+    "kind": "component",
+    "description": "The engine both presentation templates share: a fixed 1920x1080 stage scaled whole to its frame (letterboxed when presenting), keys (arrows, Space, Page Up and Down, Home, End), click to go on or back, Present full screen, a speaker view in its own window (each slide's notes, what comes next, a clock), words set smaller until they fit their room with deckProblems and onProblems saying what to cut, and the motion borrowed from the Chrome extension: the logo flying between the cover, the header and the close, the header mark's dots thinking between moments, drifting blooms and rising dust, figures counting up, titles word by word. Use HorizonDeck or LanesDeck; build on Deck, useDeck and its parts only for a new template.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/horizon-deck/",
+    "words": [
+      "slides",
+      "presentation",
+      "formatFigure",
+      "deckProblems",
+      "fitDeck",
+      "useDeck",
+      "Deck",
+      "DeckLine",
+      "DeckWords",
+      "CloseTitle",
+      "CloseAction",
+      "DeckCount",
+      "DeckField",
+      "runComet"
+    ]
   }
 ]

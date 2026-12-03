@@ -1,0 +1,49 @@
+{
+  "name": "leaderboard",
+  "title": "Leaderboard",
+  "group": "Charts",
+  "kind": "component",
+  "description": "QA's achievers list: ranked, no bars; a rank badge in medal inks for the first three, the name, and each measure labelled and right-aligned. A row with onOpen is a button.",
+  "lead": "A ranking, when the ranking is the point.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/leaderboard/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/leaderboard.json",
+  "exports": [
+    {
+      "name": "Leaderboard",
+      "kind": "component",
+      "props": [
+        {
+          "name": "rows",
+          "type": "LeaderRow[]"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the list for screen readers."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Leaderboard label=\"Top 5 agents this month\" rows={[\n  { name: \"Layla Mansour\", metrics: [{ label: \"Quality\", value: \"97%\", tone: \"ok\" }, { label: \"CSAT\", value: \"96%\" }], onOpen },\n]} />"
+  ],
+  "do": [
+    "Use it where the ranking is the point."
+  ],
+  "dont": [
+    "Rank people where a ranking isn't asked for."
+  ],
+  "synonyms": [
+    "ranking",
+    "top performers"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

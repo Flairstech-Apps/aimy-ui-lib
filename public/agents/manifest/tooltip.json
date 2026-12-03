@@ -1,0 +1,71 @@
+{
+  "name": "tooltip",
+  "title": "Tooltip & popover",
+  "group": "Containers & navigation",
+  "kind": "component",
+  "description": "A short hint on hover or keyboard focus, after 80ms (transitions.dev tooltip, 17). Nothing inside can be clicked; use Popover for that. InfoTip is the small question-mark button that explains a label.",
+  "lead": "A tooltip is a short hint you can't click into. A popover is a small panel you can.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tooltip/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/tooltip.json",
+  "exports": [
+    {
+      "name": "Tooltip",
+      "kind": "component",
+      "props": [
+        {
+          "name": "content",
+          "type": "ReactNode"
+        },
+        {
+          "name": "side",
+          "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+          "description": "One element that can take focus: a button, a link."
+        }
+      ]
+    },
+    {
+      "name": "InfoTip",
+      "kind": "component",
+      "description": "The small \"?\" beside a label that explains it (Knowledge's .set2-tip-b).",
+      "props": [
+        {
+          "name": "content",
+          "type": "ReactNode"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Tooltip content=\"Call Kestrel Logistics\">\n  <IconButton label=\"Call\"><Phone /></IconButton>\n</Tooltip>\n<InfoTip label=\"About relevance\" content=\"How closely a document matches…\" />\n<Popover>\n  <PopoverTrigger asChild><Button>Why this score</Button></PopoverTrigger>\n  <PopoverContent label=\"About this score\">…</PopoverContent>\n</Popover>"
+  ],
+  "do": [
+    "Put a button in a popover when the hint leads somewhere."
+  ],
+  "dont": [
+    "Put a link or button in a tooltip. It disappears before it can be clicked."
+  ],
+  "synonyms": [
+    "hint",
+    "title",
+    "hover text"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "tooltip-primitive"
+  ]
+}

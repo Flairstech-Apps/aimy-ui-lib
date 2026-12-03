@@ -1,0 +1,106 @@
+{
+  "name": "card",
+  "title": "Card",
+  "group": "Containers & navigation",
+  "kind": "component",
+  "description": "The record card both products draw: an article with CardHead (a state Tag and CardType), CardTitle (a real button or link whose hit area covers the card), CardSummary, CardFacts, CardBody and CardFoot (stay clickable on their own). status ok, warn or err tints the edge; never a left stripe.",
+  "lead": "A record you can open: a state, what kind of record it is, a title, a line about it, a few facts and an action.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/card/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/card.json",
+  "exports": [
+    {
+      "name": "Card",
+      "kind": "component",
+      "props": [
+        {
+          "name": "status",
+          "type": "\"ok\" | \"warn\" | \"err\"",
+          "optional": true
+        }
+      ],
+      "inherits": 280
+    },
+    {
+      "name": "CardHead",
+      "kind": "component",
+      "description": "The top row: a state Tag on the left, the record's type on the right.",
+      "props": [],
+      "inherits": 280
+    },
+    {
+      "name": "CardType",
+      "kind": "component",
+      "description": "The record's type, in words: Contact, Campaign, Policy.",
+      "props": [],
+      "inherits": 280
+    },
+    {
+      "name": "CardTitle",
+      "kind": "component",
+      "description": "Opens the record. Its hit area covers the whole card.",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true,
+          "description": "Render a link (your router's) instead of a button."
+        },
+        {
+          "name": "level",
+          "type": "2 | 3 | 4",
+          "optional": true,
+          "description": "Heading level for the title's wrapper."
+        }
+      ],
+      "inherits": 290
+    },
+    {
+      "name": "CardSummary",
+      "kind": "component",
+      "description": "One line under the title: who or what it is.",
+      "props": [],
+      "inherits": 280
+    },
+    {
+      "name": "CardFacts",
+      "kind": "component",
+      "description": "Small fact rows: where, when, how much.",
+      "props": [],
+      "inherits": 280
+    },
+    {
+      "name": "CardBody",
+      "kind": "component",
+      "description": "Sits above the stretched title, so its own buttons stay clickable.",
+      "props": [],
+      "inherits": 280
+    },
+    {
+      "name": "CardFoot",
+      "kind": "component",
+      "props": [],
+      "inherits": 280
+    }
+  ],
+  "examples": [
+    "<Card status=\"warn\">\n  <CardHead><Tag tone=\"warn\">Needs reply</Tag><CardType>Contact</CardType></CardHead>\n  <CardTitle onClick={() => open(id)}>Harbour Foods</CardTitle>\n  <CardSummary>Youssef Amin, buyer</CardSummary>\n  <CardFacts><p>Missed call this morning</p></CardFacts>\n  <CardFoot><Button size=\"sm\">Call Youssef</Button></CardFoot>\n</Card>"
+  ],
+  "do": [
+    "Make the title the way in, and put one or two actions in the foot.",
+    "Say the state with a Tag and tint the edge for warn and err."
+  ],
+  "dont": [
+    "Make the whole card a div with an onClick: it can't be reached by keyboard.",
+    "Draw a coloured stripe down the card's left edge."
+  ],
+  "synonyms": [
+    "panel",
+    "tile",
+    "container",
+    "box"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

@@ -7,8 +7,9 @@
 //
 //   node scripts/size-budget.mjs          (runs inside pnpm build)
 
-import { readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
+import { pathToFileURL } from "node:url"
 import { gzipSync } from "node:zlib"
 
 const ROOT = path.resolve(import.meta.dirname, "..")
@@ -52,6 +53,29 @@ for (const f of readdirSync(refDir)) {
   const size = readFileSync(path.join(refDir, f), "utf8").length
   if (size > (budget.reference ?? 14) * 1024) over.push(`agents/reference/${f}: ${kb(size)}, over the ${budget.reference ?? 14} KB a reference file may be; split it`)
 }
+// What the MCP server answers: every get_component, concise, detailed and with its source, and a broad
+// search, stay inside their limits (Claude Code's default limit for one tool answer is 25,000 tokens).
+// Read from the build (out/), as the server reads it.
+let biggest = ["", 0]
+if (budget.mcp && existsSync(path.join(ROOT, "out/agents/components.json"))) {
+  const { call } = await import(pathToFileURL(path.join(ROOT, "server/mcp.mjs")).href)
+  const SITE = "https://aimy-ui-lib.aimy.flairstech.com"
+  const ctx = { root: path.join(ROOT, "out"), origin: SITE, baked: SITE, version: "budget" }
+  const size = async (name, args) => (await call(ctx, "tools/call", { name, arguments: args })).content.map((c) => c.text ?? "").join("").length
+  for (const c of JSON.parse(readFileSync(path.join(ROOT, "out/agents/components.json"), "utf8"))) {
+    for (const [mode, args, limit] of [
+      ["concise", { name: c.name }, budget.mcp.concise],
+      ["detailed", { name: c.name, detail: "detailed" }, budget.mcp.detailed],
+      ["source", { name: c.name, source: true }, budget.mcp.source],
+    ]) {
+      const n = await size("get_component", args)
+      if (mode === "concise" && n > biggest[1]) biggest = [c.name, n]
+      if (n > limit * 1024) over.push(`MCP get_component ${c.name} (${mode}): ${kb(n)}, over its ${limit} KB budget`)
+    }
+  }
+  const search = await size("search_components", { query: "", limit: 50 })
+  if (search > budget.mcp.search * 1024) over.push(`MCP search_components (50 at once): ${kb(search)}, over its ${budget.mcp.search} KB budget`)
+}
 if (total > budget.registry * 1024) over.push(`the whole registry: ${kb(total)} gzipped, over its ${kb(budget.registry * 1024)} budget`)
 
 if (over.length) {
@@ -59,4 +83,4 @@ if (over.length) {
   process.exit(1)
 }
 const top = rows.sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n, s]) => `${n} ${kb(s)}`).join(", ")
-console.log(`Size budget: within. Tokens CSS ${kb(tokens)}, registry ${kb(total)}; largest items ${top}.`)
+console.log(`Size budget: within. Tokens CSS ${kb(tokens)}, registry ${kb(total)}; largest items ${top}.${biggest[1] ? ` Largest concise get_component: ${biggest[0]} ${kb(biggest[1])}.` : ""}`)

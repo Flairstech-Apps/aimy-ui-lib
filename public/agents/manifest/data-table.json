@@ -1,0 +1,165 @@
+{
+  "name": "data-table",
+  "title": "Data table",
+  "group": "Data display",
+  "kind": "component",
+  "description": "Records in columns, in Knowledge's two forms: rows (each row a card, one height, the first column takes its own line below 46rem) and table (a real table in one card: a head band, a hairline between rows, a wash on hover, sub-labels, scrolls sideways). Knowledge's three-state sort (up, down, back to the original order) with the arrow always drawn. From the design-system spec: a head that stays put while the body scrolls, and row selection with a select-all box. SortHeader and TableEmpty are exported for sort bars and empty states.",
+  "lead": "Records in columns: rows as cards, or a real table, sorted and selected in place.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/data-table/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/data-table.json",
+  "exports": [
+    {
+      "name": "DataTable",
+      "kind": "component",
+      "props": [
+        {
+          "name": "rows",
+          "type": "T[]"
+        },
+        {
+          "name": "columns",
+          "type": "Column<T>[]"
+        },
+        {
+          "name": "rowKey",
+          "type": "(row: T) => string"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the table for screen readers."
+        },
+        {
+          "name": "form",
+          "type": "\"table\" | \"rows\"",
+          "optional": true
+        },
+        {
+          "name": "stickyHead",
+          "type": "boolean",
+          "optional": true,
+          "description": "Table form: the head stays put while the body scrolls. Give it a maxHeight."
+        },
+        {
+          "name": "maxHeight",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "selected",
+          "type": "string[]",
+          "optional": true,
+          "description": "Turns on the checkbox column."
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(keys: string[]) => void",
+          "optional": true
+        },
+        {
+          "name": "rowName",
+          "type": "(row: T) => string",
+          "optional": true,
+          "description": "What each row's box is called: \"Select Kestrel Logistics\"."
+        },
+        {
+          "name": "sort",
+          "type": "SortState",
+          "optional": true,
+          "description": "Controlled sort; leave out to let the table keep its own."
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sort: SortState) => void",
+          "optional": true
+        },
+        {
+          "name": "empty",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Shown in place of the rows when there are none."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "SortHeader",
+      "kind": "component",
+      "description": "Knowledge's sort header, also usable on its own in a sort bar above rows.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "dir",
+          "type": "SortDir",
+          "optional": true,
+          "description": "Sorted by this column, which way; leave out when it is not."
+        },
+        {
+          "name": "onClick",
+          "type": "() => void"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "TableEmpty",
+      "kind": "component",
+      "description": "Knowledge's empty block: what is missing, and how to fill it.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "nextSort",
+      "kind": "function",
+      "signature": "nextSort(sort: SortState, key: string): SortState",
+      "description": "The next of the three states."
+    }
+  ],
+  "examples": [
+    "<DataTable label=\"Syncs\" rows={runs} rowKey={(r) => r.id}\n  selected={picked} onSelectedChange={setPicked}\n  columns={[\n    { key: \"when\", header: \"When\", width: \"8.5rem\", cell: (r) => r.when, sort: byDate },\n    { key: \"n\", header: \"Documents\", end: true, width: \"auto\", cell: (r) => r.n },\n  ]} />"
+  ],
+  "do": [
+    "Let a sort return to the original order."
+  ],
+  "dont": [
+    "Hide the sort arrow until a column is sorted."
+  ],
+  "synonyms": [
+    "table",
+    "grid",
+    "data grid",
+    "sortable table",
+    "spreadsheet",
+    "list view"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "checkbox"
+  ]
+}

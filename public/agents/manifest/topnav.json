@@ -1,0 +1,90 @@
+{
+  "name": "topnav",
+  "title": "Top navigation",
+  "group": "Shell",
+  "kind": "component",
+  "description": "The bar: Knowledge's markup with Sales' values. Mark, products in a centred pill strip (current in the accent's ink and bolder; not-yet-open ones shown and named), the right-hand controls. Below 1120 the account drops its name, below 1040 a rail toggle appears, below 900 the strip becomes a chevron menu. UserMenu is the account pill and its menu.",
+  "lead": "The bar across the top of every AiMY product: the mark, the products, and on the right the theme, the bell and the account.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/topnav/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/topnav.json",
+  "exports": [
+    {
+      "name": "Topnav",
+      "kind": "component",
+      "props": [
+        {
+          "name": "logo",
+          "type": "ReactNode"
+        },
+        {
+          "name": "logoHref",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "products",
+          "type": "TopnavProduct[]",
+          "optional": true
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The right-hand controls, in order."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "UserMenu",
+      "kind": "component",
+      "description": "Knowledge's account pill and its menu. Below 1120 it is the face alone.",
+      "props": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "optional": true,
+          "description": "Under the name: the role, or who you are viewing as."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "The menu: MenuLabel, MenuItem, MenuRadioGroup, MenuSeparator."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "const products = [\n  { label: \"Knowledge\", href: \"/knowledge\" },\n  { label: \"Sales\", current: true },\n  { label: \"Talent\", soon: \"soon\" },\n]\n\n<Topnav\n  logo={<AimyMark variant=\"lockup\" title=\"AiMY Sales\" />}\n  products={products}\n  actions={\n    <>\n      <ThemeToggle />\n      <NotificationCenter items={items} onMarkAllRead={markAllRead} />\n      <UserMenu name=\"Engy Hassan\" role=\"Account executive\">\n        <MenuItem onSelect={openSettings}>Settings</MenuItem>\n        <MenuItem onSelect={signOut}>Sign out</MenuItem>\n      </UserMenu>\n    </>\n  }\n/>"
+  ],
+  "do": [
+    "Show every product, and say in words when one is not open to you yet.",
+    "Let the bar change form as it narrows: the products move into a menu by the mark."
+  ],
+  "dont": [
+    "Hide a product the person cannot use, or grey it out without saying why.",
+    "Let the products wrap to a second line or run off the edge."
+  ],
+  "synonyms": [
+    "top bar",
+    "header",
+    "navbar",
+    "top navigation"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "app-shell",
+    "avatar",
+    "icon-button",
+    "menu"
+  ]
+}

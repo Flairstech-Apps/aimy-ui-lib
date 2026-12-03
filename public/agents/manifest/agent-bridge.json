@@ -1,0 +1,133 @@
+{
+  "name": "agent-bridge",
+  "title": "Agent bridge",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "AgentProvider lets AiMY see and work the parts on a page that have an agent id (Combobox, Select, InlineEdit, Tree, SortableList): bridge.tools() hands their actions to a model as tools, bridge.act runs the calls. ask puts a card in AgentAsks until the person says Go ahead; tell acts and toasts with Undo; log acts and records it in AgentLog. What AiMY touches lights up in the AI ink while it works. webmcp offers the same tools to the browser's agent.",
+  "lead": "Lets AiMY see the screen and work it the way a person would: choose, rename, reorder, open. Every action follows the person's autonomy setting, lights up the part it touches, and can be taken back.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-bridge/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/agent-bridge.json",
+  "exports": [
+    {
+      "name": "AgentProvider",
+      "kind": "component",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode"
+        },
+        {
+          "name": "levelFor",
+          "type": "(surfaceId: string, action: string) => AutonomyLevel",
+          "optional": true,
+          "description": "The person's autonomy setting per surface and action (the Autonomy part's value)."
+        },
+        {
+          "name": "webmcp",
+          "type": "boolean",
+          "optional": true,
+          "description": "Offer the actions to the browser's own agent too (WebMCP), where supported."
+        },
+        {
+          "name": "bridge",
+          "type": "{ register(surface: AgentSurface): Cleanup; surfaces: () => AgentSurface[]; noteEdit(edit: Omit<PersonEdit, \"at\"> & { at?: number | undefined; }): void; person…",
+          "optional": true,
+          "description": "Use your own bridge (to share it with a command bar or a test)."
+        },
+        {
+          "name": "undoShortcut",
+          "type": "boolean",
+          "optional": true,
+          "description": "Ctrl+Z (Cmd+Z) outside a text field takes back the last change made through the bridge. Default true."
+        }
+      ]
+    },
+    {
+      "name": "AgentAsks",
+      "kind": "component",
+      "description": "What AiMY is waiting for the person to accept (\"ask\" actions), as cards with Accept and Not now.",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "AgentLog",
+      "kind": "component",
+      "description": "What AiMY did on this screen, newest first, each with Undo while it can be taken back.",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "everyone",
+          "type": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "useAgent",
+      "kind": "function",
+      "signature": "useAgent(): { register(surface: AgentSurface): Cleanup; surfaces: () => AgentSurface[]; noteEdit(edit: Omit<PersonEdit, \"at\"> & { at?: number | undefined; }): void; personEdits: (within?: number) => PersonEdit[]; snapshot(): { actions: { [k: string]: { description: string; params: Record<string, Ag…",
+      "description": "The bridge, or null outside an AgentProvider (parts then show nothing to an agent)."
+    },
+    {
+      "name": "useAgentSurface",
+      "kind": "function",
+      "signature": "useAgentSurface(id: string | undefined, input: AgentSurfaceInput, element: Element | null): void",
+      "description": "Shows a part to AiMY while it is mounted. Pass an id to opt in (no id, no surface). The surface always reads the part's latest state, actions and options, so tool definitions stay current as the part changes."
+    },
+    {
+      "name": "useAgentActivity",
+      "kind": "function",
+      "signature": "useAgentActivity(): { activity: AgentActivity[]; acting: string | null; surfaces: number; }",
+      "description": "What AiMY has done, newest first, and what it is working on now."
+    },
+    {
+      "name": "useCommand",
+      "kind": "function",
+      "signature": "useCommand(id: string, command: { group: string; label: string; said?: string | undefined; run: () => void | (() => void) | Promise<void | (() => void)>; undoable?: boolean | undefined; level?: AutonomyLevel | undefined; }, enabled?: boolean): void",
+      "description": "Adds a command for the command bar (and for AiMY, as a tool): \"Go to Contacts\", \"New deal\". said is what happened, in the past tense, for the log: \"opened Contacts\". Return a function to make it undoable. AiMY asks before running a command unless it says it is safe to act on: undoable: true (it ret…"
+    }
+  ],
+  "examples": [
+    "<AgentProvider levelFor={(surface, action) => autonomy[surface] ?? \"tell\"} webmcp>\n  <InlineEdit agent=\"deal-name\" label=\"Deal name\" value={name} onSave={setName} />\n  <Field label=\"Company\">\n    <Combobox agent=\"deal-company\" options={companies} value={company} onValueChange={setCompany} />\n  </Field>\n  <SortableList agent=\"deal-steps\" label=\"Next steps\" items={steps} … />\n  <AgentAsks />\n  <AgentLog />\n</AgentProvider>",
+    "const bridge = useAgent()\n\n// with the request to your model\ntools: bridge.tools()\n\n// for each tool call in its reply\nconst result = await bridge.act(call.name, call.input)\n// result: { ok: true, message: \"AiMY chose Atlas Energy in Company.\", state }\n//      or { ok: false, message: \"option must be one of: …\" }  → send it back so the model can correct itself"
+  ],
+  "do": [
+    "Return an undo from every action that has one. Mark actions that can't be taken back (sending, deleting) undoable: false, so they always ask.",
+    "Let the person's Autonomy setting decide: pass it to levelFor per kind of work.",
+    "Write say in the past tense, as the person would describe it: chose Atlas Energy."
+  ],
+  "dont": [
+    "Give AiMY an action whose effect the person can't see or reverse.",
+    "Hard-code tell for everything because asking slows the demo down.",
+    "Log tool names or JSON where people read: deal-company__choose."
+  ],
+  "synonyms": [
+    "frontend tools",
+    "ai works the screen",
+    "agent tools",
+    "webmcp",
+    "tool use on the page"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "behaviors-agent",
+    "button",
+    "toast",
+    "aimy-mark"
+  ]
+}

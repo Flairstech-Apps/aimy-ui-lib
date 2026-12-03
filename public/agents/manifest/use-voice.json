@@ -1,0 +1,48 @@
+{
+  "name": "use-voice",
+  "title": "useDictation and useVoiceSession",
+  "group": "Libraries and hooks",
+  "kind": "hook",
+  "description": "The microphone, ported from the products' voice.js. useDictation: the composer's mic (waveform levels, a clock, keep puts the words in the field, nothing is sent). useVoiceSession({ ask }): a spoken conversation with phases connecting, listening, thinking, speaking, muted and error; sends once you pause, reads the answer aloud, tap to interrupt. Uses the browser's own speech recognition and synthesis; where they are missing or the mic is refused it says so in words (VOICE_SAY) and never invents a sentence.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/voice-mode/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/use-voice.json",
+  "exports": [
+    {
+      "name": "useDictation",
+      "kind": "function",
+      "signature": "useDictation({ onText, bars }: { onText: (said: string) => void; bars?: number | undefined; }): { state: DictationState; note: string; levels: number[]; seconds: number; start: () => Promise<void>; stop: (keep: boolean) => void; closeNote: () => void; }",
+      "description": "The composer's mic. `start` opens the microphone and shows the waveform; `stop(true)` hands what was said to `onText`, `stop(false)` drops it. A dictation that cannot start says why (`note`) and leaves the field alone."
+    },
+    {
+      "name": "useVoiceSession",
+      "kind": "function",
+      "signature": "useVoiceSession({ ask }: { ask: (question: string) => Promise<string>; }): { active: boolean; phase: VoicePhase; heard: string; error: string; level: number; seconds: number; start: () => Promise<void>; end: () => void; interrupt: () => void; toggleMute: () => void; }",
+      "description": "A voice conversation. Pass `ask`, which sends the question the way a typed one is sent and resolves with the answer's text to read aloud; the thread keeps the record. `start` must run from a click: it also unlocks speech."
+    },
+    {
+      "name": "VOICE_SAY",
+      "kind": "value",
+      "type": "{ connecting: string; listening: string; thinking: string; speaking: string; muted: string; hintSpeak: string; hintMute…",
+      "description": "What the stage and the bars say, in one table so the words read together."
+    },
+    {
+      "name": "canDictate",
+      "kind": "function",
+      "signature": "canDictate(): boolean",
+      "description": "True where the browser can turn speech into text."
+    },
+    {
+      "name": "voiceClock",
+      "kind": "function",
+      "signature": "voiceClock(s: number): string",
+      "description": "m:ss, as both products show a recording's length."
+    }
+  ],
+  "examples": [
+    "const voice = useVoiceSession({ ask: (question) => askAimy(question) })  // resolves with the answer text\n\n<Composer onSubmit={ask} onVoice={voice.start} />\n<VoiceStage open={voice.active} phase={voice.phase} heard={voice.heard} error={voice.error}\n  level={voice.level} seconds={voice.seconds}\n  onEnd={voice.end} onMute={voice.toggleMute} onInterrupt={voice.interrupt} />"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": []
+}

@@ -1,0 +1,943 @@
+{
+  "$comment": "Other words people and agents use for a part, by registry name. search_components scores them like the part's own name. Add the words a search missed (the bench and the MCP server's misses show them).",
+  "tag": [
+    "pill",
+    "chip",
+    "badge",
+    "label",
+    "lozenge",
+    "status pill"
+  ],
+  "chip": [
+    "filter chip",
+    "pill",
+    "token",
+    "removable tag"
+  ],
+  "count-badge": [
+    "badge",
+    "counter",
+    "unread count",
+    "notification count",
+    "number badge"
+  ],
+  "status": [
+    "status dot",
+    "indicator",
+    "state",
+    "health"
+  ],
+  "button": [
+    "cta",
+    "action",
+    "submit",
+    "primary button",
+    "link button"
+  ],
+  "icon-button": [
+    "icon only button",
+    "toolbar button"
+  ],
+  "select": [
+    "dropdown",
+    "picker",
+    "choose one",
+    "single select",
+    "drop down",
+    "options list"
+  ],
+  "multi-select": [
+    "dropdown",
+    "choose several",
+    "multiple choice",
+    "checklist dropdown"
+  ],
+  "combobox": [
+    "autocomplete",
+    "typeahead",
+    "search select",
+    "dropdown",
+    "lookup",
+    "type to filter"
+  ],
+  "menu": [
+    "dropdown menu",
+    "context menu",
+    "more actions",
+    "kebab",
+    "overflow menu",
+    "actions menu"
+  ],
+  "dialog": [
+    "modal",
+    "popup",
+    "lightbox",
+    "confirm dialog",
+    "type to confirm",
+    "alert dialog"
+  ],
+  "sheet": [
+    "drawer",
+    "side panel",
+    "slide over",
+    "offcanvas",
+    "settings drawer"
+  ],
+  "popover": [
+    "popup",
+    "flyout",
+    "floating panel",
+    "callout"
+  ],
+  "tooltip": [
+    "hint",
+    "title",
+    "hover text"
+  ],
+  "hover-card": [
+    "hover preview",
+    "chart hover",
+    "mark details",
+    "preview card"
+  ],
+  "toast": [
+    "snackbar",
+    "notification",
+    "receipt",
+    "undo toast",
+    "flash message",
+    "alert"
+  ],
+  "notice": [
+    "banner",
+    "alert",
+    "callout",
+    "inline message",
+    "warning box"
+  ],
+  "empty-state": [
+    "no results",
+    "nothing here",
+    "zero state",
+    "blank state",
+    "empty list"
+  ],
+  "recovery": [
+    "error state",
+    "error page",
+    "failed request",
+    "retry",
+    "offline",
+    "permission denied",
+    "404",
+    "500"
+  ],
+  "skeleton": [
+    "loading",
+    "placeholder",
+    "shimmer",
+    "loading state",
+    "spinner"
+  ],
+  "progress": [
+    "progress bar",
+    "loading bar",
+    "percent done",
+    "upload progress"
+  ],
+  "thinking": [
+    "loading spinner",
+    "ai thinking",
+    "typing indicator",
+    "working",
+    "spinner",
+    "loader"
+  ],
+  "field": [
+    "form field",
+    "label",
+    "help text",
+    "error message",
+    "form row",
+    "fields side by side",
+    "form grid"
+  ],
+  "input": [
+    "text box",
+    "text field",
+    "textbox",
+    "form input"
+  ],
+  "textarea": [
+    "multi line",
+    "long text",
+    "comment box"
+  ],
+  "search-field": [
+    "search box",
+    "search bar",
+    "filter box"
+  ],
+  "password-field": [
+    "password",
+    "secret",
+    "show password"
+  ],
+  "checkbox": [
+    "tick box",
+    "check box"
+  ],
+  "switch": [
+    "toggle",
+    "on off"
+  ],
+  "segmented": [
+    "toggle group",
+    "tabs as buttons",
+    "radio buttons",
+    "button group",
+    "two or three options"
+  ],
+  "tabs": [
+    "tab bar",
+    "tabbed view"
+  ],
+  "date-picker": [
+    "date",
+    "calendar picker",
+    "choose a date",
+    "date input",
+    "date range"
+  ],
+  "calendar": [
+    "month view",
+    "date grid"
+  ],
+  "inline-edit": [
+    "edit in place",
+    "click to edit",
+    "editable text"
+  ],
+  "tag-input": [
+    "tags field",
+    "multi value input",
+    "email list input"
+  ],
+  "copy-button": [
+    "copy to clipboard",
+    "clipboard"
+  ],
+  "disclosure": [
+    "accordion",
+    "collapsible",
+    "expand collapse",
+    "show more"
+  ],
+  "pager": [
+    "pagination",
+    "next page",
+    "page numbers"
+  ],
+  "card": [
+    "panel",
+    "tile",
+    "container",
+    "box"
+  ],
+  "data-table": [
+    "table",
+    "grid",
+    "data grid",
+    "sortable table",
+    "spreadsheet",
+    "list view"
+  ],
+  "chat-table": [
+    "table in chat",
+    "tool table",
+    "results table"
+  ],
+  "virtual-list": [
+    "long list",
+    "infinite list",
+    "virtualized",
+    "windowing",
+    "thousands of rows"
+  ],
+  "sortable-list": [
+    "drag to reorder",
+    "reorder",
+    "drag and drop list",
+    "own order"
+  ],
+  "tree": [
+    "tree view",
+    "folders",
+    "hierarchy",
+    "nested list",
+    "outline"
+  ],
+  "resizable-panels": [
+    "split view",
+    "splitter",
+    "resize panes"
+  ],
+  "swipe-row": [
+    "swipe actions",
+    "swipe to delete",
+    "mobile row actions"
+  ],
+  "avatar": [
+    "profile picture",
+    "user photo",
+    "initials"
+  ],
+  "face-stack": [
+    "avatar group",
+    "avatar stack",
+    "people stack"
+  ],
+  "stat-tile": [
+    "kpi",
+    "metric",
+    "stat card",
+    "number card",
+    "figure"
+  ],
+  "kpi-widget": [
+    "kpi",
+    "metric over time",
+    "goal",
+    "scorecard"
+  ],
+  "score-tile": [
+    "score",
+    "rating"
+  ],
+  "score": [
+    "fit",
+    "match score",
+    "fit badge",
+    "percent match"
+  ],
+  "trend-chart": [
+    "line chart",
+    "chart over time",
+    "time series",
+    "graph",
+    "revenue chart",
+    "trend"
+  ],
+  "sparkline": [
+    "mini chart",
+    "inline chart",
+    "tiny trend"
+  ],
+  "bar-list": [
+    "bar chart",
+    "horizontal bars",
+    "ranking bars",
+    "top list"
+  ],
+  "donut": [
+    "pie chart",
+    "donut chart",
+    "share",
+    "split",
+    "breakdown"
+  ],
+  "funnel": [
+    "funnel chart",
+    "pipeline",
+    "conversion",
+    "stages"
+  ],
+  "heatmap": [
+    "heat map",
+    "activity grid",
+    "calendar heatmap"
+  ],
+  "target-bar": [
+    "progress to target",
+    "goal bar",
+    "quota",
+    "forecast"
+  ],
+  "leaderboard": [
+    "ranking",
+    "top performers"
+  ],
+  "formula": [
+    "equation",
+    "calculation",
+    "how it is worked out",
+    "maths",
+    "breakdown of a number"
+  ],
+  "description-list": [
+    "key value",
+    "details",
+    "properties",
+    "facts",
+    "record fields"
+  ],
+  "timeline": [
+    "history",
+    "events",
+    "activity feed"
+  ],
+  "journey": [
+    "steps",
+    "stepper",
+    "progress steps",
+    "wizard steps"
+  ],
+  "step-list": [
+    "checklist",
+    "steps",
+    "to do"
+  ],
+  "file-drop": [
+    "upload",
+    "drag and drop files",
+    "file input",
+    "dropzone"
+  ],
+  "upload-results": [
+    "upload summary",
+    "batch results",
+    "import results"
+  ],
+  "widget-frame": [
+    "chat widget",
+    "result card",
+    "widget in a reply"
+  ],
+  "candidate-card": [
+    "person card",
+    "contact card",
+    "people",
+    "profile card",
+    "candidates",
+    "people in a reply",
+    "people results",
+    "list of people"
+  ],
+  "candidate-profile": [
+    "person profile",
+    "contact details",
+    "full profile"
+  ],
+  "ranked-list": [
+    "ranking",
+    "top matches",
+    "recommendations list"
+  ],
+  "kbd": [
+    "keyboard shortcut",
+    "key",
+    "hotkey"
+  ],
+  "command-bar": [
+    "command palette",
+    "cmd k",
+    "spotlight",
+    "quick search",
+    "launcher"
+  ],
+  "app-shell": [
+    "layout",
+    "app layout",
+    "page shell",
+    "frame",
+    "header and sidebar"
+  ],
+  "topnav": [
+    "top bar",
+    "header",
+    "navbar",
+    "top navigation"
+  ],
+  "side-nav": [
+    "sidebar",
+    "side navigation",
+    "left nav",
+    "menu"
+  ],
+  "rail": [
+    "sidebar",
+    "side rail",
+    "left column"
+  ],
+  "notification-center": [
+    "notifications",
+    "inbox",
+    "bell"
+  ],
+  "notification-bell": [
+    "bell",
+    "notifications icon"
+  ],
+  "aimy-mark": [
+    "ai icon",
+    "ai logo",
+    "sparkles",
+    "ai badge",
+    "brand mark",
+    "logo"
+  ],
+  "message": [
+    "chat bubble",
+    "chat message",
+    "reply",
+    "assistant message",
+    "turn"
+  ],
+  "composer": [
+    "chat input",
+    "prompt box",
+    "message box",
+    "ask box",
+    "send message"
+  ],
+  "streaming-text": [
+    "typing effect",
+    "streaming answer",
+    "token stream"
+  ],
+  "generative-ui": [
+    "generated ui",
+    "ai renders ui",
+    "json ui",
+    "dynamic ui",
+    "server driven ui"
+  ],
+  "a2ui-surface": [
+    "a2ui",
+    "agent ui",
+    "agent to user interface"
+  ],
+  "a2ui": [
+    "a2ui",
+    "catalog",
+    "agent to user interface"
+  ],
+  "ag-ui": [
+    "ag-ui",
+    "agui",
+    "copilotkit",
+    "agent events",
+    "event stream"
+  ],
+  "ai-sdk": [
+    "vercel ai sdk",
+    "usechat",
+    "ui message parts",
+    "ai sdk"
+  ],
+  "agent-run": [
+    "langchain",
+    "langgraph",
+    "usestream",
+    "agent adapter",
+    "interrupt",
+    "deep agents"
+  ],
+  "agent-mock": [
+    "mock stream",
+    "fake agent",
+    "mock agent",
+    "test the screen before the backend",
+    "demo stream"
+  ],
+  "agent-plan": [
+    "todo list",
+    "plan",
+    "to dos",
+    "write_todos"
+  ],
+  "agent-steps": [
+    "tool calls",
+    "steps",
+    "what ai is doing",
+    "progress steps"
+  ],
+  "action-review": [
+    "approve",
+    "approval",
+    "human in the loop",
+    "hitl",
+    "confirm action",
+    "ask before acting",
+    "interrupt"
+  ],
+  "action-autonomy": [
+    "permissions",
+    "autonomy",
+    "auto approve",
+    "ask before",
+    "limits"
+  ],
+  "autonomy": [
+    "autonomy setting",
+    "ask first",
+    "confirmation ladder"
+  ],
+  "agent-bridge": [
+    "frontend tools",
+    "ai works the screen",
+    "agent tools",
+    "webmcp",
+    "tool use on the page"
+  ],
+  "tool-results": [
+    "tool output",
+    "tool result card",
+    "function result"
+  ],
+  "helper-agents": [
+    "subagents",
+    "sub agents",
+    "parallel agents",
+    "multi agent"
+  ],
+  "run-status": [
+    "what is ai doing",
+    "run banner",
+    "background run",
+    "status"
+  ],
+  "run-problem": [
+    "run failed",
+    "agent error",
+    "agent stopped",
+    "partial results",
+    "revert"
+  ],
+  "run-recap": [
+    "what changed",
+    "summary of a run",
+    "while you were away",
+    "run summary"
+  ],
+  "claim-check": [
+    "evidence",
+    "verified",
+    "checked by",
+    "fact check",
+    "claim status"
+  ],
+  "message-queue": [
+    "queued messages",
+    "send after",
+    "steer"
+  ],
+  "answer-versions": [
+    "regenerate",
+    "retry versions",
+    "2 of 3"
+  ],
+  "answer-origin": [
+    "sources",
+    "provenance",
+    "where this came from",
+    "grounding"
+  ],
+  "staged-changes": [
+    "suggested edits",
+    "preview changes",
+    "try on fields",
+    "keep or put back"
+  ],
+  "change-history": [
+    "undo history",
+    "activity log",
+    "who changed what"
+  ],
+  "change-review": [
+    "accept reject",
+    "diff review",
+    "suggested change",
+    "track changes"
+  ],
+  "suggestion": [
+    "ai suggestion",
+    "proposal",
+    "accept edit reject"
+  ],
+  "checkpoint": [
+    "restore point",
+    "go back",
+    "rewind"
+  ],
+  "context-meter": [
+    "context window",
+    "conversation too long",
+    "token limit"
+  ],
+  "option-list": [
+    "choices",
+    "multiple choice",
+    "pick one",
+    "ask the user to choose"
+  ],
+  "question-flow": [
+    "questionnaire",
+    "several questions",
+    "wizard",
+    "form in chat"
+  ],
+  "choice-slider": [
+    "slider",
+    "range",
+    "pick a number"
+  ],
+  "reasoning": [
+    "chain of thought",
+    "thinking",
+    "how this was answered",
+    "reasoning summary"
+  ],
+  "citation": [
+    "sources",
+    "references",
+    "footnotes",
+    "cite"
+  ],
+  "source-list": [
+    "sources",
+    "references list"
+  ],
+  "confidence": [
+    "certainty",
+    "how sure",
+    "confidence score"
+  ],
+  "trust-state": [
+    "trust",
+    "outdated",
+    "conflicting",
+    "source status"
+  ],
+  "canvas": [
+    "ai panel",
+    "chat panel",
+    "assistant",
+    "copilot panel",
+    "ai workspace",
+    "side chat"
+  ],
+  "peek": [
+    "drawer",
+    "peek drawer",
+    "quick look"
+  ],
+  "memory-list": [
+    "memories",
+    "what ai remembers",
+    "saved facts"
+  ],
+  "memory-panel": [
+    "memory",
+    "what ai knows about me"
+  ],
+  "usage": [
+    "credits",
+    "usage meter",
+    "quota"
+  ],
+  "usage-limit": [
+    "limit reached",
+    "out of credits",
+    "quota"
+  ],
+  "model-picker": [
+    "choose model",
+    "model select"
+  ],
+  "work-state": [
+    "status",
+    "detected",
+    "drafted",
+    "staged"
+  ],
+  "entry-action": [
+    "action types",
+    "investigate",
+    "prompt",
+    "direct action"
+  ],
+  "code-diff": [
+    "diff",
+    "code changes",
+    "patch"
+  ],
+  "terminal-output": [
+    "console",
+    "logs",
+    "command output",
+    "shell"
+  ],
+  "test-results": [
+    "tests",
+    "test run",
+    "passing failing"
+  ],
+  "stack-trace": [
+    "error trace",
+    "exception",
+    "stack"
+  ],
+  "link-preview": [
+    "unfurl",
+    "link card",
+    "url preview"
+  ],
+  "highlight": [
+    "search highlight",
+    "match highlight",
+    "mark"
+  ],
+  "text-match": [
+    "fuzzy search",
+    "fuzzy match"
+  ],
+  "shortcuts": [
+    "keyboard shortcut",
+    "hotkeys",
+    "keybinding"
+  ],
+  "behaviors": [
+    "keyboard",
+    "focus",
+    "roving tabindex",
+    "drag",
+    "selection",
+    "build a component",
+    "behaviours"
+  ],
+  "behaviors-testing": [
+    "a11y tests",
+    "aria problems",
+    "accessibility testing"
+  ],
+  "behaviors-agent": [
+    "agent bridge",
+    "frontend tools",
+    "webmcp"
+  ],
+  "feedback": [
+    "optimistic update",
+    "undoable",
+    "save status",
+    "action button"
+  ],
+  "ai-types": [
+    "types",
+    "turn",
+    "message types",
+    "source type"
+  ],
+  "orb": [
+    "voice orb",
+    "voice",
+    "audio visual"
+  ],
+  "voice-stage": [
+    "voice mode",
+    "talk",
+    "speech"
+  ],
+  "note-taker": [
+    "meeting notes",
+    "transcript",
+    "recording"
+  ],
+  "aimy-pet": [
+    "pet",
+    "mascot",
+    "desktop pet"
+  ],
+  "horizon-deck": [
+    "slides",
+    "presentation",
+    "deck",
+    "keynote",
+    "story deck"
+  ],
+  "lanes-deck": [
+    "slides",
+    "review deck",
+    "retrospective",
+    "quarterly review"
+  ],
+  "chapters-deck": [
+    "slides",
+    "proposal deck",
+    "pitch",
+    "training deck"
+  ],
+  "deck": [
+    "slides",
+    "presentation"
+  ],
+  "document": [
+    "doc",
+    "article",
+    "page"
+  ],
+  "doc-editor": [
+    "rich text",
+    "editor",
+    "wysiwyg",
+    "text editor"
+  ],
+  "diary": [
+    "calendar",
+    "agenda",
+    "schedule",
+    "day plan"
+  ],
+  "ambient-background": [
+    "background",
+    "glow",
+    "wash",
+    "gradient background"
+  ],
+  "theme-toggle": [
+    "dark mode",
+    "light mode",
+    "theme switch"
+  ],
+  "use-theme": [
+    "dark mode",
+    "theme"
+  ],
+  "init": [
+    "rules",
+    "agents md",
+    "skills",
+    "set up agents"
+  ],
+  "dialog-primitive": [
+    "modal primitive",
+    "build a dialog"
+  ],
+  "popover-primitive": [
+    "floating",
+    "build a popover"
+  ],
+  "menu-primitive": [
+    "build a menu"
+  ],
+  "select-primitive": [
+    "build a select"
+  ],
+  "tooltip-primitive": [
+    "build a tooltip"
+  ],
+  "popper-primitive": [
+    "positioning",
+    "floating position"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "name": "candidate-card",
+  "title": "Candidate card",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "One candidate in a grid of cards: name, role, the Fit badge, company and location, two skills and how many more, then View profile, Email and Start outreach. CandidateCards lays them two across while there is room, one below.",
+  "lead": "One candidate in a grid of cards: who they are, how well they fit, where they work, and what to do next.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/candidate-card/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/candidate-card.json",
+  "exports": [
+    {
+      "name": "CandidateCard",
+      "kind": "component",
+      "props": [
+        {
+          "name": "onView",
+          "type": "(c: Candidate) => void",
+          "optional": true
+        },
+        {
+          "name": "onEmail",
+          "type": "(c: Candidate) => void",
+          "optional": true
+        },
+        {
+          "name": "onOutreach",
+          "type": "(c: Candidate) => void",
+          "optional": true
+        },
+        {
+          "name": "candidate",
+          "type": "Candidate"
+        },
+        {
+          "name": "maxSkills",
+          "type": "number",
+          "optional": true,
+          "description": "How many skills to name before \"N more\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "CandidateCards",
+      "kind": "component",
+      "description": "The grid: two across while it has room, one below.",
+      "props": [
+        {
+          "name": "onView",
+          "type": "(c: Candidate) => void",
+          "optional": true
+        },
+        {
+          "name": "onEmail",
+          "type": "(c: Candidate) => void",
+          "optional": true
+        },
+        {
+          "name": "onOutreach",
+          "type": "(c: Candidate) => void",
+          "optional": true
+        },
+        {
+          "name": "candidates",
+          "type": "Candidate[]"
+        },
+        {
+          "name": "maxSkills",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<CandidateCards\n  candidates={[{ id, name, role, company, location, match: 82, skills }]}\n  onView={openProfile} onEmail={email} onOutreach={startOutreach} />"
+  ],
+  "do": [
+    "Name two skills and count the rest.",
+    "Use the app's actions: View profile, Email, Start outreach."
+  ],
+  "dont": [
+    "Cut names to two words or squeeze skills into a fixed box.",
+    "Add actions the product does not have."
+  ],
+  "synonyms": [
+    "person card",
+    "contact card",
+    "people",
+    "profile card",
+    "candidates",
+    "people in a reply",
+    "people results",
+    "list of people"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "avatar",
+    "button",
+    "icon-button",
+    "score",
+    "tag"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "name": "autonomy",
+  "title": "Autonomy",
+  "group": "AI: memory",
+  "kind": "component",
+  "description": "How much AiMY may do without asking, per kind of work, with the evidence it has earned it: Ask me first / Do it, then tell me / Do it, keep a log. AskPolicy sets Always ask or Just do it per category; governed categories are locked and say why. Every change toasts with Undo; anything irreversible or touching scoring always asks.",
+  "lead": "How much AiMY may do without asking, per kind of work, earned by evidence.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/autonomy/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/autonomy.json",
+  "exports": [
+    {
+      "name": "Autonomy",
+      "kind": "component",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "The kind of work: \"Moving contacts between stages\"."
+        },
+        {
+          "name": "value",
+          "type": "AutonomyLevel"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: AutonomyLevel) => void"
+        },
+        {
+          "name": "evidence",
+          "type": "string",
+          "optional": true,
+          "description": "What AiMY has done, and how often it was taken back."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "AskPolicy",
+      "kind": "component",
+      "props": [
+        {
+          "name": "items",
+          "type": "AskPolicyItem[]"
+        },
+        {
+          "name": "onChange",
+          "type": "(id: string, value: \"ask\" | \"act\") => void"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Autonomy title=\"Moving contacts between stages\" value={level} onValueChange={setLevel}\n  evidence=\"AiMY did this 38 times this month. You took back 1.\" />\n<AskPolicy items={items} onChange={(id, value) => save(id, value)} />"
+  ],
+  "do": [
+    "Show what AiMY has done before giving it more room."
+  ],
+  "dont": [
+    "Let AiMY act alone on anything that can't be undone."
+  ],
+  "synonyms": [
+    "autonomy setting",
+    "ask first",
+    "confirmation ladder"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "segmented",
+    "toast"
+  ]
+}

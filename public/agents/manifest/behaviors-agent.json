@@ -1,0 +1,83 @@
+{
+  "name": "behaviors-agent",
+  "title": "Agent bridge behaviour",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "What lets AiMY see and work the screen: parts register as surfaces (state and actions), the bridge lists them as tools for a model's tool use and WebMCP, runs tool calls through the confirmation ladder (ask, tell, log; what can't be undone always asks), lights up the part it acts on, announces it, and keeps an activity list with Undo. useAgentSurface shows a part to it. beforeAct cancels any change with a sentence; noteEdit tells AiMY what the person changed by hand, shown in read_screen, and AiMY asks before changing that part again.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-bridge/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/behaviors-agent.json",
+  "exports": [
+    {
+      "name": "checkParams",
+      "kind": "function",
+      "signature": "checkParams(params: Record<string, AgentParam> | undefined, input: Record<string, unknown>): string | null",
+      "description": "Checks a tool call's input against an action's params; returns a sentence when it doesn't fit."
+    },
+    {
+      "name": "createAgentBridge",
+      "kind": "function",
+      "signature": "createAgentBridge(options?: AgentBridgeOptions): { register(surface: AgentSurface): Cleanup; surfaces: () => AgentSurface[]; noteEdit(edit: Omit<PersonEdit, \"at\"> & { at?: number | undefined; }): void; personEdits: (within?: number) => PersonEdit[]; snapshot(): { actions: { [k: string]: { descripti…"
+    },
+    {
+      "name": "useAgent",
+      "kind": "function",
+      "signature": "useAgent(): { register(surface: AgentSurface): Cleanup; surfaces: () => AgentSurface[]; noteEdit(edit: Omit<PersonEdit, \"at\"> & { at?: number | undefined; }): void; personEdits: (within?: number) => PersonEdit[]; snapshot(): { actions: { [k: string]: { description: string; params: Record<string, Ag…",
+      "description": "The bridge, or null outside an AgentProvider (parts then show nothing to an agent)."
+    },
+    {
+      "name": "useAgentSurface",
+      "kind": "function",
+      "signature": "useAgentSurface(id: string | undefined, input: AgentSurfaceInput, element: Element | null): void",
+      "description": "Shows a part to AiMY while it is mounted. Pass an id to opt in (no id, no surface). The surface always reads the part's latest state, actions and options, so tool definitions stay current as the part changes."
+    },
+    {
+      "name": "useCommand",
+      "kind": "function",
+      "signature": "useCommand(id: string, command: { group: string; label: string; said?: string | undefined; run: () => void | (() => void) | Promise<void | (() => void)>; undoable?: boolean | undefined; level?: AutonomyLevel | undefined; }, enabled?: boolean): void",
+      "description": "Adds a command for the command bar (and for AiMY, as a tool): \"Go to Contacts\", \"New deal\". said is what happened, in the past tense, for the log: \"opened Contacts\". Return a function to make it undoable. AiMY asks before running a command unless it says it is safe to act on: undoable: true (it ret…"
+    },
+    {
+      "name": "useAgentActivity",
+      "kind": "function",
+      "signature": "useAgentActivity(): { activity: AgentActivity[]; acting: string | null; surfaces: number; }",
+      "description": "What AiMY has done, newest first, and what it is working on now."
+    },
+    {
+      "name": "setFieldValue",
+      "kind": "function",
+      "signature": "setFieldValue(el: HTMLInputElement | HTMLTextAreaElement, value: string): string",
+      "description": "Sets a native field's value the way typing does, so a React onChange (controlled or not) hears it. Returns the value it replaced."
+    },
+    {
+      "name": "useAgentTextField",
+      "kind": "function",
+      "signature": "useAgentTextField(id: string | undefined, el: HTMLInputElement | HTMLTextAreaElement | null): void",
+      "description": "Shows a text field to AiMY: it reads the value and types a new one (undoable). Never a password."
+    },
+    {
+      "name": "useAgentToggle",
+      "kind": "function",
+      "signature": "useAgentToggle(id: string | undefined, el: HTMLElement | null, kind: \"checkbox\" | \"switch\"): void",
+      "description": "Shows a checkbox or switch to AiMY: it reads whether it's on and turns it on or off (undoable)."
+    },
+    {
+      "name": "AgentContext",
+      "kind": "component",
+      "props": [],
+      "inherits": 2
+    }
+  ],
+  "examples": [
+    "const bridge = useAgent()\n\n// with the request to your model\ntools: bridge.tools()\n\n// for each tool call in its reply\nconst result = await bridge.act(call.name, call.input)\n// result: { ok: true, message: \"AiMY chose Atlas Energy in Company.\", state }\n//      or { ok: false, message: \"option must be one of: …\" }  → send it back so the model can correct itself"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "agent bridge",
+    "frontend tools",
+    "webmcp"
+  ],
+  "dependsOn": [
+    "behaviors"
+  ]
+}

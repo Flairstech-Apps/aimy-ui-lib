@@ -1,0 +1,85 @@
+{
+  "name": "tag-input",
+  "title": "Tag input",
+  "group": "Forms",
+  "kind": "component",
+  "description": "Values typed in as tags: Knowledge's .tag-input. Enter, a comma or a paste adds; Backspace takes the last back; each tag has a named remove button; validate refuses one with a sentence; input methods are respected.",
+  "lead": "Values typed in as tags. Enter or a comma adds one, Backspace takes the last back, and a refused one says why.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tag-input/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/tag-input.json",
+  "exports": [
+    {
+      "name": "TagInput",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "string[]",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "optional": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name when it is not inside a Field."
+        },
+        {
+          "name": "validate",
+          "type": "(tag: string) => string | null",
+          "optional": true,
+          "description": "Refuses a tag with a sentence saying why (\"Use a region code, like EMEA\"), or null to take it."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Sends each tag with a form under this name."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Field label=\"Regions\">\n  <TagInput value={regions} onValueChange={setRegions} placeholder=\"Add a region\"\n    validate={(t) => (isRegion(t) ? null : \"Use a region code, like EMEA.\")} />\n</Field>"
+  ],
+  "do": [
+    "Say why a tag was refused, in a sentence with an example."
+  ],
+  "dont": [
+    "Drop a tag silently, or turn the field red with no words."
+  ],
+  "synonyms": [
+    "tags field",
+    "multi value input",
+    "email list input"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "field"
+  ]
+}

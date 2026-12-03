@@ -1,0 +1,175 @@
+{
+  "name": "dialog-primitive",
+  "title": "Dialog primitive",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "Root, Trigger, Portal, Overlay, Content, Title, Description and Close for a modal: focus moves in and is trapped, Escape or a press outside closes, focus returns, the page behind can't scroll and is hidden from screen readers, and the panel stays until its close animation ends. Dialog, Sheet, Canvas and VoiceStage are built on it.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/dialog-primitive.json",
+  "exports": [
+    {
+      "name": "Root",
+      "kind": "component",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Trigger",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 290
+    },
+    {
+      "name": "Portal",
+      "kind": "component",
+      "description": "Renders its children into the body while the dialog is open or closing.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "container",
+          "type": "Element | null",
+          "optional": true
+        },
+        {
+          "name": "forceMount",
+          "type": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Overlay",
+      "kind": "component",
+      "props": [
+        {
+          "name": "forceMount",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 280
+    },
+    {
+      "name": "Content",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "forceMount",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenAutoFocus",
+          "type": "(e: Event) => void",
+          "optional": true
+        },
+        {
+          "name": "onCloseAutoFocus",
+          "type": "(e: Event) => void",
+          "optional": true
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "(e: KeyboardEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "(e: OutsideEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onInteractOutside",
+          "type": "(e: OutsideEvent) => void",
+          "optional": true
+        }
+      ],
+      "inherits": 280
+    },
+    {
+      "name": "Title",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 280
+    },
+    {
+      "name": "Description",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 280
+    },
+    {
+      "name": "Close",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 290
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "modal primitive",
+    "build a dialog"
+  ],
+  "dependsOn": [
+    "behaviors"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "citation",
+  "title": "Citations & sources",
+  "group": "AI: trust",
+  "kind": "component",
+  "description": "A numbered marker in an answer that points at its source (Knowledge's .cite). Hover or keyboard focus opens the preview: title, trust state, the quoted passage, where it came from, and Flag (feedback per citation). Escape closes it; a tap opens it on touch. Numbers match the answer's SourceList.",
+  "lead": "Every claim in an answer points at what it stands on, and the person can check it without leaving the answer.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/citation/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/citation.json",
+  "exports": [
+    {
+      "name": "Citation",
+      "kind": "component",
+      "props": [
+        {
+          "name": "n",
+          "type": "number"
+        },
+        {
+          "name": "source",
+          "type": "Source"
+        },
+        {
+          "name": "onFlag",
+          "type": "(source: Source) => void",
+          "optional": true,
+          "description": "Flags this citation as wrong. Opening the source to correct it is up to you."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<p>Not once the licence is activated<Citation n={1} source={docs[0]} onFlag={flag} />.</p>\n<SourceList sources={docs} onOpen={openDoc} />\n<SourceList variant=\"drawer\" sources={docs} onOpen={openDoc} />\n<SourceLine>From your last 3 calls</SourceLine>"
+  ],
+  "do": [
+    "Number citations in the order they appear, and match the source list.",
+    "Let a person flag one citation."
+  ],
+  "dont": [
+    "Cite a source the person can't open.",
+    "Ask for feedback on the whole answer when one source is wrong."
+  ],
+  "synonyms": [
+    "sources",
+    "references",
+    "footnotes",
+    "cite"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "toast",
+    "trust-state",
+    "ai-types",
+    "popover-primitive"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "name": "sparkline",
+  "title": "Sparkline",
+  "group": "Charts",
+  "kind": "component",
+  "description": "Knowledge's before-and-after line: the line before a change in the reading ink, after it in the brand, the change a dashed line in the action ink, named underneath.",
+  "lead": "A small line that shows whether a change worked.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/sparkline/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/sparkline.json",
+  "exports": [
+    {
+      "name": "Sparkline",
+      "kind": "component",
+      "props": [
+        {
+          "name": "before",
+          "type": "number[]"
+        },
+        {
+          "name": "after",
+          "type": "number[]"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The whole line in one sentence, for screen readers."
+        },
+        {
+          "name": "start",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "at",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The change, named under the dashed line."
+        },
+        {
+          "name": "end",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Sparkline before={[31, 33, 30, 34]} after={[26, 22, 19]}\n  label=\"Follow-up questions a day: about 32 before 14 Oct and about 21 after\"\n  start=\"Follow-up questions a day, 1 Oct\" at=\"Tone changed 14 Oct\" end=\"Today\" />"
+  ],
+  "do": [
+    "Name the change under the dashed line."
+  ],
+  "dont": [
+    "Draw a sparkline with no words about what changed."
+  ],
+  "synonyms": [
+    "mini chart",
+    "inline chart",
+    "tiny trend"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

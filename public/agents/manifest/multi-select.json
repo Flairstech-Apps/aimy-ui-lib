@@ -1,0 +1,87 @@
+{
+  "name": "multi-select",
+  "title": "Multi-select",
+  "group": "Forms",
+  "kind": "component",
+  "description": "Several choices behind one trigger: Knowledge's .k-multi. The Select pill, a panel of real checkboxes (Select all from five), the chosen names on the trigger in words, each choice sent with a form.",
+  "lead": "Several choices behind one trigger. The trigger says what is chosen in words; every row is a real checkbox.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/multi-select/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/multi-select.json",
+  "exports": [
+    {
+      "name": "MultiSelect",
+      "kind": "component",
+      "props": [
+        {
+          "name": "options",
+          "type": "MultiOption[]"
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "optional": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": "Shown when nothing is chosen: \"Any team\"."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name when it is not inside a Field."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Sends each choice with a form under this name."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Field label=\"Teams\">\n  <MultiSelect options={teams} value={chosen} onValueChange={setChosen} placeholder=\"Any team\" name=\"team\" />\n</Field>"
+  ],
+  "do": [
+    "Use it to filter or assign by several known values: teams, stages, owners."
+  ],
+  "dont": [
+    "Use it for one choice (that is Select), or for values people type in (that is TagInput)."
+  ],
+  "synonyms": [
+    "dropdown",
+    "choose several",
+    "multiple choice",
+    "checklist dropdown"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "checkbox",
+    "field",
+    "popover"
+  ]
+}

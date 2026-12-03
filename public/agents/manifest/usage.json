@@ -1,0 +1,45 @@
+{
+  "name": "usage",
+  "title": "Usage",
+  "group": "AI: memory",
+  "kind": "component",
+  "description": "How much of AiMY a person has used (Knowledge's usage popover): groups by period, rows 'N of M' with a meter and what it means. Open it from the Composer's usage ring.",
+  "lead": "How much of AiMY a person has used, on the composer's mark, in words with the numbers.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/usage/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/usage.json",
+  "exports": [
+    {
+      "name": "UsageSummary",
+      "kind": "component",
+      "props": [
+        {
+          "name": "groups",
+          "type": "{ title: string; rows: UsageRow[]; }[]"
+        },
+        {
+          "name": "link",
+          "type": "{ label: string; href: string; }",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Composer usage={{ fill: 0.67, tone: \"warn\", label: \"Your usage: 67% of this slice, past your share\",\n  content: <UsageSummary groups={groups} link={{ label: \"Usage\", href: \"/usage\" }} /> }} … />"
+  ],
+  "do": [
+    "Say what going past a share costs, and that they can keep going."
+  ],
+  "dont": [
+    "Block someone at a soft limit without saying why."
+  ],
+  "synonyms": [
+    "credits",
+    "usage meter",
+    "quota"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

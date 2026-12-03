@@ -1,0 +1,154 @@
+{
+  "name": "composer",
+  "title": "Composer",
+  "group": "AI: conversation",
+  "kind": "component",
+  "description": "Where a person asks AiMY, as the products' voice.js arranges it. variant float (one line over the work) or canvas (several lines). Enter sends; nothing empty is sent. The mic dictates: a red waveform and clock replace the field, cancel or keep (keep puts the words in the field). onVoice turns the empty send slot into the voice button. generating rides the beam and turns send into stop. onAttach adds the clip; a file is a row inside the bar, saying not uploaded until it is. unavailable (a sentence saying what still works) keeps the bar and the text; a question sent then goes when AiMY is back. usage puts Knowledge's ring on the AiMY mark, opening the numbers on hover, focus or press. With history, up arrow brings back earlier questions and down arrow returns to what was being typed.",
+  "lead": "Where a person asks AiMY: the bar that floats over the work, and the bar at the foot of the canvas.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/composer/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/composer.json",
+  "exports": [
+    {
+      "name": "Composer",
+      "kind": "component",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"float\" | \"canvas\"",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": true
+        },
+        {
+          "name": "onSubmit",
+          "type": "(text: string) => void",
+          "description": "Called with the trimmed text. An uncontrolled composer then clears."
+        },
+        {
+          "name": "generating",
+          "type": "boolean",
+          "optional": true,
+          "description": "True while AiMY is answering."
+        },
+        {
+          "name": "onStop",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onVoice",
+          "type": "() => void",
+          "optional": true,
+          "description": "Starts a voice session from the empty bar. Leave out for no voice button."
+        },
+        {
+          "name": "dictate",
+          "type": "boolean",
+          "optional": true,
+          "description": "Shows the mic for dictation. On by default."
+        },
+        {
+          "name": "unavailable",
+          "type": "string",
+          "optional": true,
+          "description": "AiMY can't answer right now. Pass what still works, in the placeholder's words: \"AiMY is unavailable — the filters still work\". The bar stays, the text stays, and a question sent now goes when AiMY is back."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the text box. Defaults to the placeholder."
+        },
+        {
+          "name": "badge",
+          "type": "number",
+          "optional": true,
+          "description": "A count on the AiMY icon, such as unread alerts (Knowledge's .float-badge, drawn as CountBadge)."
+        },
+        {
+          "name": "attachments",
+          "type": "Attachment[]",
+          "optional": true
+        },
+        {
+          "name": "onAttach",
+          "type": "(file: File) => void",
+          "optional": true
+        },
+        {
+          "name": "onRemoveAttachment",
+          "type": "(id: string) => void",
+          "optional": true
+        },
+        {
+          "name": "usage",
+          "type": "Usage",
+          "optional": true,
+          "description": "The usage ring on the AiMY mark (Knowledge's, ported to Sales): how full the current slice is, and a popover with the numbers (UsageSummary)."
+        },
+        {
+          "name": "sendLabel",
+          "type": "string",
+          "optional": true,
+          "description": "What the send button says to a screen reader. Sales' float bar says \"Run\"."
+        },
+        {
+          "name": "history",
+          "type": "string[]",
+          "optional": true,
+          "description": "The person's earlier questions, oldest first. Up arrow in an empty box (or at the start of the text) brings back the one before, as a terminal does; down arrow goes forward, back to what was being typed. Nothing is sent until the person se…"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Composer onSubmit={ask} generating={busy} onStop={stop} />\n\n<Composer variant=\"canvas\" onSubmit={ask} generating={busy} onStop={stop}\n  attachments={files} onAttach={add} onRemoveAttachment={remove} />"
+  ],
+  "do": [
+    "Keep stop on the same button, so there is always one way out of an answer.",
+    "Write the placeholder as what the bar can do: Ask, filter, or name a contact."
+  ],
+  "dont": [
+    "Disable the composer while AiMY answers.",
+    "Write Type here."
+  ],
+  "synonyms": [
+    "chat input",
+    "prompt box",
+    "message box",
+    "ask box",
+    "send message"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark",
+    "count-badge",
+    "ai-types",
+    "use-voice",
+    "popover-primitive"
+  ]
+}

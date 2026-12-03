@@ -28,7 +28,7 @@ Installing needs no token. The shadcn commands take everything from the site, in
 
 ## Tools for agents
 
-- The AiMY UI MCP server, at `https://aimy-ui-lib.aimy.flairstech.com/mcp` (Streamable HTTP; no sign-in while the docs site is public; when it is private, send the library token as a Bearer header). It finds components (a page at a time), says how to install one (its source only when asked), gives these rules by topic, and checks code against them (`check_code`: each break says what to use instead). In hosts with MCP Apps (Claude, ChatGPT, VS Code, Goose), `show_component` shows the person a part in AiMY's look before you build with it.
+- The AiMY UI MCP server, at `https://aimy-ui-lib.aimy.flairstech.com/mcp` (Streamable HTTP; no sign-in while the docs site is public; when it is private, send the library token as a Bearer header). It finds components by what the screen needs (the best match comes with its props and an example), gives one part's props, example, do and don't and how to install it (its source only when asked), gives these rules by topic, and checks code against them (`check_code`: each break says what to use instead). In hosts with MCP Apps (Claude, ChatGPT, VS Code, Goose), `show_component` shows the person a part in AiMY's look before you build with it.
 - The same checks run without MCP as ESLint rules: `@flairstech-aimy/eslint-plugin` (`import aimy from "@flairstech-aimy/eslint-plugin"`, then `export default [aimy.configs.recommended]` in `eslint.config.js`). Mark a deliberate exception on its line with `// aimy-allow <rule>: <why>`; a mark without a reason is reported itself.
 - Every docs page is also Markdown (add `.md` to its address), and each docs section has its own index at `/llms/<section>.txt`. Connect it in whichever agent the project uses:
   - Claude Code: `claude mcp add --transport http aimy-ui https://aimy-ui-lib.aimy.flairstech.com/mcp`
@@ -113,3 +113,4 @@ Which component (one file per family; with the AiMY UI MCP server, `search_compo
 - AI: voice (5) → `node_modules/@flairstech-aimy/ui/agents/reference/components-ai-voice.md`
 - AI: standards (2) → `node_modules/@flairstech-aimy/ui/agents/reference/components-ai-standards.md`
 - Also in the registry (18) → `node_modules/@flairstech-aimy/ui/agents/reference/components-also-in-the-registry.md`
+- Libraries and hooks (21) → `node_modules/@flairstech-aimy/ui/agents/reference/components-libraries-and-hooks.md`

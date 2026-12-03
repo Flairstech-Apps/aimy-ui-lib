@@ -1,0 +1,119 @@
+{
+  "name": "generative-ui",
+  "title": "Generative UI",
+  "group": "AI: conversation",
+  "kind": "component",
+  "description": "AiMY answers with interface drawn only from library parts: GenerativeUI renders a model's show_ui spec (finished or streaming, each part as soon as it is whole) with WidgetFrame, StatTiles, TrendChart, KpiWidget, RankedList, DataTable, Donut, TargetBar, DescriptionList, Notice, Tag and Button. AIMY_UI is the catalogue (every figure must say what it means), AIMY_UI_RENDER how each is drawn; extend both with your own parts. No model code runs; what is left out goes to onProblems.",
+  "lead": "AiMY answers with interface, not only words: figures, a trend, a ranked list, a table, the next step as a button. The model describes the answer; the library draws it with its own parts, so every answer is on brand and accessible, and no model code ever runs.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/generative-ui/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/generative-ui.json",
+  "exports": [
+    {
+      "name": "GenerativeUI",
+      "kind": "component",
+      "props": [
+        {
+          "name": "spec",
+          "type": "unknown",
+          "optional": true,
+          "description": "A finished answer: the spec as an object or JSON text."
+        },
+        {
+          "name": "stream",
+          "type": "string",
+          "optional": true,
+          "description": "An answer still arriving: the JSON text so far. Parts draw as soon as they are whole."
+        },
+        {
+          "name": "catalog",
+          "type": "UiCatalog",
+          "optional": true
+        },
+        {
+          "name": "render",
+          "type": "Record<string, Renderer>",
+          "optional": true
+        },
+        {
+          "name": "onAction",
+          "type": "(action: string, payload?: string | undefined) => void",
+          "optional": true,
+          "description": "What a button in the answer does."
+        },
+        {
+          "name": "onProblems",
+          "type": "(problems: string[]) => void",
+          "optional": true,
+          "description": "What was left out, as sentences to send back to the model. Called when the answer is finished."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "AIMY_UI",
+      "kind": "value",
+      "type": "UiCatalog",
+      "description": "The parts an answer may use, with their props. Extend it with your own parts and renderers."
+    },
+    {
+      "name": "AIMY_UI_RENDER",
+      "kind": "value",
+      "type": "Record<string, Renderer>",
+      "description": "How each catalogue part is drawn."
+    },
+    {
+      "name": "ICON_NAMES",
+      "kind": "value",
+      "type": "readonly [\"chart\", \"table\", \"people\", \"calendar\", \"document\", \"money\", \"grid\"]",
+      "description": "The icons a Widget may name; GenerativeUI maps each to a Lucide icon."
+    },
+    {
+      "name": "ICON_NAMES",
+      "kind": "value",
+      "type": "readonly [\"chart\", \"table\", \"people\", \"calendar\", \"document\", \"money\", \"grid\"]",
+      "description": "The icons a Widget may name; GenerativeUI maps each to a Lucide icon."
+    }
+  ],
+  "examples": [
+    "import { showUiTool, uiPrompt } from \"@/lib/generative-ui\"\nimport { AIMY_UI } from \"@/components/generative-ui\"\n\n// with the request to your model\nsystem: uiPrompt(AIMY_UI)\ntools: [showUiTool(AIMY_UI)]",
+    "<Message speaker=\"aimy\" status={done ? \"done\" : \"streaming\"}>\n  <GenerativeUI\n    stream={done ? undefined : partialJson}\n    spec={done ? toolInput.ui : undefined}\n    onAction={(action, payload) => run(action, payload)}\n    onProblems={(problems) => problems.length && reply.toModel(problems)}\n  />\n</Message>"
+  ],
+  "do": [
+    "Answer with interface when a table, figures or a chart says it better than sentences, and keep the words for what they mean.",
+    "Make every figure say what it means beside it. The catalogue needs it: a stat tile without its sub is left out.",
+    "Let buttons in an answer go through onAction, and through the agent bridge when they change something."
+  ],
+  "dont": [
+    "Answer every question with widgets. A one-line answer is a sentence.",
+    "Invent a target to compare against. Compare with a usual day, what is needed, or a target someone set.",
+    "Let a model's answer change data on its own."
+  ],
+  "synonyms": [
+    "generated ui",
+    "ai renders ui",
+    "json ui",
+    "dynamic ui",
+    "server driven ui"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "generative-ui-core",
+    "button",
+    "data-table",
+    "description-list",
+    "donut",
+    "kpi-widget",
+    "notice",
+    "ranked-list",
+    "stat-tile",
+    "tag",
+    "target-bar",
+    "trend-chart",
+    "widget-frame"
+  ]
+}

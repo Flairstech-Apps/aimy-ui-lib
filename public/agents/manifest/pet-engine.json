@@ -1,0 +1,21 @@
+{
+  "name": "pet-engine",
+  "title": "Pet engine",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "The pets showcase engine, verbatim (aimy-pet-states, 27 Nov 2026): the state machine, every pet's drawing code, the cast, the speech bubble and movement, run once in a private scope. Loaded on demand by AimyPet.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/pet-engine.json",
+  "exports": [
+    {
+      "name": "petEngine",
+      "kind": "function",
+      "signature": "petEngine(): any",
+      "description": "Runs the pet scripts once and returns their APIs. Browser only."
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": []
+}

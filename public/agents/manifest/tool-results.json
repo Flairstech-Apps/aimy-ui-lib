@@ -1,0 +1,60 @@
+{
+  "name": "tool-results",
+  "title": "Tool results",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "What each tool call found, drawn as the right part: a renderer per tool name draws a finished call as a library part (CandidateCards, ChatTable); any other call, and any call running or failed, is a plain card saying what it does, where it is, and, folded, exactly what went in and came out. Never blank, never raw JSON in the open.",
+  "lead": "What each tool call found, drawn as the right part, or as a plain card that says it in words.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tool-results/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/tool-results.json",
+  "exports": [
+    {
+      "name": "ToolResults",
+      "kind": "component",
+      "props": [
+        {
+          "name": "calls",
+          "type": "ToolCallLike[]"
+        },
+        {
+          "name": "renderers",
+          "type": "Record<string, (call: ToolCallLike) => ReactNode>",
+          "optional": true,
+          "description": "Draws a finished call's result as a library part."
+        },
+        {
+          "name": "describe",
+          "type": "DescribeTool",
+          "optional": true,
+          "description": "The call in words, as for AgentSteps."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<ToolResults calls={stream.toolCalls} describe={describe}\n  renderers={{ search_candidates: (c) => <CandidateCards people={c.output as Person[]} /> }} />"
+  ],
+  "do": [
+    "Give the tools people care about a renderer that draws a library part.",
+    "Keep exactly what went in and came out one click away."
+  ],
+  "dont": [
+    "Show raw JSON in the open, or a blank card while a call runs.",
+    "Hide a failed call; say why it failed."
+  ],
+  "synonyms": [
+    "tool output",
+    "tool result card",
+    "function result"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "agent-run"
+  ]
+}

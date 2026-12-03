@@ -1,0 +1,118 @@
+{
+  "name": "diary",
+  "title": "Diary",
+  "group": "Shell",
+  "kind": "component",
+  "description": "Sales' diary: the month (count, Today, the months either side; a Monday-first grid with up to three dots a day by kind, today marked) and the chosen day beside it (hour or all day, kind in words, who, what, who set the time), add one, and the next three. Arrow keys, Home/End and Page Up/Down move through the days. DiaryLoop is Missing details: meetings nobody wrote up.",
+  "lead": "The month and the day beside it: what is on, what is next, and what nobody wrote up.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/diary/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/diary.json",
+  "exports": [
+    {
+      "name": "Diary",
+      "kind": "component",
+      "props": [
+        {
+          "name": "entries",
+          "type": "DiaryEntry[]"
+        },
+        {
+          "name": "today",
+          "type": "string",
+          "description": "Today, yyyy-mm-dd."
+        },
+        {
+          "name": "selected",
+          "type": "string",
+          "optional": true,
+          "description": "The day shown; leave out and the diary keeps its own, starting today."
+        },
+        {
+          "name": "onSelect",
+          "type": "(date: string) => void",
+          "optional": true
+        },
+        {
+          "name": "kinds",
+          "type": "Partial<Record<DiaryKind, string>>",
+          "optional": true,
+          "description": "The word for each kind."
+        },
+        {
+          "name": "onAdd",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "addLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Controls before Today in the month's head, e.g. the call log."
+        },
+        {
+          "name": "empty",
+          "type": "string",
+          "optional": true,
+          "description": "What an empty day says."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "DiaryLoop",
+      "kind": "component",
+      "description": "Sales' Missing details: meetings that happened and nobody wrote up.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "link",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "On the right of the caption, e.g. a link to all notes."
+        },
+        {
+          "name": "note",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "AiMY's line about them (an AimyNote)."
+        },
+        {
+          "name": "rows",
+          "type": "DiaryLoopRow[]"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Diary today=\"2026-10-28\" onAdd={addOne} entries={[\n  { id: \"1\", date: \"2026-10-28\", time: \"10:30\", kind: \"demo\", who: \"Dana Whitfield\",\n    what: \"Pricing on the annual plan\", set: \"you\", onOpen: openDana },\n  { id: \"2\", date: \"2026-10-28\", kind: \"owed\", who: \"Harbour Foods\", what: \"Proposal due\" },\n]} />\n<DiaryLoop rows={[{ id: \"a\", when: \"Thu 23 Oct\", who: \"Peter Foster\", what: \"Signed the pilot\", onClick: write }]} />"
+  ],
+  "do": [
+    "Say the kind of each thing in words beside its dot."
+  ],
+  "dont": [
+    "Let a dot's colour be the only way to tell a demo from a dinner."
+  ],
+  "synonyms": [
+    "calendar",
+    "agenda",
+    "schedule",
+    "day plan"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "stack-trace",
+  "title": "Stack trace",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "An error with where it happened, for developer products: kind and message first, the project's own frames shown (each can open the file), library frames folded and counted. parseStack reads V8 and Firefox stacks.",
+  "lead": "An error with where it happened, for developers.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/stack-trace/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/stack-trace.json",
+  "exports": [
+    {
+      "name": "StackTrace",
+      "kind": "component",
+      "props": [
+        {
+          "name": "error",
+          "type": "string | Error | { name?: string | undefined; message?: string | undefined; stack?: string | undefined; }"
+        },
+        {
+          "name": "openFile",
+          "type": "(file: string, line?: number | undefined) => void",
+          "optional": true,
+          "description": "Opens a frame's file (in an editor, a repo). Shown as a link on each of the project's frames."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "parseStack",
+      "kind": "function",
+      "signature": "parseStack(stack: string): Frame[]",
+      "description": "V8 and Firefox stack lines as frames. Lines that aren't frames are left out."
+    }
+  ],
+  "examples": [
+    "<StackTrace error={err} openFile={(file, line) => openInEditor(file, line)} />"
+  ],
+  "do": [
+    "Show developers the project's own frames first."
+  ],
+  "dont": [
+    "Show a stack trace to people who aren't developers: use RecoveryState."
+  ],
+  "synonyms": [
+    "error trace",
+    "exception",
+    "stack"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button"
+  ]
+}

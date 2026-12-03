@@ -1,0 +1,72 @@
+{
+  "name": "peek",
+  "title": "Peek",
+  "group": "AI: conversation",
+  "kind": "component",
+  "description": "AiMY's answer in a card that rises out of the float bar (Sales' .b-peek, Knowledge's .aimy-peek): thinks, then answers; three lines then a fade; press to open the canvas; one-click questions under it. The grip folds it into the bar; drag up opens the canvas, down tucks it; a press elsewhere tucks it; × dismisses; Escape tucks. Place it before the Composer in a relative dock.",
+  "lead": "A quick answer that rises out of the float bar, without leaving the work.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/peek/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/peek.json",
+  "exports": [
+    {
+      "name": "Peek",
+      "kind": "component",
+      "props": [
+        {
+          "name": "status",
+          "type": "\"thinking\" | \"streaming\" | \"answered\""
+        },
+        {
+          "name": "thinkingLabel",
+          "type": "string | string[]",
+          "optional": true,
+          "description": "What AiMY is doing while it thinks."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The answer."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "One-click questions or actions, shown once the answer is in."
+        },
+        {
+          "name": "onOpenCanvas",
+          "type": "() => void"
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<div className=\"relative\">\n  <Peek status={status} onOpenCanvas={openCanvas} onDismiss={dismiss} actions={<Suggestions variant=\"follow\" … />}>\n    <StreamingText text={answer} streaming={status === \"streaming\"} />\n  </Peek>\n  <Composer … />\n</div>"
+  ],
+  "do": [
+    "Keep a quick answer above the bar, and open the canvas only when asked."
+  ],
+  "dont": [
+    "Open the canvas for every question."
+  ],
+  "synonyms": [
+    "drawer",
+    "peek drawer",
+    "quick look"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "thinking"
+  ]
+}

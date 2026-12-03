@@ -1,0 +1,63 @@
+{
+  "name": "context-meter",
+  "title": "Context meter",
+  "group": "AI: conversation",
+  "kind": "component",
+  "description": "How much of the conversation AiMY can still keep in mind, said for what it means: quiet below 80%, then that AiMY may lose track of the start, with Summarise and carry on or Start a new chat with a summary; tokens behind the words.",
+  "lead": "How much of the conversation AiMY can keep in mind, and what to do when it fills.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/context-meter/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/context-meter.json",
+  "exports": [
+    {
+      "name": "ContextMeter",
+      "kind": "component",
+      "props": [
+        {
+          "name": "used",
+          "type": "number",
+          "description": "Tokens in the conversation now."
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "description": "The model's context window."
+        },
+        {
+          "name": "onSummarise",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onNewChat",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<ContextMeter used={usage.input_tokens} limit={model.contextWindow} onSummarise={compact} onNewChat={startFresh} />"
+  ],
+  "do": [
+    "Say what a full conversation means and offer the way out."
+  ],
+  "dont": [
+    "Show a token count on its own."
+  ],
+  "synonyms": [
+    "context window",
+    "conversation too long",
+    "token limit"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button",
+    "progress"
+  ]
+}

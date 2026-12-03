@@ -1,0 +1,50 @@
+{
+  "name": "highlight",
+  "title": "Search highlighting",
+  "group": "Components",
+  "kind": "component",
+  "description": "The letters of a result that matched the search, marked in the text's own ink on the brand's dim ground, so nothing gets fainter.",
+  "lead": "Search that forgives typing, with the letters that matched marked.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/highlight/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/highlight.json",
+  "exports": [
+    {
+      "name": "Highlight",
+      "kind": "component",
+      "props": [
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "query",
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "const hits = items.map((i) => ({ i, s: fuzzyScore(query, i.name) })).filter((h) => h.s > 0).sort((a, b) => b.s - a.s)\n<Highlight text={hit.i.name} query={query} />"
+  ],
+  "do": [
+    "Mark the match in the text's own ink on a tint."
+  ],
+  "dont": [
+    "Mark it by fading the rest."
+  ],
+  "synonyms": [
+    "search highlight",
+    "match highlight",
+    "mark"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "text-match"
+  ]
+}

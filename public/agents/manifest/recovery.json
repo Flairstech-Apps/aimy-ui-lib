@@ -1,0 +1,305 @@
+{
+  "name": "recovery",
+  "title": "Recovery",
+  "group": "Feedback & overlays",
+  "kind": "component",
+  "description": "AIMY-2979's error and recovery patterns. RecoveryState: one component for session, permission, workspace, offline, connection, timeout, uncertain, service, maintenance, rate-limit, missing, deleted, expired, validation, save, upload, file-too-large, file-type, conflict, load and action, shown as a blocking page, a section or widget that keeps the rest of the page usable, an inline note or a persistent banner; retrying with Attempt 2 of 3, or failed with the recovery; Retry-After countdown; support reference. RecoveryStatus for background retries, ErrorSummary for forms (links to fields, takes focus), RecoveryDialog for a decision. classifyError maps HTTP status, OIDC and network codes to a kind; the codes never reach the screen.",
+  "lead": "What every AiMY screen shows when something fails: what happened, what is safe, and the one action that recovers. Calm while it retries, clear when it has stopped.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/recovery/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/recovery.json",
+  "exports": [
+    {
+      "name": "RecoveryState",
+      "kind": "component",
+      "props": [
+        {
+          "name": "kind",
+          "type": "RecoveryKind"
+        },
+        {
+          "name": "display",
+          "type": "RecoveryDisplay",
+          "optional": true,
+          "description": "screen: the whole window, when the app can't even draw its shell (signed out, no workspace, all of AiMY down). page: inside the shell, blocks the content because essential content can't load. section and widget: one part failed, the rest o…"
+        },
+        {
+          "name": "status",
+          "type": "\"failed\" | \"retrying\"",
+          "optional": true,
+          "description": "retrying while automatic recovery runs; failed once it is exhausted."
+        },
+        {
+          "name": "attempt",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "maxAttempts",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "message",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "onAction",
+          "type": "() => void",
+          "optional": true,
+          "description": "The recovery. Without it there is no main button."
+        },
+        {
+          "name": "actionLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "optional": true,
+          "description": "True while the recovery runs: the button spins and can't be pressed twice."
+        },
+        {
+          "name": "onSecondary",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "secondaryLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Replaces both buttons, for links or anything the props don't cover."
+        },
+        {
+          "name": "retryAfter",
+          "type": "number",
+          "optional": true,
+          "description": "Seconds before trying again is allowed (Retry-After). The button counts down."
+        },
+        {
+          "name": "backAt",
+          "type": "string",
+          "optional": true,
+          "description": "Maintenance: when it is expected back, in words (\"by 14:00\", \"at about 3 pm\")."
+        },
+        {
+          "name": "reference",
+          "type": "string",
+          "optional": true,
+          "description": "A correlation or request ID people can quote to support."
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "optional": true,
+          "description": "Banner only: lets people put it away. Persistent problems usually keep it."
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "optional": true,
+          "description": "Page only: move focus to the title when it appears. On by default."
+        },
+        {
+          "name": "announce",
+          "type": "boolean",
+          "optional": true,
+          "description": "Announce it to screen readers. On by default; turn it off when another state already speaks for the same failure, so one failure is heard once."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "More guidance under the message: what still works, what was kept."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "RecoveryStatus",
+      "kind": "component",
+      "description": "Background recovery: a small status that says AiMY is retrying while the page stays usable, in the top bar or above a list. Polite, once per attempt.",
+      "props": [
+        {
+          "name": "kind",
+          "type": "RecoveryKind",
+          "optional": true
+        },
+        {
+          "name": "attempt",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "maxAttempts",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Replaces the words: \"Saving again\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "ErrorSummary",
+      "kind": "component",
+      "description": "The form-level summary for a failed submit (400, 422 or the form's own checks): what to fix, each item a link to its field. It takes focus when it appears, so keyboard and screen reader users start at the list. The design system's .form-summary, with the tinted ground instead of a stripe.",
+      "props": [
+        {
+          "name": "errors",
+          "type": "ErrorSummaryItem[]"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "focusOnShow",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "RecoveryDialog",
+      "kind": "component",
+      "description": "A decision the person has to make before going on: a conflict on save, an action that may already have happened. Only when no inline state can hold the choice; their work stays in the page behind it.",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void"
+        },
+        {
+          "name": "kind",
+          "type": "RecoveryKind"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onAction",
+          "type": "() => void"
+        },
+        {
+          "name": "actionLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onSecondary",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "secondaryLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "classifyError",
+      "kind": "function",
+      "signature": "classifyError(error: unknown, options?: ClassifyOptions): ClassifiedError",
+      "description": "Turns whatever was thrown or returned into a RecoveryKind: an Axios error, a fetch Response, a failed fetch's TypeError, an OIDC error, or a status number. Offline is said only when the browser confirms it."
+    },
+    {
+      "name": "retryingCopy",
+      "kind": "function",
+      "signature": "retryingCopy(kind: RecoveryKind): { title: string; message: string; }",
+      "description": "What a retry looks like while it runs, before recovery is exhausted."
+    },
+    {
+      "name": "RECOVERY_COPY",
+      "kind": "value",
+      "type": "Record<RecoveryKind, RecoveryCopy>"
+    }
+  ],
+  "examples": [
+    "try {\n  await saveDeal(draft)\n} catch (err) {\n  const r = classifyError(err, { save: true })\n  setFailure(r)  // keep the draft: the form stays filled\n}\n\n{failure ? (\n  <RecoveryState\n    kind={failure.kind}\n    display=\"inline\"\n    reference={failure.reference}\n    retryAfter={failure.retryAfter}\n    onAction={() => saveDeal(draft)}\n  />\n) : null}",
+    "// Automatic recovery, then the exhausted state\n<RecoveryState kind=\"session\" display=\"page\" status={tries < 3 ? \"retrying\" : \"failed\"} attempt={tries}\n  onAction={signIn} onSecondary={signInWithAnother} />\n\n// A failed export\ntoast(\"We couldn't export the report\", { tone: \"err\", sub: \"Nothing changed.\", action: { label: \"Try again\", onClick: exportIt } })\n\n// A form that failed its checks or a 422\n<ErrorSummary errors={[{ id: \"email\", message: \"Enter an email address like name@flairstech.com\" }]} />\n<Field id=\"email\" label=\"Email\" error=\"Enter an email address like name@flairstech.com\">…</Field>"
+  ],
+  "do": [
+    "Keep what was typed, the filters and the rest of the page.",
+    "Say no results when the search worked and found nothing.",
+    "Ask people to check before repeating a send, a payment or a delete that may have gone through.",
+    "Retry three times, then stop and say so.",
+    "Tell permission, session and connection apart.",
+    "Carry the meaning in the words and the icon."
+  ],
+  "dont": [
+    "Clear the form, or redirect the whole page because one widget failed.",
+    "Show an empty state when the load failed.",
+    "Offer a blind Try again after a timeout on a side effect.",
+    "Retry forever, or show two errors for one failure.",
+    "Treat every failure as a network problem, or show Forbidden, Unauthorized or a raw HTTP error.",
+    "Rely on red alone."
+  ],
+  "synonyms": [
+    "error state",
+    "error page",
+    "failed request",
+    "retry",
+    "offline",
+    "permission denied",
+    "404",
+    "500"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button",
+    "copy-button",
+    "dialog"
+  ]
+}

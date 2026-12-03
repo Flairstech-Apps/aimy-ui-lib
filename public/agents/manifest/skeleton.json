@@ -1,0 +1,86 @@
+{
+  "name": "skeleton",
+  "title": "Skeleton",
+  "group": "Feedback & overlays",
+  "kind": "component",
+  "description": "Placeholders shaped like what is coming, pulsing while loading; Reveal cross-fades from the skeleton to the content when loading ends (transitions.dev skeleton reveal, 14). label names what is loading for screen readers.",
+  "lead": "A placeholder shaped like what's coming, then a soft cross-fade to the real thing.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/skeleton/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/skeleton.json",
+  "exports": [
+    {
+      "name": "Skeleton",
+      "kind": "component",
+      "description": "One placeholder bar. Size it with classes: h-4 w-2/3, size-8 rounded-pill.",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "SkeletonCard",
+      "kind": "component",
+      "description": "A card-shaped placeholder: a tag, a title, two lines and a button.",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Reveal",
+      "kind": "component",
+      "description": "Shows the skeleton while loading, then cross-fades to the content.",
+      "props": [
+        {
+          "name": "loading",
+          "type": "boolean"
+        },
+        {
+          "name": "skeleton",
+          "type": "ReactNode",
+          "description": "What shows while loading, usually SkeletonCard or Skeleton bars."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names what is loading, for screen readers: \"Loading contacts\"."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Reveal loading={isLoading} label=\"Loading contacts\" skeleton={<SkeletonCard />}>\n  <ContactCard … />\n</Reveal>"
+  ],
+  "do": [
+    "Shape the skeleton like the content, and show it only on a first load."
+  ],
+  "dont": [
+    "Show a spinner in the middle of an empty page."
+  ],
+  "synonyms": [
+    "loading",
+    "placeholder",
+    "shimmer",
+    "loading state",
+    "spinner"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "action-autonomy",
+  "title": "Action autonomy",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "Which of AiMY's actions it may take without asking, tool by tool: Always ask, Ask over a limit (an amount the person sets) or Do it, then tell me; irreversible ones locked to asking with the reason; every change in a toast with Undo. The rules become LangChain's interrupt_on (toInterruptOn) or a shouldAsk check.",
+  "lead": "Which of AiMY's actions it may take without asking, tool by tool, set by the person.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/action-autonomy/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/action-autonomy.json",
+  "exports": [
+    {
+      "name": "ActionAutonomy",
+      "kind": "component",
+      "props": [
+        {
+          "name": "rules",
+          "type": "ActionRule[]"
+        },
+        {
+          "name": "onChange",
+          "type": "(rules: ActionRule[]) => void"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<ActionAutonomy rules={rules} onChange={save} />\n// LangChain: create_agent(…, middleware=[HumanInTheLoopMiddleware(interrupt_on=toInterruptOn(rules))])\n// Or in a JavaScript backend: if (shouldAsk(rules, call.name, call.args)) interrupt(…)"
+  ],
+  "do": [
+    "Lock anything that can't be undone to asking, and say why.",
+    "Say each change in a toast with Undo."
+  ],
+  "dont": [
+    "Let a setting stop AiMY asking before it deletes or spends past a limit.",
+    "Change how free AiMY is without telling the person."
+  ],
+  "synonyms": [
+    "permissions",
+    "autonomy",
+    "auto approve",
+    "ask before",
+    "limits"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "input",
+    "segmented",
+    "toast",
+    "agent-run"
+  ]
+}

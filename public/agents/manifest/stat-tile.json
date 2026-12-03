@@ -1,0 +1,89 @@
+{
+  "name": "stat-tile",
+  "title": "Stat tiles",
+  "group": "Data display",
+  "kind": "component",
+  "description": "Sales' figure strip: a caption, one figure, and a sub-line that says what it means, divided by a hairline above, never boxed. The change is said in words in the sub-line, never an arrow. A tone recolours the figure. With onClick a tile is a door onto the set it counts (accent sub-line with an arrow). Up to four in a row, reflowing to two then one on the strip's own width.",
+  "lead": "One figure, what it counts, and what it means, in a strip divided by hairlines.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/stat-tile/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/stat-tile.json",
+  "exports": [
+    {
+      "name": "StatTiles",
+      "kind": "component",
+      "props": [
+        {
+          "name": "rising",
+          "type": "boolean",
+          "optional": true,
+          "description": "The tiles rise in once, as on Sales' exec page."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "StatTile",
+      "kind": "component",
+      "props": [
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "ReactNode"
+        },
+        {
+          "name": "sub",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "What the figure means, or how it changed, in words."
+        },
+        {
+          "name": "tone",
+          "type": "Tone",
+          "optional": true
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "description": "Makes the tile a door onto the set it counts."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<StatTiles>\n  <StatTile label=\"Booked\" value=\"€182,400\" sub=\"was €140,000 at signing\" />\n  <StatTile label=\"Callable\" value=\"107\" sub=\"38 you can call now\" onClick={openThem} />\n</StatTiles>"
+  ],
+  "do": [
+    "Say how a figure changed in words in the sub-line."
+  ],
+  "dont": [
+    "Use an up or down arrow with no words."
+  ],
+  "synonyms": [
+    "kpi",
+    "metric",
+    "stat card",
+    "number card",
+    "figure"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "name": "menu",
+  "title": "Menu",
+  "group": "Containers & navigation",
+  "kind": "component",
+  "description": "A menu of actions or choices from a control: MenuItem (acts and closes; danger for destructive), MenuRadioGroup and MenuRadioItem (one answer), MenuCheckboxItem (several answers; stays open), MenuLabel, MenuSeparator, MenuSearch (filters long lists). Items take a description line and a leading icon or avatar. Full keyboard model. Opens with transitions.dev menu dropdown (05).",
+  "lead": "A list of actions or choices that opens from a control.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/menu/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/menu.json",
+  "exports": [
+    {
+      "name": "Menu",
+      "kind": "component",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "dir",
+          "type": "\"rtl\" | \"ltr\"",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MenuTrigger",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 290
+    },
+    {
+      "name": "MenuContent",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "forceMount",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "side",
+          "type": "Side",
+          "optional": true
+        },
+        {
+          "name": "align",
+          "type": "Align",
+          "optional": true
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onCloseAutoFocus",
+          "type": "(e: Event) => void",
+          "optional": true
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "(e: KeyboardEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "(e: OutsideEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onInteractOutside",
+          "type": "(e: OutsideEvent) => void",
+          "optional": true
+        }
+      ],
+      "inherits": 279
+    },
+    {
+      "name": "MenuItem",
+      "kind": "component",
+      "props": [
+        {
+          "name": "onSelect",
+          "type": "(e: Event) => void",
+          "optional": true,
+          "description": "Called when chosen; preventDefault() keeps the menu open."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "textValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "danger",
+          "type": "boolean",
+          "optional": true,
+          "description": "Says the action destroys something: the words turn the error ink."
+        }
+      ],
+      "inherits": 278
+    },
+    {
+      "name": "MenuRadioGroup",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(v: string) => void",
+          "optional": true
+        }
+      ],
+      "inherits": 279
+    },
+    {
+      "name": "MenuRadioItem",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "onSelect",
+          "type": "(e: Event) => void",
+          "optional": true,
+          "description": "Called when chosen; preventDefault() keeps the menu open."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "textValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ],
+      "inherits": 278
+    },
+    {
+      "name": "MenuCheckboxItem",
+      "kind": "component",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean | \"indeterminate\"",
+          "optional": true
+        },
+        {
+          "name": "onSelect",
+          "type": "(e: Event) => void",
+          "optional": true,
+          "description": "Called when chosen; preventDefault() keeps the menu open."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "textValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ],
+      "inherits": 278
+    },
+    {
+      "name": "MenuLabel",
+      "kind": "component",
+      "description": "The caption at the top of a menu (one per group): capitals are allowed here.",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 280
+    },
+    {
+      "name": "MenuSeparator",
+      "kind": "component",
+      "props": [],
+      "inherits": 280
+    },
+    {
+      "name": "MenuSearch",
+      "kind": "component",
+      "description": "Filters a long menu in place. You filter the items you render.",
+      "props": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Menu>\n  <MenuTrigger asChild><Button>Sells: {sells.join(\", \")}</Button></MenuTrigger>\n  <MenuContent>\n    <MenuSearch label=\"Find a product\" value={q} onValueChange={setQ} />\n    {products.map(p => (\n      <MenuCheckboxItem key={p} checked={sells.includes(p)} onCheckedChange={…}>{p}</MenuCheckboxItem>\n    ))}\n  </MenuContent>\n</Menu>"
+  ],
+  "do": [
+    "Name the control after what it holds: Sells: Cloud, Data."
+  ],
+  "dont": [
+    "Label the control Options or More when it has a real name."
+  ],
+  "synonyms": [
+    "dropdown menu",
+    "context menu",
+    "more actions",
+    "kebab",
+    "overflow menu",
+    "actions menu"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "menu-primitive"
+  ]
+}

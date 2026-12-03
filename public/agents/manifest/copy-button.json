@@ -1,0 +1,55 @@
+{
+  "name": "copy-button",
+  "title": "Copy button",
+  "group": "Forms",
+  "kind": "component",
+  "description": "Copies a value and says so in words: Copy, then Copied for 1.4s (or Press Ctrl+C if the browser refuses), announced to screen readers. The icon swaps copy to check.",
+  "lead": "Copies a value and says so in words.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/copy-button/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/copy-button.json",
+  "exports": [
+    {
+      "name": "CopyButton",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "what",
+          "type": "string",
+          "description": "What is copied, for the accessible name: \"the webhook URL\"."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<CopyButton value={webhookUrl} what=\"the webhook URL\" />"
+  ],
+  "do": [
+    "Put the copy button right next to the value."
+  ],
+  "dont": [
+    "Copy silently, with no confirmation."
+  ],
+  "synonyms": [
+    "copy to clipboard",
+    "clipboard"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button"
+  ]
+}

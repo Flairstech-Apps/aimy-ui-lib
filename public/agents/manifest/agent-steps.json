@@ -1,0 +1,89 @@
+{
+  "name": "agent-steps",
+  "title": "Agent steps",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "AiMY's work step by step while it runs (Sales' curation trace): what it is doing with a running clock, a line saying the person can leave, steps that appear as they start, beat while live and tick with what they found. Done reads 'Curated in 6.0s'.",
+  "lead": "What AiMY is doing, step by step, while it does it, and how long it took.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-steps/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/agent-steps.json",
+  "exports": [
+    {
+      "name": "AgentSteps",
+      "kind": "component",
+      "props": [
+        {
+          "name": "steps",
+          "type": "AgentStep[]"
+        },
+        {
+          "name": "live",
+          "type": "boolean",
+          "description": "True while AiMY is working."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "What AiMY is doing, while live."
+        },
+        {
+          "name": "doneTitle",
+          "type": "string",
+          "optional": true,
+          "description": "The word for finished, followed by the time: \"Curated\" reads \"Curated in 6.0s\"."
+        },
+        {
+          "name": "seconds",
+          "type": "number",
+          "description": "Seconds since it started."
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "optional": true,
+          "description": "Said while live: what leaving does."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "duration",
+      "kind": "function",
+      "signature": "duration(seconds: number): string",
+      "description": "\"6.0s\" under a minute, then \"21m 25s\", then \"2h 5m\": a long run rolls up instead of reading 1284.5s."
+    }
+  ],
+  "examples": [
+    "<AgentSteps live={running} title=\"Curating “Leeds logistics”\" doneTitle=\"Curated\" seconds={elapsed}\n  steps={[{ label: \"Asking Apollo\", result: \"42 people came back\", state: \"done\" }, …]} />"
+  ],
+  "do": [
+    "Say what each step found."
+  ],
+  "dont": [
+    "Show a spinner for six seconds of real work."
+  ],
+  "synonyms": [
+    "tool calls",
+    "steps",
+    "what ai is doing",
+    "progress steps"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

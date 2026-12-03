@@ -1,0 +1,78 @@
+{
+  "name": "target-bar",
+  "title": "Progress to target",
+  "group": "Charts",
+  "kind": "component",
+  "description": "Sales' attainment bar: the figure of its target and the share in words, then one bar with what is in (solid accent), what AiMY expects could still come (hatched), the target crossing the bar and today's pace as a tick inside it. Scale is the target plus a fifth. A key names each band in plain words.",
+  "lead": "How far a figure has got toward its target, and what could still come.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/target-bar/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/target-bar.json",
+  "exports": [
+    {
+      "name": "TargetBar",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "target",
+          "type": "number"
+        },
+        {
+          "name": "forecast",
+          "type": "number",
+          "optional": true,
+          "description": "Where AiMY expects it to end; leave out once the period has closed."
+        },
+        {
+          "name": "elapsed",
+          "type": "number",
+          "optional": true,
+          "description": "How much of the period has gone, 0 to 1: draws where you should be today."
+        },
+        {
+          "name": "format",
+          "type": "(n: number) => string"
+        },
+        {
+          "name": "labels",
+          "type": "{ value?: string | undefined; forecast?: string | undefined; target?: string | undefined; pace?: string | undefined; }",
+          "optional": true
+        },
+        {
+          "name": "arriving",
+          "type": "boolean",
+          "optional": true,
+          "description": "The fills wipe in once, the projection after the figure."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<TargetBar value={182400} target={300000} forecast={268000} elapsed={0.61}\n  format={(n) => `€${Math.round(n / 1000)}k`} arriving />"
+  ],
+  "do": [
+    "Hatch what is projected, so it never reads as already in."
+  ],
+  "dont": [
+    "Draw a projection in the same solid fill as what is in."
+  ],
+  "synonyms": [
+    "progress to target",
+    "goal bar",
+    "quota",
+    "forecast"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "aliases",
+  "title": "Old token names",
+  "group": "Setup",
+  "kind": "style",
+  "description": "Optional, for Sales and Knowledge only: maps old names (--qa-accent, --hairline, --ai-text, --err-line, --teal-label) to the library's, so a product can adopt components without renaming. A new product never needs it.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/aliases.json",
+  "exports": [],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": []
+}

@@ -1,0 +1,97 @@
+{
+  "name": "run-status",
+  "title": "Run status",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "RunStatus answers \"What is AiMY doing?\" from the plan, the steps and what waits on the person, without touching the run. RunBanner shows a run that outlives the screen: still working, needs your answer, finished or couldn't finish, how long, and the one action that takes you to it.",
+  "lead": "Where a run stands, asked without stopping it, and shown again when the person comes back.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/run-status/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/run-status.json",
+  "exports": [
+    {
+      "name": "RunStatus",
+      "kind": "component",
+      "props": [
+        {
+          "name": "plan",
+          "type": "PlanItem[]",
+          "optional": true
+        },
+        {
+          "name": "steps",
+          "type": "{ label: string; state: \"done\" | \"live\" | \"fail\" | \"wait\"; }[]",
+          "optional": true
+        },
+        {
+          "name": "waiting",
+          "type": "number",
+          "optional": true,
+          "description": "How many answers AiMY is waiting for."
+        },
+        {
+          "name": "running",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "RunBanner",
+      "kind": "component",
+      "props": [
+        {
+          "name": "state",
+          "type": "\"waiting\" | \"failed\" | \"done\" | \"working\""
+        },
+        {
+          "name": "task",
+          "type": "string",
+          "description": "What the run is about: \"Kestrel's renewal\"."
+        },
+        {
+          "name": "since",
+          "type": "number | Date",
+          "optional": true,
+          "description": "When it started (working) or started waiting (waiting)."
+        },
+        {
+          "name": "onOpen",
+          "type": "() => void"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<RunStatus plan={plan} steps={steps} waiting={review.length} running={stream.isLoading} />\n<RunBanner state=\"waiting\" task=\"Kestrel's renewal\" since={askedAt} onOpen={openCanvas} />"
+  ],
+  "do": [
+    "Answer from the plan, the steps and what waits on the person.",
+    "On return, say the run is still going or needs an answer, with the one action that takes the person there."
+  ],
+  "dont": [
+    "Guess what the run will do, or stop it to ask.",
+    "Lose a run on reload, or hide a waiting question in a list."
+  ],
+  "synonyms": [
+    "what is ai doing",
+    "run banner",
+    "background run",
+    "status"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button",
+    "agent-run"
+  ]
+}

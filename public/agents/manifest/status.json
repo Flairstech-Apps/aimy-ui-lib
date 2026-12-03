@@ -1,0 +1,57 @@
+{
+  "name": "status",
+  "title": "Status",
+  "group": "Components",
+  "kind": "component",
+  "description": "Presence in words with a coloured dot: online, busy, away, offline. The dot never appears without the word in a product surface, and it never pulses.",
+  "lead": "Whether someone is available, said in words with a coloured dot beside them.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/status/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/status.json",
+  "exports": [
+    {
+      "name": "StatusPill",
+      "kind": "component",
+      "props": [
+        {
+          "name": "state",
+          "type": "\"offline\" | \"online\" | \"busy\" | \"away\""
+        }
+      ],
+      "inherits": 280
+    },
+    {
+      "name": "StatusDot",
+      "kind": "component",
+      "props": [
+        {
+          "name": "state",
+          "type": "\"offline\" | \"online\" | \"busy\" | \"away\""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<StatusPill state=\"busy\">On a call</StatusPill>"
+  ],
+  "do": [
+    "Use the dot for real, live presence, always with the word."
+  ],
+  "dont": [
+    "Put coloured dots before list rows or nav items as decoration, or make them pulse."
+  ],
+  "synonyms": [
+    "status dot",
+    "indicator",
+    "state",
+    "health"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

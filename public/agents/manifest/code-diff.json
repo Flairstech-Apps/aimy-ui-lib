@@ -1,0 +1,65 @@
+{
+  "name": "code-diff",
+  "title": "Code diff",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "A change to a file line by line: the file and lines added and removed in words, each line marked with a sign and a tint (never colour alone), long unchanged runs folded, wrapping instead of scrolling sideways. diffLines.",
+  "lead": "A change to a file, line by line.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/code-diff/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/code-diff.json",
+  "exports": [
+    {
+      "name": "CodeDiff",
+      "kind": "component",
+      "props": [
+        {
+          "name": "file",
+          "type": "string"
+        },
+        {
+          "name": "before",
+          "type": "string"
+        },
+        {
+          "name": "after",
+          "type": "string"
+        },
+        {
+          "name": "context",
+          "type": "number",
+          "optional": true,
+          "description": "Unchanged lines kept around each change."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "diffLines",
+      "kind": "function",
+      "signature": "diffLines(before: string, after: string): DiffLine[]",
+      "description": "A line diff by longest common subsequence. Fine for files of a few thousand lines."
+    }
+  ],
+  "examples": [
+    "<CodeDiff file=\"src/config.ts\" before={old} after={next} />"
+  ],
+  "do": [
+    "Say added and removed in words and signs, not colour alone."
+  ],
+  "dont": [
+    "Scroll a diff sideways."
+  ],
+  "synonyms": [
+    "diff",
+    "code changes",
+    "patch"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

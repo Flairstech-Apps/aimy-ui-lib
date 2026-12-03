@@ -77,15 +77,18 @@ const TOOLS = [
   {
     name: "get_component",
     description:
-      "Get one AiMY UI component by name: what it is, how to install it, what it brings with it, and its docs page. Add source: true only when you need to read or change its code.",
+      "Get one AiMY UI component by name: what it is, its props (from its types) and an example, its docs' do and don't, how to install it and what it brings with it. Concise by default; detail: \"detailed\" for every export and prop. Add source: true only when you need to read or change its code.",
     inputSchema: {
       type: "object",
       properties: {
         name: { type: "string", description: 'The component\'s name, as search_components returns it, e.g. "button".' },
-        source: { type: "boolean", description: "Also return its full source. Off by default: installing it copies the code for you." },
+        detail: { type: "string", enum: ["concise", "detailed"], description: "concise (default): the main exports, their props and one example. detailed: every export, prop, example and rule." },
+        source: { type: "boolean", description: "Also return its source, whole files up to about 60,000 characters. Off by default: installing it copies the code for you." },
+        file: { type: "string", description: "Just this one source file, by its name (e.g. \"behaviors-focus.ts\"), when source: true named it as not shown." },
       },
       required: ["name"],
     },
+    annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
     name: "get_rules",
@@ -172,50 +175,88 @@ async function load(ctx, path) {
 }
 
 const components = async (ctx) => JSON.parse(await load(ctx, "agents/components.json"))
+const manifestOf = async (ctx, name) => JSON.parse(await load(ctx, `agents/manifest/${name}.json`))
 
-// A plain score: whole words in the name and title count most, then the group, then the description.
 // Words that say nothing about which part is meant.
-const STOP = new Set(["the", "and", "for", "with", "that", "this", "from", "into", "when", "what", "which", "before", "after", "your", "some", "show", "shows", "need", "needs", "want", "like", "part", "component", "screen", "page"])
-// A word's stem, so "approval" finds "approve" and "sorting" finds "sorts".
-const stem = (w) => (w.length > 5 ? w.slice(0, Math.max(4, w.length - 3)) : w)
-
-// Whole words in the name and title count most, then the group, then the description; a part whose
-// description says it many times beats one that mentions it once.
-function score(c, words) {
-  const name = `${c.name} ${c.title}`.toLowerCase()
-  const group = c.group.toLowerCase()
-  const desc = (c.description ?? "").toLowerCase()
-  let s = 0
-  let hit = 0
-  for (const w of words) {
-    if (STOP.has(w)) continue
-    const st = stem(w)
-    const n = desc.split(st).length - 1
-    const inName = name.includes(st)
-    const inGroup = group.includes(st)
-    s += (inName ? 6 : 0) + (inGroup ? 2 : 0) + Math.min(3, n)
-    if (inName || inGroup || n) hit++
-  }
-  // Every meaningful word found beats a few found many times.
-  return s + hit * 4
+const STOP = new Set(["the", "and", "for", "with", "that", "this", "from", "into", "when", "what", "which", "before", "after", "your", "some", "show", "shows", "need", "needs", "want", "like", "part", "component", "screen", "page", "over", "they", "them", "our", "can", "its", "has", "have", "all", "one", "out", "not", "you", "how"])
+// A word's stem, so "approval" finds "approve", "sorting" finds "sorts" and "charts" finds "chart".
+const stem = (w) => {
+  const s = w.replace(/(?:ings?|ed|es|s|ions?|als?|ers?|ly)$/, "")
+  return s.length >= 4 ? s : w
 }
-
-const line = (c) =>
-  `- ${c.name} (${c.group}): ${(c.description ?? "").split(/(?<=[.!?])\s/)[0]}${c.docs ? ` Docs: ${c.docs}` : ""}`
-
-const brief = (c) => `- ${c.name}: ${(c.description ?? "").split(/(?<=[.!?])\s/)[0]}`
-const words = (q) =>
-  String(q ?? "")
+const wordsOf = (s) =>
+  String(s ?? "")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
     .toLowerCase()
     .split(/[^a-z0-9]+/)
-    .filter((w) => w.length > 2)
+    .filter((w) => w.length > 1)
+const same = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && (a.startsWith(b) || b.startsWith(a)))
+
+/**
+ * How well a part fits the words. Its name and title count most, then the other words people use for it
+ * (agents/synonyms.json) and its exports, then its docs' Do lines and group, then its description; every
+ * word found counts again, and the whole phrase found in a name or another word counts most.
+ */
+function score(c, query) {
+  const ws = wordsOf(query).filter((w) => !STOP.has(w) && w.length > 2)
+  if (!ws.length) return 0
+  const fields = {
+    name: new Set([...wordsOf(c.name), ...wordsOf(c.title)].map(stem)),
+    words: new Set((c.words ?? []).flatMap(wordsOf).map(stem)),
+    use: new Set((c.use ?? []).flatMap(wordsOf).map(stem)),
+    group: new Set(wordsOf(c.group).map(stem)),
+  }
+  const desc = wordsOf(c.description).map(stem)
+  const has = (set, w) => [...set].some((x) => same(x, w))
+  let s = 0
+  let hit = 0
+  for (const w of ws.map(stem)) {
+    const inName = has(fields.name, w)
+    const inWords = has(fields.words, w)
+    const n = desc.filter((x) => same(x, w)).length
+    const got = (inName ? 8 : 0) + (inWords ? 6 : 0) + (has(fields.use, w) ? 2 : 0) + (has(fields.group, w) ? 2 : 0) + Math.min(3, n)
+    s += got
+    if (got) hit++
+  }
+  // The whole phrase, small words included ("error page"), found in the name or another word for it.
+  const all = wordsOf(query)
+  const phrase = all.join(" ")
+  const phrases = [c.name.replace(/-/g, " "), String(c.title).toLowerCase(), ...(c.words ?? []).map((w) => String(w).toLowerCase())]
+  if (all.length > 1 && phrases.some((p) => p === phrase || p.includes(phrase) || (phrase.includes(p) && p.includes(" ")))) s += 15
+  return s + hit * 5 + (hit === ws.length ? 6 : 0)
+}
+
+const firstOf = (s) => (s ?? "").split(/(?<=[.!?])\s/)[0]
+const line = (c) => `- ${c.name} (${c.group}): ${firstOf(c.description)}${c.docs ? ` Docs: ${c.docs}` : ""}`
+const brief = (c) => `- ${c.name}: ${firstOf(c.description)}`
+
+/** One component's props as lines: "- label?: string. Accessible name …". */
+const propLines = (e, max = 12) =>
+  (e.props ?? [])
+    .slice(0, max)
+    .map((p) => `  - ${p.name}${p.optional ? "?" : ""}: ${p.type}${p.description ? `. ${p.description}` : ""}`)
+    .concat((e.props ?? []).length > max ? [`  - … ${(e.props ?? []).length - max} more (detail: "detailed")`] : [])
+    .concat(e.inherits ? [`  - and the element's own attributes (${e.inherits})`] : [])
+
+/** What an agent needs to use a part without its source: the main exports with their props, one example. */
+function usage(m, { exports = 3, props = 12, examples = 1, functions } = {}) {
+  const out = []
+  const comps = m.exports.filter((e) => e.kind === "component").slice(0, exports)
+  for (const e of comps) out.push(`- <${e.name}>${e.description ? `: ${e.description}` : ""}`, ...propLines(e, props))
+  const fns = m.exports.filter((e) => e.kind === "function").slice(0, functions ?? (comps.length ? 4 : 10))
+  for (const f of fns) out.push(`- ${f.signature}${f.description ? `: ${f.description}` : ""}`)
+  const left = m.exports.length - comps.length - fns.length
+  if (left > 0) out.push(`- … ${left} more exports (detail: "detailed")`)
+  const ex = m.examples.slice(0, examples).map((x) => `\`\`\`tsx\n${x}\n\`\`\``)
+  return [out.length ? `## Use it\n\n${out.join("\n")}` : "", ...ex].filter(Boolean).join("\n\n")
+}
 
 async function searchComponents(ctx, { query = "", limit = 10, offset = 0, detail = "concise" } = {}) {
   const all = await components(ctx)
-  const ws = words(query)
-  const ranked = ws.length
+  const hasWords = wordsOf(query).some((w) => !STOP.has(w) && w.length > 2)
+  const ranked = hasWords
     ? all
-        .map((c) => ({ c, s: score(c, ws) }))
+        .map((c) => ({ c, s: score(c, query) }))
         .filter((h) => h.s > 0)
         .sort((a, b) => b.s - a.s)
         .map((h) => h.c)
@@ -229,51 +270,95 @@ async function searchComponents(ctx, { query = "", limit = 10, offset = 0, detai
   const from = Math.max(0, Number(offset) || 0)
   const page = ranked.slice(from, from + size)
   const more = ranked.length - from - page.length
-  const head = ws.length ? `${ranked.length} ${ranked.length === 1 ? "match" : "matches"} for "${query}"` : `${ranked.length} components`
+  const head = hasWords ? `${ranked.length} ${ranked.length === 1 ? "match" : "matches"} for "${query}"` : `${ranked.length} components`
   const tail = more > 0 ? `\n\n${more} more: call again with offset ${from + page.length}.` : ""
-  return text(`${head}${from ? `, from ${from + 1}` : ""}:\n\n${page.map(detail === "detailed" ? line : brief).join("\n")}${tail}\n\nget_component gives one with how to install it.`)
+  // The best match comes with how to use it, so one call often does.
+  let top = ""
+  if (hasWords && !from) {
+    try {
+      const m = await manifestOf(ctx, page[0].name)
+      const instead = m.instead?.length ? `\n\nIts docs point to these instead, for some jobs: ${m.instead.join(", ")}.` : ""
+      top = `\n\n# Best match: ${m.title} (\`${m.name}\`)\n\n${usage(m, { exports: 1, props: 8 })}${instead}`
+    } catch {
+      // No manifest for it: the list is still the answer.
+    }
+  }
+  return text(
+    `${head}${from ? `, from ${from + 1}` : ""}:\n\n${page.map(detail === "detailed" ? line : brief).join("\n")}${tail}${top}\n\nget_component gives any of them with its props, an example and how to install it.`
+  )
 }
 
-async function getComponent(ctx, { name, source = false } = {}) {
+// What one answer may carry: well under Claude Code's 25,000-token default for a tool's answer.
+const SOURCE_CAP = 60_000
+
+async function getComponent(ctx, { name, detail = "concise", source = false, file } = {}) {
   const slug = String(name ?? "")
     .trim()
     .toLowerCase()
     .replace(/^@aimy\//, "")
   if (!/^[a-z0-9-]+$/.test(slug)) return fail('Give a component name, e.g. "button".')
-  const meta = (await components(ctx)).find((c) => c.name === slug)
   let item
+  let m
   try {
     item = JSON.parse(await load(ctx, `r/${slug}.json`))
+    m = await manifestOf(ctx, slug)
   } catch {
     const all = await components(ctx)
     const near = all
-      .map((c) => ({ c, s: score(c, words(slug.replace(/-/g, " "))) }))
+      .map((c) => ({ c, s: score(c, slug.replace(/-/g, " ")) }))
       .filter((h) => h.s > 0)
       .sort((a, b) => b.s - a.s)
       .slice(0, 3)
       .map((h) => h.c.name)
     return fail(`There is no component called "${slug}".${near.length ? ` Did you mean ${near.join(", ")}?` : " Find it with search_components."}`)
   }
-  const deps = (item.registryDependencies ?? []).map((d) => d.replace(/^.*\/r\/(.+)\.json$/, "$1"))
+  const files = item.files ?? []
+  if (file !== undefined) {
+    const f = files.find((x) => x.path === file || x.target === file || x.path.endsWith(`/${file}`))
+    if (!f) return fail(`${slug} has no file "${file}". Its files: ${files.map((x) => x.path.split("/").pop()).join(", ")}.`)
+    const body = f.content ?? ""
+    const cut = body.length > SOURCE_CAP
+    return text(`### ${f.target ?? f.path}\n\n\`\`\`${f.path.endsWith(".css") ? "css" : "tsx"}\n${cut ? body.slice(0, SOURCE_CAP) : body}\n\`\`\`${cut ? `\n\nCut at ${SOURCE_CAP.toLocaleString("en-GB")} of ${body.length.toLocaleString("en-GB")} characters.` : ""}`)
+  }
+  const detailed = detail === "detailed" || source
+  const deps = m.dependsOn ?? []
   const parts = [
-    `# ${item.title ?? slug}`,
-    item.description ?? "",
-    meta?.docs ? `Docs, with previews and rules: ${meta.docs}` : "",
+    `# ${m.title} (\`${slug}\`)`,
+    m.deprecated ? `**Deprecated:** ${m.deprecated}${m.replacedBy ? ` Use ${m.replacedBy}.` : ""}` : "",
+    detailed ? m.description : firstOf(m.description) + (m.description.length > firstOf(m.description).length ? " …" : ""),
+    m.docs ? `Docs, with previews and rules: ${m.docs}` : "",
+    usage(m, detailed ? { exports: 12, props: 40, examples: 2, functions: 40 } : { exports: 3, props: 12, examples: 1 }),
+    m.do.length || m.dont.length
+      ? `## Do and don't\n\n${m.do.slice(0, detailed ? 10 : 3).map((x) => `- Do: ${x}`).join("\n")}${m.dont.length ? "\n" : ""}${m.dont.slice(0, detailed ? 10 : 3).map((x) => `- Don't: ${x}`).join("\n")}`
+      : "",
+    m.instead?.length ? `For some jobs its docs point to: ${m.instead.join(", ")}.` : "",
     "## Install",
     `- Copy it in, no setup needed: \`npx shadcn@latest add ${ctx.origin}/r/${slug}.json\``,
     `- With the @aimy registry in components.json: \`npx shadcn@latest add @aimy/${slug}\``,
     "- Or import it from the package: `@flairstech-aimy/ui` (with `@flairstech-aimy/ui/styles.css`).",
     deps.length ? `It brings these AiMY UI parts with it: ${deps.join(", ")}.` : "",
     item.dependencies?.length ? `npm packages it needs: ${item.dependencies.join(", ")}.` : "",
-    ...(source
-      ? [
-          "## Source",
-          ...(item.files ?? []).map(
-            (f) => `### ${f.target ?? f.path}\n\n\`\`\`${f.path.endsWith(".css") ? "css" : "tsx"}\n${f.content ?? ""}\n\`\`\``
-          ),
-        ]
-      : [`Its source (${(item.files ?? []).length} ${(item.files ?? []).length === 1 ? "file" : "files"}) is copied in when you install it; call again with source: true only to read or change it.`]),
   ]
+  if (source) {
+    // Whole files while they fit; the rest are named, to ask for one at a time.
+    parts.push("## Source")
+    let used = 0
+    const left = []
+    for (const f of files) {
+      const body = f.content ?? ""
+      if (used + body.length > SOURCE_CAP) {
+        left.push(f.path.split("/").pop())
+        continue
+      }
+      used += body.length
+      parts.push(`### ${f.target ?? f.path}\n\n\`\`\`${f.path.endsWith(".css") ? "css" : "tsx"}\n${body}\n\`\`\``)
+    }
+    if (left.length) parts.push(`Not shown, to keep this answer small: ${left.join(", ")}. Ask for one with file: "<name>".`)
+  } else {
+    parts.push(
+      `Its source (${files.length} ${files.length === 1 ? "file" : "files"}) is copied in when you install it. ${detailed ? "" : 'detail: "detailed" gives every export and prop; '}source: true gives the code, only to read or change it.`
+    )
+  }
   return text(parts.filter(Boolean).join("\n\n"))
 }
 
@@ -360,7 +445,8 @@ async function getSkill(ctx, name) {
   return load(ctx, `skills/${name}/SKILL.md`)
 }
 
-async function call(ctx, method, params = {}) {
+/** One MCP method, answered; exported for the tests. */
+export async function call(ctx, method, params = {}) {
   switch (method) {
     case "initialize": {
       const asked = params.protocolVersion

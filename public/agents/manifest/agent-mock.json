@@ -1,0 +1,33 @@
+{
+  "name": "agent-mock",
+  "title": "Mock agent stream",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "useMockStream(script): a scripted agent run shaped like LangChain's useStream (messages with reasoning and text blocks, values.todos, toolCalls changing in place, an interrupt that waits for submit(null, { command: { resume } }), how it ended, stop), so screens can be built, demoed and tested with no backend and pointed at the real stream by changing one line. streamWords splits text into word chunks.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-run/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/agent-mock.json",
+  "exports": [
+    {
+      "name": "useMockStream",
+      "kind": "function",
+      "signature": "useMockStream(script: MockEvent[] | ((input: string) => MockEvent[]), opts?: { speed?: number | undefined; }): { messages: MockMessage[]; values: { todos: MockTodo[]; messages: MockMessage[]; }; toolCalls: MockToolCall[]; interrupt: { value: unknown; } | undefined; isLoading: boolean; submit: (inpu…"
+    },
+    {
+      "name": "streamWords",
+      "kind": "function",
+      "signature": "streamWords(text: string, every?: number, key?: \"text\" | \"reasoning\"): MockEvent[]",
+      "description": "Splits text into word-sized chunks, so a script streams it the way a model does."
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "mock stream",
+    "fake agent",
+    "mock agent",
+    "test the screen before the backend",
+    "demo stream"
+  ],
+  "dependsOn": []
+}

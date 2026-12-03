@@ -1,0 +1,60 @@
+{
+  "name": "chip",
+  "title": "Chip",
+  "group": "Components",
+  "kind": "component",
+  "description": "A toggle for filtering, with an edge because you can press it. selected takes the accent; unselected words stay fully readable. onRemove adds a remove control with its own name. Reports state with aria-pressed.",
+  "lead": "A filter you can switch on and off. It has an edge because you press it; when on, it takes the accent.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/chip/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/chip.json",
+  "exports": [
+    {
+      "name": "Chip",
+      "kind": "component",
+      "props": [
+        {
+          "name": "selected",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "optional": true
+        },
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "optional": true,
+          "description": "Shows a remove control after the label."
+        },
+        {
+          "name": "removeLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Name used for the remove control, e.g. the filter's label."
+        }
+      ],
+      "inherits": 289
+    }
+  ],
+  "examples": [
+    "<Chip selected={onlyMine} onClick={() => setOnlyMine(v => !v)}>Only mine</Chip>\n<Chip selected onRemove={() => clear(\"week\")}>This week</Chip>"
+  ],
+  "do": [
+    "Keep unselected chips fully readable; the accent ground and edge say which are on."
+  ],
+  "dont": [
+    "Fade the unselected chips to show they're off."
+  ],
+  "synonyms": [
+    "filter chip",
+    "pill",
+    "token",
+    "removable tag"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

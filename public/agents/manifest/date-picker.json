@@ -1,0 +1,89 @@
+{
+  "name": "date-picker",
+  "title": "Date picker",
+  "group": "Forms",
+  "kind": "component",
+  "description": "A date or range filter: a pill like Select that opens quick choices and the Calendar. A quick choice or the second day of a range closes it.",
+  "lead": "Choose a day or a range, with quick choices first.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/date-picker/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/date-picker.json",
+  "exports": [
+    {
+      "name": "formatRange",
+      "kind": "function",
+      "signature": "formatRange(r?: DateRange | undefined): string | undefined"
+    },
+    {
+      "name": "DatePicker",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "DateRange",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(range: DateRange | undefined) => void",
+          "optional": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": "Shown in the pill when nothing is chosen: \"Any date\"."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible name for the pill: \"Created\"."
+        },
+        {
+          "name": "presets",
+          "type": "Preset[]",
+          "optional": true
+        },
+        {
+          "name": "disableFuture",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "optional": true,
+          "description": "Shows this to AiMY under this id (inside an AgentProvider), so it can read the dates and set them."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<DatePicker label=\"Created\" value={range} onValueChange={setRange}\n  presets={[{ label: \"Last 7 days\", range: { from: weekAgo, to: today } }]} />\n<Calendar value={day} onValueChange={setDay} />"
+  ],
+  "do": [
+    "Offer the common ranges as quick choices."
+  ],
+  "dont": [
+    "Make people click through months to pick last week."
+  ],
+  "synonyms": [
+    "date",
+    "calendar picker",
+    "choose a date",
+    "date input",
+    "date range"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "calendar",
+    "popover",
+    "behaviors",
+    "behaviors-agent"
+  ]
+}

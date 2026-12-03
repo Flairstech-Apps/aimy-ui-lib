@@ -1,0 +1,94 @@
+{
+  "name": "inline-edit",
+  "title": "Inline edit",
+  "group": "Forms",
+  "kind": "component",
+  "description": "Rename or change one value where it sits: at rest it reads as its text with a pencil on hover and focus; pressed, it becomes the box field in the same size. Enter or leaving saves, Escape puts it back, validate refuses a value with a reason, a rejected save keeps the field open with its message, and focus comes back to the text.",
+  "lead": "Rename or change one value where it sits: a list's name, a deal's title, a note. No dialog, no separate edit page.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/inline-edit/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/inline-edit.json",
+  "exports": [
+    {
+      "name": "InlineEdit",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "onSave",
+          "type": "(value: string) => void | Promise<void>",
+          "description": "Save. Return a promise to show saving; reject it with an Error to keep the field open with its message."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "What the value is, for screen readers: \"List name\"."
+        },
+        {
+          "name": "validate",
+          "type": "(value: string) => string | null",
+          "optional": true,
+          "description": "Return a sentence to refuse a value (\"Give it a name.\"), or null."
+        },
+        {
+          "name": "size",
+          "type": "\"text\" | \"title\"",
+          "optional": true,
+          "description": "\"title\" for a heading-sized value, \"text\" for body text."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": "Shown when the value is empty."
+        },
+        {
+          "name": "multiline",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "optional": true,
+          "description": "Shows this part to AiMY under this id (inside an AgentProvider), so it can read it and act on it."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<InlineEdit\n  label=\"List name\"\n  size=\"title\"\n  value={name}\n  onSave={saveName}\n  validate={(v) => (v.trim() ? null : \"Give the list a name.\")}\n/>"
+  ],
+  "do": [
+    "Save on Enter and on leaving the field, and put it back on Escape. Say what went wrong under the field if a save fails.",
+    "Use it for one value. For several related values, use a form."
+  ],
+  "dont": [
+    "Add Save and Cancel buttons around a single value.",
+    "Make a whole card editable in place."
+  ],
+  "synonyms": [
+    "edit in place",
+    "click to edit",
+    "editable text"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "behaviors",
+    "field",
+    "behaviors-agent"
+  ]
+}

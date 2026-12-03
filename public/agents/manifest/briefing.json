@@ -1,0 +1,82 @@
+{
+  "name": "briefing",
+  "title": "Briefing",
+  "group": "AI: memory",
+  "kind": "component",
+  "description": "A briefing item's Acknowledge, and Dismiss with one-click reasons in place, each with Undo (doctrine §5.9; design system spec). Aggregate summarises a cluster: stats, rows with share bars, and what the rest add up to.",
+  "lead": "A briefing item a person can acknowledge or dismiss with a reason, and a cluster summarised.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/briefing/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/briefing.json",
+  "exports": [
+    {
+      "name": "BriefingActions",
+      "kind": "component",
+      "props": [
+        {
+          "name": "onAcknowledge",
+          "type": "() => void"
+        },
+        {
+          "name": "onDismiss",
+          "type": "(reason: string) => void"
+        },
+        {
+          "name": "onUndo",
+          "type": "() => void",
+          "optional": true,
+          "description": "Brings an acknowledged or dismissed item back."
+        },
+        {
+          "name": "reasons",
+          "type": "string[]",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Aggregate",
+      "kind": "component",
+      "props": [
+        {
+          "name": "stats",
+          "type": "{ value: string; label: string; }[]"
+        },
+        {
+          "name": "rows",
+          "type": "{ label: string; value: number; unit?: string | undefined; share: number; }[]"
+        },
+        {
+          "name": "more",
+          "type": "string",
+          "optional": true,
+          "description": "Required when rows are left out: what the rest add up to."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<BriefingActions onAcknowledge={ack} onDismiss={(reason) => dismiss(reason)} onUndo={restore} />\n<Aggregate stats={stats} rows={rows} more=\"+ 9 more topics · 24 asks combined\" />"
+  ],
+  "do": [
+    "Capture why something was dismissed."
+  ],
+  "dont": [
+    "Dismiss with no way back."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "toast"
+  ]
+}

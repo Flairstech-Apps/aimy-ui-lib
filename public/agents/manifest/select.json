@@ -1,0 +1,115 @@
+{
+  "name": "select",
+  "title": "Select",
+  "group": "Forms",
+  "kind": "component",
+  "description": "The only select control; never a native <select>. A pill with an inset ring that opens a raised panel; the chosen option is in the AI ink with a dot. Full keyboard model and typeahead. Opens and closes with transitions.dev menu dropdown (05). Use label when it is not inside a Field. Inside a Field it takes the text fields' height (same border, padding and line), so a row of fields shares one bottom edge; on its own it stays the 32px pill.",
+  "lead": "Choose one option from a list. The only select control in AiMY: never a native select.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/select/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/select.json",
+  "exports": [
+    {
+      "name": "Select",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name when the select is not inside a Field."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "optional": true,
+          "description": "Shows this part to AiMY under this id (inside an AgentProvider), so it can read it and act on it."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "SelectItem",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Select label=\"Owner\" value={owner} onValueChange={setOwner}>\n  <SelectItem value=\"engy\">Engy Hassan</SelectItem>\n  <SelectItem value=\"lina\">Lina Farouk</SelectItem>\n</Select>"
+  ],
+  "do": [
+    "Use a select for one choice from more than four options."
+  ],
+  "dont": [
+    "Use a select for two or three options. Use Segmented."
+  ],
+  "synonyms": [
+    "dropdown",
+    "picker",
+    "choose one",
+    "single select",
+    "drop down",
+    "options list"
+  ],
+  "instead": [
+    "segmented"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "field",
+    "select-primitive",
+    "behaviors-agent"
+  ]
+}

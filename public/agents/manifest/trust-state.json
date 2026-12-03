@@ -1,0 +1,59 @@
+{
+  "name": "trust-state",
+  "title": "Trust state",
+  "group": "AI: trust",
+  "kind": "component",
+  "description": "The trust condition of a source, on the source (Knowledge's statusBadge): current (No issues), outdated (Out of date), conflicting, draft, unowned, unused, superseded (also says Not in answers). Tone and words together; the title says why; a dot when a person set it by hand.",
+  "lead": "The condition of a source, said on the source in words and colour.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/trust-state/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/trust-state.json",
+  "exports": [
+    {
+      "name": "TrustState",
+      "kind": "component",
+      "props": [
+        {
+          "name": "status",
+          "type": "TrustStatus"
+        },
+        {
+          "name": "setByHand",
+          "type": "boolean",
+          "optional": true,
+          "description": "A person set it, rather than AiMY computing it."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "trustLabel",
+      "kind": "function",
+      "signature": "trustLabel(s: TrustStatus): string",
+      "description": "The words for a status, for places that need them without the badge."
+    }
+  ],
+  "examples": [
+    "<TrustState status=\"outdated\" />\n<TrustState status=\"current\" setByHand />"
+  ],
+  "do": [
+    "Show the status wherever the source is cited."
+  ],
+  "dont": [
+    "Hide a source's condition behind a hover."
+  ],
+  "synonyms": [
+    "trust",
+    "outdated",
+    "conflicting",
+    "source status"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "ai-types"
+  ]
+}

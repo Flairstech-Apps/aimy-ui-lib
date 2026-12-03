@@ -1,0 +1,65 @@
+{
+  "name": "checkpoint",
+  "title": "Checkpoint",
+  "group": "AI: conversation",
+  "kind": "component",
+  "description": "A point in the conversation to go back to: a hairline across the thread naming the moment, its time, and Go back to here (done at once, with Undo in a toast).",
+  "lead": "A point in the conversation to go back to.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/checkpoint/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/checkpoint.json",
+  "exports": [
+    {
+      "name": "Checkpoint",
+      "kind": "component",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "What the point is: \"Before AiMY changed 3 deals\"."
+        },
+        {
+          "name": "at",
+          "type": "number | Date",
+          "optional": true,
+          "description": "When it was saved."
+        },
+        {
+          "name": "onRestore",
+          "type": "() => void",
+          "optional": true,
+          "description": "Goes back; not needed for the current point."
+        },
+        {
+          "name": "current",
+          "type": "boolean",
+          "optional": true,
+          "description": "The point the conversation is at now: it can't go back to itself."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Checkpoint label=\"Before AiMY changed 3 deals\" at={savedAt} onRestore={() => restore(id)} />"
+  ],
+  "do": [
+    "Go back at once and offer Undo."
+  ],
+  "dont": [
+    "Ask \"Are you sure?\" before going back."
+  ],
+  "synonyms": [
+    "restore point",
+    "go back",
+    "rewind"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "name": "heatmap",
+  "title": "Heatmap",
+  "group": "Charts",
+  "kind": "component",
+  "description": "QA's goal-by-week grid: a row per goal, a column per period, each cell its score tinted by band, a coaching dot with its note, 'none' where there is no score. Bands are props and the key is drawn from them. Scrolls sideways before it squeezes.",
+  "lead": "Scores by goal and by week, so a weak week and a weak goal both stand out.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/heatmap/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/heatmap.json",
+  "exports": [
+    {
+      "name": "Heatmap",
+      "kind": "component",
+      "props": [
+        {
+          "name": "rows",
+          "type": "HeatmapRow[]"
+        },
+        {
+          "name": "columns",
+          "type": "string[]"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the grid for screen readers."
+        },
+        {
+          "name": "rowsLabel",
+          "type": "string",
+          "optional": true,
+          "description": "The caption over the row names."
+        },
+        {
+          "name": "bands",
+          "type": "{ ok: number; warn: number; }",
+          "optional": true,
+          "description": "At or above ok is good; at or above warn is borderline; under it is weak."
+        },
+        {
+          "name": "format",
+          "type": "(v: number) => string",
+          "optional": true
+        },
+        {
+          "name": "coachedLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Heatmap label=\"Quality by goal, last 12 weeks\" columns={weeks} bands={{ ok: 80, warn: 70 }}\n  rows={[{ name: \"Empathy and tone\", values: [66, 64, 68, 71], coached: { 3: \"Coaching, 14 Mar\" } }]} />"
+  ],
+  "do": [
+    "Say the band in the key with its numbers."
+  ],
+  "dont": [
+    "Use a colour scale with no numbers in the cells."
+  ],
+  "synonyms": [
+    "heat map",
+    "activity grid",
+    "calendar heatmap"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

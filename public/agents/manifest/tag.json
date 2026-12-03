@@ -1,0 +1,52 @@
+{
+  "name": "tag",
+  "title": "Tag",
+  "group": "Components",
+  "kind": "component",
+  "description": "A label for a state: a soft ground of the hue and the word in the readable ink, no edge (a label has a fill, a control has an edge). Tones neutral, ok, warn, err, info, ai, accent. Write the name of the state in sentence case, two words both capitalised: Meeting Set. Never colour alone.",
+  "lead": "The name of a state. A label has a fill and no edge, so it never looks like something to press. The word is always there; colour only backs it up.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tag/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/tag.json",
+  "exports": [
+    {
+      "name": "Tag",
+      "kind": "component",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"accent\" | \"ok\" | \"warn\" | \"err\" | \"neutral\" | \"info\" | \"ai\" | null",
+          "optional": true
+        }
+      ],
+      "inherits": 280
+    },
+    {
+      "name": "tagVariants",
+      "kind": "function",
+      "signature": "tagVariants(props?: (ConfigVariants<{ tone: { neutral: string; ok: string; warn: string; err: string; info: string; ai: string; accent: string; }; }> & ClassProp) | undefined): string"
+    }
+  ],
+  "examples": [
+    "<Tag tone=\"ok\">Meeting Set</Tag>\n<Tag tone=\"warn\">Needs reply</Tag>"
+  ],
+  "do": [
+    "Write the state as a name in sentence case: Meeting Set, Needs reply.",
+    "Pick the tone from the outcome: done is ok, wrong is err."
+  ],
+  "dont": [
+    "Set tags in capitals, or write a sentence in a tag.",
+    "Use colour to sort categories. Colour marks an outcome, not a kind."
+  ],
+  "synonyms": [
+    "pill",
+    "chip",
+    "badge",
+    "label",
+    "lozenge",
+    "status pill"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

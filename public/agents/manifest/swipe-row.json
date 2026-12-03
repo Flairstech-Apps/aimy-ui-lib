@@ -1,0 +1,66 @@
+{
+  "name": "swipe-row",
+  "title": "Swipe row",
+  "group": "Data display",
+  "kind": "component",
+  "description": "A row on a phone that slides to show an action behind it (archive, snooze), with fullSwipe to run it in one move. Tab reaches each action and slides the row open, so it is never pointer-only.",
+  "lead": "A row on a phone that slides to show an action behind it: archive a notification, snooze a task.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/swipe-row/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/swipe-row.json",
+  "exports": [
+    {
+      "name": "SwipeRow",
+      "kind": "component",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode"
+        },
+        {
+          "name": "leading",
+          "type": "SwipeAction",
+          "optional": true,
+          "description": "Shown on the left, revealed by swiping right."
+        },
+        {
+          "name": "trailing",
+          "type": "SwipeAction",
+          "optional": true,
+          "description": "Shown on the right, revealed by swiping left."
+        },
+        {
+          "name": "fullSwipe",
+          "type": "boolean",
+          "optional": true,
+          "description": "Swiping most of the way runs the action without a second tap."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<SwipeRow\n  leading={{ label: \"Snooze\", icon: <BellOff />, tone: \"warn\", onAction: snooze }}\n  trailing={{ label: \"Archive\", icon: <Archive />, tone: \"info\", onAction: archive }}\n>\n  <NotificationRow />\n</SwipeRow>"
+  ],
+  "do": [
+    "Put the same actions in the row's menu too: swiping is a shortcut, not the way.",
+    "Make destructive swipes undoable with a toast, and keep fullSwipe for actions Undo can take back."
+  ],
+  "dont": [
+    "Hide an action people need behind a swipe only.",
+    "Use fullSwipe for delete."
+  ],
+  "synonyms": [
+    "swipe actions",
+    "swipe to delete",
+    "mobile row actions"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "behaviors"
+  ]
+}

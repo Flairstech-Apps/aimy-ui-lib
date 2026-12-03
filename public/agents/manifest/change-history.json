@@ -1,0 +1,60 @@
+{
+  "name": "change-history",
+  "title": "Change history",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "One history of what changed on a screen and who changed it, AiMY or the person, each with Undo; Take back AiMY's changes undoes only AiMY's, newest first, leaving the person's edits. createChangeHistory, useChangeHistory.",
+  "lead": "What changed and who changed it, with Undo, and a way to take back only AiMY's changes.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/change-history/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/change-history.json",
+  "exports": [
+    {
+      "name": "ChangeHistory",
+      "kind": "component",
+      "props": [
+        {
+          "name": "history",
+          "type": "{ subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: st…"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "createChangeHistory",
+      "kind": "function",
+      "signature": "createChangeHistory(limit?: number): { subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: string): Promise<boolean>; undoAll(by: ChangeBy): Promise<number>; }",
+      "description": "A store of changes, newest first; record, undo one, or undo everything one side did."
+    },
+    {
+      "name": "useChangeHistory",
+      "kind": "function",
+      "signature": "useChangeHistory(history: { subscribe: (f: () => void) => () => undefined; list: () => Change[]; record(c: Omit<Change, \"at\" | \"id\"> & { at?: number | undefined; }): string; undo(id: string): Promise<boolean>; undoAll(by: ChangeBy): Promise<number>; }): Change[]",
+      "description": "The changes, live."
+    }
+  ],
+  "examples": [
+    "const history = createChangeHistory()\nhistory.record({ by: \"person\", label: \"Stage set to Negotiation\", undo: () => setStage(was) })\nconst bridge = createAgentBridge({ onActivity: (a) => a.status === \"done\" && a.by === \"aimy\" &&\n  history.record({ by: \"aimy\", label: a.sentence, undo: a.undo }) })\n<ChangeHistory history={history} />"
+  ],
+  "do": [
+    "Take back AiMY's changes without touching the person's own."
+  ],
+  "dont": [
+    "Undo everything to undo AiMY."
+  ],
+  "synonyms": [
+    "undo history",
+    "activity log",
+    "who changed what"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button",
+    "segmented",
+    "toast"
+  ]
+}

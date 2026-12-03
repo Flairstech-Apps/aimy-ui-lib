@@ -1,0 +1,74 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "group": "Containers & navigation",
+  "kind": "component",
+  "description": "A real tablist with arrow keys. size page (18px, counts, an ink bar: Sales view switcher) or section (14px, a hairline under the strip, a brand underline: Knowledge settings). The bar slides with transitions.dev tabs sliding (16). Use for views of one thing; not for moving between pages.",
+  "lead": "Views of one thing, side by side. The chosen one is underlined and the bar slides between them.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tabs/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/tabs.json",
+  "exports": [
+    {
+      "name": "Tabs",
+      "kind": "component",
+      "props": [
+        {
+          "name": "size",
+          "type": "Size",
+          "optional": true
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "optional": true,
+          "description": "Shows the tabs to AiMY under this id (inside an AgentProvider), so it can read which is open and open another."
+        }
+      ],
+      "inherits": 285
+    },
+    {
+      "name": "TabsList",
+      "kind": "component",
+      "props": [],
+      "inherits": 282
+    },
+    {
+      "name": "Tab",
+      "kind": "component",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "optional": true,
+          "description": "A count beside the label, such as how many records the view holds."
+        }
+      ],
+      "inherits": 291
+    },
+    {
+      "name": "TabPanel",
+      "kind": "component",
+      "props": [],
+      "inherits": 283
+    }
+  ],
+  "examples": [
+    "<Tabs defaultValue=\"contacts\" size=\"page\">\n  <TabsList aria-label=\"Views\">\n    <Tab value=\"contacts\" count={134}>Contacts</Tab>\n    <Tab value=\"calls\" count={12}>Calls</Tab>\n  </TabsList>\n  <TabPanel value=\"contacts\">…</TabPanel>\n  <TabPanel value=\"calls\">…</TabPanel>\n</Tabs>"
+  ],
+  "do": [
+    "Use tabs for views of the same records."
+  ],
+  "dont": [
+    "Use tabs to move between pages of the product. That is the topnav."
+  ],
+  "synonyms": [
+    "tab bar",
+    "tabbed view"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "behaviors",
+    "behaviors-agent"
+  ]
+}

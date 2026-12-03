@@ -1,0 +1,71 @@
+{
+  "name": "disclosure",
+  "title": "Disclosure",
+  "group": "Containers & navigation",
+  "kind": "component",
+  "description": "Show or hide one section in place: a header with an optional count and a chevron, the body sliding open with transitions.dev accordion (21). For bounded sections such as a call transcript; not for hiding open-ended data.",
+  "lead": "Show or hide one section in place.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/disclosure/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/disclosure.json",
+  "exports": [
+    {
+      "name": "Disclosure",
+      "kind": "component",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode"
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "optional": true,
+          "description": "A number after the title, such as how many lines are inside."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Disclosure title=\"Transcript\" count={lines.length}>\n  {lines.map(…)}\n</Disclosure>"
+  ],
+  "do": [
+    "Use it for a bounded section, like a transcript or a short list."
+  ],
+  "dont": [
+    "Hide open-ended data behind it. Give that its own place."
+  ],
+  "synonyms": [
+    "accordion",
+    "collapsible",
+    "expand collapse",
+    "show more"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

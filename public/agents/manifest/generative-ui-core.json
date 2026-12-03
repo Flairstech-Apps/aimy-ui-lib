@@ -1,0 +1,54 @@
+{
+  "name": "generative-ui-core",
+  "title": "Generative UI core",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "Checks a model's UI spec ({ type, props, children }) against a catalogue of parts and props, names what it leaves out, repairs half-streamed JSON so an answer can draw as it arrives, and writes the catalogue as a prompt (uiPrompt) and as a show_ui tool with a JSON Schema per part (showUiTool).",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/generative-ui/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/generative-ui-core.json",
+  "exports": [
+    {
+      "name": "checkUi",
+      "kind": "function",
+      "signature": "checkUi(spec: unknown, catalog: UiCatalog, options?: { partial?: boolean | undefined; maxNodes?: number | undefined; }): UiCheck",
+      "description": "Checks a spec against the catalogue. Returns the parts that can be drawn and, unless partial, a sentence for everything left out (send them back to the model so it can fix its answer). partial is for a spec still streaming: incomplete parts are skipped quietly."
+    },
+    {
+      "name": "parsePartialJson",
+      "kind": "function",
+      "signature": "parsePartialJson(text: string): unknown",
+      "description": "Parses JSON that is still arriving: closes the open string, drops a half-written key, number or literal, and closes open lists and objects. Returns undefined when nothing usable has arrived yet."
+    },
+    {
+      "name": "uiPrompt",
+      "kind": "function",
+      "signature": "uiPrompt(catalog: UiCatalog, name?: string): string",
+      "description": "The catalogue as text for a system prompt: what each part is for and its props."
+    },
+    {
+      "name": "uiSchema",
+      "kind": "function",
+      "signature": "uiSchema(catalog: UiCatalog): Record<string, unknown>",
+      "description": "The JSON Schema of a spec: one shape per part, children by reference."
+    },
+    {
+      "name": "showUiTool",
+      "kind": "function",
+      "signature": "showUiTool(catalog: UiCatalog, name?: string): { name: string; description: string; input_schema: { type: string; $defs: unknown; properties: { ui: { [x: string]: unknown; }; }; required: string[]; }; }",
+      "description": "A tool the model calls to answer with interface."
+    },
+    {
+      "name": "isObj",
+      "kind": "function",
+      "signature": "isObj(v: unknown): v is Record<string, unknown>",
+      "description": "Whether a value is a plain object (not null, not a list)."
+    }
+  ],
+  "examples": [
+    "import { showUiTool, uiPrompt } from \"@/lib/generative-ui\"\nimport { AIMY_UI } from \"@/components/generative-ui\"\n\n// with the request to your model\nsystem: uiPrompt(AIMY_UI)\ntools: [showUiTool(AIMY_UI)]"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": []
+}

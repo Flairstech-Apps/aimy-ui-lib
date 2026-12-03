@@ -1,0 +1,60 @@
+{
+  "name": "orb",
+  "title": "Orb",
+  "group": "AI: voice",
+  "kind": "component",
+  "description": "The Silk orb: hair-fine strands of light on a turning drum (ported from the products' voice.js). phase connecting, listening (your voice level swells it), thinking, speaking (breathes), muted (drains to grey), error. Fills its box; draws one still frame under reduced motion. Used by VoiceStage and NoteTaker. Its frame loop stops while it is off screen or the tab is hidden.",
+  "lead": "AiMY's presence in a voice conversation: strands of light that listen, think and answer.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/orb/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/orb.json",
+  "exports": [
+    {
+      "name": "Orb",
+      "kind": "component",
+      "description": "The Silk orb on its own. It fills its box; size the box.",
+      "props": [
+        {
+          "name": "phase",
+          "type": "VoicePhase",
+          "optional": true
+        },
+        {
+          "name": "level",
+          "type": "number",
+          "optional": true,
+          "description": "Your voice, 0 to 1. The orb only hears it while listening."
+        },
+        {
+          "name": "running",
+          "type": "boolean",
+          "optional": true,
+          "description": "False stops the frame loop. It also stops by itself while the orb is off screen or the tab is hidden."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<div className=\"size-72\">\n  <Orb phase={phase} level={micLevel} />\n</div>"
+  ],
+  "do": [
+    "Pair the orb with words that say what it is doing."
+  ],
+  "dont": [
+    "Use the orb as the only sign of a state."
+  ],
+  "synonyms": [
+    "voice orb",
+    "voice",
+    "audio visual"
+  ],
+  "dependsOn": [
+    "utils",
+    "use-voice",
+    "use-on-screen"
+  ]
+}

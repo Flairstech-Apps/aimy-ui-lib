@@ -1,0 +1,81 @@
+{
+  "name": "resizable-panels",
+  "title": "Resizable panels",
+  "group": "Containers & navigation",
+  "kind": "component",
+  "description": "Side-by-side or stacked panels with a handle between each pair: a hairline that turns brand on hover, drag and focus. Arrows (Shift for ten), Home and End resize from the keyboard; sizes are percentages inside each panel's minimum.",
+  "lead": "Side-by-side or stacked panels with a handle between each pair: a list beside its detail, a document beside AiMY.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/resizable-panels/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/resizable-panels.json",
+  "exports": [
+    {
+      "name": "ResizablePanels",
+      "kind": "component",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode"
+        },
+        {
+          "name": "direction",
+          "type": "\"vertical\" | \"horizontal\"",
+          "optional": true
+        },
+        {
+          "name": "defaultSizes",
+          "type": "number[]",
+          "optional": true,
+          "description": "Starting sizes in percent, one per panel. Default: equal."
+        },
+        {
+          "name": "sizes",
+          "type": "number[]",
+          "optional": true
+        },
+        {
+          "name": "onSizesChange",
+          "type": "(sizes: number[]) => void",
+          "optional": true
+        },
+        {
+          "name": "min",
+          "type": "number | number[]",
+          "optional": true,
+          "description": "Smallest size in percent, one per panel (or one for all). Default 10."
+        },
+        {
+          "name": "labels",
+          "type": "string[]",
+          "optional": true,
+          "description": "Names each handle for screen readers, from the panel before it: \"List\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<ResizablePanels defaultSizes={[35, 65]} min={[20, 40]} labels={[\"Contacts\", \"Contact\"]}>\n  <ContactList />\n  <ContactDetail />\n</ResizablePanels>"
+  ],
+  "do": [
+    "Set a minimum for every panel, so nothing can be squeezed past use.",
+    "Remember the sizes per person with onSizesChange."
+  ],
+  "dont": [
+    "Let a panel drag down to nothing. Give it a close button instead.",
+    "Reset people's sizes on every visit."
+  ],
+  "synonyms": [
+    "split view",
+    "splitter",
+    "resize panes"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "behaviors"
+  ]
+}

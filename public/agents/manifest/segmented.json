@@ -1,0 +1,91 @@
+{
+  "name": "segmented",
+  "title": "Segmented",
+  "group": "Forms",
+  "kind": "component",
+  "description": "Two to five mutually exclusive options in a pill, as a radiogroup: arrow keys move and choose. The highlight slides between options (transitions.dev 16). label names the group.",
+  "lead": "Two to five options where exactly one is on, all shown at once.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/segmented/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/segmented.json",
+  "exports": [
+    {
+      "name": "Segmented",
+      "kind": "component",
+      "props": [
+        {
+          "name": "options",
+          "type": "Option[]"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible name for the group, e.g. \"Show\"."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Sends the choice with a form under this name."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "optional": true,
+          "description": "Shows this part to AiMY under this id (inside an AgentProvider), so it can read it and choose."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Segmented label=\"Show\" value={range} onValueChange={setRange}\n  options={[{ value: \"day\", label: \"Day\" }, { value: \"week\", label: \"Week\" }]} />"
+  ],
+  "do": [
+    "Use it for a view or a filter with a few options."
+  ],
+  "dont": [
+    "Use it to move between pages. That is tabs."
+  ],
+  "synonyms": [
+    "toggle group",
+    "tabs as buttons",
+    "radio buttons",
+    "button group",
+    "two or three options"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "behaviors",
+    "behaviors-agent"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "activity",
+  "title": "Activity",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "What happened, who did it and when (Sales' activity rows): the subject, the outcome in its tone, then who and when, with the note under it. AiMY's actions say AiMY, never the person's name.",
+  "lead": "What happened, who did it and when. When AiMY did it, it says AiMY.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/activity/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/activity.json",
+  "exports": [
+    {
+      "name": "Activity",
+      "kind": "component",
+      "props": [
+        {
+          "name": "items",
+          "type": "ActivityItem[]"
+        },
+        {
+          "name": "onOpen",
+          "type": "(item: ActivityItem) => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Activity items={[{ id: \"1\", subject: \"Youssef Amin\", outcome: \"Moved to Needs reply\", by: \"aimy\", when: \"09:15\",\n  note: \"He asked for a callback after 3pm.\" }]} onOpen={open} />"
+  ],
+  "do": [
+    "Say AiMY when AiMY did it."
+  ],
+  "dont": [
+    "Log an automatic action under the person's name."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

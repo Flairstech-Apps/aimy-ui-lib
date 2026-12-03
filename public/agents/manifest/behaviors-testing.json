@@ -1,0 +1,89 @@
+{
+  "name": "behaviors-testing",
+  "title": "Behaviour testing kit",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "For unit tests with jsdom: press keys, press Tab the way a browser does, drag with the pointer, and check a part's ARIA, Tab stops and focus return. In a real browser, visualProblems measures what a person sees: icons against the capitals, pill heights, shared edges and baselines, overflow, text under 12px, targets under 24px, contrast. Problems come back as plain sentences.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/foundations/behaviors/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/behaviors-testing.json",
+  "exports": [
+    {
+      "name": "press",
+      "kind": "function",
+      "signature": "press(key: string, target?: Element | null, mods?: Mods): boolean",
+      "description": "Presses a key on an element (or whatever has focus): keydown, then keyup. Returns false if the keydown was prevented."
+    },
+    {
+      "name": "typeKeys",
+      "kind": "function",
+      "signature": "typeKeys(text: string, target?: Element | null | undefined): void",
+      "description": "Types characters one key at a time (typeahead, filters). For text fields, set the value with your testing library instead."
+    },
+    {
+      "name": "tab",
+      "kind": "function",
+      "signature": "tab(shift?: boolean): Element | null",
+      "description": "Presses Tab the way a browser would: the keydown goes to the focused element, and unless something prevented it, focus moves to the next tabbable in the document. jsdom doesn't move focus on Tab by itself."
+    },
+    {
+      "name": "pointer",
+      "kind": "function",
+      "signature": "pointer(type: \"pointercancel\" | \"pointerdown\" | \"pointermove\" | \"pointerup\", el: Element | Window, x: number, y: number, id?: number): void",
+      "description": "Sends one pointer event (pointerdown, pointermove, pointerup) at a point."
+    },
+    {
+      "name": "drag",
+      "kind": "function",
+      "signature": "drag(el: Element, from: { x: number; y: number; }, to: { x: number; y: number; }, steps?: number): void",
+      "description": "Drags from one point to another in steps: down on the element, moves and up on the window."
+    },
+    {
+      "name": "singleTabStopProblems",
+      "kind": "function",
+      "signature": "singleTabStopProblems(root: Element, name?: string): string[]",
+      "description": "Problems if a composite widget has more than one Tab stop (it should have exactly one)."
+    },
+    {
+      "name": "ariaProblems",
+      "kind": "function",
+      "signature": "ariaProblems(root: Element): string[]",
+      "description": "Checks the ARIA a role pattern needs, across everything inside root. Covers dialogs, menus, listboxes, comboboxes, tabs, trees, sliders and switches: the patterns AiMY parts use."
+    },
+    {
+      "name": "focusReturnProblems",
+      "kind": "function",
+      "signature": "focusReturnProblems(trigger: HTMLElement, open: () => void | Promise<void>, close: () => void | Promise<void>): Promise<string[]>",
+      "description": "Opens with `open`, closes with `close`, and reports where focus went."
+    },
+    {
+      "name": "tabStops",
+      "kind": "function",
+      "signature": "tabStops(root: Element): HTMLElement[]",
+      "description": "The elements Tab stops on inside root, in order."
+    },
+    {
+      "name": "visualProblems",
+      "kind": "function",
+      "signature": "visualProblems(root?: Element, options?: VisualAuditOptions): VisualProblem[]"
+    },
+    {
+      "name": "describeVisualProblems",
+      "kind": "function",
+      "signature": "describeVisualProblems(problems: VisualProblem[]): string[]",
+      "description": "The problems as lines for a report or a failing test."
+    }
+  ],
+  "examples": [
+    "import { press, tab, ariaProblems, singleTabStopProblems } from \"@/lib/behaviors-testing\"\n\npress(\"ArrowDown\")\nexpect(singleTabStopProblems(toolbar)).toEqual([])\nexpect(ariaProblems(container)).toEqual([])"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "a11y tests",
+    "aria problems",
+    "accessibility testing"
+  ],
+  "dependsOn": [
+    "behaviors"
+  ]
+}

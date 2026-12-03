@@ -1,0 +1,163 @@
+{
+  "name": "hover-card",
+  "title": "Hover card",
+  "group": "Containers & navigation",
+  "kind": "component",
+  "description": "A card on a chart mark that you can reach: it opens beside the mark after a short rest, stays open while the pointer travels into it, and closes a moment after it leaves, so an action inside can be pressed. A tap opens and closes it on touch; Tab goes into it from the mark when it has an action; Escape closes it. title, lines and one action. Use it only for what the mark doesn't already show.",
+  "lead": "A card on a chart mark that you can reach: it opens beside the mark, stays while you move into it, and holds one action.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/hover-card/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/hover-card.json",
+  "exports": [
+    {
+      "name": "HoverCard",
+      "kind": "component",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "lines",
+          "type": "ReactNode[]",
+          "optional": true
+        },
+        {
+          "name": "action",
+          "type": "HoverCardAction",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+          "description": "The mark: it opens the card and the card is placed against it."
+        },
+        {
+          "name": "side",
+          "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+          "optional": true
+        },
+        {
+          "name": "align",
+          "type": "\"end\" | \"start\" | \"center\"",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "openDelay",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "closeDelay",
+          "type": "number",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "HoverCardPanel",
+      "kind": "component",
+      "description": "The card itself, controlled, placed against its child.",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "lines",
+          "type": "ReactNode[]",
+          "optional": true
+        },
+        {
+          "name": "action",
+          "type": "HoverCardAction",
+          "optional": true
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void"
+        },
+        {
+          "name": "onHold",
+          "type": "() => void",
+          "description": "Called when the pointer enters or leaves the card, to keep it open while it is in use."
+        },
+        {
+          "name": "onRelease",
+          "type": "() => void"
+        },
+        {
+          "name": "children",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+          "description": "What the card is placed against: the mark, or a small anchor where the mark is."
+        },
+        {
+          "name": "side",
+          "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+          "optional": true
+        },
+        {
+          "name": "align",
+          "type": "\"end\" | \"start\" | \"center\"",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Names the card for screen readers when the title is not plain words."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "useHoverIntent",
+      "kind": "function",
+      "signature": "useHoverIntent({ openDelay, closeDelay }?: { openDelay?: number | undefined; closeDelay?: number | undefined; }): { open: boolean; setOpen: (v: boolean) => void; show: () => void; hide: () => void; hold: () => void; bind: { onPointerEnter: (e: PointerEvent<Element>) => void; onPointerLeave: (e: Poi…",
+      "description": "Open after a short rest, close after a short leave; one timer, so the latest intent wins."
+    }
+  ],
+  "examples": [
+    "<HoverCard title=\"Left the company, still listed\" lines={[\"14% of everyone with access\"]}\n  action={{ label: \"Remove their access\", onClick: () => open(\"off\") }}>\n  <span tabIndex={0} aria-label=\"Left the company, still listed: 4\" />\n</HoverCard>\n\n// A mark whose box is bigger than the mark (a ring's arc): the intent on the mark, the card on a small\n// anchor where the mark is. Donut does this.\nconst h = useHoverIntent()\n<path {...h.bind} />\n<HoverCardPanel open={h.open} onOpenChange={h.setOpen} onHold={h.hold} onRelease={h.hide} title=\"Fail\">\n  <span style={{ position: \"absolute\", left: \"72%\", top: \"18%\" }} />\n</HoverCardPanel>"
+  ],
+  "do": [
+    "Use a hover card only when it adds something the mark doesn't show: a share, a comparison, a label too long for the mark, or an action.",
+    "Give it one action at most, worded as what happens: Remove their access.",
+    "Use a Tooltip to name an icon; it closes when the pointer leaves."
+  ],
+  "dont": [
+    "Repeat the mark's own figure in a card: a bar that says 4 doesn't need a card that says 4.",
+    "Put a form or a list of choices in it; that is a Popover opened by a press.",
+    "Put anything to press in a Tooltip: it closes before the pointer gets there."
+  ],
+  "synonyms": [
+    "hover preview",
+    "chart hover",
+    "mark details",
+    "preview card"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "popover-primitive"
+  ]
+}

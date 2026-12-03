@@ -1,0 +1,119 @@
+{
+  "name": "candidate-profile",
+  "title": "Candidate profile",
+  "group": "Chat widgets",
+  "kind": "component",
+  "description": "One candidate in full inside a reply: header with the Fit badge, contact facts, About in three lines with Read all, work experience two jobs deep with Show all, skills, and Start outreach, Download CV, Add note.",
+  "lead": "One candidate in full, inside the reply, when the question is about them.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/candidate-profile/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/candidate-profile.json",
+  "exports": [
+    {
+      "name": "CandidateProfile",
+      "kind": "component",
+      "props": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "company",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "level",
+          "type": "string",
+          "optional": true,
+          "description": "Seniority: \"Junior\"."
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "match",
+          "type": "number",
+          "optional": true,
+          "description": "Match out of 100, shown as the Fit badge."
+        },
+        {
+          "name": "about",
+          "type": "string",
+          "optional": true,
+          "description": "About, the profile's summary."
+        },
+        {
+          "name": "experience",
+          "type": "ExperienceItem[]",
+          "optional": true
+        },
+        {
+          "name": "skills",
+          "type": "string[]",
+          "optional": true
+        },
+        {
+          "name": "onOutreach",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onDownloadCv",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onAddNote",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<WidgetFrame icon={<Briefcase />} title=\"Candidate profile\" meta={company}>\n  <CandidateProfile name={name} role={title} company={company} location={location}\n    level=\"Junior\" email={email} phone={phone} match={51} about={summary}\n    experience={jobs} skills={skills}\n    onOutreach={outreach} onDownloadCv={downloadCv} onAddNote={addNote} />\n</WidgetFrame>"
+  ],
+  "do": [
+    "Show About in three lines and two jobs, and open the rest in place.",
+    "Let long text wrap."
+  ],
+  "dont": [
+    "Print the whole CV into the thread.",
+    "Keep text on one line until it runs out of the card."
+  ],
+  "synonyms": [
+    "person profile",
+    "contact details",
+    "full profile"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "avatar",
+    "button",
+    "score",
+    "tag"
+  ]
+}

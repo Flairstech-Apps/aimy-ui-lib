@@ -1,0 +1,65 @@
+{
+  "name": "aimy-mark",
+  "title": "AimyMark",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "The AiMY logo: the mark alone (variant icon) or with the wordmark (variant lockup), path data verbatim from the canonical logo. Set --aimy-mark: currentColor on a brand-filled control to keep the mark legible.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/foundations/logo/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/aimy-mark.json",
+  "exports": [
+    {
+      "name": "AimyMark",
+      "kind": "component",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"icon\" | \"lockup\" | \"word\"",
+          "optional": true,
+          "description": "\"icon\" is the mark alone; \"lockup\" adds the AiMY wordmark; \"word\" is the wordmark alone, cropped to its letters, for a mark that lands first and is joined by its word (the decks' header)."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name. Pass an empty string when the mark sits beside the word \"AiMY\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MARK_ICON",
+      "kind": "value",
+      "type": "\"m84.2,6.76c1.09-2.9,3.26-3.67,6.2-3.46,3.04.21,6.12-.04,9.17.09,3.09.13,4.19,1.99,2.72,4.73-2.8,5.23-5.69,10.4-8.64,15…"
+    },
+    {
+      "name": "MARK_GRADIENT",
+      "kind": "value",
+      "type": "{ cx: number; cy: number; r: number; stops: [number, string][]; }",
+      "description": "The mark's own radial gradient, in the artwork's user space. The think-mark reads it so each particle keeps the colour of the petal it left."
+    },
+    {
+      "name": "MARK_BOX",
+      "kind": "value",
+      "type": "{ w: number; h: number; }",
+      "description": "The icon's viewBox."
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "ai icon",
+    "ai logo",
+    "sparkles",
+    "ai badge",
+    "brand mark",
+    "logo"
+  ],
+  "dependsOn": [
+    "utils"
+  ]
+}

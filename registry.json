@@ -219,6 +219,11 @@
           "target": "~/.claude/skills/aimy-ui/reference/components-also-in-the-registry.md"
         },
         {
+          "path": "starter/.claude/skills/aimy-ui/reference/components-libraries-and-hooks.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-ui/reference/components-libraries-and-hooks.md"
+        },
+        {
           "path": "starter/.agents/skills/aimy-ui/SKILL.md",
           "type": "registry:file",
           "target": "~/.agents/skills/aimy-ui/SKILL.md"
@@ -377,6 +382,11 @@
           "path": "starter/.agents/skills/aimy-ui/reference/components-also-in-the-registry.md",
           "type": "registry:file",
           "target": "~/.agents/skills/aimy-ui/reference/components-also-in-the-registry.md"
+        },
+        {
+          "path": "starter/.agents/skills/aimy-ui/reference/components-libraries-and-hooks.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/aimy-ui/reference/components-libraries-and-hooks.md"
         }
       ]
     },

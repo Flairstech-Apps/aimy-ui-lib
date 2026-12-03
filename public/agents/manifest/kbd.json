@@ -1,0 +1,41 @@
+{
+  "name": "kbd",
+  "title": "Kbd",
+  "group": "Components",
+  "kind": "component",
+  "description": "Key caps for a keyboard shortcut: <Kbd keys={[\"Ctrl\", \"K\"]} />.",
+  "lead": "Keys for a keyboard shortcut, as key caps.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/kbd/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/kbd.json",
+  "exports": [
+    {
+      "name": "Kbd",
+      "kind": "component",
+      "props": [
+        {
+          "name": "keys",
+          "type": "string[]"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Kbd keys={[\"Ctrl\", \"K\"]} />"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "keyboard shortcut",
+    "key",
+    "hotkey"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

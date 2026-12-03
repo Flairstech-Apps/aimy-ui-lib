@@ -1,0 +1,27 @@
+{
+  "name": "utils",
+  "title": "cn() class helper",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "Joins class names and resolves Tailwind conflicts so a className passed to any AiMY component overrides its defaults. Every AiMY component depends on it.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/utils.json",
+  "exports": [
+    {
+      "name": "cssDuration",
+      "kind": "function",
+      "signature": "cssDuration(name: string, fallback: number): number",
+      "description": "A duration token in milliseconds, read from the CSS as the transitions.dev snippets do, so timing has one source. Reads the unit: a minifier may write 2000ms as 2s, and parseFloat alone would take that as 2ms."
+    },
+    {
+      "name": "cn",
+      "kind": "function",
+      "signature": "cn(...inputs: ClassValue[]): string",
+      "description": "Join class names and let later Tailwind utilities override earlier ones."
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": []
+}

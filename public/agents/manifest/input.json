@@ -1,0 +1,47 @@
+{
+  "name": "input",
+  "title": "Input",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "A one-line text field. variant box (card ground, edge, 36px; the default) or line (an underline, for forms inside dialogs and AiMY panels). 16px text, brand focus. Put it in a Field.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/field/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/input.json",
+  "exports": [
+    {
+      "name": "Input",
+      "kind": "component",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"box\" | \"line\"",
+          "optional": true
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "optional": true,
+          "description": "Shows this field to AiMY under this id (inside an AgentProvider), so it can read it and fill it."
+        }
+      ],
+      "inherits": 310
+    }
+  ],
+  "examples": [
+    "<Field label=\"Contact name\" error={errors.name}>\n  <Input value={name} onChange={e => setName(e.target.value)} />\n</Field>\n<Field label=\"Notes\" help=\"AiMY drafts the reply from this.\" optional>\n  <Textarea rows={2} />\n</Field>\n\n// side by side: every box on a line starts at one height\n<FieldRow>\n  <Field label=\"Monthly base Gross (EGP)\"><Input /></Field>\n  <Field label=\"Paid days\" help=\"Of the 30 in the month.\"><Input /></Field>\n</FieldRow>\n<Field label=\"Auth token\">\n  <PasswordField secretName=\"the token\" />\n</Field>"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "text box",
+    "text field",
+    "textbox",
+    "form input"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "field",
+    "behaviors",
+    "behaviors-agent"
+  ]
+}

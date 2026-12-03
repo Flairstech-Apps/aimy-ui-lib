@@ -1,0 +1,45 @@
+{
+  "name": "ambient-background",
+  "title": "Background",
+  "group": "Shell",
+  "kind": "component",
+  "description": "The wash Sales and Knowledge draw behind the whole app: two ellipse glows on the ground, below every surface (fixed, z-index 0, no pointer), with each theme's own alphas, and the dark ground they are calibrated on (#171a1c). It never moves. AppShell draws it by default (ambient={false} turns it off); without the shell, put it first in <body>.",
+  "lead": "The wash Sales and Knowledge draw behind the whole app: two soft glows on the ground, under every surface.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/ambient-background/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/ambient-background.json",
+  "exports": [
+    {
+      "name": "AmbientBackground",
+      "kind": "component",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<AppShell topnav={…} ambient={false}>…</AppShell>",
+    "<body>\n  <AmbientBackground />\n  <div className=\"relative\">…</div>\n</body>"
+  ],
+  "do": [
+    "Draw it once, behind the whole app, and let every surface sit on it.",
+    "Keep it still. It is the ground, not a show."
+  ],
+  "dont": [
+    "Hang it on a card or a panel, or make anything depend on it being there.",
+    "Animate it, or lay a second glow over it."
+  ],
+  "synonyms": [
+    "background",
+    "glow",
+    "wash",
+    "gradient background"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

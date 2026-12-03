@@ -1,0 +1,46 @@
+{
+  "name": "score",
+  "title": "Score",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "A rating out of 100 with a three-bar meter (Knowledge's ICP Fit badge): high from 75, medium from 50, low below. For how well something matches; for how sure AiMY is about a fact, use Confidence.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/confidence/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/score.json",
+  "exports": [
+    {
+      "name": "Score",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "What is being scored, shown before the number: \"Fit\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Confidence level=\"old\" group=\"Company\" source=\"on LinkedIn\" checkedIn=\"March 2025\" onCheckAgain={recheck} />\n<Confidence level=\"gap\" group=\"Contact details\" missing={[\"a direct line\"]} onFindOut={research} />\n<Score value={82} label=\"Fit\" />"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "fit",
+    "match score",
+    "fit badge",
+    "percent match"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

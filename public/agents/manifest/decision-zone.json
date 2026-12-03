@@ -1,0 +1,86 @@
+{
+  "name": "decision-zone",
+  "title": "Decision zone",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "A proposal with operational consequences decided in place (design system spec): the question, its consequence and how long it stays reversible, Accept / Edit / Reject (edit required), Awaiting you, then what was decided and Undo.",
+  "lead": "A proposal with consequences, decided in place: Accept, Edit or Reject.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/decision-zone/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/decision-zone.json",
+  "exports": [
+    {
+      "name": "DecisionZone",
+      "kind": "component",
+      "props": [
+        {
+          "name": "prompt",
+          "type": "string"
+        },
+        {
+          "name": "consequence",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "meta",
+          "type": "string[]",
+          "optional": true
+        },
+        {
+          "name": "onAccept",
+          "type": "() => void"
+        },
+        {
+          "name": "onEdit",
+          "type": "() => void",
+          "description": "Required: a proposal you cannot edit is a proposal you can only take or leave."
+        },
+        {
+          "name": "onReject",
+          "type": "() => void"
+        },
+        {
+          "name": "editLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "accepted",
+          "type": "Outcome",
+          "description": "What it says once accepted, and the line under it."
+        },
+        {
+          "name": "rejected",
+          "type": "Outcome"
+        },
+        {
+          "name": "onUndo",
+          "type": "() => void",
+          "optional": true,
+          "description": "Takes an accepted decision back while it is still reversible."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<DecisionZone prompt=\"Apply the revised P1 SLA to 4 teams?\" consequence=\"Reversible for 24 hours.\"\n  onAccept={apply} onEdit={editValues} onReject={reject} onUndo={revert}\n  accepted={{ prompt: \"Revised P1 SLA applied to 4 teams.\" }} rejected={{ prompt: \"Proposal rejected.\" }} />"
+  ],
+  "do": [
+    "Say what happens and how long it stays reversible."
+  ],
+  "dont": [
+    "Offer only Accept and Reject."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button",
+    "work-state"
+  ]
+}

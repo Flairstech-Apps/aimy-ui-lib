@@ -1,0 +1,173 @@
+{
+  "name": "dialog",
+  "title": "Dialog",
+  "group": "Feedback & overlays",
+  "kind": "component",
+  "description": "Dialog: for ordered forms and changes with consequences, never to confirm what Undo can take back. Title, optional description, a scrolling body and an end-aligned footer; focus trapped, Escape closes, focus returns (transitions.dev modal, 06). TypeToConfirm: the last rung for destructive or governed changes: the named action stays disabled until the word or number is typed.",
+  "lead": "For an ordered form, or a change with consequences. Never to confirm something Undo can take back.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/dialog/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/dialog.json",
+  "exports": [
+    {
+      "name": "Dialog",
+      "kind": "component",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "DialogTrigger",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 290
+    },
+    {
+      "name": "DialogClose",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 290
+    },
+    {
+      "name": "DialogContent",
+      "kind": "component",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "One sentence under the title: what this changes."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The buttons, end-aligned in the footer. The primary action goes last."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"wide\"",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "TypeToConfirm",
+      "kind": "component",
+      "description": "The last rung of the confirmation ladder, for destructive or governed changes only: the action stays disabled until the word is typed (Knowledge's commit surface and its delete-records modal).",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "description": "What happens, in one sentence, including what can't be undone."
+        },
+        {
+          "name": "word",
+          "type": "string",
+          "description": "The word or number to type: \"delete\", \"1,284\". Matching ignores case, spaces and commas."
+        },
+        {
+          "name": "actionLabel",
+          "type": "string",
+          "description": "The destructive action, named: \"Delete 1,284 records\"."
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "What else this affects, shown above the field."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Dialog>\n  <DialogTrigger asChild><Button>Add a person</Button></DialogTrigger>\n  <DialogContent title=\"Add a person\" footer={<><DialogClose asChild><Button>Cancel</Button></DialogClose><Button variant=\"brand\">Add Lina</Button></>}>\n    …fields\n  </DialogContent>\n</Dialog>\n\n<TypeToConfirm open={open} onOpenChange={setOpen} title=\"Delete 1,284 records\"\n  description=\"This can't be undone.\" word=\"1,284\" actionLabel=\"Delete 1,284 records\" onConfirm={remove} />"
+  ],
+  "do": [
+    "Use type-to-confirm only for destructive or governed changes, and name the action: Delete 1,284 records."
+  ],
+  "dont": [
+    "Put a dialog in front of a reversible action."
+  ],
+  "synonyms": [
+    "modal",
+    "popup",
+    "lightbox",
+    "confirm dialog",
+    "type to confirm",
+    "alert dialog"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button",
+    "field",
+    "input",
+    "dialog-primitive"
+  ]
+}

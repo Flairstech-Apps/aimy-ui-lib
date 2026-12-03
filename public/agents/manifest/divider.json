@@ -1,0 +1,43 @@
+{
+  "name": "divider",
+  "title": "Divider",
+  "group": "Components",
+  "kind": "component",
+  "description": "A 1px rule in the edge colour, horizontal or vertical. With children it becomes a labelled section marker between two rules.",
+  "lead": "A 1px rule between groups. With a label it becomes a section marker.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/divider/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/divider.json",
+  "exports": [
+    {
+      "name": "Divider",
+      "kind": "component",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\"",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Divider />\n<Divider>Earlier</Divider>\n<Divider orientation=\"vertical\" />"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

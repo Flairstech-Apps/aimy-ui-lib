@@ -1,0 +1,76 @@
+{
+  "name": "agent-plan",
+  "title": "Agent plan",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "AiMY's own plan for a task of several steps (LangChain write_todos): how far it is in words with a thin bar, done items ticked in full ink, the one in progress turning, waiting ones numbered, a blocked item with its reason in warn ink, \"Making a plan\" before the list exists, and a mark when the plan came from an earlier request. Sits above AiMY's words in the canvas. With onChange, people steer it: move, take out (Undo) and add the steps AiMY hasn't started; planToTodos sends the list back.",
+  "lead": "AiMY's own plan for a task of several steps, and how far it has got.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-plan/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/agent-plan.json",
+  "exports": [
+    {
+      "name": "AgentPlan",
+      "kind": "component",
+      "props": [
+        {
+          "name": "items",
+          "type": "PlanItem[]"
+        },
+        {
+          "name": "planning",
+          "type": "boolean",
+          "optional": true,
+          "description": "True while AiMY is working; with no items yet, says it is making a plan."
+        },
+        {
+          "name": "earlier",
+          "type": "boolean",
+          "optional": true,
+          "description": "The plan came from an earlier request."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onChange",
+          "type": "(items: PlanItem[]) => void",
+          "optional": true,
+          "description": "Lets people move, take out and add the steps AiMY hasn't started. Called with the whole new list."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<AgentPlan items={planFromTodos(stream.values?.todos)} planning={stream.isLoading}\n  onChange={(next) => steer({ todos: planToTodos(next) })} />"
+  ],
+  "do": [
+    "One item in progress at a time; a blocked item stays open and says why.",
+    "Put it above AiMY's words in the canvas, and say when the plan is from an earlier request."
+  ],
+  "dont": [
+    "Tick a step that didn't finish, or strike through and fade the done ones.",
+    "Show a plan for a one-step answer, or in a side sheet."
+  ],
+  "synonyms": [
+    "todo list",
+    "plan",
+    "to dos",
+    "write_todos"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "progress",
+    "agent-run",
+    "icon-button",
+    "input",
+    "toast"
+  ]
+}

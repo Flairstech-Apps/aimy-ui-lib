@@ -1,0 +1,71 @@
+{
+  "name": "notification-center",
+  "title": "Notification center",
+  "group": "Shell",
+  "kind": "component",
+  "description": "The bell and Sales' panel: Needs you with the unread count and Mark all read; a row per thing with a severity dot beside its type in words, when, one sentence and one action; a question for AiMY at the foot. Read rows keep their ink (hollow dot, 'read'). Empty says so.",
+  "lead": "The bell and what it opens: what needs you, and the one thing to do about each.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/notification-center/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/notification-center.json",
+  "exports": [
+    {
+      "name": "NotificationCenter",
+      "kind": "component",
+      "props": [
+        {
+          "name": "items",
+          "type": "NotificationItem[]"
+        },
+        {
+          "name": "ping",
+          "type": "BellPing",
+          "optional": true,
+          "description": "Something just finished: the bell rings and says it (NotificationBell)."
+        },
+        {
+          "name": "onMarkAllRead",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onAsk",
+          "type": "() => void",
+          "optional": true,
+          "description": "The foot's question for AiMY."
+        },
+        {
+          "name": "askLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "description": "Called when the panel opens or closes."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<NotificationCenter items={[\n  { id: \"1\", type: \"Callback overdue\", when: \"09:40\", severity: 1, body: \"Youssef asked to be called after 3pm.\",\n    action: { label: \"Call Youssef\", onClick: call } },\n]} onMarkAllRead={readAll} onAsk={askAimy} ping={ping} />"
+  ],
+  "do": [
+    "Give each row the one thing to do about it."
+  ],
+  "dont": [
+    "Fade what has been read."
+  ],
+  "synonyms": [
+    "notifications",
+    "inbox",
+    "bell"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "notification-bell",
+    "aimy-mark",
+    "popover-primitive"
+  ]
+}

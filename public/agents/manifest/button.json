@@ -1,0 +1,70 @@
+{
+  "name": "button",
+  "title": "Button",
+  "group": "Components",
+  "kind": "component",
+  "description": "The AiMY button, a pill as both products draw it. Variants: brand (the one filled primary per surface, white words, the AiMY mark turns white), ghost (the quiet control: an edge, no fill; the default), accent (an action AiMY will take), ok, warn, err (tinted ground, readable ink), text (a quiet verb in the accent ink). Sizes sm 28, md 32, lg 40. loading shows a spinner and blocks clicks. Label every button with a verb; never Open or Learn more when the action has a name. Use asChild to style a router link.",
+  "lead": "A pill, as both products draw their buttons. One filled primary per surface; everything else is a quiet control with an edge. Every button is a verb.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/button/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/button.json",
+  "exports": [
+    {
+      "name": "Button",
+      "kind": "component",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | null",
+          "optional": true
+        },
+        {
+          "name": "variant",
+          "type": "\"accent\" | \"text\" | \"brand\" | \"ghost\" | \"ok\" | \"warn\" | \"err\" | null",
+          "optional": true
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true,
+          "description": "Render the child element (a link, say) with button styling."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": "Shows a spinner, keeps the label, and blocks clicks until done."
+        }
+      ],
+      "inherits": 290
+    },
+    {
+      "name": "buttonVariants",
+      "kind": "function",
+      "signature": "buttonVariants(props?: (ConfigVariants<{ variant: { brand: string; ghost: string; accent: string; ok: string; warn: string; err: string; text: string[]; }; size: { sm: string; md: string; lg: string; }; }> & ClassProp) | undefined): string"
+    }
+  ],
+  "examples": [
+    "<Button variant=\"brand\" onClick={send}>Send the follow-up</Button>\n<Button onClick={snooze}>Snooze a week</Button>\n<Button variant=\"brand\" loading={saving}>Save</Button>\n<Button asChild><Link href=\"/calls\">View the call</Link></Button>"
+  ],
+  "do": [
+    "Use one brand button per surface, for the main next step.",
+    "Name the action: Send the follow-up, Call back, Mark as won.",
+    "Act at once and offer Undo in a toast for a reversible action."
+  ],
+  "dont": [
+    "Fill several buttons on one surface. When everything shouts, nothing is the next step.",
+    "Write Open, Learn more, Click here or OK when the action has a real name.",
+    "Put a confirm dialog in front of something Undo can take back."
+  ],
+  "synonyms": [
+    "cta",
+    "action",
+    "submit",
+    "primary button",
+    "link button"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

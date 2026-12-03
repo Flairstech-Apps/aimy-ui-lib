@@ -1,0 +1,83 @@
+{
+  "name": "suggestion",
+  "title": "Suggestion",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "A change AiMY proposes, shown as a change (Knowledge's editor suggestion): old wording struck through, new wording after, Accept, Edit, Reject. Never applied silently; Edit makes the new wording editable and Accept applies what is there. pending shows the steps AiMY is on. Toasts Applied (with Undo) or Rejected.",
+  "lead": "A change AiMY proposes, shown as a change, with Accept, Edit and Reject. Never applied silently.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/suggestion/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/suggestion.json",
+  "exports": [
+    {
+      "name": "Suggestion",
+      "kind": "component",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "What the change is, in the head. Defaults to \"AiMY drafted this\" when there is no `before`."
+        },
+        {
+          "name": "before",
+          "type": "string",
+          "optional": true,
+          "description": "The current wording. Leave out for a new draft."
+        },
+        {
+          "name": "after",
+          "type": "string"
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "optional": true,
+          "description": "AiMY is still writing it: the steps it is on, under a placeholder."
+        },
+        {
+          "name": "onAccept",
+          "type": "(text: string, edited: boolean) => void",
+          "description": "Called with the text to apply, and whether the person edited it."
+        },
+        {
+          "name": "onReject",
+          "type": "() => void"
+        },
+        {
+          "name": "onUndo",
+          "type": "() => void",
+          "optional": true,
+          "description": "Takes an accepted change back."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Suggestion title=\"Tighten the refund rule\" before={current} after={proposed}\n  onAccept={(text, edited) => apply(text, edited)} onUndo={revert} onReject={keep} />"
+  ],
+  "do": [
+    "Show what changes, and let the person edit it before accepting."
+  ],
+  "dont": [
+    "Apply an AI change and tell them after."
+  ],
+  "synonyms": [
+    "ai suggestion",
+    "proposal",
+    "accept edit reject"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark",
+    "button",
+    "skeleton",
+    "thinking",
+    "toast"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "name": "scroll-dot",
+  "title": "Scroll dot",
+  "group": "Shell",
+  "kind": "component",
+  "description": "QA's scroll indicator, opt-in per scrolling area: a translucent accent dot in place of the native bar that trails a flame sized by scroll speed and lands with a squash when the scroll stops. Drag it to scroll; optionally click the rail to jump, and a Latest pill for threads.",
+  "lead": "QA's scroll indicator for one scrolling area: an accent dot in place of the bar, with a flame that grows with the speed and a landing when you stop.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/scroll-dot/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/scroll-dot.json",
+  "exports": [
+    {
+      "name": "ScrollDot",
+      "kind": "component",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Names the scrolling area for screen readers, which also makes it reachable with Tab."
+        },
+        {
+          "name": "track",
+          "type": "boolean",
+          "optional": true,
+          "description": "A click on the empty rail scrolls there."
+        },
+        {
+          "name": "latest",
+          "type": "boolean",
+          "optional": true,
+          "description": "Shows a Latest pill once scrolled up from the end, for threads."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Sizes the area: give it a height, or put it in a flex column."
+        },
+        {
+          "name": "innerClassName",
+          "type": "string",
+          "optional": true,
+          "description": "Classes for the scrolling element itself, e.g. its padding."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<ScrollDot label=\"Messages\" latest className=\"h-96\" innerClassName=\"p-4\">\n  {messages}\n</ScrollDot>\n\n<ScrollDot label=\"Calls to review\" track className=\"flex-1\">\n  {rows}\n</ScrollDot>"
+  ],
+  "do": [
+    "Use it on a single reading area: a thread, a feed, a long list."
+  ],
+  "dont": [
+    "Put it on an area that scrolls sideways too, such as a wide table; keep the bars there."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

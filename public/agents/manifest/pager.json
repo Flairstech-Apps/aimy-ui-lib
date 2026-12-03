@@ -1,0 +1,65 @@
+{
+  "name": "pager",
+  "title": "Pager",
+  "group": "Containers & navigation",
+  "kind": "component",
+  "description": "Paging in words: 1–15 of 134 contacts, page 1 of 9, with Back and Next text actions that say how many. One page reads: 134 contacts, all shown.",
+  "lead": "Where you are in a long list, in words, with Back and Next.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/pager/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/pager.json",
+  "exports": [
+    {
+      "name": "Pager",
+      "kind": "component",
+      "props": [
+        {
+          "name": "total",
+          "type": "number"
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "description": "1-based."
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "onPageChange",
+          "type": "(page: number) => void"
+        },
+        {
+          "name": "noun",
+          "type": "string",
+          "description": "What is being paged, plural: \"contacts\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Pager total={134} page={page} pageSize={15} noun=\"contacts\" onPageChange={setPage} />"
+  ],
+  "do": [
+    "Say the range and the total in words."
+  ],
+  "dont": [
+    "Show a strip of page numbers nobody can tell apart."
+  ],
+  "synonyms": [
+    "pagination",
+    "next page",
+    "page numbers"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button"
+  ]
+}

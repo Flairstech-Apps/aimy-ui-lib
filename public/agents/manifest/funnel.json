@@ -1,0 +1,75 @@
+{
+  "name": "funnel",
+  "title": "Funnel",
+  "group": "Charts",
+  "kind": "component",
+  "description": "Sales' funnel: a name, a pill bar and a right-aligned count a row. As a funnel every bar is a share of one whole, so the narrowing is the finding; as steps each row carries its own whole. Bars arrive together, never staggered.",
+  "lead": "How a group narrows step by step, as one shape.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/funnel/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/funnel.json",
+  "exports": [
+    {
+      "name": "Funnel",
+      "kind": "component",
+      "props": [
+        {
+          "name": "rows",
+          "type": "FunnelRow[]"
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "optional": true,
+          "description": "The whole every bar is a share of; the largest row if left out."
+        },
+        {
+          "name": "head",
+          "type": "{ name: string; n: string; }",
+          "optional": true,
+          "description": "Column captions over the names and the counts."
+        },
+        {
+          "name": "form",
+          "type": "\"funnel\" | \"steps\"",
+          "optional": true,
+          "description": "steps: each row its own whole, names at the regular weight."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the chart for screen readers."
+        },
+        {
+          "name": "arriving",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Funnel label=\"Where the 240 are\" head={{ name: \"Step\", n: \"People\" }} total={240} rows={[\n  { name: \"Called\", n: 187 }, { name: \"Meeting set\", n: 31, tone: \"ok\" },\n]} />"
+  ],
+  "do": [
+    "Let the bars arrive together."
+  ],
+  "dont": [
+    "Stagger the bars one after another."
+  ],
+  "synonyms": [
+    "funnel chart",
+    "pipeline",
+    "conversion",
+    "stages"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "hover-card"
+  ]
+}

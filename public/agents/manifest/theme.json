@@ -1,0 +1,16 @@
+{
+  "name": "theme",
+  "title": "AiMY theme",
+  "group": "Setup",
+  "kind": "style",
+  "description": "Install first. Adds the AiMY tokens (colour, type, spacing, radius, shadow, motion, layers), Poppins and JetBrains Mono, the transitions.dev snippets and base styles, and maps them to Tailwind v4 so classes read in AiMY's words (bg-card, text-ink, text-meta). Switches off Tailwind's own palette and type scale, so off-system values fail to build. Dark is the default; light is data-theme=\"light\". Installs the tokens package straight from this site, so it needs no .npmrc line.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/theme.json",
+  "exports": [],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": [
+    "utils"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "name": "feedback",
+  "title": "Confirmation & feedback",
+  "group": "Feedback & overlays",
+  "kind": "component",
+  "description": "The first rung of AiMY's confirmation ladder made easy. ActionButton shows its own progress (pending only when slow, a tick and the success word, a shake and the reason on failure) at a steady width. SaveStatus is the quiet Saving…, Saved, Couldn't save · Try again line beside anything that saves itself. useUndoable acts at once with a toast and Undo and, if the save behind fails, puts it back with Try again. With useOptimisticValue any part changes the moment the person acts.",
+  "lead": "What a person sees between pressing and done. Act at once and show the result; say what happened, with Undo; show progress only when it's slow enough to notice; and when something fails, put it back and say why, with Try again. A typed confirmation only for what can't be taken back, never a plain Are you sure?",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/feedback/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/feedback.json",
+  "exports": [
+    {
+      "name": "ActionButton",
+      "kind": "component",
+      "description": "A button that shows its own progress: a spinner and the pending words if the work is slow, a tick and the success words when it's done, and the failure under it (the button shakes once) with its label back for a retry. Its width holds still through every state.",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | null",
+          "optional": true
+        },
+        {
+          "name": "variant",
+          "type": "\"accent\" | \"text\" | \"brand\" | \"ghost\" | \"ok\" | \"warn\" | \"err\" | null",
+          "optional": true
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true,
+          "description": "Render the child element (a link, say) with button styling."
+        },
+        {
+          "name": "onAction",
+          "type": "() => unknown",
+          "description": "The work. Throw (reject) when it fails."
+        },
+        {
+          "name": "children",
+          "type": "string",
+          "description": "The verb: \"Save changes\"."
+        },
+        {
+          "name": "pendingLabel",
+          "type": "string",
+          "optional": true,
+          "description": "While it works: \"Saving\"."
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "optional": true,
+          "description": "When it worked: \"Saved\"."
+        },
+        {
+          "name": "save",
+          "type": "boolean",
+          "optional": true,
+          "description": "It saves something (failure words say \"save\")."
+        }
+      ],
+      "inherits": 288
+    },
+    {
+      "name": "SaveStatus",
+      "kind": "component",
+      "description": "The quiet line beside something that saves by itself (an optimistic edit, an autosaving form): Saving…, then Saved with a tick, then nothing; or what failed and Try again. Polite live region.",
+      "props": [
+        {
+          "name": "status",
+          "type": "\"saving\" | \"idle\" | \"saved\" | \"failed\""
+        },
+        {
+          "name": "error",
+          "type": "string | null",
+          "optional": true,
+          "description": "Why it failed, in a sentence."
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "useUndoable",
+      "kind": "function",
+      "signature": "useUndoable(): (a: UndoableAction) => void",
+      "description": "The first rung of the confirmation ladder as one call: the change shows at once, a toast says what happened with Undo, and the save runs behind. If the save fails, the change goes back and an error toast offers Try again."
+    }
+  ],
+  "examples": [
+    "// 1. Act at once, with Undo; the save behind can fail safely\nconst run = useUndoable()\nrun({ title: \"Archived Kestrel\", apply: () => archive(id), revert: () => restore(id), save: () => api.archive(id) })\n\n// 2. Any controlled part, optimistic\nconst order = useOptimisticValue(serverOrder, (next) => api.saveOrder(next), {\n  onError: (message, retry) => toast(\"Couldn't save the new order\", { tone: \"err\", sub: message, action: { label: \"Try again\", onClick: retry } }),\n})\n<SortableList items={order.shown} onReorder={order.set} … />\n<SaveStatus status={order.status} error={order.error} onRetry={() => order.set(order.shown)} />\n\n// 3. A button that reports on itself\n<ActionButton pendingLabel=\"Saving\" successLabel=\"Saved\" onAction={save}>Save changes</ActionButton>\n\n// Throw a UserFacingError when your message is already written for people;\n// anything else is put in AiMY's words for its kind (offline, timeout, conflict…)."
+  ],
+  "do": [
+    "Show the change the moment the person acts, and save behind it.",
+    "When a save fails, put the change back, say what failed and what is safe, and offer Try again.",
+    "Confirm with Undo after the fact; type to confirm only what can't be taken back."
+  ],
+  "dont": [
+    "Wait for the server before anything moves, with a spinner in place of the result.",
+    "Leave the failed change on screen as if it saved, or say only that something went wrong.",
+    "Ask Are you sure? before an action Undo could reverse."
+  ],
+  "synonyms": [
+    "optimistic update",
+    "undoable",
+    "save status",
+    "action button"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "behaviors",
+    "button",
+    "toast"
+  ]
+}

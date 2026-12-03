@@ -1,0 +1,38 @@
+{
+  "name": "use-theme",
+  "title": "useTheme",
+  "group": "Libraries and hooks",
+  "kind": "hook",
+  "description": "Reads and sets the AiMY theme (dark or light) on <html data-theme>, saved under the localStorage key aimy-ds-theme that every AiMY product uses. Pauses colour transitions for the swap. Also exports themeScript for the pre-paint script.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/use-theme.json",
+  "exports": [
+    {
+      "name": "useTheme",
+      "kind": "function",
+      "signature": "useTheme(): { theme: Theme; setTheme: (next: Theme) => void; toggle: () => void; }",
+      "description": "Reads and sets the AiMY theme. Colour transitions are paused for one frame during the swap."
+    },
+    {
+      "name": "THEME_KEY",
+      "kind": "value",
+      "type": "\"aimy-ds-theme\"",
+      "description": "The localStorage key every AiMY product already uses."
+    },
+    {
+      "name": "themeScript",
+      "kind": "value",
+      "type": "\"(function(){try{var t=localStorage.getItem(\\\"aimy-ds-theme\\\");document.documentElement.setAttribute(\\\"data-theme\\\",t==…",
+      "description": "Runs before first paint (put it in <head>) so a saved light theme never flashes dark. Dark is the default; light is <html data-theme=\"light\">."
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "dark mode",
+    "theme"
+  ],
+  "dependsOn": [
+    "theme-constants"
+  ]
+}

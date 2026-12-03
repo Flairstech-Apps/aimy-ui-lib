@@ -1,0 +1,83 @@
+{
+  "name": "action-review",
+  "title": "Action review",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "AiMY asks before it acts: an agent's human-in-the-loop interrupt as cards in the thread, one per action, each with what it will do as a question, the exact values, and the answers it allows: the action's own verb to go ahead, Change it (values become fields, JSON checked), Don't do it with what to do instead, or an answer for a question tool. A batch goes to AiMY together once every card is answered; answered cards fold into the record of who decided what. Never a modal or side sheet. With askedAt, it says how long AiMY has been waiting once that passes ten minutes.",
+  "lead": "AiMY asks before it acts: what it will do, exactly what it will send, and your answer, in the thread.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/action-review/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/action-review.json",
+  "exports": [
+    {
+      "name": "ActionReview",
+      "kind": "component",
+      "props": [
+        {
+          "name": "actions",
+          "type": "ReviewAction[]"
+        },
+        {
+          "name": "onSubmit",
+          "type": "(decisions: ReviewDecision[]) => void",
+          "description": "Called once, with one decision per action in order, when the last one is answered."
+        },
+        {
+          "name": "resolved",
+          "type": "ReviewDecision[]",
+          "optional": true,
+          "description": "Already answered (after a reload, or from history): shown as the record, read only."
+        },
+        {
+          "name": "resolvedBy",
+          "type": "string",
+          "optional": true,
+          "description": "Who answered and when, for the record: \"Nour · 14:06\"."
+        },
+        {
+          "name": "askedAt",
+          "type": "number | Date",
+          "optional": true,
+          "description": "When AiMY asked. After ten minutes the cards say how long AiMY has been waiting, since a run may sit paused for days."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "const actions = reviewFromInterrupt(stream.interrupt, (name) => WORDS[name])\n<ActionReview actions={actions}\n  onSubmit={(d) => stream.submit(null, { command: { resume: toResume(d, actions) } })} />"
+  ],
+  "do": [
+    "Ask as a question that names the action, with the action's own verb on the button: Send the email.",
+    "Offer only go ahead and don't for a risky action; let people change the values when that is safe.",
+    "Keep it in the thread, beside the work, and keep the answered card as the record."
+  ],
+  "dont": [
+    "Ask with a tool name and Approve, or with a plain Are you sure?",
+    "Offer an answer in place of running an action with side effects: AiMY would take the answer as its result.",
+    "Ask in a modal or a side sheet."
+  ],
+  "synonyms": [
+    "approve",
+    "approval",
+    "human in the loop",
+    "hitl",
+    "confirm action",
+    "ask before acting",
+    "interrupt"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark",
+    "button",
+    "checkbox",
+    "field",
+    "input",
+    "textarea",
+    "agent-run"
+  ]
+}

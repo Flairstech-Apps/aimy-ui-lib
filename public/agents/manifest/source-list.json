@@ -1,0 +1,52 @@
+{
+  "name": "source-list",
+  "title": "SourceList",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "The sources an answer stands on (Knowledge's sourceRow): number, kind, title, where it came from, trust state; a row opens the document. inline in the answer, or drawer under it ('What this answer stands on', opened from ResponseActions). Wraps to two lines below 520px rather than lose the title.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/citation/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/source-list.json",
+  "exports": [
+    {
+      "name": "SourceList",
+      "kind": "component",
+      "props": [
+        {
+          "name": "sources",
+          "type": "Source[]"
+        },
+        {
+          "name": "onOpen",
+          "type": "(source: Source) => void",
+          "optional": true
+        },
+        {
+          "name": "variant",
+          "type": "\"inline\" | \"drawer\"",
+          "optional": true,
+          "description": "\"inline\" in the answer; \"drawer\" under it, with its caption."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<p>Not once the licence is activated<Citation n={1} source={docs[0]} onFlag={flag} />.</p>\n<SourceList sources={docs} onOpen={openDoc} />\n<SourceList variant=\"drawer\" sources={docs} onOpen={openDoc} />\n<SourceLine>From your last 3 calls</SourceLine>"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "sources",
+    "references list"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "trust-state",
+    "ai-types"
+  ]
+}

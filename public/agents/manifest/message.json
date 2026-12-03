@@ -1,0 +1,92 @@
+{
+  "name": "message",
+  "title": "Message",
+  "group": "AI: conversation",
+  "kind": "component",
+  "description": "One conversation turn in Sales' shape: 16px text, 12px corners with the square one on the speaker's side. Your turn is a bubble up to 540px on the accent's dim ground beside your 28px round face. AiMY's turn has no mark, takes 95% of the thread from its left edge, and sits on the Knowledge gate's see-through ground. Surfaces in ai.css (.aimy-msg-bubble). status thinking shows the think-mark instead of a bubble; stopped keeps the text and says Stopped; failed says nothing was lost. `after` holds ResponseActions or follow-up Suggestions, starting where AiMY's bubble starts. Its before slot holds AiMY's plan, steps or reasoning summary above the words; status cut keeps a turn stopped by a length limit and says so, refused says plainly that AiMY can't help.",
+  "lead": "One turn in a conversation: who said it, and what.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/message/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/message.json",
+  "exports": [
+    {
+      "name": "Message",
+      "kind": "component",
+      "props": [
+        {
+          "name": "speaker",
+          "type": "Speaker"
+        },
+        {
+          "name": "status",
+          "type": "TurnStatus",
+          "optional": true
+        },
+        {
+          "name": "author",
+          "type": "Person",
+          "optional": true,
+          "description": "The person who asked (user turns)."
+        },
+        {
+          "name": "thinkingLabel",
+          "type": "string | string[]",
+          "optional": true,
+          "description": "What the think-mark says while AiMY works."
+        },
+        {
+          "name": "before",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Above AiMY's words: its plan, steps or reasoning summary."
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "optional": true,
+          "description": "The line under a cut, refused or failed turn, in place of the default."
+        },
+        {
+          "name": "after",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Under the bubble: actions, follow-ups, sources."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Message speaker=\"user\" author={me}>Who is due today?</Message>\n<Message speaker=\"aimy\" status={turn.status} thinkingLabel=\"Reading the record…\"\n  after={<ResponseActions text={turn.text} onRetry={retry} />}>\n  <StreamingText text={turn.text} streaming={turn.status === \"streaming\"} />\n</Message>\n\n// An agent run: its plan and reasoning above the words; how it ended from the finish reason.\n<Message speaker=\"aimy\" status={endedAs(reason).status} note={endedAs(reason).note}\n  before={<><AgentPlan items={plan} /><Reasoning text={summary} streaming={busy} /></>}>…</Message>"
+  ],
+  "do": [
+    "Show a stopped answer with what it had written.",
+    "Let AiMY's answer start on the thread's edge and take 95% of it."
+  ],
+  "dont": [
+    "Remove an answer the person stopped part way.",
+    "Put the AiMY mark beside AiMY's messages."
+  ],
+  "synonyms": [
+    "chat bubble",
+    "chat message",
+    "reply",
+    "assistant message",
+    "turn"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "avatar",
+    "thinking",
+    "ai-types"
+  ]
+}

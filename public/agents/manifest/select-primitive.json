@@ -1,0 +1,247 @@
+{
+  "name": "select-primitive",
+  "title": "Select primitive",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "Root, Trigger, Value, Icon, Portal, Content, Viewport, Item and ItemText for a select: opens by press or keys, arrows and typeahead inside, the chosen option shows on the trigger.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/select-primitive.json",
+  "exports": [
+    {
+      "name": "Root",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(v: string) => void",
+          "optional": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "dir",
+          "type": "\"rtl\" | \"ltr\"",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Trigger",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 290
+    },
+    {
+      "name": "Value",
+      "kind": "component",
+      "description": "The chosen option's text, or the placeholder.",
+      "props": [
+        {
+          "name": "placeholder",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ],
+      "inherits": 279
+    },
+    {
+      "name": "Icon",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 280
+    },
+    {
+      "name": "Portal",
+      "kind": "component",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "container",
+          "type": "Element | null",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "kind": "component",
+      "props": [
+        {
+          "name": "position",
+          "type": "\"popper\" | \"item-aligned\"",
+          "optional": true
+        },
+        {
+          "name": "side",
+          "type": "Side",
+          "optional": true
+        },
+        {
+          "name": "align",
+          "type": "Align",
+          "optional": true
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onCloseAutoFocus",
+          "type": "(e: Event) => void",
+          "optional": true
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "(e: KeyboardEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "(e: OutsideEvent) => void",
+          "optional": true
+        }
+      ],
+      "inherits": 279
+    },
+    {
+      "name": "Viewport",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 280
+    },
+    {
+      "name": "Item",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "textValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 280
+    },
+    {
+      "name": "ItemText",
+      "kind": "component",
+      "description": "The option's text: what the trigger shows when it is chosen.",
+      "props": [],
+      "inherits": 280
+    },
+    {
+      "name": "ItemIndicator",
+      "kind": "component",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "build a select"
+  ],
+  "dependsOn": [
+    "behaviors",
+    "popper-primitive"
+  ]
+}

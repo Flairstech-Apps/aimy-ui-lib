@@ -1,0 +1,421 @@
+{
+  "name": "document",
+  "title": "Document page",
+  "group": "Documents",
+  "kind": "component",
+  "description": "Knowledge's document page: the paper and the details beside it (one column below 1100px of its own width). The bar goes back, says whether changes are saved (SaveState), and hides or shows the details. DocHead holds a DocNotice (archived, replaced, out of date, with the way out), the DocByline (trust state, kind, owner, source with a link to the original, collection, DocVersions) and a note; DocTitle edits in place; VersionPreview says an old version is being read. DocRail holds DocInsights (AiMY noticed), RailBlocks you fold with RailActions, and DocRailFoot (Report a problem inline, Archive or Restore, Delete). DocComments mark and resolve reported problems. DocStart is a blank document's ways to start.",
+  "lead": "A document to read and keep right: its state, its history, the tools to write it, and the details beside it.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/document/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/document.json",
+  "exports": [
+    {
+      "name": "DocPage",
+      "kind": "component",
+      "props": [
+        {
+          "name": "back",
+          "type": "{ label: string; onClick: () => void; }"
+        },
+        {
+          "name": "end",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "On the right of the bar: SaveState, Publish."
+        },
+        {
+          "name": "rail",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The details beside the paper (DocRail)."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "SaveState",
+      "kind": "component",
+      "description": "Saved, or what to do about changes that aren't.",
+      "props": [
+        {
+          "name": "state",
+          "type": "\"saved\" | \"unsaved\""
+        },
+        {
+          "name": "savedAt",
+          "type": "string",
+          "optional": true,
+          "description": "When it was saved: \"09:12\". Leave out for \"Saved just now\"."
+        },
+        {
+          "name": "onSave",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onDiscard",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "publish",
+          "type": "{ onPublish: () => void; blockedBy?: string | undefined; }",
+          "optional": true,
+          "description": "A draft: Publish, or why it can't be yet (\"Add some content first\")."
+        }
+      ]
+    },
+    {
+      "name": "DocHead",
+      "kind": "component",
+      "description": "The notice, the byline and a note, over the title.",
+      "props": [
+        {
+          "name": "notice",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "byline",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "note",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "DocNotice",
+      "kind": "component",
+      "description": "What state the document is in, and the way out of it. Never a silent redirect.",
+      "props": [
+        {
+          "name": "kind",
+          "type": "\"outdated\" | \"archived\" | \"replaced\""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The sentence after the word; each kind has its own by default (\"out of date\" needs one)."
+        },
+        {
+          "name": "link",
+          "type": "{ label: string; onClick: () => void; }",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "DocByline",
+      "kind": "component",
+      "description": "Knowledge's byline: state, kind, owner, source, collection, versions.",
+      "props": [
+        {
+          "name": "status",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The trust state (TrustState), unless the notice already says it."
+        },
+        {
+          "name": "type",
+          "type": "{ icon?: ReactNode; label: string; }",
+          "optional": true
+        },
+        {
+          "name": "owner",
+          "type": "{ name?: string | undefined; onClick?: (() => void) | undefined; }",
+          "optional": true,
+          "description": "Who owns it; without a name it says \"Nobody owns it\"."
+        },
+        {
+          "name": "source",
+          "type": "{ label: string; href?: string | undefined; } | \"here\"",
+          "optional": true,
+          "description": "Where it came from: a link to the original, or written here."
+        },
+        {
+          "name": "collection",
+          "type": "{ name: string; onClick?: (() => void) | undefined; }",
+          "optional": true
+        },
+        {
+          "name": "versions",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "DocVersions."
+        }
+      ]
+    },
+    {
+      "name": "DocVersions",
+      "kind": "component",
+      "description": "The byline's versions: when it was updated and how many versions, opening the list.",
+      "props": [
+        {
+          "name": "updated",
+          "type": "string"
+        },
+        {
+          "name": "versions",
+          "type": "Version[]"
+        },
+        {
+          "name": "reading",
+          "type": "string",
+          "optional": true,
+          "description": "The version being read, if not the current one."
+        },
+        {
+          "name": "onOpen",
+          "type": "(v: Version) => void"
+        }
+      ]
+    },
+    {
+      "name": "VersionPreview",
+      "kind": "component",
+      "description": "Reading an old version: say so, and the ways back.",
+      "props": [
+        {
+          "name": "n",
+          "type": "number"
+        },
+        {
+          "name": "date",
+          "type": "string"
+        },
+        {
+          "name": "onRestore",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onBack",
+          "type": "() => void"
+        }
+      ]
+    },
+    {
+      "name": "DocTitle",
+      "kind": "component",
+      "description": "The title. Editable when `onChange` is given; Enter commits.",
+      "props": [
+        {
+          "name": "children",
+          "type": "string"
+        },
+        {
+          "name": "onChange",
+          "type": "(title: string) => void",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "DocStart",
+      "kind": "component",
+      "description": "A blank document: the ways to start.",
+      "props": [
+        {
+          "name": "draft",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "\"Draft with AiMY\" as a menu of what AiMY can write (an AiMenu with trigger=\"start\")."
+        },
+        {
+          "name": "onDraft",
+          "type": "() => void",
+          "optional": true,
+          "description": "Or \"Draft with AiMY\" as one action."
+        },
+        {
+          "name": "onFile",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onConnect",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "fine",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "DocComments",
+      "kind": "component",
+      "description": "The comments under the document; a reported problem is marked and can be resolved.",
+      "props": [
+        {
+          "name": "comments",
+          "type": "DocComment[]"
+        },
+        {
+          "name": "onAdd",
+          "type": "(text: string) => void"
+        },
+        {
+          "name": "onResolve",
+          "type": "(id: string) => void",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "DocRail",
+      "kind": "component",
+      "description": "The details beside the paper.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        },
+        {
+          "name": "foot",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "RailBlock",
+      "kind": "component",
+      "description": "A block of the rail you fold: \"What it is\", \"What it connects to\", \"Where it came from\".",
+      "props": [
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "RailAction",
+      "kind": "component",
+      "description": "A rail action: an outlined button, or a link out.",
+      "props": [
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "DocInsights",
+      "kind": "component",
+      "description": "\"AiMY noticed\": up to two things about this document, each with its next step.",
+      "props": [
+        {
+          "name": "items",
+          "type": "{ id: string; text: ReactNode; action: { label: string; onClick: () => void; }; }[]"
+        }
+      ]
+    },
+    {
+      "name": "DocRailFoot",
+      "kind": "component",
+      "description": "The rail's foot: Report a problem (inline, not a modal), Archive or Restore, Delete.",
+      "props": [
+        {
+          "name": "onReport",
+          "type": "(what: string) => void",
+          "optional": true,
+          "description": "Called with what is wrong. Leave out on a draft."
+        },
+        {
+          "name": "archived",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onArchive",
+          "type": "() => void",
+          "optional": true,
+          "description": "Hand these to a typed confirmation (ChangeReview with `word`)."
+        },
+        {
+          "name": "onRestore",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onDelete",
+          "type": "() => void",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<DocPage back={{ label: \"All documents\", onClick: close }}\n  end={<SaveState state={dirty ? \"unsaved\" : \"saved\"} savedAt=\"09:12\" onSave={save} onDiscard={discard} />}\n  rail={<DocRail foot={<DocRailFoot onReport={report} onArchive={confirmArchive} />}>\n    <RailBlock title=\"What it is\">…</RailBlock>\n  </DocRail>}>\n  <DocHead byline={<DocByline status={<TrustState status=\"outdated\" />} owner={{ name: \"Dana Whitfield\" }}\n    source={{ label: \"Confluence\", href }} versions={<DocVersions updated=\"12 Oct\" versions={versions} onOpen={read} />} />} />\n  <DocTitle onChange={rename}>Refunds on annual plans</DocTitle>\n  <DocEditor html={body} onChange={markDirty} onSelectionAction={propose} docActions={actions} onDocAction={propose} />\n  <DocComments comments={comments} onAdd={add} onResolve={resolve} />\n</DocPage>"
+  ],
+  "do": [
+    "Say the document's state and the way out of it."
+  ],
+  "dont": [
+    "Redirect from a replaced document without saying so."
+  ],
+  "synonyms": [
+    "doc",
+    "article",
+    "page"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark",
+    "button",
+    "input",
+    "textarea",
+    "version-list",
+    "popover-primitive"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "message-queue",
+  "title": "Message queue",
+  "group": "AI: conversation",
+  "kind": "component",
+  "description": "What a person sends while AiMY is still working waits above the composer (\"Sends after this run\"), each changeable, removable with Undo, or sent now after stopping the run; useMessageQueue sends them one per run when AiMY is free.",
+  "lead": "What a person sends while AiMY is still working waits its turn, and stays theirs to change.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/message-queue/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/message-queue.json",
+  "exports": [
+    {
+      "name": "QueuedMessages",
+      "kind": "component",
+      "props": [
+        {
+          "name": "queue",
+          "type": "{ items: Queued[]; add: (text: string) => void; edit: (id: string, text: string) => void; remove: (id: string) => void; restore: (all: Queued[]) => void; sendN…"
+        },
+        {
+          "name": "onSendNow",
+          "type": "(id: string) => void",
+          "optional": true,
+          "description": "Stops the run and sends this message now. Leave out to only queue."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "useMessageQueue",
+      "kind": "function",
+      "signature": "useMessageQueue(busy: boolean, send: (text: string) => void): { items: Queued[]; add: (text: string) => void; edit: (id: string, text: string) => void; remove: (id: string) => void; restore: (all: Queued[]) => void; sendNow: (id: string) => void; }",
+      "description": "Holds what the person sends while AiMY works, and sends it, one per run, when AiMY is free."
+    }
+  ],
+  "examples": [
+    "const queue = useMessageQueue(stream.isLoading, ask)\n<QueuedMessages queue={queue} onSendNow={(id) => { stream.stop(); queue.sendNow(id) }} />\n<Composer onSubmit={(t) => (stream.isLoading ? queue.add(t) : ask(t))} generating={stream.isLoading} />"
+  ],
+  "do": [
+    "Keep the composer open while AiMY works, and say what waits: \"Sends after this run\".",
+    "Send waiting messages one per run, in the order they were written."
+  ],
+  "dont": [
+    "Block typing until the run ends, or drop what was typed.",
+    "Send them all at once into a run that is still going."
+  ],
+  "synonyms": [
+    "queued messages",
+    "send after",
+    "steer"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "icon-button",
+    "input",
+    "toast"
+  ]
+}

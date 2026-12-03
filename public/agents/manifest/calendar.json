@@ -1,0 +1,61 @@
+{
+  "name": "calendar",
+  "title": "Calendar",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "A month grid, single day or range, weeks from Monday: today outlined, the choice in the accent, a range on an accent wash. Arrow keys, Home, End, Page Up and Down. disableFuture for filters on past activity.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/date-picker/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/calendar.json",
+  "exports": [
+    {
+      "name": "Calendar",
+      "kind": "component",
+      "props": [
+        {
+          "name": "mode",
+          "type": "\"single\" | \"range\"",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "Date | DateRange",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(d: Date) => void) | ((r: DateRange) => void",
+          "optional": true
+        },
+        {
+          "name": "disableFuture",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "today",
+          "type": "Date",
+          "optional": true,
+          "description": "Today, for a server-rendered page: pass the person's day so the server and the browser agree on it (as Diary takes it). The browser's clock by default."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<DatePicker label=\"Created\" value={range} onValueChange={setRange}\n  presets={[{ label: \"Last 7 days\", range: { from: weekAgo, to: today } }]} />\n<Calendar value={day} onValueChange={setDay} />"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "month view",
+    "date grid"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

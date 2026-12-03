@@ -1,0 +1,72 @@
+{
+  "name": "chapters-deck",
+  "title": "Chapters deck",
+  "group": "Presentations",
+  "kind": "component",
+  "description": "A presentation organised by topic, not by date: a proposal, a plan, a pitch, a training. The talk is split into parts, each opening with a divider; the agenda is built from them and kept on screen in a glass rail whose light glides to each new part. Ten kinds of slide: cover, agenda, part, statement, points, figures, before and after, quote, choice, close. Pass a story: cover, two to five parts (title, holds, slides), close; check it with chaptersProblems.",
+  "lead": "A presentation organised by topic, not by date: a proposal, a plan, a pitch, a training. The talk is split into parts; the agenda is built from them and stays on screen in a glass rail, its light gliding to each new part.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/chapters-deck/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/chapters-deck.json",
+  "exports": [
+    {
+      "name": "ChaptersDeck",
+      "kind": "component",
+      "description": "A talk organised by topic (a proposal, a plan, a pitch, a training): parts with a divider each, an agenda built from them and kept on screen in a glass rail, and ten kinds of slide.",
+      "props": [
+        {
+          "name": "story",
+          "type": "ChaptersStory"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onProblems",
+          "type": "(problems: string[]) => void",
+          "optional": true,
+          "description": "Gets what chaptersProblems finds and what runs over on the drawn slides. Without it they go to the console in development."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "chaptersSlides",
+      "kind": "function",
+      "signature": "chaptersSlides(story: ChaptersStory): Flat[]",
+      "description": "Every slide in order: the cover, the agenda, each part's divider and slides, the close."
+    },
+    {
+      "name": "chaptersProblems",
+      "kind": "function",
+      "signature": "chaptersProblems(story: ChaptersStory): string[]",
+      "description": "What is wrong with a talk before it is drawn, in sentences an agent can act on. The deck also measures every slide once it is drawn and sets long words smaller until they fit, saying what to cut."
+    }
+  ],
+  "examples": [
+    "<ChaptersDeck\n  story={{\n    cover: { kicker: \"Proposal · Customer Support\", title: \"Give Support answers in seconds, not minutes.\", when: \"3 December 2026\" },\n    parts: [\n      {\n        title: \"Why now\",\n        holds: \"What searching costs us today\",\n        slides: [\n          { kind: \"statement\", title: \"Agents spend a third of every call looking for the answer.\" },\n          { kind: \"figures\", title: \"What searching costs today\", figures: [{ value: 11, suffix: \"min\", means: \"to answer, against the 7-minute target\" }] },\n        ],\n      },\n      {\n        title: \"The decision\",\n        slides: [{ kind: \"choice\", title: \"Two ways to roll it out\", options: [\n          { name: \"Everyone in January\", lines: [\"All 60 agents on 12 January\"] },\n          { name: \"Tier 1 first\", recommended: true, lines: [\"Tier 1 on 12 January, tier 2 in February\"] },\n        ] }],\n      },\n    ],\n    close: { title: \"Answers in\", turn: \"seconds.\", action: { label: \"Approve the rollout\" } },\n  }}\n/>"
+  ],
+  "do": [
+    "Title each slide with its point: “Agents spend a third of every call looking for the answer.”",
+    "Recommend one option on a choice slide, and say why in the notes."
+  ],
+  "dont": [
+    "Title slides with topics (“The problem”, “Results”), or put a bulleted list on one.",
+    "Show three or more options, or none marked, and leave the room to work it out."
+  ],
+  "synonyms": [
+    "slides",
+    "proposal deck",
+    "pitch",
+    "training deck"
+  ],
+  "dependsOn": [
+    "deck",
+    "utils"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "name": "journey",
+  "title": "Journey",
+  "group": "Data display",
+  "kind": "component",
+  "description": "Sales' story of a contact, left to right: a filled dot in the tone of how each step went, joined by a line, and the last step an open ring with a halo, where they stand now. A long story keeps its first step and its last ones, with the stretch between said in words on a dashed line. Wraps, never scrolls. Use Timeline for one record's full history.",
+  "lead": "How someone got where they are, left to right: each step that happened, and where they stand now.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/journey/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/journey.json",
+  "exports": [
+    {
+      "name": "Journey",
+      "kind": "component",
+      "props": [
+        {
+          "name": "steps",
+          "type": "JourneyStep[]"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the story for screen readers: \"How Dana got here\"."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "At most this many steps are drawn: the first, the stretch between said in words, and the last ones."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "trimJourney",
+      "kind": "function",
+      "signature": "trimJourney(steps: JourneyStep[], max?: number): Shown[]",
+      "description": "Sales' storyTrim: the first step, the hidden stretch in words, and the last max - 2."
+    }
+  ],
+  "examples": [
+    "<Journey label=\"How Dana got here\" steps={[\n  { label: \"Already a contact\", detail: \"from the start\" },\n  { label: \"First called\", detail: \"11 Jul · Engy\" },\n  { label: \"Callback\", detail: \"24 Oct\", tone: \"warn\" },\n  { label: \"Answered\", detail: \"12 Nov\", tone: \"ok\" },\n]} />"
+  ],
+  "do": [
+    "Give every step when it happened and, where it matters, who did it: 11 Jul · Engy.",
+    "Keep it to six steps; let the stretch between say how many it hides."
+  ],
+  "dont": [
+    "Draw steps with no date, so the strip is a stepper nobody stepped through.",
+    "Scroll a long story sideways inside a page that scrolls."
+  ],
+  "synonyms": [
+    "steps",
+    "stepper",
+    "progress steps",
+    "wizard steps"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "work-state",
+  "title": "Work state",
+  "group": "AI: actions",
+  "kind": "component",
+  "description": "Where a surfaced item stands, required on every item (doctrine §2.3): detected (Found), recommended (Suggested), drafted (Drafted), staged (Awaiting you), completed (Done), failed (Stopped). Sales' pill; a specific label may replace the word, never the state.",
+  "lead": "Where every item AiMY surfaces stands: noticed, suggested, written, waiting on you, done, or stopped.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/work-state/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/work-state.json",
+  "exports": [
+    {
+      "name": "WorkState",
+      "kind": "component",
+      "props": [
+        {
+          "name": "state",
+          "type": "WorkStateValue"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "workStateLabel",
+      "kind": "function",
+      "signature": "workStateLabel(s: WorkStateValue): string"
+    }
+  ],
+  "examples": [
+    "<WorkState state=\"staged\" />\n<WorkState state=\"detected\" label=\"Read off the record\" />"
+  ],
+  "do": [
+    "Put a work state on every item AiMY surfaces."
+  ],
+  "dont": [
+    "Show an AI item with no state, or merge two states into one."
+  ],
+  "synonyms": [
+    "status",
+    "detected",
+    "drafted",
+    "staged"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "ai-types"
+  ]
+}

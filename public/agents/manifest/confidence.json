@@ -1,0 +1,85 @@
+{
+  "name": "confidence",
+  "title": "Confidence & score",
+  "group": "AI: trust",
+  "kind": "component",
+  "description": "How sure AiMY is about a group of facts, in words, with why (Sales' .b-conf): ok (a check), old (May be out of date, Check again), gap (Partly known), none (Not known yet, Find out more), busy (Checking again). The explanation says where the facts came from and when. Not a score: use Score for ratings.",
+  "lead": "How sure AiMY is about a fact, in words that say what limits it; and, separately, how well something scores.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/confidence/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/confidence.json",
+  "exports": [
+    {
+      "name": "Confidence",
+      "kind": "component",
+      "props": [
+        {
+          "name": "level",
+          "type": "ConfidenceLevel"
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "description": "The group of facts: \"Company\", \"Role\"."
+        },
+        {
+          "name": "when",
+          "type": "string",
+          "optional": true,
+          "description": "When they were last checked, in words: \"3 weeks ago\"."
+        },
+        {
+          "name": "checkedIn",
+          "type": "string",
+          "optional": true,
+          "description": "For \"old\": the month it was last checked, \"March 2025\"."
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "optional": true,
+          "description": "Where they came from: \"on LinkedIn\", \"in the company register\"."
+        },
+        {
+          "name": "missing",
+          "type": "string[]",
+          "optional": true,
+          "description": "For \"gap\" and \"none\": what AiMY has not found yet."
+        },
+        {
+          "name": "onCheckAgain",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onFindOut",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Confidence level=\"old\" group=\"Company\" source=\"on LinkedIn\" checkedIn=\"March 2025\" onCheckAgain={recheck} />\n<Confidence level=\"gap\" group=\"Contact details\" missing={[\"a direct line\"]} onFindOut={research} />\n<Score value={82} label=\"Fit\" />"
+  ],
+  "do": [
+    "Say what limits a fact: May be out of date. Last checked March 2025."
+  ],
+  "dont": [
+    "Show Low confidence with no reason."
+  ],
+  "synonyms": [
+    "certainty",
+    "how sure",
+    "confidence score"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "button"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "name": "tree",
+  "title": "Tree",
+  "group": "Data display",
+  "kind": "component",
+  "description": "Nested items you open and close (folders, teams, collections). One Tab stop; arrows, Right to open or step in, Left to close or step out, * for siblings, letters to jump. Single choice on the brand wash, or checkable rows whose folders show all, some or none.",
+  "lead": "Nested items you open and close: collections in a knowledge base, folders and files, a team under a department.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/tree/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/tree.json",
+  "exports": [
+    {
+      "name": "Tree",
+      "kind": "component",
+      "props": [
+        {
+          "name": "items",
+          "type": "TreeItem[]"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the tree for screen readers: \"Collections\"."
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "string[]",
+          "optional": true
+        },
+        {
+          "name": "selected",
+          "type": "string | null",
+          "optional": true,
+          "description": "The chosen row (single choice)."
+        },
+        {
+          "name": "onSelect",
+          "type": "(id: string) => void",
+          "optional": true
+        },
+        {
+          "name": "checkable",
+          "type": "boolean",
+          "optional": true,
+          "description": "Shows a box on every row; a folder's box checks or clears everything inside."
+        },
+        {
+          "name": "checked",
+          "type": "string[]",
+          "optional": true,
+          "description": "Checked leaves (folders work theirs out)."
+        },
+        {
+          "name": "defaultChecked",
+          "type": "string[]",
+          "optional": true
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(leaves: string[]) => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "optional": true,
+          "description": "Shows this part to AiMY under this id (inside an AgentProvider), so it can read it and act on it."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Tree\n  label=\"Collections\"\n  items={[{ id: \"policies\", label: \"Policies\", children: [{ id: \"leave\", label: \"Leave and holidays\" }] }]}\n  selected={selected}\n  onSelect={setSelected}\n/>"
+  ],
+  "do": [
+    "Give folders a count or date in meta when it helps people choose where to look.",
+    "Use checkable for choosing many (what AiMY may read), single choice for navigating."
+  ],
+  "dont": [
+    "Nest deeper than four levels. Flatten, or split into a second view.",
+    "Mix both: a row that both opens a page and has a box."
+  ],
+  "synonyms": [
+    "tree view",
+    "folders",
+    "hierarchy",
+    "nested list",
+    "outline"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "behaviors",
+    "behaviors-agent"
+  ]
+}

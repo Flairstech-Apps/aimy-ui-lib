@@ -1,0 +1,65 @@
+{
+  "name": "ag-ui",
+  "title": "AG-UI",
+  "group": "AI: standards",
+  "kind": "lib",
+  "description": "AG-UI (CopilotKit's open agent-to-app protocol) folded into the shapes the AI parts read: useAgUiRun / agUiReducer take every event (runs, text, reasoning, tool calls with streamed args, state snapshots and JSON Patch deltas, activities, steps, subagents, interrupts, custom events) and give messages, reasoning, tool calls, the agent's state (its plan), helpers and how the run ended. Reads SCREAMING_SNAKE or PascalCase names and the old THINKING_* ones.",
+  "lead": "The open agent-to-app protocol, read into the plan, steps, reasoning and answer the AI parts show.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/ag-ui/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/ag-ui.json",
+  "exports": [
+    {
+      "name": "useAgUiRun",
+      "kind": "function",
+      "signature": "useAgUiRun(): { state: AgUiState; apply: (event: unknown) => void; }",
+      "description": "Folds AG-UI events as they arrive."
+    },
+    {
+      "name": "agUiReducer",
+      "kind": "function",
+      "signature": "agUiReducer(s: AgUiState, e: Ev): AgUiState"
+    },
+    {
+      "name": "agUiAnswer",
+      "kind": "function",
+      "signature": "agUiAnswer(s: AgUiState): { text: string; reasoning: string; }",
+      "description": "The text of the newest assistant message, and its reasoning summary."
+    },
+    {
+      "name": "applyJsonPatch",
+      "kind": "function",
+      "signature": "applyJsonPatch<T>(doc: T, patch: unknown): T",
+      "description": "RFC 6902 JSON Patch (add, replace, remove, move, copy, test), applied to a copy."
+    },
+    {
+      "name": "AG_UI_START",
+      "kind": "value",
+      "type": "AgUiState"
+    },
+    {
+      "name": "agUiType",
+      "kind": "function",
+      "signature": "agUiType(t: unknown): string",
+      "description": "RUN_STARTED, RunStarted and runStarted all read as RUN_STARTED; THINKING_* reads as REASONING_*."
+    }
+  ],
+  "examples": [
+    "const run = useAgUiRun()\nagent.subscribe({ onEvent: ({ event }) => run.apply(event) })   // @ag-ui/client's AgentSubscriber; CopilotKit, any AG-UI agent\nconst { text, reasoning } = agUiAnswer(run.state)\n<Message speaker=\"aimy\" status={run.state.status === \"running\" ? \"streaming\" : \"done\"}\n  before={<><AgentPlan items={planFromTodos(run.state.state.todos)} /><Reasoning text={reasoning} streaming={run.state.status === \"running\"} /><ToolResults calls={run.state.toolCalls} /></>}>\n  <StreamingText text={text} />\n</Message>"
+  ],
+  "do": [
+    "Read the plan from the agent's shared state, and interrupts from how the run finished."
+  ],
+  "dont": [
+    "Poll the agent, or parse its text for a plan."
+  ],
+  "synonyms": [
+    "ag-ui",
+    "agui",
+    "copilotkit",
+    "agent events",
+    "event stream"
+  ],
+  "dependsOn": [
+    "agent-run"
+  ]
+}

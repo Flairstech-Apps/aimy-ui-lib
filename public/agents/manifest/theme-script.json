@@ -1,0 +1,24 @@
+{
+  "name": "theme-script",
+  "title": "ThemeScript",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "Put inside <head>. Applies the saved theme before first paint so a light-theme user never sees a dark flash.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/theme-script.json",
+  "exports": [
+    {
+      "name": "ThemeScript",
+      "kind": "component",
+      "description": "Place inside <head>. Applies the saved theme before first paint. In a Vite or plain HTML app, paste themeScript into index.html instead. In the Next.js App Router, React 19 warns when a component renders a <script>; use next/script there: <Script id=\"aimy-theme\" strategy=\"beforeInteractive\">{themeS…",
+      "props": []
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": [
+    "use-theme",
+    "theme-constants"
+  ]
+}

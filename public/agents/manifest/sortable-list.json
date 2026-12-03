@@ -1,0 +1,80 @@
+{
+  "name": "sortable-list",
+  "title": "Sortable list",
+  "group": "Data display",
+  "kind": "component",
+  "description": "A list people put in their own order. Drag a row's grip, or focus it and press Space, the arrows, Space; Escape puts it back; every step is announced. The moving row lifts and the others make room; the page scrolls near its edges.",
+  "lead": "A list people put in their own order: a pipeline's stages, the steps of a plan, the columns of a table.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/sortable-list/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/sortable-list.json",
+  "exports": [
+    {
+      "name": "SortableList",
+      "kind": "component",
+      "props": [
+        {
+          "name": "items",
+          "type": "T[]"
+        },
+        {
+          "name": "getKey",
+          "type": "(item: T) => string",
+          "description": "A stable key per item."
+        },
+        {
+          "name": "getLabel",
+          "type": "(item: T) => string",
+          "description": "The item's name, for the grip's label and the announcements."
+        },
+        {
+          "name": "onReorder",
+          "type": "(items: T[]) => void",
+          "description": "Called once, on drop, with the items in their new order."
+        },
+        {
+          "name": "renderItem",
+          "type": "(item: T) => ReactNode"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the list for screen readers: \"Plan steps\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "optional": true,
+          "description": "Shows this part to AiMY under this id (inside an AgentProvider), so it can read it and act on it."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<SortableList\n  label=\"Pipeline stages\"\n  items={stages}\n  getKey={(s) => s.id}\n  getLabel={(s) => s.name}\n  onReorder={setStages}\n  renderItem={(s) => s.name}\n/>"
+  ],
+  "do": [
+    "Save the new order on drop, and let Undo in a toast take it back.",
+    "Keep the grip as the only drag handle, so text in the row can still be selected."
+  ],
+  "dont": [
+    "Ask for confirmation after a reorder.",
+    "Make the whole row draggable."
+  ],
+  "synonyms": [
+    "drag to reorder",
+    "reorder",
+    "drag and drop list",
+    "own order"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "behaviors",
+    "behaviors-agent"
+  ]
+}

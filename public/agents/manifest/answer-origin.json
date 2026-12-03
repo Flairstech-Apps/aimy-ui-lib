@@ -1,0 +1,77 @@
+{
+  "name": "answer-origin",
+  "title": "Answer origin",
+  "group": "AI: trust",
+  "kind": "component",
+  "description": "Where a part of AiMY's answer comes from, said where it is read: your sources, a tool AiMY ran, AiMY's general knowledge (warn ink, may be out of date), or a source AiMY couldn't reach.",
+  "lead": "Where each part of an answer comes from: your sources, a tool, or AiMY's own knowledge.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/answer-origin/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/answer-origin.json",
+  "exports": [
+    {
+      "name": "AnswerOrigin",
+      "kind": "component",
+      "props": [
+        {
+          "name": "origin",
+          "type": "Origin"
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "optional": true,
+          "description": "The source or tool by name: \"Salesforce\", \"the Refunds policy\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "AnswerPart",
+      "kind": "component",
+      "props": [
+        {
+          "name": "origin",
+          "type": "Origin"
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "optional": true,
+          "description": "The source or tool by name: \"Salesforce\", \"the Refunds policy\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<AnswerPart origin=\"tool\" detail=\"Salesforce\">Kestrel's plan ends on 31 December.</AnswerPart>\n<AnswerPart origin=\"knowledge\">Annual plans usually renew 30 days ahead.</AnswerPart>\n<AnswerOrigin origin=\"unreachable\" detail=\"the CRM\" />"
+  ],
+  "do": [
+    "Label background knowledge as such, and say first when a source couldn't be reached."
+  ],
+  "dont": [
+    "Pass background knowledge off as if it came from the person's sources."
+  ],
+  "synonyms": [
+    "sources",
+    "provenance",
+    "where this came from",
+    "grounding"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "pet",
+  "title": "Pet types",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "The pets typed: PET_CHARACTERS, PET_LOOKS, PET_STATES (29), PET_FOR_PRODUCT (Sales Lilac, Knowledge Wisp, Talent Indigo, QA Pixel, Voice Orb), PetEvent, PetHandle, petDrawing.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/aimy-pet/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/pet.json",
+  "exports": [
+    {
+      "name": "petDrawing",
+      "kind": "function",
+      "signature": "petDrawing(character: \"lilac\" | \"wisp\" | \"indigo\" | \"pixel\" | \"orb\", look: \"pixel\" | \"sticker\" | \"glossy\"): string",
+      "description": "The drawing the engine mounts for a pet in a look: sprites for pixel, smooth drawings for sticker and glossy."
+    },
+    {
+      "name": "PET_CHARACTERS",
+      "kind": "value",
+      "type": "readonly [\"lilac\", \"wisp\", \"indigo\", \"pixel\", \"orb\"]"
+    },
+    {
+      "name": "PET_LOOKS",
+      "kind": "value",
+      "type": "readonly [\"pixel\", \"sticker\", \"glossy\"]"
+    },
+    {
+      "name": "PET_FOR_PRODUCT",
+      "kind": "value",
+      "type": "{ readonly sales: \"lilac\"; readonly knowledge: \"wisp\"; readonly talent: \"indigo\"; readonly qa: \"pixel\"; readonly voice:…",
+      "description": "Which pet each product has (the showcase's product table, 27 Nov 2026; QA's is proposed)."
+    },
+    {
+      "name": "PET_STATES",
+      "kind": "value",
+      "type": "readonly [\"idle\", \"walking\", \"listening\", \"thinking\", \"speaking\", \"coding\", \"happy\", \"completed\", \"error\", \"sleeping\", …"
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": []
+}

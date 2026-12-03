@@ -1,0 +1,61 @@
+{
+  "name": "call-recording",
+  "title": "Call recording",
+  "group": "Components",
+  "kind": "component",
+  "description": "Sales' recording strip from the call log: the recording of a call, or the message left on a missed one, as a voice note. Play, a waveform of 28 bars seeded by the call's id, and the time left counting down; one plays at a time across the page. It hangs under its call's row, at most 340px wide. No transcript in the strip.",
+  "lead": "Something said on a call that you can listen to: the recording of a call, or the message they left on a missed one. Play, its waveform, and how long is left.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/call-recording/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/call-recording.json",
+  "exports": [
+    {
+      "name": "CallRecording",
+      "kind": "component",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "The call's id. Seeds the waveform, so the same recording always draws the same shape."
+        },
+        {
+          "name": "seconds",
+          "type": "number",
+          "description": "How long it is, in seconds."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "optional": true,
+          "description": "The audio. Without it the strip runs for its length and plays nothing, for demos."
+        },
+        {
+          "name": "kind",
+          "type": "\"call\" | \"message\"",
+          "optional": true,
+          "description": "The recording of a call, or the message they left on a missed one. Names the button."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "// Under a call in the log, indented to the row's text\n<CallRecording id={call.id} seconds={call.seconds} src={call.recordingUrl} />\n\n// The message left on a missed call\n<CallRecording id={call.id} seconds={call.voicemailSeconds} src={call.voicemailUrl} kind=\"message\" />"
+  ],
+  "do": [
+    "Hang it under the call it belongs to, so it plays without opening anything.",
+    "Show a strip only where something was said: a call somebody answered, or a message they left."
+  ],
+  "dont": [
+    "Put the transcript in the strip. The words are what playing it is for; a summary belongs to the row.",
+    "Draw one on a call nobody answered. There is nothing on it to play."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

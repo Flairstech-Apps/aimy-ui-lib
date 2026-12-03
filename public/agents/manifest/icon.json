@@ -1,0 +1,44 @@
+{
+  "name": "icon",
+  "title": "Icon",
+  "group": "Also in the registry",
+  "kind": "component",
+  "description": "Renders a lucide-react glyph at an AiMY size (xs 12, sm 14, md 16, lg 20, xl 24), stroke 2, hidden from screen readers unless given a label. Use it for every icon; never draw icon paths by hand.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/foundations/icons/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/icon.json",
+  "exports": [
+    {
+      "name": "Icon",
+      "kind": "component",
+      "props": [
+        {
+          "name": "icon",
+          "type": "LucideIcon"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\"",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name. Leave out when the icon sits beside words that say the same thing."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": [
+    "utils"
+  ]
+}

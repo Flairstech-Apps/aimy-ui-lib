@@ -1,0 +1,126 @@
+{
+  "name": "sheet",
+  "title": "Sheet",
+  "group": "Feedback & overlays",
+  "kind": "component",
+  "description": "A panel that slides in from the side over the page, with a scrim: the rail as a drawer below the rail rung, settings and connection sheets. Never for AI: a conversation, an answer, a draft or a drill-through opens in the Canvas, unless the brief explicitly asks for a side sheet. Title, scrolling body, Escape or the scrim closes, focus returns. Slides with transitions.dev panel reveal (07). Keeps clear of a phone's status bar, home indicator and, on its side, a landscape notch.",
+  "lead": "A panel that slides in from the side over the page.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/sheet/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/sheet.json",
+  "exports": [
+    {
+      "name": "Sheet",
+      "kind": "component",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "SheetTrigger",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 290
+    },
+    {
+      "name": "SheetClose",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 290
+    },
+    {
+      "name": "SheetContent",
+      "kind": "component",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "side",
+          "type": "\"left\" | \"right\"",
+          "optional": true
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "optional": true,
+          "description": "Width class, e.g. \"w-[26rem]\". Never wider than the window less 3.5rem."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<Sheet>\n  <SheetTrigger asChild><Button>Open notification settings</Button></SheetTrigger>\n  <SheetContent title=\"Notifications\">…</SheetContent>\n</Sheet>"
+  ],
+  "do": [
+    "Use a sheet for settings or detail that sits beside the work.",
+    "Open anything AiMY says or makes (a conversation, an answer, a draft, a drill-through) in the Canvas."
+  ],
+  "dont": [
+    "Use a sheet for a two-field form. Use a popover.",
+    "Put AI in a sheet or a side panel, unless the brief explicitly asks for a side sheet."
+  ],
+  "synonyms": [
+    "drawer",
+    "side panel",
+    "slide over",
+    "offcanvas",
+    "settings drawer"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "dialog-primitive"
+  ]
+}

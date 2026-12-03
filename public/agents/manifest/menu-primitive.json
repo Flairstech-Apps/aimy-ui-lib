@@ -1,0 +1,318 @@
+{
+  "name": "menu-primitive",
+  "title": "Menu primitive",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "Root, Trigger, Portal, Content, Item, CheckboxItem, RadioGroup, RadioItem, ItemIndicator, Label, Separator and Group for a menu button's menu: arrows, Home, End, typeahead, Enter or Space to choose; Escape, Tab or a press outside closes and focus returns.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/menu-primitive.json",
+  "exports": [
+    {
+      "name": "Root",
+      "kind": "component",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "dir",
+          "type": "\"rtl\" | \"ltr\"",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Trigger",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 290
+    },
+    {
+      "name": "Portal",
+      "kind": "component",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "container",
+          "type": "Element | null",
+          "optional": true
+        },
+        {
+          "name": "forceMount",
+          "type": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "forceMount",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "side",
+          "type": "Side",
+          "optional": true
+        },
+        {
+          "name": "align",
+          "type": "Align",
+          "optional": true
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onCloseAutoFocus",
+          "type": "(e: Event) => void",
+          "optional": true
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "(e: KeyboardEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "(e: OutsideEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onInteractOutside",
+          "type": "(e: OutsideEvent) => void",
+          "optional": true
+        }
+      ],
+      "inherits": 279
+    },
+    {
+      "name": "Item",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onSelect",
+          "type": "(e: Event) => void",
+          "optional": true,
+          "description": "Called when chosen; preventDefault() keeps the menu open."
+        },
+        {
+          "name": "textValue",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "inherits": 279
+    },
+    {
+      "name": "CheckboxItem",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onSelect",
+          "type": "(e: Event) => void",
+          "optional": true,
+          "description": "Called when chosen; preventDefault() keeps the menu open."
+        },
+        {
+          "name": "textValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "checked",
+          "type": "boolean | \"indeterminate\"",
+          "optional": true
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean) => void",
+          "optional": true
+        }
+      ],
+      "inherits": 279
+    },
+    {
+      "name": "RadioGroup",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(v: string) => void",
+          "optional": true
+        }
+      ],
+      "inherits": 279
+    },
+    {
+      "name": "RadioItem",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onSelect",
+          "type": "(e: Event) => void",
+          "optional": true,
+          "description": "Called when chosen; preventDefault() keeps the menu open."
+        },
+        {
+          "name": "textValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "inherits": 279
+    },
+    {
+      "name": "ItemIndicator",
+      "kind": "component",
+      "description": "Shows its children only when its item is checked.",
+      "props": [
+        {
+          "name": "forceMount",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 280
+    },
+    {
+      "name": "Label",
+      "kind": "component",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "inherits": 280
+    },
+    {
+      "name": "Separator",
+      "kind": "component",
+      "props": [],
+      "inherits": 280
+    },
+    {
+      "name": "Group",
+      "kind": "component",
+      "props": [],
+      "inherits": 280
+    },
+    {
+      "name": "menuItemSelector",
+      "kind": "value",
+      "type": "\"[role^=\\\"menuitem\\\"]:not([data-disabled])\""
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "build a menu"
+  ],
+  "dependsOn": [
+    "behaviors",
+    "popper-primitive"
+  ]
+}

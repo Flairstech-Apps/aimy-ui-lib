@@ -1,0 +1,87 @@
+{
+  "name": "response-actions",
+  "title": "Response actions",
+  "group": "AI: conversation",
+  "kind": "component",
+  "description": "What a person can do with one answer (Knowledge's .msg-acts): Copy, Retry, the N sources it stands on, and Useful / Not useful (mutually exclusive, toggles). Each says what happened in a toast. Always shown, in secondary ink. Needs <Toaster /> at the root. With retryRepeats, Retry says it runs the run's actions again, since retrying does not undo them.",
+  "lead": "What a person can do with an answer: copy it, ask again, see what it stands on, and say whether it helped.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/response-actions/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/response-actions.json",
+  "exports": [
+    {
+      "name": "ResponseActions",
+      "kind": "component",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": "The answer as plain text, for Copy."
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void",
+          "optional": true,
+          "description": "Asks the same question again as a new turn. Leave out when the question is unknown."
+        },
+        {
+          "name": "retryRepeats",
+          "type": "string[]",
+          "optional": true,
+          "description": "What the run did that Retry will do again (it is not undone first): [\"Send the email to Dana\"]. Said on the button."
+        },
+        {
+          "name": "sources",
+          "type": "number",
+          "optional": true,
+          "description": "How many sources the answer stands on. Shows the sources button."
+        },
+        {
+          "name": "sourcesOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onSourcesChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "rating",
+          "type": "Rating",
+          "optional": true
+        },
+        {
+          "name": "defaultRating",
+          "type": "Rating",
+          "optional": true
+        },
+        {
+          "name": "onRate",
+          "type": "(rating: Rating) => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<ResponseActions text={answer} onRetry={askAgain} sources={3}\n  sourcesOpen={open} onSourcesChange={setOpen} rating={rating} onRate={save} />"
+  ],
+  "do": [
+    "Record a rating against the answer, and say so."
+  ],
+  "dont": [
+    "Ask why in a dialog after a thumbs down."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "toast",
+    "ai-types"
+  ]
+}
