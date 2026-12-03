@@ -10,7 +10,7 @@
 //   raw chain-of-thought, encrypted reasoning or token counts
 // - how it ended: finished, stopped, cut off, refused or failed
 
-import type { ActionRule, TurnStatus } from "./ai-types"
+import type { ActionRule, ToolCallState, TurnStatus } from "./ai-types"
 
 /* ---------- The plan ---------- */
 
@@ -56,7 +56,15 @@ export type ToolCallLike = {
   args?: unknown
   output?: unknown
   status?: "running" | "finished" | "error" | string
+  /** The shared lifecycle (ai-types), when an adapter gives it; it wins over status. */
+  state?: ToolCallState
   error?: unknown
+}
+
+/** A state on the shared scale as the old three: running, finished or error (denied and cancelled end in error). */
+export function statusOf(c: ToolCallLike): "running" | "finished" | "error" {
+  if (c.state) return c.state === "output" ? "finished" : c.state === "error" || c.state === "denied" || c.state === "cancelled" ? "error" : "running"
+  return c.status === "finished" ? "finished" : c.status === "error" ? "error" : "running"
 }
 
 /** A tool call in words. Return null to leave it out of the steps (a call the person needn't see). */
@@ -94,15 +102,17 @@ const errorText = (e: unknown) =>
 export function stepsFromToolCalls(calls: ToolCallLike[], describe?: DescribeTool) {
   const steps: { id: string; label: string; result?: string; state: "live" | "done" | "fail" }[] = []
   calls.forEach((c, i) => {
-    const status = c.status === "finished" ? "finished" : c.status === "error" ? "error" : "running"
+    const status = statusOf(c)
     const args = asArgs(c.input ?? c.args)
     const said = describe ? describe({ name: c.name, args, output: c.output, status }) : { label: humanize(c.name) }
     if (!said) return
     const failed = status === "error"
+    // A no or a stop isn't a fault: say which it was.
+    const why = c.state === "denied" ? "You said no." : c.state === "cancelled" ? "Stopped before it finished." : errorText(c.error) || "It didn't work."
     steps.push({
       id: c.callId ?? c.id ?? `${c.name}-${i}`,
       label: said.label,
-      result: failed ? said.result ?? (errorText(c.error) || "It didn't work.") : said.result,
+      result: failed ? (c.state === "denied" || c.state === "cancelled" ? why : (said.result ?? why)) : c.state === "awaiting-approval" ? "Waiting for your answer." : said.result,
       state: failed ? "fail" : status === "finished" ? "done" : "live",
     })
   })
@@ -118,6 +128,8 @@ export type ReviewDecisionType = "approve" | "edit" | "reject" | "respond"
 export type ReviewAction = {
   /** The tool's name, as the agent calls it. */
   name: string
+  /** The interrupt or approval this answers (LangGraph's interrupt id, AG-UI's, AI SDK's approval id). */
+  interruptId?: string
   /** What it will do, as a question: "Send the renewal email to Dana Whitfield?" */
   title?: string
   /** The approve button's verb, naming the action: "Send the email". Default "Go ahead". */
@@ -158,6 +170,12 @@ export function reviewFromInterrupt(
   value: unknown,
   words?: (name: string, args: Record<string, unknown>) => Partial<Pick<ReviewAction, "title" | "verb" | "labels">>
 ): ReviewAction[] {
+  // Several open interrupts (@langchain/react's stream.interrupts): each one's actions, marked with its id.
+  if (Array.isArray(value))
+    return value.flatMap((one) => {
+      const id = one && typeof one === "object" && typeof (one as { id?: unknown }).id === "string" ? (one as { id: string }).id : undefined
+      return reviewFromInterrupt(one, words).map((a) => (id ? { ...a, interruptId: id } : a))
+    })
   const v = (value && typeof value === "object" && "value" in value ? (value as { value: unknown }).value : value) as
     | Record<string, unknown>
     | null
@@ -208,12 +226,29 @@ export function toResume(decisions: ReviewDecision[], actions: ReviewAction[], o
   }
 }
 
+/**
+ * Answers to several interrupts at once, one resume value per interrupt id, for @langchain/react's
+ * respond (stream.respond(value, { interruptId })) or respondAll. Actions without an interruptId go
+ * under "default".
+ */
+export function resumeByInterrupt(decisions: ReviewDecision[], actions: ReviewAction[], opts: { case?: "camel" | "snake" } = {}) {
+  const groups = new Map<string, { d: ReviewDecision[]; a: ReviewAction[] }>()
+  actions.forEach((a, i) => {
+    const k = a.interruptId ?? "default"
+    const g = groups.get(k) ?? { d: [], a: [] }
+    g.a.push(a)
+    g.d.push(decisions[i]!)
+    groups.set(k, g)
+  })
+  return Object.fromEntries([...groups].map(([k, g]) => [k, toResume(g.d, g.a, opts)]))
+}
+
 /** The tool name as words, for an action with no title: "send_email" reads "Send email". */
 export const actionWords = humanize
 
 /* ---------- Messages: text, reasoning, refusal, how it ended ---------- */
 
-type Block = { type?: unknown; text?: unknown; reasoning?: unknown; refusal?: unknown; summary?: unknown }
+type Block = { type?: unknown; text?: unknown; reasoning?: unknown; refusal?: unknown; summary?: unknown; thinking?: unknown }
 
 const blocksOf = (m: unknown): Block[] => {
   if (Array.isArray(m)) return m as Block[]
@@ -237,16 +272,20 @@ export function textFrom(message: unknown): string {
 
 /**
  * The reasoning summary the model provider sent, from a message or its
- * content blocks: standard `reasoning` blocks, and OpenAI's `summary_text`
- * parts. Empty blocks are dropped; several are joined as paragraphs. Only
+ * content blocks: standard `reasoning` blocks (LangChain's, or the AI SDK's
+ * reasoning parts with text), OpenAI's `summary_text` parts, and Anthropic's
+ * `thinking` blocks (Claude sends its thinking summarised; redacted thinking
+ * is never shown). Empty blocks are dropped; several are joined as paragraphs. Only
  * what the provider sends as a summary is meant to be shown: keep raw
  * thinking and encrypted reasoning out of what reaches the browser.
  */
 export function reasoningFrom(message: unknown): string {
   const parts: string[] = []
   for (const b of blocksOf(message)) {
+    if (b.type === "thinking" && typeof b.thinking === "string") parts.push(b.thinking)
     if (b.type === "reasoning") {
       if (typeof b.reasoning === "string") parts.push(b.reasoning)
+      else if (typeof b.text === "string") parts.push(b.text)
       if (Array.isArray(b.summary))
         for (const s of b.summary as { type?: unknown; text?: unknown }[])
           if (s && s.type === "summary_text" && typeof s.text === "string") parts.push(s.text)
@@ -273,9 +312,13 @@ export function endedAs(reason: unknown): { status: TurnStatus; note?: string } 
   switch (reason) {
     case "length":
       return { status: "cut", note: "AiMY ran out of room before it finished. Ask it to carry on." }
+    case "max_tokens":
+      return { status: "cut", note: "AiMY ran out of room before it finished. Ask it to carry on." }
     case "context_exceeded":
+    case "model_context_window_exceeded":
       return { status: "cut", note: "This conversation is too long for AiMY to read in full. Start a new one with what matters." }
     case "content_filter":
+    case "content-filter":
     case "refusal":
       return { status: "refused" }
     case "error":
@@ -444,4 +487,24 @@ export function since(then: Date | number, now = Date.now()): string {
   if (h < 24) return `${h} ${h === 1 ? "hour" : "hours"}`
   const d = Math.floor(h / 24)
   return `${d} ${d === 1 ? "day" : "days"}`
+}
+
+/**
+ * An MCP Apps notification about the tool call a view shows, on the shared lifecycle:
+ * tool-input-partial is input-streaming, tool-input is running, tool-result is output (or error when
+ * isError), tool-cancelled is cancelled. Anything else leaves it as it was.
+ */
+export function mcpAppToolState(method: string, params: { isError?: boolean } = {}): ToolCallState | undefined {
+  switch (method.replace(/^ui\/notifications\//, "")) {
+    case "tool-input-partial":
+      return "input-streaming"
+    case "tool-input":
+      return "running"
+    case "tool-result":
+      return params.isError ? "error" : "output"
+    case "tool-cancelled":
+      return "cancelled"
+    default:
+      return undefined
+  }
 }

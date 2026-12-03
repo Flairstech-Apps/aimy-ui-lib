@@ -5,7 +5,14 @@
   "kind": "lib",
   "description": "The shapes every AI component reads: Turn (speaker, text, status: thinking, streaming, done, stopped, failed), Person, Basis, Attachment, ReasoningStep, Rating. Map your stream (SignalR, the Vercel AI SDK) to these once.",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/ai-types.json",
-  "exports": [],
+  "exports": [
+    {
+      "name": "toolCallEnded",
+      "kind": "function",
+      "signature": "toolCallEnded(s: ToolCallState): s is \"error\" | \"output\" | \"denied\" | \"cancelled\"",
+      "description": "Whether a tool call has ended: it won't change again."
+    }
+  ],
   "examples": [],
   "do": [],
   "dont": [],

@@ -1724,14 +1724,32 @@
       "name": "ag-ui",
       "type": "registry:lib",
       "title": "AG-UI",
-      "description": "AG-UI (CopilotKit's open agent-to-app protocol) folded into the shapes the AI parts read: useAgUiRun / agUiReducer take every event (runs, text, reasoning, tool calls with streamed args, state snapshots and JSON Patch deltas, activities, steps, subagents, interrupts, custom events) and give messages, reasoning, tool calls, the agent's state (its plan), helpers and how the run ended. Reads SCREAMING_SNAKE or PascalCase names and the old THINKING_* ones.",
+      "description": "AG-UI (CopilotKit's open agent-to-app protocol, 1.0) folded into the shapes the AI parts read: useAgUiRun / agUiReducer take every event (runs, text, reasoning, tool calls with streamed args on the shared lifecycle, state snapshots and JSON Patch deltas, activities, steps, subagents, interrupts, pendingToolCallIds, custom events) and give messages, reasoning, tool calls, the agent's state (its plan), helpers and how the run ended. A failed result fails its step; a run error cancels what was running. reviewFromAgUi turns 1.0 interrupts into ActionReview cards and agUiResume (or useAgUiRun's answer) writes the resume array that answers every open interrupt, with editedArgs. agUiProblems names an event 1.0.5 would refuse. Reads SCREAMING_SNAKE or PascalCase names and the old THINKING_* ones.",
       "dependencies": [],
       "registryDependencies": [
-        "@aimy/agent-run"
+        "@aimy/agent-run",
+        "@aimy/ai-types"
       ],
       "files": [
         {
           "path": "registry/aimy/lib/ag-ui.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "ai-sdk",
+      "type": "registry:lib",
+      "title": "AI SDK",
+      "description": "The Vercel AI SDK (v6 and v7) read into the shapes the AI parts take: aiSdkText and aiSdkReasoning from a message's parts; aiSdkToolCalls puts every tool part (tool-<name>, dynamic-tool) on the shared tool-call lifecycle for AgentSteps and ToolResults; reviewFromAiSdk turns calls awaiting approval (toolApproval, needsApproval) into ActionReview cards and aiSdkApprovals answers them for useChat's addToolApprovalResponse; aiSdkSources reads source-url and source-document parts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@aimy/ai-types",
+        "@aimy/agent-run"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/lib/ai-sdk.ts",
           "type": "registry:lib"
         }
       ]

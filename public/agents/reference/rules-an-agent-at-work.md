@@ -2,7 +2,7 @@
 
 # AiMY UI rules: An agent at work
 
-An agent at work (AiMY running tools, from LangChain or any agent backend; map the stream once with `@aimy/agent-run`):
+An agent at work (AiMY running tools, from LangChain or any agent backend; map the stream once: `@aimy/agent-run` for LangChain and LangGraph, `@aimy/ag-ui` for AG-UI, `@aimy/ai-sdk` for the Vercel AI SDK, all onto one tool-call lifecycle):
 
 - Show the run in the canvas, above AiMY's words (`Message` `before`), in this order: the plan (`AgentPlan`), the reasoning summary (`Reasoning text`), the steps (`AgentSteps`), then anything waiting on the person (`ActionReview`). Never in a side sheet, a panel of its own, or behind a spinner.
 - A task of three steps or more shows AiMY's plan. One item is in progress at a time; a blocked item stays open and says why; nothing is ticked that didn't finish. A plan from an earlier request says so. If AiMY stops with items open, its answer says which and why.
@@ -26,5 +26,5 @@ An agent at work (AiMY running tools, from LangChain or any agent backend; map t
 - When AiMY needs the person to choose, it asks in the thread: `OptionList` for choices, `QuestionFlow` for several questions, `ChoiceSlider` for a number with what it means. Never a modal or a dropdown.
 - Long conversations: `Checkpoint` to go back (at once, with Undo); `ContextMeter` when the conversation is nearly too long for AiMY, with Summarise and carry on.
 - For developer products, AiMY's output is `CodeDiff`, `TerminalOutput`, `TestResults` and `StackTrace`; never a stack trace for anyone else (use `RecoveryState`).
-- Open standards: agents that speak A2UI (1.0; 0.9 and 0.8 are upgraded) draw only from the catalogue (`A2uiSurfaceView`, catalog at /a2ui/catalog/v2.json); pass `onDataChange={a2ui.apply}` so fields write the person's answers back, and offer the page's actions to the agent only through `bridgeFunctions(bridge)`, so the person's rules still decide. Agents that speak AG-UI are read with `useAgUiRun` into the same parts.
+- Open standards: agents that speak A2UI (1.0; 0.9 and 0.8 are upgraded) draw only from the catalogue (`A2uiSurfaceView`, catalog at /a2ui/catalog/v2.json); pass `onDataChange={a2ui.apply}` so fields write the person's answers back, and offer the page's actions to the agent only through `bridgeFunctions(bridge)`, so the person's rules still decide. Agents that speak AG-UI are read with `useAgUiRun` into the same parts; answer their interrupts with `reviewFromAgUi` and `agUiResume`, which answers every open one.
 - The composer takes the person's earlier questions (`history`): up arrow brings one back. Search results mark what matched (`Highlight`, `fuzzyScore`). Shortcuts are written once (`useShortcut("mod+k")`, `formatShortcut`, `ariaKeyshortcuts`). Anything fixed to a phone's bottom edge adds `var(--keyboard-inset, 0px)` (`useAvoidKeyboard`).

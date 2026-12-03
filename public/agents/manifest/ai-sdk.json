@@ -1,0 +1,59 @@
+{
+  "name": "ai-sdk",
+  "title": "AI SDK",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "The Vercel AI SDK (v6 and v7) read into the shapes the AI parts take: aiSdkText and aiSdkReasoning from a message's parts; aiSdkToolCalls puts every tool part (tool-<name>, dynamic-tool) on the shared tool-call lifecycle for AgentSteps and ToolResults; reviewFromAiSdk turns calls awaiting approval (toolApproval, needsApproval) into ActionReview cards and aiSdkApprovals answers them for useChat's addToolApprovalResponse; aiSdkSources reads source-url and source-document parts.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/ai-sdk.json",
+  "exports": [
+    {
+      "name": "aiSdkText",
+      "kind": "function",
+      "signature": "aiSdkText(message: unknown): string",
+      "description": "The answer's words: its text parts, in order."
+    },
+    {
+      "name": "aiSdkReasoning",
+      "kind": "function",
+      "signature": "aiSdkReasoning(message: unknown): string",
+      "description": "The reasoning summary the provider sent: its reasoning parts, as paragraphs."
+    },
+    {
+      "name": "aiSdkToolCalls",
+      "kind": "function",
+      "signature": "aiSdkToolCalls(message: unknown): (ToolCall & { callId: string; status: \"error\" | \"running\" | \"finished\"; })[]",
+      "description": "Every tool part, on the shared lifecycle, with the name a person reads in steps."
+    },
+    {
+      "name": "reviewFromAiSdk",
+      "kind": "function",
+      "signature": "reviewFromAiSdk(message: unknown, words?: ((name: string, args: Record<string, unknown>) => Partial<Pick<ReviewAction, \"title\" | \"verb\" | \"labels\">>) | undefined): ReviewAction[]",
+      "description": "The tool calls waiting on the person's go-ahead, as ActionReview cards (go ahead or don't: the SDK takes no changed values)."
+    },
+    {
+      "name": "aiSdkApprovals",
+      "kind": "function",
+      "signature": "aiSdkApprovals(decisions: ReviewDecision[], actions: ReviewAction[]): { id: string; approved: boolean; reason?: string | undefined; }[]",
+      "description": "The person's answers for useChat's addToolApprovalResponse({ id, approved, reason }), one per card."
+    },
+    {
+      "name": "aiSdkSources",
+      "kind": "function",
+      "signature": "aiSdkSources(message: unknown): Source[]",
+      "description": "The sources an answer cites: source-url and source-document parts."
+    }
+  ],
+  "examples": [],
+  "do": [],
+  "dont": [],
+  "synonyms": [
+    "vercel ai sdk",
+    "usechat",
+    "ui message parts",
+    "ai sdk"
+  ],
+  "dependsOn": [
+    "ai-types",
+    "agent-run"
+  ]
+}

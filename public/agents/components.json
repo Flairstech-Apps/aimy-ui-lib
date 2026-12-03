@@ -2206,9 +2206,9 @@
       "refusalFrom",
       "endedAs",
       "planProgress",
-      "planToTodos",
-      "describeRun",
-      "helpersFrom"
+      "statusOf",
+      "resumeByInterrupt",
+      "planToTodos"
     ],
     "use": [
       "Show the whole run in the canvas, above AiMY's words: plan, reasoning summary, steps, then anything waiting on the person.",
@@ -2727,7 +2727,7 @@
     "title": "AG-UI",
     "group": "AI: standards",
     "kind": "lib",
-    "description": "AG-UI (CopilotKit's open agent-to-app protocol) folded into the shapes the AI parts read: useAgUiRun / agUiReducer take every event (runs, text, reasoning, tool calls with streamed args, state snapshots and JSON Patch deltas, activities, steps, subagents, interrupts, custom events) and give messages, reasoning, tool calls, the agent's state (its plan), helpers and how the run ended. Reads SCREAMING_SNAKE or PascalCase names and the old THINKING_* ones.",
+    "description": "AG-UI (CopilotKit's open agent-to-app protocol, 1.0) folded into the shapes the AI parts read: useAgUiRun / agUiReducer take every event (runs, text, reasoning, tool calls with streamed args on the shared lifecycle, state snapshots and JSON Patch deltas, activities, steps, subagents, interrupts, pendingToolCallIds, custom events) and give messages, reasoning, tool calls, the agent's state (its plan), helpers and how the run ended. A failed result fails its step; a run error cancels what was running. reviewFromAgUi turns 1.0 interrupts into ActionReview cards and agUiResume (or useAgUiRun's answer) writes the resume array that answers every open interrupt, with editedArgs. agUiProblems names an event 1.0.5 would refuse. Reads SCREAMING_SNAKE or PascalCase names and the old THINKING_* ones.",
     "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/ag-ui/",
     "words": [
       "ag-ui",
@@ -2740,6 +2740,9 @@
       "agUiAnswer",
       "applyJsonPatch",
       "AG_UI_START",
+      "reviewFromAgUi",
+      "agUiResume",
+      "agUiProblems",
       "agUiType"
     ],
     "use": [
@@ -3158,7 +3161,8 @@
       "types",
       "turn",
       "message types",
-      "source type"
+      "source type",
+      "toolCallEnded"
     ]
   },
   {
@@ -3201,6 +3205,25 @@
       "bridgeFunctions",
       "AIMY_CATALOG_ID",
       "AIMY_CATALOG_IDS"
+    ]
+  },
+  {
+    "name": "ai-sdk",
+    "title": "AI SDK",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "The Vercel AI SDK (v6 and v7) read into the shapes the AI parts take: aiSdkText and aiSdkReasoning from a message's parts; aiSdkToolCalls puts every tool part (tool-<name>, dynamic-tool) on the shared tool-call lifecycle for AgentSteps and ToolResults; reviewFromAiSdk turns calls awaiting approval (toolApproval, needsApproval) into ActionReview cards and aiSdkApprovals answers them for useChat's addToolApprovalResponse; aiSdkSources reads source-url and source-document parts.",
+    "words": [
+      "vercel ai sdk",
+      "usechat",
+      "ui message parts",
+      "ai sdk",
+      "aiSdkText",
+      "aiSdkReasoning",
+      "aiSdkToolCalls",
+      "reviewFromAiSdk",
+      "aiSdkApprovals",
+      "aiSdkSources"
     ]
   },
   {

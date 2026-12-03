@@ -80,6 +80,37 @@ export type WorkStateValue = "detected" | "recommended" | "drafted" | "staged" |
 export type EntryMode = "direct" | "investigate" | "prompt" | "review"
 
 /**
+ * Where one tool call is in its life: one scale for every backend, which the
+ * adapters map onto (AI SDK tool parts, AG-UI events, LangGraph's tool calls,
+ * MCP Apps' notifications), so every part reads the same thing.
+ * - input-streaming: its arguments are still arriving
+ * - input-ready: its arguments are complete; it hasn't started
+ * - awaiting-approval: it waits on the person's go-ahead
+ * - approved / denied: the person answered (denied ends it)
+ * - running: it is working
+ * - output: it finished with a result
+ * - error: it failed, with the reason
+ * - cancelled: it was stopped before it finished
+ */
+export type ToolCallState = "input-streaming" | "input-ready" | "awaiting-approval" | "approved" | "denied" | "running" | "output" | "error" | "cancelled"
+
+/** One tool call on that scale. */
+export type ToolCall = {
+  id: string
+  name: string
+  state: ToolCallState
+  input?: unknown
+  output?: unknown
+  /** Why it failed, was denied or was cancelled, in words. */
+  error?: string
+  /** The approval it waits on or got: its id (to answer it) and the person's reason for a no. */
+  approval?: { id?: string; reason?: string }
+}
+
+/** Whether a tool call has ended: it won't change again. */
+export const toolCallEnded = (s: ToolCallState) => s === "output" || s === "error" || s === "denied" || s === "cancelled"
+
+/**
  * How free AiMY is with one kind of action: the confirmation ladder (doctrine
  * §3.1), one scale for the agent bridge on the page and for an agent backend.
  * - ask: AiMY asks first; nothing happens until the person says go ahead

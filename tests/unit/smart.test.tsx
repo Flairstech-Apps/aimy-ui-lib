@@ -76,7 +76,8 @@ describe("AG-UI", () => {
     ]
     const s = events.reduce(agUiReducer, AG_UI_START)
     expect(s.status).toBe("interrupted")
-    expect(s.interrupts).toEqual([{ id: "i1" }])
+    // An interrupt with no reason reads as a confirmation (AG-UI 1.0 requires one).
+    expect(s.interrupts).toEqual([{ id: "i1", reason: "confirmation" }])
     expect(s.toolCalls[0]).toMatchObject({ name: "look", status: "finished", input: { q: "x" }, output: { n: 2 } })
     expect((s.state.todos as { status: string }[])[0]!.status).toBe("completed")
     expect(agUiAnswer(s)).toEqual({ text: "Two.", reasoning: "Hmm." })

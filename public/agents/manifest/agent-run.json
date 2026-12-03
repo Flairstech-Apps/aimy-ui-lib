@@ -36,7 +36,7 @@
       "name": "reasoningFrom",
       "kind": "function",
       "signature": "reasoningFrom(message: unknown): string",
-      "description": "The reasoning summary the model provider sent, from a message or its content blocks: standard `reasoning` blocks, and OpenAI's `summary_text` parts. Empty blocks are dropped; several are joined as paragraphs. Only what the provider sends as a summary is meant to be shown: keep raw thinking and encr…"
+      "description": "The reasoning summary the model provider sent, from a message or its content blocks: standard `reasoning` blocks (LangChain's, or the AI SDK's reasoning parts with text), OpenAI's `summary_text` parts, and Anthropic's `thinking` blocks (Claude sends its thinking summarised; redacted thinking is nev…"
     },
     {
       "name": "textFrom",
@@ -61,6 +61,18 @@
       "kind": "function",
       "signature": "planProgress(items: PlanItem[]): { done: number; total: number; current: PlanItem | undefined; }",
       "description": "How far the plan is: done items, all items, and the one in progress."
+    },
+    {
+      "name": "statusOf",
+      "kind": "function",
+      "signature": "statusOf(c: ToolCallLike): \"error\" | \"running\" | \"finished\"",
+      "description": "A state on the shared scale as the old three: running, finished or error (denied and cancelled end in error)."
+    },
+    {
+      "name": "resumeByInterrupt",
+      "kind": "function",
+      "signature": "resumeByInterrupt(decisions: ReviewDecision[], actions: ReviewAction[], opts?: { case?: \"camel\" | \"snake\" | undefined; }): { [k: string]: { decisions: ({ type: string; message?: undefined; edited_action?: undefined; editedAction?: undefined; } | { type: \"reject\" | \"respond\"; message: string; edited…",
+      "description": "Answers to several interrupts at once, one resume value per interrupt id, for"
     },
     {
       "name": "planToTodos",
@@ -121,6 +133,12 @@
       "kind": "function",
       "signature": "since(then: number | Date, now?: number): string",
       "description": "\"2 hours\", \"5 minutes\", \"a moment\": how long since then, in words."
+    },
+    {
+      "name": "mcpAppToolState",
+      "kind": "function",
+      "signature": "mcpAppToolState(method: string, params?: { isError?: boolean | undefined; }): ToolCallState | undefined",
+      "description": "An MCP Apps notification about the tool call a view shows, on the shared lifecycle: tool-input-partial is input-streaming, tool-input is running, tool-result is output (or error when isError), tool-cancelled is cancelled. Anything else leaves it as it was."
     },
     {
       "name": "asArgs",

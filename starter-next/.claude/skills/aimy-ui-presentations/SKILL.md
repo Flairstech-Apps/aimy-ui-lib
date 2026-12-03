@@ -227,4 +227,4 @@ Find the part in its family's file, read only the one you need (`../aimy-ui/refe
 - AI: voice (5): `components-ai-voice.md`
 - AI: standards (2): `components-ai-standards.md`
 - Also in the registry (18): `components-also-in-the-registry.md`
-- Libraries and hooks (21): `components-libraries-and-hooks.md`
+- Libraries and hooks (22): `components-libraries-and-hooks.md`

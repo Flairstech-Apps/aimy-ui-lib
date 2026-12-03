@@ -12,6 +12,7 @@ export const LIBRARY_FILES = new Set([
   "agent-plan.tsx",
   "agent-run.ts",
   "agent-steps.tsx",
+  "ai-sdk.ts",
   "ai-types.ts",
   "aimy-mark.tsx",
   "aimy-note.tsx",

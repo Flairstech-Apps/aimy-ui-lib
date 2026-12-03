@@ -1,7 +1,8 @@
 "use client"
 
-import { useCallback, useReducer } from "react"
-import type { ToolCallLike } from "./agent-run"
+import { useCallback, useEffect, useReducer, useRef } from "react"
+import type { ToolCallState } from "./ai-types"
+import { actionWords, asArgs, type ReviewAction, type ReviewDecision, type ToolCallLike } from "./agent-run"
 
 // AG-UI (CopilotKit's open agent-to-app protocol; Google ADK, LangGraph,
 // Mastra and others speak it) folded into the shapes the AI parts read. Feed
@@ -12,6 +13,13 @@ import type { ToolCallLike } from "./agent-run"
 // the old THINKING_* names are read as REASONING_*. A2UI surfaces arrive as
 // CUSTOM events: pass them to useA2ui.
 //
+// Each tool call carries the shared lifecycle (ai-types' ToolCallState): a
+// result with an error fails, a run that errors fails what was still running,
+// and a call an interrupt (or pendingToolCallIds) waits on is awaiting
+// approval. reviewFromAgUi turns 1.0's interrupts into ActionReview cards, and
+// agUiResume answers them as the next run's resume: every open interrupt,
+// once, approved with edited arguments, or denied with the person's reason.
+//
 //   const run = useAgUiRun()
 //   agent.subscribe({ onEvent: ({ event }) => run.apply(event) })   // @ag-ui/client's AgentSubscriber
 //   <AgentPlan items={planFromTodos(run.state.state.todos)} planning={run.state.status === "running"} />
@@ -20,6 +28,23 @@ import type { ToolCallLike } from "./agent-run"
 export type AgUiMessage = { id: string; role: string; text: string }
 export type AgUiHelper = { id: string; name: string; task?: string; status: "running" | "done" | "failed"; latest?: string }
 
+/** An open interrupt, as AG-UI 1.0's RUN_FINISHED outcome carries it. */
+export type AgUiInterrupt = {
+  id: string
+  /** tool_call, input_required, confirmation, or a framework's own ("langgraph:…"). */
+  reason: string
+  message?: string
+  toolCallId?: string
+  /** JSON Schema for the answer; an editedArgs property means the arguments may be changed before it runs. */
+  responseSchema?: Record<string, unknown>
+  /** No answer is taken after this (ISO time). */
+  expiresAt?: string
+  metadata?: Record<string, unknown>
+}
+
+/** One answer for the next run's resume array. */
+export type AgUiResume = { interruptId: string; status: "resolved" | "cancelled"; payload?: Record<string, unknown> }
+
 export type AgUiState = {
   threadId?: string
   runId?: string
@@ -27,15 +52,17 @@ export type AgUiState = {
   messages: AgUiMessage[]
   /** Reasoning text by message id: the provider's summary, never encrypted values. */
   reasoning: Record<string, string>
-  toolCalls: (ToolCallLike & { callId: string; argsText: string; parentMessageId?: string })[]
+  toolCalls: (ToolCallLike & { callId: string; argsText: string; state: ToolCallState; parentMessageId?: string })[]
   /** The agent's shared state (STATE_SNAPSHOT, STATE_DELTA): a plan is usually state.todos. */
   state: Record<string, unknown>
   /** ACTIVITY_SNAPSHOT/DELTA content by message id, with its type ("PLAN", "SEARCH"). */
   activities: Record<string, { type: string; content: Record<string, unknown> }>
   steps: { name: string; done: boolean }[]
   helpers: AgUiHelper[]
-  /** Open interrupts from RUN_FINISHED's outcome; answer them by starting a run with resume. */
-  interrupts: unknown[]
+  /** Open interrupts from RUN_FINISHED's outcome; answer them by starting a run with resume (agUiResume). */
+  interrupts: AgUiInterrupt[]
+  /** Client tool calls the run ended waiting on (pendingToolCallIds). */
+  pendingToolCallIds: string[]
   error?: string
   /** CUSTOM events, newest last (A2UI messages travel here). */
   custom: { name: string; value: unknown }[]
@@ -51,6 +78,7 @@ export const AG_UI_START: AgUiState = {
   steps: [],
   helpers: [],
   interrupts: [],
+  pendingToolCallIds: [],
   custom: [],
 }
 
@@ -106,19 +134,38 @@ export function applyJsonPatch<T>(doc: T, patch: unknown): T {
 
 const str = (v: unknown) => (typeof v === "string" ? v : "")
 
+const asInterrupts = (list: unknown): AgUiInterrupt[] =>
+  (Array.isArray(list) ? list : [])
+    .filter((i): i is Record<string, unknown> => !!i && typeof i === "object")
+    .map((i, n) => ({ ...i, id: str(i.id) || `interrupt-${n}`, reason: str(i.reason) || "confirmation" }) as AgUiInterrupt)
+
+/** A tool result that says it failed: an error field, isError, or content that is only an error. */
+const failedResult = (e: Ev, output: unknown) =>
+  Boolean(e.error) || e.isError === true || e.is_error === true || (!!output && typeof output === "object" && !Array.isArray(output) && "error" in output && Object.keys(output).length <= 2)
+
 export function agUiReducer(s: AgUiState, e: Ev): AgUiState {
   const type = agUiType(e.type)
   const msgId = str(e.messageId)
   switch (type) {
     case "RUN_STARTED":
-      return { ...s, status: "running", threadId: str(e.threadId) || s.threadId, runId: str(e.runId), error: undefined, interrupts: [] }
+      return { ...s, status: "running", threadId: str(e.threadId) || s.threadId, runId: str(e.runId), error: undefined, interrupts: [], pendingToolCallIds: [] }
     case "RUN_FINISHED": {
       const outcome = e.outcome as { type?: string; interrupts?: unknown[] } | undefined
-      if (outcome?.type === "interrupt") return { ...s, status: "interrupted", interrupts: outcome.interrupts ?? [] }
-      return { ...s, status: "done", interrupts: [] }
+      const pending = Array.isArray(e.pendingToolCallIds) ? e.pendingToolCallIds.filter((x): x is string => typeof x === "string") : []
+      const interrupts = outcome?.type === "interrupt" ? asInterrupts(outcome.interrupts) : []
+      const waiting = new Set([...pending, ...interrupts.map((i) => i.toolCallId).filter((x): x is string => !!x)])
+      const toolCalls = s.toolCalls.map((c) => (waiting.has(c.callId) && c.state !== "output" ? { ...c, state: "awaiting-approval" as const } : c))
+      if (interrupts.length || pending.length) return { ...s, status: "interrupted", interrupts, pendingToolCallIds: pending, toolCalls }
+      return { ...s, status: "done", interrupts: [], pendingToolCallIds: [], toolCalls }
     }
     case "RUN_ERROR":
-      return { ...s, status: "failed", error: str(e.message) || "The agent stopped with an error." }
+      return {
+        ...s,
+        status: "failed",
+        error: str(e.message) || "The agent stopped with an error.",
+        // What was still running stopped with the run.
+        toolCalls: s.toolCalls.map((c) => (c.state === "output" || c.state === "error" ? c : { ...c, state: "cancelled" as const, status: "error", error: "The run stopped before it finished." })),
+      }
     case "STEP_STARTED":
       return { ...s, steps: [...s.steps, { name: str(e.stepName), done: false }] }
     case "STEP_FINISHED": {
@@ -160,7 +207,7 @@ export function agUiReducer(s: AgUiState, e: Ev): AgUiState {
         ...s,
         toolCalls: [
           ...s.toolCalls,
-          { callId: id, id, name: str(e.toolCallName), status: "running", argsText: str(e.delta), ...(e.parentMessageId ? { parentMessageId: str(e.parentMessageId) } : {}) },
+          { callId: id, id, name: str(e.toolCallName), status: "running", state: "input-streaming" as const, argsText: str(e.delta), ...(e.parentMessageId ? { parentMessageId: str(e.parentMessageId) } : {}) },
         ],
       }
     }
@@ -172,9 +219,9 @@ export function agUiReducer(s: AgUiState, e: Ev): AgUiState {
         toolCalls: s.toolCalls.map((c) => {
           if (c.callId !== str(e.toolCallId)) return c
           try {
-            return { ...c, input: c.argsText ? JSON.parse(c.argsText) : {} }
+            return { ...c, state: "running" as const, input: c.argsText ? JSON.parse(c.argsText) : {} }
           } catch {
-            return { ...c, input: { text: c.argsText } }
+            return { ...c, state: "running" as const, input: { text: c.argsText } }
           }
         }),
       }
@@ -188,7 +235,14 @@ export function agUiReducer(s: AgUiState, e: Ev): AgUiState {
           // Not JSON: the text itself is the output.
         }
       }
-      return { ...s, toolCalls: s.toolCalls.map((c) => (c.callId === str(e.toolCallId) ? { ...c, status: "finished", output } : c)) }
+      const failed = failedResult(e, output)
+      const why = str(e.error) || (output && typeof output === "object" && "error" in output ? str((output as { error: unknown }).error) : "") || "It didn't work."
+      return {
+        ...s,
+        toolCalls: s.toolCalls.map((c) =>
+          c.callId === str(e.toolCallId) ? (failed ? { ...c, status: "error", state: "error" as const, error: why, output } : { ...c, status: "finished", state: "output" as const, output }) : c
+        ),
+      }
     }
     case "STATE_SNAPSHOT":
       return { ...s, state: (e.snapshot as Record<string, unknown>) ?? {} }
@@ -241,8 +295,101 @@ export function agUiAnswer(s: AgUiState) {
   return { text: last?.text ?? "", reasoning }
 }
 
-/** Folds AG-UI events as they arrive. */
-export function useAgUiRun() {
+/**
+ * The open interrupts as ActionReview cards. A tool_call or confirmation interrupt is go ahead or don't
+ * (and Change it when its responseSchema takes editedArgs); input_required is a question to answer.
+ * The arguments come from the tool call the interrupt names. An expired interrupt is left out.
+ */
+export function reviewFromAgUi(
+  s: AgUiState,
+  words?: (name: string, args: Record<string, unknown>) => Partial<Pick<ReviewAction, "title" | "verb" | "labels">>,
+  now = Date.now()
+): ReviewAction[] {
+  return s.interrupts
+    .filter((i) => !i.expiresAt || Date.parse(i.expiresAt) > now)
+    .map((i) => {
+      const call = i.toolCallId ? s.toolCalls.find((c) => c.callId === i.toolCallId) : undefined
+      const name = call?.name || str(i.metadata?.toolName) || i.reason
+      const args = asArgs(call?.input ?? i.metadata?.args)
+      const props = (i.responseSchema?.properties ?? {}) as Record<string, unknown>
+      const question = i.reason === "input_required"
+      return {
+        name: name || "action",
+        interruptId: i.id,
+        args: question ? {} : args,
+        allowed: question ? ["respond", "reject"] : "editedArgs" in props ? ["approve", "edit", "reject"] : ["approve", "reject"],
+        ...(i.message ? { description: i.message } : {}),
+        ...(question && i.message ? { title: i.message } : {}),
+        ...(!question && !words ? { title: `${actionWords(name || "action")}?` } : {}),
+        ...(words?.(name, args) ?? {}),
+      } satisfies ReviewAction
+    })
+}
+
+/**
+ * The person's answers as AG-UI 1.0's resume array: every open interrupt answered once (1.0 refuses a
+ * resume that leaves one out, with INVALID_RESUME). Approve resolves with { approved: true }, Change it
+ * adds editedArgs, Don't do it is { approved: false, reason }, an answer is { answer }; an interrupt with
+ * no card is cancelled.
+ */
+export function agUiResume(s: AgUiState, decisions: ReviewDecision[], actions: ReviewAction[]): AgUiResume[] {
+  return s.interrupts.map((i) => {
+    const at = actions.findIndex((a) => a.interruptId === i.id)
+    const d = at >= 0 ? decisions[at] : undefined
+    if (!d) return { interruptId: i.id, status: "cancelled" }
+    const payload =
+      d.type === "approve"
+        ? { approved: true }
+        : d.type === "edit"
+          ? { approved: true, editedArgs: d.args }
+          : d.type === "reject"
+            ? { approved: false, ...(d.message ? { reason: d.message } : {}) }
+            : { answer: d.message }
+    return { interruptId: i.id, status: "resolved", payload }
+  })
+}
+
+/** What's wrong with an event before it is folded (AG-UI 1.0.5 refuses these): a missing type, or a missing id the type needs. */
+export function agUiProblems(event: unknown): string[] {
+  if (!event || typeof event !== "object") return ["An event must be an object."]
+  const e = event as Ev
+  if (typeof e.type !== "string" || !e.type) return ["An event needs a type."]
+  const t = agUiType(e.type)
+  const need: Record<string, string[]> = {
+    RUN_STARTED: ["threadId", "runId"],
+    TEXT_MESSAGE_START: ["messageId"],
+    TEXT_MESSAGE_CONTENT: ["messageId", "delta"],
+    TOOL_CALL_START: ["toolCallId", "toolCallName"],
+    TOOL_CALL_ARGS: ["toolCallId", "delta"],
+    TOOL_CALL_END: ["toolCallId"],
+    TOOL_CALL_RESULT: ["toolCallId", "content"],
+    STATE_SNAPSHOT: ["snapshot"],
+    STATE_DELTA: ["delta"],
+  }
+  return (need[t] ?? []).filter((k) => e[k] === undefined).map((k) => `${t} needs ${k}.`)
+}
+
+type AgUiRunOptions = {
+  /** Starts the next run with the resume array (with @ag-ui/client: agent.runAgent({ resume })). */
+  resume?: (resume: AgUiResume[]) => void
+}
+
+/** Folds AG-UI events as they arrive, and answers the interrupts a run ended on. */
+export function useAgUiRun(options: AgUiRunOptions = {}) {
   const [state, dispatch] = useReducer(agUiReducer, AG_UI_START)
-  return { state, apply: useCallback((event: unknown) => dispatch((event ?? {}) as Ev), []) }
+  const latest = useRef({ options, state })
+  useEffect(() => {
+    latest.current = { options, state }
+  })
+  return {
+    state,
+    apply: useCallback((event: unknown) => dispatch((event ?? {}) as Ev), []),
+    /** Sends the person's answers to the open interrupts (from ActionReview over reviewFromAgUi's cards). */
+    answer: useCallback((decisions: ReviewDecision[], actions: ReviewAction[]) => {
+      const { options: o, state: s } = latest.current
+      const resume = agUiResume(s, decisions, actions)
+      o.resume?.(resume)
+      return resume
+    }, []),
+  }
 }

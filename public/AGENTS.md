@@ -113,4 +113,4 @@ Which component (one file per family; with the AiMY UI MCP server, `search_compo
 - AI: voice (5) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-ai-voice.md`
 - AI: standards (2) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-ai-standards.md`
 - Also in the registry (18) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-also-in-the-registry.md`
-- Libraries and hooks (21) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-libraries-and-hooks.md`
+- Libraries and hooks (22) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-libraries-and-hooks.md`
