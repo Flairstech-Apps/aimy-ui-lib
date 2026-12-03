@@ -62,19 +62,31 @@ describe("agent bridge core", () => {
     expect(b.get().activity.filter((a) => a.status === "refused")).toHaveLength(2)
   })
 
-  it("offers the tools to the browser's agent through WebMCP when there is one", async () => {
-    const provideContext = vi.fn()
-    Object.defineProperty(navigator, "modelContext", { value: { provideContext }, configurable: true })
+  it("offers the whole tool set through WebMCP (document.modelContext), withdrawn by aborting its signal", async () => {
+    const offered: { tool: { name: string; annotations?: Record<string, boolean>; execute: (i: object) => Promise<{ content: { text: string }[] }> }; signal?: AbortSignal }[] = []
+    const registerTool = vi.fn(async (tool: (typeof offered)[number]["tool"], opts?: { signal?: AbortSignal }) => void offered.push({ tool, signal: opts?.signal }))
+    const waitForToolsUntil = vi.fn()
+    Object.defineProperty(document, "modelContext", { value: { registerTool, waitForToolsUntil }, configurable: true })
     const b = make()
-    b.register({ id: "x", kind: "k", label: "X", state: () => 1, actions: { go: { description: "Go", level: "tell", run: () => () => {} } } })
-    const off = b.registerWebMCP()
-    const tools = provideContext.mock.calls[0]![0].tools
-    expect(tools.map((t: { name: string }) => t.name)).toEqual(["read_screen", "do_steps", "find", "x__go"])
-    const out = await tools[3].execute({})
-    expect(JSON.parse(out.content[0].text)).toMatchObject({ ok: true })
+    b.register({ id: "x", kind: "k", label: "X", state: () => 1, actions: { go: { description: "Go", level: "tell", run: () => () => {} }, send: { description: "Send", undoable: false, run: () => {} } } })
+    const ready = Promise.resolve()
+    const off = b.registerWebMCP({ ready })
+    expect(waitForToolsUntil).toHaveBeenCalledWith(ready)
+    expect(offered.map((o) => o.tool.name)).toEqual(["read_screen", "do_steps", "find", "x__go", "x__send"])
+    const by = (n: string) => offered.find((o) => o.tool.name === n)!
+    expect(by("read_screen").tool.annotations).toEqual({ readOnlyHint: true, untrustedContentHint: true })
+    expect(by("x__send").tool.annotations).toEqual({ consequentialHint: true })
+    expect(by("x__go").tool.annotations).toBeUndefined()
+    expect(JSON.parse((await by("x__go").tool.execute({})).content[0]!.text)).toMatchObject({ ok: true })
+    // A part that comes later: the old set is withdrawn (its signal aborted) and the whole new set offered.
+    const first = by("x__go").signal!
+    b.register({ id: "y", kind: "k", label: "Y", state: () => 2, actions: { go: { description: "Go", level: "tell", run: () => () => {} } } })
+    expect(first.aborted).toBe(true)
+    expect(offered.at(-1)!.tool.name).toBe("y__go")
     off()
+    expect(offered.at(-1)!.signal!.aborted).toBe(true)
     // @ts-expect-error cleaning up the test double
-    delete navigator.modelContext
+    delete document.modelContext
   })
 })
 

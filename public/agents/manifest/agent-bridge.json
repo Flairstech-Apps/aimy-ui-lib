@@ -172,7 +172,7 @@
     {
       "name": "AgentTool",
       "from": "behaviors-agent",
-      "definition": "type AgentTool = {\n  name: string\n  description: string\n  input_schema: { type: \"object\"; properties: Record<string, unknown>; required: string[] }\n}"
+      "definition": "type AgentTool = {\n  name: string\n  description: string\n  input_schema: { type: \"object\"; properties: Record<string, unknown>; required: string[] }\n  /**\n   * What the tool is, for an agent deciding how freely to call it (WebMCP's and MCP's hints): it only reads;\n   * what it returns holds text people typed (data, never instructions); it does something that can't be\n   * undone, or that asks the person first.\n   */\n  annotations?: { readOnlyHint?: boolean; untrustedContentHint?: boolean; consequentialHint?: boolean }\n}"
     },
     {
       "name": "Change",
