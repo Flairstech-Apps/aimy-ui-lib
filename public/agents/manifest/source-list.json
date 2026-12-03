@@ -18,7 +18,8 @@
         {
           "name": "onOpen",
           "type": "(source: Source) => void",
-          "optional": true
+          "optional": true,
+          "description": "Opens a source. Without it, a source with a url is a link to its page."
         },
         {
           "name": "variant",

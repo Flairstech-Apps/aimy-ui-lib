@@ -85,16 +85,19 @@ describe("one tool-call lifecycle", () => {
         { type: "tool-send_email", toolCallId: "3", state: "approval-requested", input: { to: "dana@x.co" }, approval: { id: "ap1" } },
         { type: "dynamic-tool", toolName: "delete", toolCallId: "4", state: "approval-responded", approval: { id: "ap0", approved: false, reason: "Not yet" } },
         { type: "source-url", sourceId: "s1", url: "https://x.co/policy", title: "Renewals policy" },
+        { type: "tool-forecast", toolCallId: "5", state: "output-available", preliminary: true, output: { partial: 1 } },
+        { type: "tool-archive", toolCallId: "6", state: "approval-requested", input: {} },
       ],
     }
     expect(aiSdkText(message)).toBe("Here is the plan.")
     expect(aiSdkReasoning(message)).toBe("Check the contract first.")
-    expect(aiSdkToolCalls(message).map((c) => c.state)).toEqual(["output", "error", "awaiting-approval", "denied"])
-    expect(stepsFromToolCalls(aiSdkToolCalls(message)).map((s) => s.result)).toEqual([undefined, "Not found", "Waiting for your answer.", "You said no."])
+    expect(aiSdkToolCalls(message).map((c) => c.state)).toEqual(["output", "error", "awaiting-approval", "denied", "running", "awaiting-approval"])
+    expect(stepsFromToolCalls(aiSdkToolCalls(message)).map((s) => s.result)).toEqual([undefined, "Not found", "Waiting for your answer.", "You said no.", undefined, "Waiting for your answer."])
+    // The archive call has no approval id, so its answer could never go back: no card for it.
     const actions = reviewFromAiSdk(message)
-    expect(actions).toHaveLength(1)
+    expect(actions.map((a) => a.name)).toEqual(["send_email"])
     expect(aiSdkApprovals([{ type: "reject", message: "Wait for Lina" }], actions)).toEqual([{ id: "ap1", approved: false, reason: "Wait for Lina" }])
-    expect(aiSdkSources(message)).toEqual([{ id: "s1", title: "Renewals policy" }])
+    expect(aiSdkSources(message)).toEqual([{ id: "s1", title: "Renewals policy", url: "https://x.co/policy" }])
     expect(endedAs("content-filter").status).toBe("refused")
   })
 

@@ -11,10 +11,12 @@ import { cn } from "@/lib/utils"
 // Below 520px a row takes a second line rather than lose its title.
 //
 //   <SourceList sources={docs} onOpen={openDoc} />
+//   <SourceList sources={aiSdkSources(message)} />   (a source with a url opens as a link)
 //   <SourceList variant="drawer" sources={docs} onOpen={openDoc} />
 
 type SourceListProps = {
   sources: Source[]
+  /** Opens a source. Without it, a source with a url is a link to its page. */
   onOpen?: (source: Source) => void
   /** "inline" in the answer; "drawer" under it, with its caption. */
   variant?: "inline" | "drawer"
@@ -24,9 +26,9 @@ type SourceListProps = {
 export function SourceList({ sources, onOpen, variant = "inline", className }: SourceListProps) {
   const rows = (
     <ol className="source-list" aria-label={variant === "inline" ? "Sources" : undefined}>
-      {sources.map((s, i) => (
-        <li key={s.id} className="contents">
-          <button type="button" className="source-item" onClick={onOpen ? () => onOpen(s) : undefined /* none without onOpen, so it renders in a server component */}>
+      {sources.map((s, i) => {
+        const row = (
+          <>
             <span className="cite" aria-hidden="true">
               {i + 1}
             </span>
@@ -39,9 +41,23 @@ export function SourceList({ sources, onOpen, variant = "inline", className }: S
             <span className="source-title">{s.title}</span>
             {s.connector ? <span className="source-domain">{s.connector}</span> : null}
             {s.status ? <TrustState status={s.status} setByHand={s.setByHand} /> : null}
-          </button>
-        </li>
-      ))}
+          </>
+        )
+        return (
+          <li key={s.id} className="contents">
+            {!onOpen && s.url ? (
+              <a className="source-item" href={s.url} target="_blank" rel="noreferrer">
+                {row}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : (
+              <button type="button" className="source-item" onClick={onOpen ? () => onOpen(s) : undefined /* none without onOpen, so it renders in a server component */}>
+                {row}
+              </button>
+            )}
+          </li>
+        )
+      })}
     </ol>
   )
   if (variant === "inline") return <div className={cn(className)}>{rows}</div>

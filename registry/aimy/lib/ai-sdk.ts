@@ -70,6 +70,8 @@ export function aiSdkToolCalls(message: unknown): (ToolCall & { callId: string; 
     const raw = str(p.state)
     const approval = p.approval && typeof p.approval === "object" ? (p.approval as { id?: unknown; approved?: unknown; reason?: unknown }) : undefined
     let state: ToolCallState = STATES[raw] ?? "running"
+    // A preliminary output is one the tool is still streaming: the call hasn't finished.
+    if (raw === "output-available" && p.preliminary === true) state = "running"
     if (raw === "approval-responded") state = approval?.approved === false ? "denied" : "approved"
     const id = str(p.toolCallId) || `${name}-${out.length}`
     out.push({
@@ -88,13 +90,16 @@ export function aiSdkToolCalls(message: unknown): (ToolCall & { callId: string; 
   return out
 }
 
-/** The tool calls waiting on the person's go-ahead, as ActionReview cards (go ahead or don't: the SDK takes no changed values). */
+/**
+ * The tool calls waiting on the person's go-ahead, as ActionReview cards (go ahead or don't: the SDK takes
+ * no changed values). A part with no approval id gets no card: its answer could never be sent back.
+ */
 export function reviewFromAiSdk(
   message: unknown,
   words?: (name: string, args: Record<string, unknown>) => Partial<Pick<ReviewAction, "title" | "verb" | "labels">>
 ): ReviewAction[] {
   return aiSdkToolCalls(message)
-    .filter((c) => c.state === "awaiting-approval")
+    .filter((c) => c.state === "awaiting-approval" && c.approval?.id)
     .map((c) => {
       const args = asArgs(c.input)
       return {
@@ -127,5 +132,6 @@ export function aiSdkSources(message: unknown): Source[] {
       id: str(p.sourceId) || `source-${i}`,
       title: str(p.title) || str(p.url) || str(p.filename) || "Source",
       ...(p.type === "source-document" && str(p.mediaType) ? { type: str(p.mediaType) } : {}),
+      ...(p.type === "source-url" && str(p.url) ? { url: str(p.url) } : {}),
     }))
 }

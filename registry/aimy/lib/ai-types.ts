@@ -62,6 +62,8 @@ export type Source = {
   /** Where it came from: "Confluence", "Zendesk". */
   connector?: string
   collection?: string
+  /** Its address, when it is a page: SourceList opens it when no onOpen is given. */
+  url?: string
 }
 
 /**

@@ -29,7 +29,7 @@
       "name": "reviewFromAiSdk",
       "kind": "function",
       "signature": "reviewFromAiSdk(message: unknown, words?: ((name: string, args: Record<string, unknown>) => Partial<Pick<ReviewAction, \"title\" | \"verb\" | \"labels\">>) | undefined): ReviewAction[]",
-      "description": "The tool calls waiting on the person's go-ahead, as ActionReview cards (go ahead or don't: the SDK takes no changed values)."
+      "description": "The tool calls waiting on the person's go-ahead, as ActionReview cards (go ahead or don't: the SDK takes no changed values). A part with no approval id gets no card: its answer could never be sent back."
     },
     {
       "name": "aiSdkApprovals",

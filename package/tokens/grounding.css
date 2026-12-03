@@ -80,6 +80,7 @@
   transition: border-color var(--t-fast) var(--ease-out);
 }
 .source-item:hover { border-color: var(--card-border-hover); }
+a.source-item { text-decoration: none; }
 .source-item:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .source-item .cite { margin: 0; flex-shrink: 0; }
 .source-item .source-title { flex: 1 1 8rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

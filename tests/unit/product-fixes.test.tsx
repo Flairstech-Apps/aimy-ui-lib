@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 import { RECOVERY_COPY } from "@/registry/aimy/lib/recovery-kinds"
 import { Card, CardHead, CardTitle, CardType } from "@/registry/aimy/ui/card"
+import { SourceList } from "@/registry/aimy/ui/source-list"
 import { TrendChart } from "@/registry/aimy/ui/trend-chart"
 import { a11yViolations } from "../a11y"
 
@@ -49,5 +50,19 @@ describe("TrendChart", () => {
 describe("recovery copy", () => {
   it("doesn't blame the person's connection for a slow server", () => {
     expect(RECOVERY_COPY.timeout.message).not.toMatch(/connection/i)
+  })
+})
+
+describe("a cited page can be opened", () => {
+  it("draws a source with a url as a link when there is no onOpen, and as a button when there is", async () => {
+    const sources = [{ id: "s1", title: "Renewals policy", url: "https://x.co/policy" }]
+    const { unmount, container } = render(<SourceList sources={sources} />)
+    const link = screen.getByRole("link", { name: /Renewals policy.*opens in a new tab/ })
+    expect(link).toHaveAttribute("href", "https://x.co/policy")
+    expect(link).toHaveAttribute("rel", "noreferrer")
+    expect(await a11yViolations(container)).toEqual([])
+    unmount()
+    render(<SourceList sources={sources} onOpen={() => {}} />)
+    expect(screen.getByRole("button", { name: /Renewals policy/ })).toBeInTheDocument()
   })
 })
