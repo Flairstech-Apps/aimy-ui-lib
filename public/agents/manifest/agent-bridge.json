@@ -22,13 +22,24 @@
           "name": "rules",
           "type": "ActionRule[]",
           "optional": true,
-          "description": "The person's rules per action (ActionAutonomy's value): \"surface__action\", \"surface.action\" or the action's name."
+          "description": "The person's rules per action (ActionAutonomy's value), by the tool's full name: \"surface__action\" or \"surface.action\"."
+        },
+        {
+          "name": "onRulesChange",
+          "type": "(rules: ActionRule[]) => void",
+          "optional": true,
+          "description": "Called with the rules a person's \"Do it and stop asking\" makes (and with the old ones when they take it back from the toast). Without it, AgentAsks offers no stop-asking: there'd be nowhere to keep the choice."
+        },
+        {
+          "name": "levelForId",
+          "type": "(surfaceId: string, action: string, params: Record<string, unknown>) => AutonomyLevel",
+          "optional": true,
+          "description": "Or the level per surface id and action, with the call's values; it wins over rules."
         },
         {
           "name": "levelFor",
           "type": "(surfaceId: string, action: string, params: Record<string, unknown>) => AutonomyLevel",
-          "optional": true,
-          "description": "Or the level per surface and action, with the call's values; it wins over rules."
+          "optional": true
         },
         {
           "name": "webmcp",
@@ -170,7 +181,7 @@
     }
   ],
   "examples": [
-    "<AgentProvider levelFor={(surface, action) => autonomy[surface]} webmcp>\n  <InlineEdit agent=\"deal-name\" label=\"Deal name\" value={name} onSave={setName} />\n  <Field label=\"Company\">\n    <Combobox agent=\"deal-company\" options={companies} value={company} onValueChange={setCompany} />\n  </Field>\n  <SortableList agent=\"deal-steps\" label=\"Next steps\" items={steps} … />\n  <AgentAsks />\n  <AgentLog />\n</AgentProvider>",
+    "<AgentProvider levelForId={(surfaceId, action) => autonomy[surfaceId]} webmcp>\n  <InlineEdit agent=\"deal-name\" label=\"Deal name\" value={name} onSave={setName} />\n  <Field label=\"Company\">\n    <Combobox agent=\"deal-company\" options={companies} value={company} onValueChange={setCompany} />\n  </Field>\n  <SortableList agent=\"deal-steps\" label=\"Next steps\" items={steps} … />\n  <AgentAsks />\n  <AgentLog />\n</AgentProvider>",
     "const bridge = useAgent()\n\n// with the request to your model\ntools: bridge.tools()\n\n// for each tool call in its reply\nconst result = await bridge.act(call.name, call.input)\n// result: { ok: true, message: \"AiMY chose Atlas Energy in Company.\", state }\n//      or { ok: false, message: \"option must be one of: …\" }  → send it back so the model can correct itself"
   ],
   "do": [

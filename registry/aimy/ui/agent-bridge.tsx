@@ -1,12 +1,12 @@
 "use client"
 
 import { Undo2 } from "lucide-react"
-import { useEffect, useState } from "react"
+import { createContext, use, useEffect, useState } from "react"
 import { ActionReview } from "@/components/action-review"
 import { Button } from "@/components/button"
 import { ChangeHistoryContext, type ChangeHistoryStore, createChangeHistory, useAgentHistory } from "@/components/change-history"
 import { toast } from "@/components/toast"
-import { actionWords, type ReviewAction, type ReviewDecision } from "@/lib/agent-run"
+import { actionWords, approvedInARow, stopAsking, type Answered, type ReviewAction, type ReviewDecision } from "@/lib/agent-run"
 import {
   type ActionRule,
   type AgentActivity,
@@ -33,9 +33,16 @@ import { cn } from "@/lib/utils"
 
 type AgentProviderProps = {
   children: React.ReactNode
-  /** The person's rules per action (ActionAutonomy's value): "surface__action", "surface.action" or the action's name. */
+  /** The person's rules per action (ActionAutonomy's value), by the tool's full name: "surface__action" or "surface.action". */
   rules?: ActionRule[]
-  /** Or the level per surface and action, with the call's values; it wins over rules. */
+  /**
+   * Called with the rules a person's "Do it and stop asking" makes (and with the old ones when they take it
+   * back from the toast). Without it, AgentAsks offers no stop-asking: there'd be nowhere to keep the choice.
+   */
+  onRulesChange?: (rules: ActionRule[]) => void
+  /** Or the level per surface id and action, with the call's values; it wins over rules. */
+  levelForId?: (surfaceId: string, action: string, params: Record<string, unknown>) => AutonomyLevel | undefined
+  /** @deprecated The old name of levelForId (the bridge's own levelFor takes the surface, not its id). */
   levelFor?: (surfaceId: string, action: string, params: Record<string, unknown>) => AutonomyLevel | undefined
   /** Offer the actions to the browser's own agent too (WebMCP), where supported. */
   webmcp?: boolean
@@ -48,6 +55,10 @@ type AgentProviderProps = {
 }
 
 type Pending = AgentRequest & { id: number; resolve: (answer: AgentApproval) => void; owner: object }
+// Every answer a person gave on this page, oldest first: how many go-aheads in a row each tool has had.
+const answered: Answered[] = []
+// The rules and where to keep a change to them, for AgentAsks' "Do it and stop asking".
+const RulesContext = createContext<{ rules: ActionRule[]; onRulesChange?: (rules: ActionRule[]) => void }>({ rules: [] })
 let pendingId = 0
 const listeners = new Set<(p: Pending[]) => void>()
 let pending: Pending[] = []
@@ -72,7 +83,8 @@ const receipt = (a: AgentActivity) => {
   return { title: title.length <= 40 ? title : `${actor} made a change`, sub: a.sentence.replace(/\.$/, "") }
 }
 
-export function AgentProvider({ children, rules, levelFor, webmcp, bridge: given, history: givenHistory, undoShortcut = true }: AgentProviderProps) {
+export function AgentProvider({ children, rules, onRulesChange, levelForId, levelFor: oldLevelFor, webmcp, bridge: given, history: givenHistory, undoShortcut = true }: AgentProviderProps) {
+  const levelFor = levelForId ?? oldLevelFor
   const latest = useLatest({ levelFor, rules })
   const [owner] = useState(() => ({}))
   const [ownHistory] = useState(() => createChangeHistory())
@@ -132,7 +144,9 @@ export function AgentProvider({ children, rules, levelFor, webmcp, bridge: given
   }, [bridge, undoShortcut])
   return (
     <AgentContext value={bridge}>
-      <ChangeHistoryContext value={history}>{children}</ChangeHistoryContext>
+      <RulesContext value={{ rules: rules ?? [], onRulesChange }}>
+        <ChangeHistoryContext value={history}>{children}</ChangeHistoryContext>
+      </RulesContext>
     </AgentContext>
   )
 }
@@ -178,12 +192,22 @@ export function AgentAsks({ className }: { className?: string }) {
     listeners.add(setList)
     return () => void listeners.delete(setList)
   }, [])
+  const { rules, onRulesChange } = use(RulesContext)
   const shown = useLeavingAsks(list)
   if (!shown.length) return null
   const answer = (p: Pending, d: ReviewDecision) => {
+    answered.push({ name: p.tool, decision: d.type })
     p.resolve(toApproval(d))
     setPending(pending.filter((x) => x.id !== p.id))
   }
+  // "Do it and stop asking": the rules with this tool set to act and tell, kept by the app; Undo puts them back.
+  const stop = onRulesChange
+    ? (a: ReviewAction) => {
+        const before = rules
+        onRulesChange(stopAsking(before, a.name))
+        return () => onRulesChange(before)
+      }
+    : undefined
   return (
     <ul data-slot="agent-asks" aria-label="Waiting for your answer" className={cn("flex flex-col gap-2", className)}>
       {shown.map(({ item: p, leaving }) => (
@@ -196,7 +220,12 @@ export function AgentAsks({ className }: { className?: string }) {
           )}
         >
           <div className="min-h-0 overflow-hidden">
-            <ActionReview actions={[reviewOf(p)]} onSubmit={([d]) => d && answer(p, d)} />
+            <ActionReview
+              actions={[reviewOf(p)]}
+              onSubmit={([d]) => d && answer(p, d)}
+              onStopAsking={stop}
+              approvedInARow={(a) => approvedInARow(answered, a.name)}
+            />
           </div>
         </li>
       ))}

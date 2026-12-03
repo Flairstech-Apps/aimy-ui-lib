@@ -154,6 +154,45 @@ describe("one approval card and one history", () => {
     warn.mockRestore()
   })
 
+  it("lets a person stop AiMY asking through the bridge, kept in the app's rules and taken back from the toast", async () => {
+    let bridge: ReturnType<typeof useAgent> = null
+    function Probe() {
+      bridge = useAgent()
+      return null
+    }
+    function Register() {
+      const b = useAgent()
+      useState(() => b?.register(surface({ actions: { discount: { description: "Give a discount", level: "ask", params: { amount: { type: "number", description: "Discount" } }, run: () => () => {} } } })))
+      return null
+    }
+    const changes: ActionRule[][] = []
+    function Page() {
+      const [rules, setRules] = useState<ActionRule[]>([])
+      return (
+        <AgentProvider
+          rules={rules}
+          onRulesChange={(next) => {
+            changes.push(next)
+            setRules(next)
+          }}
+        >
+          <Probe />
+          <Register />
+          <AgentAsks />
+        </AgentProvider>
+      )
+    }
+    render(<Page />)
+    let done: Promise<unknown> = Promise.resolve()
+    act(() => void (done = bridge!.act("deal__discount", { amount: 50 })))
+    await userEvent.click(await screen.findByRole("button", { name: "Do it and stop asking" }))
+    await act(async () => void (await done))
+    expect(changes.at(-1)).toEqual([expect.objectContaining({ name: "deal__discount", level: "tell" })])
+    // Now it acts without asking.
+    await act(async () => void (await bridge!.act("deal__discount", { amount: 60 })))
+    expect(screen.queryByRole("button", { name: "Do it and stop asking" })).toBeNull()
+  })
+
   it("offers to stop asking after five go-aheads, and says the count", async () => {
     const stop = vi.fn(() => () => {})
     const onSubmit = vi.fn()

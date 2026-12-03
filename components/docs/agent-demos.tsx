@@ -32,7 +32,7 @@ const PLAN: { say: string; tool: string; input: Record<string, unknown> }[] = [
 export function AgentBridgeDemo() {
   const [level, setLevel] = useState<AutonomyLevel>("tell")
   return (
-    <AgentProvider levelFor={() => level}>
+    <AgentProvider levelForId={() => level}>
       <DealDemo level={level} setLevel={setLevel} />
     </AgentProvider>
   )
