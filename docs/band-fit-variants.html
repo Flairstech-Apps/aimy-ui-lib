@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Band fit variants</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../package/tokens/aimy.css" />
+<style>
+  html, body { margin: 0; }
+  body { font-family: var(--font-sans); color: var(--ink-primary); background: var(--body-bg); -webkit-font-smoothing: antialiased; }
+  .pv-page { max-width: 1148px; margin: 0 auto; padding: 40px 16px 120px; }
+  .pv-h1 { margin: 0 0 10px; font-size: 28px; font-weight: 600; }
+  .pv-say { margin: 0 0 20px; max-width: 72ch; font-size: 15px; line-height: 1.6; color: var(--ink-secondary); }
+  .pv-say b { color: var(--ink-primary); font-weight: 600; }
+  .pv-var { margin: 40px 0 0; }
+  .pv-var-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 6px; }
+  .pv-var-key { font-size: 14px; font-weight: 600; color: var(--accent-text); }
+  .pv-var-name { margin: 0; font-size: 18px; font-weight: 600; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .pair { grid-template-columns: 1fr; } }
+  .frame { border-radius: 12px; border: 1px solid var(--card-border); background: var(--body-bg); padding: 20px; min-width: 0; color: var(--ink-primary); }
+  .frame-name { margin: 0 0 12px; font-size: 12px; font-weight: 600; color: var(--ink-secondary); }
+
+  .t { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .t th { text-align: start; font-size: 12px; font-weight: 600; color: var(--ink-secondary); padding: 0 10px 8px; white-space: nowrap; }
+  .t td { padding: 0 10px; height: 52px; border-top: 1px solid var(--w06); color: var(--ink-secondary); white-space: nowrap; }
+  .t .who { color: var(--ink-primary); font-weight: 500; }
+
+  .tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 9999px; font-size: 12px; line-height: 16px; font-weight: 700; white-space: nowrap; vertical-align: middle; }
+  .tag svg { width: 12px; height: 12px; flex: none; }
+  .ok { background: var(--ok-bg); color: var(--ok-text); }
+  .warn { background: var(--warn-bg); color: var(--warn-text); }
+  .err { background: var(--err-bg); color: var(--err-text); }
+  .fig { display: inline-flex; align-items: center; gap: 2px; margin-inline-start: 8px; font-size: 14px; font-weight: 600; vertical-align: middle; }
+  .fig svg { width: 14px; height: 14px; }
+  .fig.warn, .fig.err, .fig.ok { background: none; }
+
+  /* C: the band drawn as a strip, the value as a tick */
+  .strip { display: inline-grid; gap: 4px; vertical-align: middle; }
+  .strip-bar { position: relative; width: 96px; height: 6px; border-radius: 9999px; background: var(--w07); }
+  .strip-band { position: absolute; top: 0; bottom: 0; left: 25%; width: 50%; border-radius: 9999px; background: color-mix(in srgb, var(--ok) 45%, transparent); }
+  .strip-dot { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 2px solid var(--body-bg); box-sizing: border-box; }
+  .strip-dot.ok { background: var(--ok); } .strip-dot.warn { background: var(--warn); } .strip-dot.err { background: var(--err); }
+  .strip-say { font-size: 12px; font-weight: 600; }
+  .strip-say.ok { background: none; } .strip-say.warn { background: none; } .strip-say.err { background: none; }
+
+  .card { margin-top: 16px; max-width: 24rem; border: 1px solid var(--edge-hover, var(--card-border)); border-radius: 12px; background: var(--raised, var(--card-bg)); padding: 10px 12px; box-shadow: var(--shadow-lg); }
+  .card p { margin: 0 0 4px; font-size: 12px; font-weight: 600; }
+  .card ul { margin: 0 0 8px; padding: 0; list-style: none; font-size: 12px; color: var(--ink-secondary); }
+  .eq { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; font-variant-numeric: tabular-nums; }
+  .eq .q { display: flex; flex-direction: column; align-items: center; }
+  .eq .q span:first-child { font-size: 11px; color: var(--ink-secondary); }
+  .eq .q span:last-child { font-size: 14px; font-weight: 500; }
+  .eq .o { font-size: 14px; color: var(--ink-secondary); }
+  .card-hint { margin: 8px 0 0; font-size: 12px; color: var(--ink-secondary); }
+</style>
+</head>
+<body>
+<div class="pv-page">
+  <h1 class="pv-h1">Band fit: how far off, and which way</h1>
+  <p class="pv-say">The request: “In Planned band fit and current band fit can we show 5% (symbol for above/below) then over hover explain in tooltip?” Three ways to draw it. All three say the state in words and colour, the direction with an arrow, and open the same explanation on hover, focus or tap (shown open under each). <b>Pick one.</b></p>
+
+  <template id="ico-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></template>
+  <template id="ico-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></template>
+  <template id="ico-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></template>
+
+  <section class="pv-var" data-v="A">
+    <div class="pv-var-head"><span class="pv-var-key">A</span><h2 class="pv-var-name">One pill: arrow, figure and words together</h2></div>
+    <p class="pv-say">The pill grows to carry the figure: “↑ 5% above band”. Narrowest change from today’s screen; the column stays one pill wide.</p>
+    <div class="pair"></div>
+  </section>
+
+  <section class="pv-var" data-v="B">
+    <div class="pv-var-head"><span class="pv-var-key">B</span><h2 class="pv-var-name">Today’s pill, the figure beside it</h2></div>
+    <p class="pv-say">The pill stays as it is (“Above band”); the signed figure with its arrow sits after it in the state’s ink. The pill’s width stays the same down the column, so the figures line up.</p>
+    <div class="pair"></div>
+  </section>
+
+  <section class="pv-var" data-v="C">
+    <div class="pv-var-head"><span class="pv-var-key">C</span><h2 class="pv-var-name">The band drawn as a strip</h2></div>
+    <p class="pv-say">A small strip shows the band (green) and where the value falls, with the words under it. Shows at a glance how far outside, but takes two lines per row.</p>
+    <div class="pair"></div>
+  </section>
+</div>
+<script>
+  const ico = (n) => document.getElementById("ico-" + n).innerHTML
+  const rows = [
+    { who: "Sara Ahmed", plan: { s: "above", pc: 5, pos: 80 }, cur: { s: "in", pos: 55 } },
+    { who: "Omar Khaled", plan: { s: "in", pos: 40 }, cur: { s: "below", pc: 3, pos: 20 } },
+    { who: "Mona Fathy", plan: { s: "below", pc: 12, pos: 8 }, cur: { s: "above", pc: 18, pos: 95 } },
+  ]
+  const tone = { in: "ok", below: "warn", above: "err" }
+  const icon = { in: "check", below: "down", above: "up" }
+  const name = { in: "In band", below: "Below band", above: "Above band" }
+  const draw = {
+    A: (f) => `<span class="tag ${tone[f.s]}">${ico(icon[f.s])}${f.s === "in" ? "In band" : `${f.pc}% ${f.s} band`}</span>`,
+    B: (f) => `<span class="tag ${tone[f.s]}">${name[f.s]}</span>${f.s === "in" ? "" : `<span class="fig ${tone[f.s]}" style="color:var(--${tone[f.s]}-text)">${ico(icon[f.s])}${f.s === "above" ? "+" : "−"}${f.pc}%</span>`}`,
+    C: (f) => `<span class="strip"><span class="strip-bar"><span class="strip-band"></span><span class="strip-dot ${tone[f.s]}" style="left:${f.pos}%"></span></span><span class="strip-say" style="color:var(--${tone[f.s]}-text)">${f.s === "in" ? "In band" : `${f.pc}% ${f.s} band`}</span></span>`,
+  }
+  const card = `<div class="card"><p>Planned salary is 5% above the band</p><ul><li>Band €40,000 – €60,000</li><li>Planned €63,000</li></ul>
+    <div class="eq"><span class="q"><span>Above band</span><span><b>5%</b></span></span><span class="o">=</span><span class="o">(</span><span class="q"><span>Planned</span><span>63,000</span></span><span class="o">−</span><span class="q"><span>Band top</span><span>60,000</span></span><span class="o">)</span><span class="o">÷</span><span class="q"><span>Band top</span><span>60,000</span></span></div>
+    <p class="card-hint">Opens on hover, on keyboard focus and on tap.</p></div>`
+  for (const sec of document.querySelectorAll(".pv-var")) {
+    const v = sec.dataset.v
+    const table = `<table class="t"><thead><tr><th>Person</th><th>Planned band fit</th><th>Current band fit</th></tr></thead><tbody>${rows
+      .map((r) => `<tr><td class="who">${r.who}</td><td>${draw[v](r.plan)}</td><td>${draw[v](r.cur)}</td></tr>`)
+      .join("")}</tbody></table>`
+    sec.querySelector(".pair").innerHTML = ["dark", "light"]
+      .map((t) => `<div class="frame" data-theme="${t}"><p class="frame-name">${t === "dark" ? "Dark" : "Light"}</p>${table}${card}</div>`)
+      .join("")
+  }
+</script>
+</body>
+</html>

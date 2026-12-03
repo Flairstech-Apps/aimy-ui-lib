@@ -124,15 +124,27 @@ export function CodeBlock({
   )
 }
 
-/** Renders the same content on a dark ground and a light ground, side by side. */
-export function ThemePair({ children, className }: { children: React.ReactNode; className?: string }) {
+/** Renders the same content on a dark ground and a light ground, side by side (or one above the other, for something wide such as a table). */
+export function ThemePair({
+  children,
+  className,
+  stack,
+}: {
+  children: React.ReactNode
+  className?: string
+  stack?: boolean
+}) {
   return (
-    <div className="grid gap-4 column:grid-cols-2">
+    <div className={cn("grid gap-4", !stack && "column:grid-cols-2")}>
       {(["dark", "light"] as const).map((t) => {
         const ThemeIcon = t === "dark" ? Moon : Sun
         return (
           // Each frame is a small stage: the theme named in its bar, the component on a dotted ground.
-          <div key={t} data-theme={t} className="flex flex-col overflow-hidden rounded-xl border border-edge bg-body text-ink">
+          <div
+            key={t}
+            data-theme={t}
+            className="flex flex-col overflow-hidden rounded-xl border border-edge bg-body text-ink"
+          >
             <p className="flex h-9 items-center gap-2 border-b border-hairline bg-w03 px-4 text-2xs font-semibold text-ink-secondary">
               <ThemeIcon aria-hidden="true" strokeWidth={2} className="size-3.5" />
               {t === "dark" ? "Dark" : "Light"}

@@ -367,6 +367,18 @@
     "ranking",
     "top performers"
   ],
+  "band-fit": [
+    "in band",
+    "above band",
+    "below band",
+    "salary band",
+    "band fit",
+    "within range",
+    "out of range",
+    "deviation",
+    "variance from range",
+    "percent above or below"
+  ],
   "formula": [
     "equation",
     "calculation",

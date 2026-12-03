@@ -85,6 +85,7 @@ Icons are Lucide only, on the 24 grid at stroke 2.
 These rules are the core. Before working on anything below, read its file; each is short, and the rest stays out of your context. These files match the installed version of the package.
 
 Topics:
+- Showing data:  → `node_modules/@flairstech-aimy/ui/agents/reference/rules-showing-data.md`
 - Moving between pages: which side navigation for a few pages or many, right to left, the products' background → `node_modules/@flairstech-aimy/ui/agents/reference/rules-moving-between-pages.md`
 - Phones: safe areas, and bars fixed to a phone's edges → `node_modules/@flairstech-aimy/ui/agents/reference/rules-phones.md`
 - Conversations: AiMY's turns and the person's in a thread → `node_modules/@flairstech-aimy/ui/agents/reference/rules-conversations.md`
@@ -103,7 +104,7 @@ Which component (one file per family; with the AiMY UI MCP server, `search_compo
 - Shell (8) → `node_modules/@flairstech-aimy/ui/agents/reference/components-shell.md`
 - Documents (2) → `node_modules/@flairstech-aimy/ui/agents/reference/components-documents.md`
 - Presentations (3) → `node_modules/@flairstech-aimy/ui/agents/reference/components-presentations.md`
-- Data display (10) → `node_modules/@flairstech-aimy/ui/agents/reference/components-data-display.md`
+- Data display (11) → `node_modules/@flairstech-aimy/ui/agents/reference/components-data-display.md`
 - Charts (10) → `node_modules/@flairstech-aimy/ui/agents/reference/components-charts.md`
 - Chat widgets (15) → `node_modules/@flairstech-aimy/ui/agents/reference/components-chat-widgets.md`
 - AI: conversation (14) → `node_modules/@flairstech-aimy/ui/agents/reference/components-ai-conversation.md`

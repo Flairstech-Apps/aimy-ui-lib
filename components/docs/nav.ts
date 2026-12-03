@@ -29,6 +29,7 @@ const LIBRARY: NavGroup[] = [
       { href: "/foundations/direction/", label: "Direction" },
       { href: "/foundations/behaviors/", label: "Behaviours" },
       { href: "/foundations/writing/", label: "Writing" },
+      { href: "/foundations/data/", label: "Data" },
     ],
   },
   {
@@ -130,6 +131,7 @@ const LIBRARY: NavGroup[] = [
       { href: "/components/stat-tile/", label: "Stat tiles" },
       { href: "/components/description-list/", label: "Description list" },
       { href: "/components/formula/", label: "Formula" },
+      { href: "/components/band-fit/", label: "Band fit" },
       { href: "/components/timeline/", label: "Timeline" },
       { href: "/components/journey/", label: "Journey" },
       { href: "/components/data-table/", label: "Data table" },

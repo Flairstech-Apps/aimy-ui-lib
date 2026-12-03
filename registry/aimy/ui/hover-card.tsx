@@ -28,11 +28,16 @@ export type HoverCardAction = { label: string; onClick: () => void }
 export type HoverCardBody = {
   title?: React.ReactNode
   lines?: React.ReactNode[]
+  /** Anything richer than lines, after them: a Formula that shows how the mark's figure is worked out. */
+  body?: React.ReactNode
   action?: HoverCardAction
 }
 
 /** Open after a short rest, close after a short leave; one timer, so the latest intent wins. */
-export function useHoverIntent({ openDelay = 120, closeDelay = 220 }: { openDelay?: number; closeDelay?: number } = {}) {
+export function useHoverIntent({
+  openDelay = 120,
+  closeDelay = 220,
+}: { openDelay?: number; closeDelay?: number } = {}) {
   const [open, setOpenState] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const clear = () => {
@@ -106,6 +111,7 @@ export function HoverCardPanel({
   children,
   title,
   lines,
+  body,
   action,
   side = "top",
   align = "center",
@@ -166,7 +172,8 @@ export function HoverCardPanel({
           // Focus inside keeps it open (the mark's blur asked to close); leaving it closes it.
           onFocus={onHold}
           onBlur={(e) => {
-            if (!cardRef.current?.contains(e.relatedTarget as Node) && e.relatedTarget !== anchorRef.current) onRelease()
+            if (!cardRef.current?.contains(e.relatedTarget as Node) && e.relatedTarget !== anchorRef.current)
+              onRelease()
           }}
           onKeyDown={(e) => {
             if (e.key === "Tab" && e.shiftKey && document.activeElement === actionRef.current && anchorRef.current) {
@@ -188,6 +195,7 @@ export function HoverCardPanel({
               ))}
             </ul>
           ) : null}
+          {body ? <div className="mt-1">{body}</div> : null}
           {action ? (
             <button
               ref={actionRef}
@@ -196,7 +204,7 @@ export function HoverCardPanel({
                 onOpenChange(false)
                 action.onClick()
               }}
-              className="mt-1 self-start rounded-sm text-xs font-semibold text-ink-action underline-offset-[3px] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="mt-0.5 inline-flex min-h-6 items-center self-start rounded-sm text-xs font-semibold text-accent-label underline-offset-[3px] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               {action.label}
             </button>
@@ -218,10 +226,10 @@ type HoverCardProps = HoverCardBody & {
   closeDelay?: number
 }
 
-export function HoverCard({ children, openDelay, closeDelay, ...body }: HoverCardProps) {
+export function HoverCard({ children, openDelay, closeDelay, ...card }: HoverCardProps) {
   const h = useHoverIntent({ openDelay, closeDelay })
   return (
-    <HoverCardPanel open={h.open} onOpenChange={h.setOpen} onHold={h.hold} onRelease={h.hide} {...body}>
+    <HoverCardPanel open={h.open} onOpenChange={h.setOpen} onHold={h.hold} onRelease={h.hide} {...card}>
       <Slot {...h.bind}>{children}</Slot>
     </HoverCardPanel>
   )

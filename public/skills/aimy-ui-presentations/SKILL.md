@@ -217,7 +217,7 @@ Find the part in its family's file, read only the one you need (`https://aimy-ui
 - Shell (8): `components-shell.md`
 - Documents (2): `components-documents.md`
 - Presentations (3): `components-presentations.md`
-- Data display (10): `components-data-display.md`
+- Data display (11): `components-data-display.md`
 - Charts (10): `components-charts.md`
 - Chat widgets (15): `components-chat-widgets.md`
 - AI: conversation (14): `components-ai-conversation.md`

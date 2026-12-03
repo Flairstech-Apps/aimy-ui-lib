@@ -23,6 +23,12 @@
           "optional": true
         },
         {
+          "name": "body",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Anything richer than lines, after them: a Formula that shows how the mark's figure is worked out."
+        },
+        {
           "name": "action",
           "type": "HoverCardAction",
           "optional": true
@@ -80,6 +86,12 @@
           "optional": true
         },
         {
+          "name": "body",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Anything richer than lines, after them: a Formula that shows how the mark's figure is worked out."
+        },
+        {
           "name": "action",
           "type": "HoverCardAction",
           "optional": true
@@ -132,7 +144,7 @@
     {
       "name": "useHoverIntent",
       "kind": "function",
-      "signature": "useHoverIntent({ openDelay, closeDelay }?: { openDelay?: number | undefined; closeDelay?: number | undefined; }): { open: boolean; setOpen: (v: boolean) => void; show: () => void; hide: () => void; hold: () => void; bind: { onPointerEnter: (e: PointerEvent<Element>) => void; onPointerLeave: (e: Poi…",
+      "signature": "useHoverIntent({ openDelay, closeDelay, }?: { openDelay?: number | undefined; closeDelay?: number | undefined; }): { open: boolean; setOpen: (v: boolean) => void; show: () => void; hide: () => void; hold: () => void; bind: { onPointerEnter: (e: PointerEvent<Element>) => void; onPointerLeave: (e: Po…",
       "description": "Open after a short rest, close after a short leave; one timer, so the latest intent wins."
     }
   ],

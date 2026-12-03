@@ -1191,6 +1191,33 @@
     ]
   },
   {
+    "name": "band-fit",
+    "title": "Band fit",
+    "group": "Data display",
+    "kind": "component",
+    "description": "Where a value sits against a band someone set (a salary band, an agreed range): one pill in the Tag's shape with the state in words and colour, an arrow for the direction and the share past the edge it passed: ↑ 5% above band, ↓ 3% below band, ✓ In band, No band set. The share is the distance past the nearest edge ÷ that edge, rounded to a whole per cent (Under 1% for a miss that rounds to nothing). The band and the sum, as Formulas with the person's figures, open in a HoverCard on hover, keyboard focus and tap, with one optional action. Below is warn and above is err by default; tones and noun change them. bandFit(value, min, max) gives the state and share for sorting and counting.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/band-fit/",
+    "words": [
+      "in band",
+      "above band",
+      "below band",
+      "salary band",
+      "band fit",
+      "within range",
+      "out of range",
+      "deviation",
+      "variance from range",
+      "percent above or below",
+      "BandFit",
+      "bandFit",
+      "bandFitPercent"
+    ],
+    "use": [
+      "Say how far and which way: ↑ 5% above band. The arrow and the words agree, and the colour says whether that side is a problem.",
+      "Measure against a band someone actually set: the role's salary band, an agreed range. With none, it says No band set."
+    ]
+  },
+  {
     "name": "timeline",
     "title": "Timeline",
     "group": "Data display",

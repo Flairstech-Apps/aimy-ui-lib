@@ -25,6 +25,7 @@ export const LIBRARY_FILES = new Set([
   "audit-trail.tsx",
   "autonomy.tsx",
   "avatar.tsx",
+  "band-fit.tsx",
   "bar-list.tsx",
   "behaviors-agent-react.tsx",
   "behaviors-agent.ts",

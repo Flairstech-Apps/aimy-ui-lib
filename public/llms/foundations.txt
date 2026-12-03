@@ -1,6 +1,6 @@
 # AiMY UI: Foundations
 
-> 14 pages. Each link is the page as Markdown; drop .md for the page with live previews.
+> 15 pages. Each link is the page as Markdown; drop .md for the page with live previews.
 
 - [Colour](https://aimy-ui-lib.aimy.flairstech.com/foundations/color.md)
 - [Typography](https://aimy-ui-lib.aimy.flairstech.com/foundations/typography.md)
@@ -16,3 +16,4 @@
 - [Direction](https://aimy-ui-lib.aimy.flairstech.com/foundations/direction.md)
 - [Behaviours](https://aimy-ui-lib.aimy.flairstech.com/foundations/behaviors.md)
 - [Writing](https://aimy-ui-lib.aimy.flairstech.com/foundations/writing.md)
+- [Data](https://aimy-ui-lib.aimy.flairstech.com/foundations/data.md)
