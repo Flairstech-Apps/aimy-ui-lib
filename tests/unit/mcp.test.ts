@@ -75,6 +75,12 @@ describe("the MCP server", () => {
     for (const l of log.filter((x) => x.tool === "search_components")) expect(Number.isFinite(l.hits)).toBe(true)
   })
 
+  it("takes several needs at once, each with its own short list", async () => {
+    const t = (await tool("search_components", { queries: ["ask before acting", "the run is stuck"] })).content[0]!.text
+    expect(t).toMatch(/## ask before acting\n\n- action-review:/)
+    expect(t).toMatch(/## the run is stuck\n\n- run-status:/)
+  })
+
   it("takes a part by the names the rules use: export names, spaces, @aimy/, and topic titles", async () => {
     for (const name of ["ActionReview", "action review", "@aimy/action-review", "action-review.tsx"]) {
       const r = await tool("get_component", { name })

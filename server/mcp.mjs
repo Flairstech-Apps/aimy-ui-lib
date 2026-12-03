@@ -68,11 +68,17 @@ const TOOLS = [
   {
     name: "search_components",
     description:
-      'Find AiMY UI components by what the screen needs ("a table that sorts", "AI asks before acting"). Returns names and one line each, best first, a page at a time.',
+      'Find AiMY UI components by what the screen needs ("a table that sorts", "AI asks before acting"). Returns names and one line each, best first, a page at a time. A screen with several needs: pass them as queries, one need each, and get a short list for each.',
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "What the screen needs, in plain words. Empty lists every component, a page at a time." },
+        queries: {
+          type: "array",
+          items: { type: "string" },
+          maxItems: 10,
+          description: 'Several needs at once, one per entry: ["AI fills form fields", "ask before acting", "change history"]. Each gets its best few.',
+        },
         limit: { type: "number", description: "How many to return. Default 10, at most 50." },
         offset: { type: "number", description: "Skip this many, for the next page. The answer says what to pass." },
         detail: { type: "string", enum: ["concise", "detailed"], description: "concise (default): name and one line. detailed: also the group, the full description and the docs page." },
@@ -285,7 +291,26 @@ function usage(m, { exports = 3, props = 12, examples = 1, functions, types = 3 
   return [out.length ? `## Use it\n\n${out.join("\n")}` : "", typeBlock(m, types), ...ex].filter(Boolean).join("\n\n")
 }
 
-async function searchComponents(ctx, { query = "", limit = 10, offset = 0, detail = "concise" } = {}) {
+/** Several needs at once: the best few for each, so one call covers a screen without one query's words drowning another's. */
+async function searchMany(ctx, queries, detail) {
+  const all = await components(ctx)
+  const blocks = []
+  for (const q of queries.slice(0, 10)) {
+    const ranked = queryWords(q, all).length
+      ? all
+          .map((c) => ({ c, s: score(c, q, all) }))
+          .filter((h) => h.s > 0)
+          .sort((a, b) => b.s - a.s)
+          .slice(0, 3)
+          .map((h) => h.c)
+      : []
+    blocks.push(`## ${q}\n\n${ranked.length ? ranked.map(detail === "detailed" ? line : brief).join("\n") : "Nothing matches: try other words, or say the library lacks it."}`)
+  }
+  return text(`${blocks.join("\n\n")}\n\nget_component gives any of them with its props, an example and how to install it.`)
+}
+
+async function searchComponents(ctx, { query = "", queries, limit = 10, offset = 0, detail = "concise" } = {}) {
+  if (Array.isArray(queries) && queries.some((q) => String(q).trim())) return searchMany(ctx, queries.map(String).filter((q) => q.trim()), detail)
   const all = await components(ctx)
   const hasWords = queryWords(query, all).length > 0
   // Words were given but none can find anything ("a", "UX"): say so, rather than list the whole catalogue.
@@ -580,7 +605,8 @@ function noteOf(name, args, result) {
     // "12 matches for …", "192 components" (an empty query lists them all), or nothing found.
     const hits = Number(textOf.match(/^(\d+) (?:match|component)/)?.[1] ?? 0)
     const top = textOf.match(/^- ([a-z0-9-]+):/m)?.[1]
-    return { tool: name, query: String(args.query ?? "").slice(0, 120), hits, ...(top ? { top } : {}) }
+    const query = Array.isArray(args.queries) ? args.queries.map(String).join(" | ") : String(args.query ?? "")
+    return { tool: name, query: query.slice(0, 200), ...(Array.isArray(args.queries) ? { needs: args.queries.length } : { hits }), ...(top ? { top } : {}) }
   }
   if (name === "get_component") return { tool: name, part: String(args.name ?? "").slice(0, 60), detail: args.detail ?? "concise", source: !!args.source, found: !result?.isError }
   if (name === "check_code") {
