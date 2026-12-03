@@ -1,6 +1,8 @@
 ---
 id: steer-a-run
-uses: [AgentPlan, QueuedMessages, RunStatus, Composer]
+type: new-screen
+area: agent at work
+expect: [AgentPlan, QueuedMessages, RunStatus, Composer]
 avoid:
   - pattern: "disabled=\{[^}]*(isLoading|busy|generating)"
     why: the composer stays open while AiMY works; what is sent waits in the queue

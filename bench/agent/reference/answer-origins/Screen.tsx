@@ -1,7 +1,7 @@
 import { AnswerOrigin, AnswerPart } from "@/components/answer-origin"
 import { Message } from "@/components/message"
 
-export function Answer() {
+export default function Screen() {
   return (
     <Message speaker="aimy">
       <AnswerOrigin origin="unreachable" detail="the pricing service" />

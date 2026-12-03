@@ -149,7 +149,7 @@ describe("parts on the bridge", () => {
       result = bridge!.act("company__choose", { option: "Kestrel Logistics" })
     })
     // The ask is an ActionReview card: the question, the value, and a no that says what to do instead.
-    const card = await screen.findByRole("group", { name: "AiMY chose Kestrel Logistics in Company?" })
+    const card = await screen.findByRole("group", { name: "Choose Kestrel Logistics in Company?" })
     expect(card).toHaveTextContent("Kestrel Logistics")
     expect(screen.getByRole("button", { name: "Don't do it" })).toBeInTheDocument()
     await userEvent.click(screen.getByRole("button", { name: "Go ahead" }))

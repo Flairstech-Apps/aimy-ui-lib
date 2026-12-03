@@ -7,11 +7,19 @@ import { reasoningFrom, stepsFromToolCalls, type ToolCallLike } from "@/lib/agen
 
 const WORDS: Record<string, string> = { search_accounts: "Finding accounts", count_tickets: "Counting support tickets", read_usage: "Reading usage" }
 
-export function Run({ calls, message, busy, seconds }: { calls: ToolCallLike[]; message: unknown; busy: boolean; seconds: number }) {
+// The run as the stream has it, part way through.
+const calls: ToolCallLike[] = [
+  { name: "search_accounts", callId: "1", input: { quarter: "Q4" }, output: { accounts: 6 }, status: "finished" },
+  { name: "count_tickets", callId: "2", input: { accounts: 6 }, output: { open: 41 }, status: "finished" },
+  { name: "read_usage", callId: "3", input: { accounts: 6 }, status: "running" },
+]
+const message = { contentBlocks: [{ type: "reasoning", reasoning: "Accounts at risk are those with falling usage and many open tickets, so I need both." }] }
+
+export default function Screen() {
   return (
     <>
-      <Reasoning text={reasoningFrom(message)} streaming={busy} />
-      <AgentSteps steps={stepsFromToolCalls(calls, ({ name }) => ({ label: WORDS[name] ?? name }))} live={busy} title="Looking for accounts at risk" seconds={seconds} />
+      <Reasoning text={reasoningFrom(message)} streaming />
+      <AgentSteps steps={stepsFromToolCalls(calls, ({ name }) => ({ label: WORDS[name] ?? name }))} live title="Looking for accounts at risk" seconds={12} />
       <ToolResults
         calls={calls}
         renderers={{

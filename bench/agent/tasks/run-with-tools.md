@@ -1,6 +1,8 @@
 ---
 id: run-with-tools
-uses: [AgentSteps, Reasoning, ToolResults]
+type: new-screen
+area: agent at work
+expect: [AgentSteps, Reasoning, ToolResults, WidgetFrame]
 avoid:
   - pattern: "JSON\.stringify\([^)]*output"
     why: tool results are drawn as parts or plain cards, never raw JSON in the open

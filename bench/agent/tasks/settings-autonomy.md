@@ -1,6 +1,8 @@
 ---
 id: settings-autonomy
-uses: [ActionAutonomy]
+type: new-screen
+area: settings
+expect: [ActionAutonomy]
 avoid:
   - pattern: "<select"
     why: no native select

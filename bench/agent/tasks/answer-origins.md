@@ -1,6 +1,8 @@
 ---
 id: answer-origins
-uses: [Message, AnswerPart]
+type: new-screen
+area: trust
+expect: [Message, AnswerPart, AnswerOrigin]
 avoid:
   - pattern: "Sparkles"
     why: AI is marked with the AiMY mark, never sparkles

@@ -134,9 +134,16 @@ function reviewOf(p: Pending): ReviewAction {
   const values = Object.fromEntries(Object.entries(p.params).filter(([, v]) => v !== undefined && v !== null && v !== ""))
   // Values can be changed when the action can be undone; what can't be undone is go ahead or don't.
   const editable = action?.undoable !== false && Object.keys(values).length > 0
+  // The question is the action as a command, not the past-tense receipt: "Set the value in Deal?"
+  // One chosen value reads into it, as the command bar says it: "Choose an option" asks "Choose Kestrel Logistics".
+  const only = Object.values(p.params).filter((v) => typeof v === "string")
+  const placeholder = / (an option|an item|a folder|an owner|a person)\b/
+  const said = action?.description ?? actionWords(p.action)
+  const what = only.length === 1 && placeholder.test(said) ? said.replace(placeholder, ` ${String(only[0])}`) : said
+  const title = what.toLowerCase().includes(p.surface.label.toLowerCase()) ? `${what}?` : `${what} in ${p.surface.label}?`
   return {
     name: p.tool,
-    title: `${p.sentence.replace(/\.$/, "")}?`,
+    title,
     ...(action?.verb ? { verb: action.verb } : {}),
     args: values,
     labels: Object.fromEntries(Object.keys(values).map((k) => [k, params[k]?.description ?? actionWords(k)])),

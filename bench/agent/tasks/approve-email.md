@@ -1,6 +1,8 @@
 ---
 id: approve-email
-uses: [Message, ActionReview, AgentPlan]
+type: new-screen
+area: agent at work
+expect: [Message, ActionReview, AgentPlan]
 avoid:
   - pattern: "<Sheet|SheetContent"
     why: AI belongs in the canvas, not a side sheet
