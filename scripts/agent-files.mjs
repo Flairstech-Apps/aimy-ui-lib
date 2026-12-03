@@ -310,6 +310,8 @@ for (const [f, text] of Object.entries(refFiles)) {
   out[`package/ui/agents/reference/${f}`] = text
 }
 out["public/agents/components.json"] = JSON.stringify(components, null, 2) + "\n"
+// What every module exports and every component takes, so check_code can say when a name or prop is invented.
+out["public/agents/names.json"] = JSON.stringify(manifest.names) + "\n"
 for (const m of manifest) out[`public/agents/manifest/${m.name}.json`] = JSON.stringify(m, null, 2) + "\n"
 // The library's own files, so the doctrine checks know a copied-in one by what it holds: its name and the
 // fingerprint of its current source (for a copy made before the registry wrote its header line).

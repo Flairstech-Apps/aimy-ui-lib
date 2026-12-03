@@ -75,6 +75,23 @@ describe("the MCP server", () => {
     for (const l of log.filter((x) => x.tool === "search_components")) expect(Number.isFinite(l.hits)).toBe(true)
   })
 
+  it("says when an import or a prop is invented, and where the real one is", async () => {
+    const content = [
+      'import { SourceList } from "@/components/citation"',
+      'import { ActionReview } from "@/components/action-review"',
+      'import { useA2ui } from "@/lib/a2ui"',
+      'import { DealCard } from "@/components/deal-card"',
+      "export const A = () => <ActionReview actions={[]} onSubmit={() => {}} onAprove={() => {}} data-x aria-label=\"x\" />",
+    ].join("\n")
+    const r = await tool("check_code", { files: [{ path: "Screen.tsx", content }] })
+    const breaks = (r.structuredContent?.breaks ?? []) as { rule: string; line: number; use: string }[]
+    const named = breaks.filter((b) => b.rule.startsWith("unknown"))
+    expect(named.map((b) => `${b.line}:${b.rule}`)).toEqual(["1:unknown-name", "3:unknown-name", "5:unknown-prop"])
+    expect(named[0]!.use).toMatch(/@\/components\/source-list/)
+    expect(named[1]!.use).toMatch(/@\/components\/a2ui-surface/)
+    expect(named[2]!.use).toMatch(/onStopAsking|onSubmit/)
+  })
+
   it("takes several needs at once, each with its own short list", async () => {
     const t = (await tool("search_components", { queries: ["ask before acting", "the run is stuck"] })).content[0]!.text
     expect(t).toMatch(/## ask before acting\n\n- action-review:/)

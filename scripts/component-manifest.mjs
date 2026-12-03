@@ -152,13 +152,24 @@ export async function readTypes(registry) {
     for (; i < lines.length && /^\/\/ \S/.test(lines[i]); i++) para.push(lines[i].replace(/^\/\/ /, ""))
     return para.join(" ").replace(/\s+/g, " ").trim()
   }
+  // Every name each file exports, under the path an app imports it by (@/components/x, @/lib/x, @/hooks/x),
+  // and every prop each component takes: check_code's "verify or don't use".
+  const moduleNames = {}
+  const propNames = {}
+  const appPath = (file) => {
+    const rel = path.relative(path.join(ROOT, "registry/aimy"), file).replace(/\\/g, "/")
+    const [folder, base] = [rel.split("/")[0], rel.split("/").pop().replace(/\.tsx?$/, "")]
+    return `${folder === "ui" || folder === "brand" ? "components" : folder}/${base}`
+  }
   for (const [file, item] of files) {
     const sf = program.getSourceFile(file)
     const mod = sf && checker.getSymbolAtLocation(sf)
     if (!mod) continue
     const list = out.get(item) ?? []
     let described = false
+    const names = (moduleNames[appPath(file)] ??= [])
     for (let sym of checker.getExportsOfModule(mod)) {
+      names.push(sym.getName())
       if (sym.flags & ts.SymbolFlags.Alias) sym = checker.getAliasedSymbol(sym)
       const decl = sym.valueDeclaration ?? sym.declarations?.[0]
       if (!decl || !ours(decl)) continue
@@ -206,6 +217,7 @@ export async function readTypes(registry) {
             })
           }
         }
+        propNames[`${appPath(file)}#${name}`] = { props: props.map((p) => p.name), open: inherited > 0 }
         list.push({ name, kind: "component", ...(description ? { description: clip(description, 300) } : {}), props: props.slice(0, 40), ...(inherited ? { inherits: inherited } : {}) })
       } else if (sig) {
         list.push({ name, kind: "function", signature: clip(`${name}${checker.signatureToString(sig, undefined, ts.TypeFormatFlags.NoTruncation)}`, 300), ...(description ? { description: clip(description, 300) } : {}) })
@@ -216,6 +228,7 @@ export async function readTypes(registry) {
     out.set(item, list)
   }
   out.typeDefs = typeDefs
+  out.names = { modules: moduleNames, props: propNames }
   return out
 }
 
@@ -304,5 +317,7 @@ export async function buildManifest({ registry, nav, synonyms, site }) {
       ...(item.meta?.replacedBy ? { replacedBy: item.meta.replacedBy } : {}),
     })
   }
+  // The names index for check_code: what each module exports, what each component takes.
+  manifest.names = types.names
   return manifest
 }

@@ -21,6 +21,7 @@ import { appendFile, readdir, readFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { NOT_CHECKED, allowsIn, checkSource } from "./doctrine-rules.mjs"
+import { checkNames } from "./names-check.mjs"
 
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
 // The one argument each skill takes as a prompt. The skills themselves, with their descriptions, are read
@@ -115,7 +116,7 @@ const TOOLS = [
   {
     name: "check_code",
     description:
-      "Check code against AiMY's doctrine before showing it to anyone. Catches tokens and scales (raw colours, off-scale or made-up sizes, raw motion), the Never list (native <select>, stripes, gradient text, pulsing dots, sparkles, other icon sets, HTML strings), accessibility (muted or faint text), right to left (left/right classes), writing (vague button words, long toasts, \"Are you sure?\") and hand-built controls, overlays or AI in a side sheet. Each break comes with what to use instead. Run it on every file you wrote or changed, fix every break and run it again; mark a deliberate exception with // aimy-allow <rule>: <why>. Clean means these patterns are absent, not that the screen is right: it says what it can't see.",
+      "Check code against AiMY's doctrine before showing it to anyone. Catches tokens and scales (raw colours, off-scale or made-up sizes, raw motion), the Never list (native <select>, stripes, gradient text, pulsing dots, sparkles, other icon sets, HTML strings), accessibility (muted or faint text), right to left (left/right classes), writing (vague button words, long toasts, \"Are you sure?\") hand-built controls, overlays or AI in a side sheet, and invented APIs (an import the library doesn't export, or a prop a part doesn't take, with where the real one is). Each break comes with what to use instead. Run it on every file you wrote or changed, fix every break and run it again; mark a deliberate exception with // aimy-allow <rule>: <why>. Clean means these patterns are absent, not that the screen is right: it says what it can't see.",
     inputSchema: {
       type: "object",
       properties: {
@@ -460,18 +461,28 @@ async function getComponent(ctx, { name, detail = "concise", source = false, fil
   return text(parts.filter(Boolean).join("\n\n"))
 }
 
-function checkCode({ files } = {}) {
+// What every module exports and every component takes (public/agents/names.json), read once per build.
+const namesIndex = new Map()
+async function namesOf(ctx) {
+  if (!namesIndex.has(ctx.root)) namesIndex.set(ctx.root, await load(ctx, "agents/names.json").then(JSON.parse, () => null))
+  return namesIndex.get(ctx.root)
+}
+
+async function checkCode(ctx, { files } = {}) {
   if (!Array.isArray(files) || !files.length) return fail("Give files: [{ path, content }], at least one.")
   if (files.length > 20) return fail("Check at most 20 files at a time.")
   const problems = []
   const exceptions = []
+  const index = await namesOf(ctx)
   for (const f of files) {
     if (!f || typeof f.content !== "string") return fail("Each file needs a path and its content as text.")
     if (f.content.length > 200_000) return fail(`${f.path} is over 200 KB; check it in parts.`)
     const path = String(f.path ?? "code").slice(0, 300)
-    problems.push(...checkSource(f.content, path))
+    // The doctrine's patterns, then the names: an import or a prop the library doesn't have.
+    problems.push(...checkSource(f.content, path), ...checkNames(f.content, path, index))
     exceptions.push(...allowsIn(f.content).map((a) => ({ file: path, ...a })))
   }
+  problems.sort((a, b) => (a.file === b.file ? a.line - b.line : 0))
   const CAP = 25
   const breaks = problems.slice(0, CAP).map((p) => ({ ...p, code: p.code.slice(0, 200) }))
   const n = (k, word) => `${k} ${word}${k === 1 ? "" : "s"}`
@@ -645,7 +656,7 @@ export async function call(ctx, method, params = {}) {
         if (params.name === "search_components") return searchComponents(ctx, args)
         if (params.name === "get_component") return getComponent(ctx, args)
         if (params.name === "get_rules") return getRules(ctx, args)
-        if (params.name === "check_code") return checkCode(args)
+        if (params.name === "check_code") return checkCode(ctx, args)
         if (params.name === "show_component") return showComponent(ctx, args)
         if (params.name === "get_skill") {
           const s = await getSkill(ctx, args.name)
