@@ -134,10 +134,15 @@ export function applyJsonPatch<T>(doc: T, patch: unknown): T {
 
 const str = (v: unknown) => (typeof v === "string" ? v : "")
 
+// An interrupt keeps the id the agent gave it, or none: an invented id would be refused when the
+// answers go back, so one without an id gets no card and agUiProblems names it.
 const asInterrupts = (list: unknown): AgUiInterrupt[] =>
   (Array.isArray(list) ? list : [])
     .filter((i): i is Record<string, unknown> => !!i && typeof i === "object")
-    .map((i, n) => ({ ...i, id: str(i.id) || `interrupt-${n}`, reason: str(i.reason) || "confirmation" }) as AgUiInterrupt)
+    .map((i) => ({ ...i, id: str(i.id), reason: str(i.reason) || "confirmation" }) as AgUiInterrupt)
+
+/** Whether an interrupt's deadline has passed. */
+const expired = (i: AgUiInterrupt, now: number) => !!i.expiresAt && Date.parse(i.expiresAt) <= now
 
 /** A tool result that says it failed: an error field, isError, or content that is only an error. */
 const failedResult = (e: Ev, output: unknown) =>
@@ -306,7 +311,7 @@ export function reviewFromAgUi(
   now = Date.now()
 ): ReviewAction[] {
   return s.interrupts
-    .filter((i) => !i.expiresAt || Date.parse(i.expiresAt) > now)
+    .filter((i) => i.id && !expired(i, now))
     .map((i) => {
       const call = i.toolCallId ? s.toolCalls.find((c) => c.callId === i.toolCallId) : undefined
       const name = call?.name || str(i.metadata?.toolName) || i.reason
@@ -330,23 +335,27 @@ export function reviewFromAgUi(
  * The person's answers as AG-UI 1.0's resume array: every open interrupt answered once (1.0 refuses a
  * resume that leaves one out, with INVALID_RESUME). Approve resolves with { approved: true }, Change it
  * adds editedArgs, Don't do it is { approved: false, reason }, an answer is { answer }; an interrupt with
- * no card is cancelled.
+ * no card is cancelled, and so is one whose deadline passed while the person was answering (the
+ * deadline is checked when they answer, not only when the cards were drawn). An interrupt with no id
+ * can't be named in a resume, so it is left out; agUiProblems says so.
  */
-export function agUiResume(s: AgUiState, decisions: ReviewDecision[], actions: ReviewAction[]): AgUiResume[] {
-  return s.interrupts.map((i) => {
-    const at = actions.findIndex((a) => a.interruptId === i.id)
-    const d = at >= 0 ? decisions[at] : undefined
-    if (!d) return { interruptId: i.id, status: "cancelled" }
-    const payload =
-      d.type === "approve"
-        ? { approved: true }
-        : d.type === "edit"
-          ? { approved: true, editedArgs: d.args }
-          : d.type === "reject"
-            ? { approved: false, ...(d.message ? { reason: d.message } : {}) }
-            : { answer: d.message }
-    return { interruptId: i.id, status: "resolved", payload }
-  })
+export function agUiResume(s: AgUiState, decisions: ReviewDecision[], actions: ReviewAction[], now = Date.now()): AgUiResume[] {
+  return s.interrupts
+    .filter((i) => i.id)
+    .map((i) => {
+      const at = actions.findIndex((a) => a.interruptId === i.id)
+      const d = at >= 0 ? decisions[at] : undefined
+      if (!d || expired(i, now)) return { interruptId: i.id, status: "cancelled" }
+      const payload =
+        d.type === "approve"
+          ? { approved: true }
+          : d.type === "edit"
+            ? { approved: true, editedArgs: d.args }
+            : d.type === "reject"
+              ? { approved: false, ...(d.message ? { reason: d.message } : {}) }
+              : { answer: d.message }
+      return { interruptId: i.id, status: "resolved", payload }
+    })
 }
 
 /** What's wrong with an event before it is folded (AG-UI 1.0.5 refuses these): a missing type, or a missing id the type needs. */
@@ -366,7 +375,14 @@ export function agUiProblems(event: unknown): string[] {
     STATE_SNAPSHOT: ["snapshot"],
     STATE_DELTA: ["delta"],
   }
-  return (need[t] ?? []).filter((k) => e[k] === undefined).map((k) => `${t} needs ${k}.`)
+  const out = (need[t] ?? []).filter((k) => e[k] === undefined).map((k) => `${t} needs ${k}.`)
+  const outcome = t === "RUN_FINISHED" ? (e.outcome as { type?: string; interrupts?: unknown[] } | undefined) : undefined
+  if (outcome?.type === "interrupt")
+    (outcome.interrupts ?? []).forEach((i, n) => {
+      const id = i && typeof i === "object" ? (i as { id?: unknown }).id : undefined
+      if (typeof id !== "string" || !id) out.push(`RUN_FINISHED's interrupt ${n + 1} needs an id: without one it can't be answered.`)
+    })
+  return out
 }
 
 type AgUiRunOptions = {
@@ -383,7 +399,14 @@ export function useAgUiRun(options: AgUiRunOptions = {}) {
   })
   return {
     state,
-    apply: useCallback((event: unknown) => dispatch((event ?? {}) as Ev), []),
+    apply: useCallback((event: unknown) => {
+      // In development, say what a strict AG-UI 1.0 client would refuse, rather than fold it quietly.
+      if (process.env.NODE_ENV !== "production") {
+        const problems = agUiProblems(event)
+        if (problems.length) console.warn(`AiMY useAgUiRun: ${problems.join(" ")}`)
+      }
+      dispatch((event ?? {}) as Ev)
+    }, []),
     /** Sends the person's answers to the open interrupts (from ActionReview over reviewFromAgUi's cards). */
     answer: useCallback((decisions: ReviewDecision[], actions: ReviewAction[]) => {
       const { options: o, state: s } = latest.current

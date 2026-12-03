@@ -58,6 +58,23 @@ describe("one tool-call lifecycle", () => {
     expect(agUiProblems({ type: "TOOL_CALL_START", toolCallId: "x" })).toEqual(["TOOL_CALL_START needs toolCallName."])
   })
 
+  it("AG-UI: a deadline that passes while the person answers cancels; an interrupt with no id gets no invented one", () => {
+    const soon = new Date(Date.now() + 60_000).toISOString()
+    const s = fold([
+      { type: "RUN_STARTED", threadId: "t", runId: "r" },
+      { type: "RUN_FINISHED", outcome: { type: "interrupt", interrupts: [{ id: "i1", reason: "confirmation", expiresAt: soon }, { reason: "confirmation" }] } },
+    ])
+    expect(s.interrupts.map((i) => i.id)).toEqual(["i1", ""])
+    const actions = reviewFromAgUi(s)
+    expect(actions.map((a) => a.interruptId)).toEqual(["i1"])
+    // Answered in time: resolved. Answered after the deadline: cancelled, whatever the answer.
+    expect(agUiResume(s, [{ type: "approve" }], actions)).toEqual([{ interruptId: "i1", status: "resolved", payload: { approved: true } }])
+    expect(agUiResume(s, [{ type: "approve" }], actions, Date.now() + 120_000)).toEqual([{ interruptId: "i1", status: "cancelled" }])
+    expect(agUiProblems({ type: "RUN_FINISHED", outcome: { type: "interrupt", interrupts: [{ id: "i1" }, { reason: "confirmation" }] } })).toEqual([
+      "RUN_FINISHED's interrupt 2 needs an id: without one it can't be answered.",
+    ])
+  })
+
   it("AI SDK: tool parts on the lifecycle, approvals as cards and answers, words, reasoning, sources", () => {
     const message = {
       parts: [

@@ -45,7 +45,7 @@
     {
       "name": "agUiResume",
       "kind": "function",
-      "signature": "agUiResume(s: AgUiState, decisions: ReviewDecision[], actions: ReviewAction[]): AgUiResume[]",
+      "signature": "agUiResume(s: AgUiState, decisions: ReviewDecision[], actions: ReviewAction[], now?: number): AgUiResume[]",
       "description": "The person's answers as AG-UI 1.0's resume array: every open interrupt answered once (1.0 refuses a resume that leaves one out, with INVALID_RESUME). Approve resolves with { approved: true }, Change it adds editedArgs, Don't do it is { approved: false, reason }, an answer is { answer }; an interrup…"
     },
     {
