@@ -20,12 +20,13 @@
   --ws-mix: 15%;
 }
 [data-theme="light"] .work-state:not(:where([data-theme="light"] [data-theme="dark"] *)) { --ws-mix: 11%; }
-.ws-detected    { --ws: var(--info);         color: var(--ws); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
+/* The words take the state's text ink (darker in light, where the plain colour is under 4.5:1 on its tint). */
+.ws-detected    { --ws: var(--info);         color: var(--info-text); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
 .ws-recommended { --ws: var(--accent-label); color: var(--ws); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
-.ws-drafted     { --ws: var(--cyan);         color: var(--ws); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
-.ws-staged      { --ws: var(--warn);         color: var(--ws); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
-.ws-completed   { --ws: var(--ok);           color: var(--ws); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
-.ws-failed      { --ws: var(--err);          color: var(--ws); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
+.ws-drafted     { --ws: var(--cyan);         color: var(--cyan-text); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
+.ws-staged      { --ws: var(--warn);         color: var(--warn-text); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
+.ws-completed   { --ws: var(--ok);           color: var(--ok-text); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
+.ws-failed      { --ws: var(--err);          color: var(--err-text); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
 [data-theme="light"] .ws-detected:not(:where([data-theme="light"] [data-theme="dark"] *))  { color: var(--info-text); }
 [data-theme="light"] .ws-staged:not(:where([data-theme="light"] [data-theme="dark"] *))    { color: var(--warn-text); }
 [data-theme="light"] .ws-completed:not(:where([data-theme="light"] [data-theme="dark"] *)) { color: var(--ok-text); }
@@ -51,7 +52,7 @@
 /* Tier 2, secondary: shows you a proposal. */
 .entry-action.em-review {
   background: rgba(255,255,255,0.05); color: var(--ink-secondary);
-  border-color: rgba(255,255,255,0.1); min-height: 28px; padding: 0 12px; gap: 4px;
+  border-color: rgba(255,255,255,0.1); min-height: 32px; padding: 0 12px; gap: 4px; /* the primary's height, as they often sit side by side */
 }
 .entry-action.em-review:hover { background: rgba(255,255,255,0.09); color: var(--d50); border-color: rgba(255,255,255,0.16); }
 [data-theme="light"] .entry-action.em-review:not(:where([data-theme="light"] [data-theme="dark"] *)) { background: rgba(16,24,40,0.05); border-color: rgba(16,24,40,0.12); }

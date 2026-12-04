@@ -118,6 +118,16 @@ const lum = ([r, g, b]) => {
     };
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
 };
+/** Whether el draws a box of its own: a ground, an edge, a shadow or an image. */
+function drawsBox(el) {
+    const s = getComputedStyle(el);
+    const bg = parseColor(s.backgroundColor);
+    const edge = parseColor(s.borderTopColor);
+    return ((!!bg && bg[3] > 0) ||
+        (parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== "none" && !!edge && edge[3] > 0) ||
+        (s.boxShadow !== "none" && s.boxShadow !== "") ||
+        (s.backgroundImage !== "none" && s.backgroundImage !== ""));
+}
 /** The colour behind el, blending translucent grounds up the tree; null when an image or gradient is in the way. */
 function groundOf(el) {
     const layers = [];
@@ -234,9 +244,12 @@ function visualProblems(root = document.body, options = {}) {
                 const top = rects[0].top;
                 const same = rects.map((r, i) => [r, pills[i]]).filter(([r]) => Math.abs(r.top - top) < r.height);
                 if (same.length >= 2) {
-                    const hs = same.map(([r]) => r.height);
+                    // Height is seen only where a box is drawn: a text button (no ground, no edge) shows its words, not
+                    // its box, so it is held to the row's centre and left out of the heights.
+                    const boxes = same.filter(([, el]) => drawsBox(el));
+                    const hs = (boxes.length >= 2 ? boxes : []).map(([r]) => r.height);
                     const cs = same.map(([r]) => r.top + r.height / 2);
-                    const hSpread = Math.max(...hs) - Math.min(...hs);
+                    const hSpread = hs.length ? Math.max(...hs) - Math.min(...hs) : 0;
                     const cSpread = Math.max(...cs) - Math.min(...cs);
                     // A big spread is usually sizes shown on purpose (a size demo, a primary beside a small link).
                     if (hSpread > tol)

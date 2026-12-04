@@ -159,7 +159,8 @@
 /* The ladder, on the shell's own width. */
 @container shell (max-width: 1120px) {
   .topnav-user-info { display: none; }
-  .topnav-user { padding: 0.25rem; }
+  /* 3px around the avatar, as at full width: the chip stays 36px, the height of the buttons beside it. */
+  .topnav-user { padding: 0.1875rem; }
 }
 @container shell (max-width: 1040px) {
   /* inline-grid, as IconButton draws it, so the icon stays centred. */

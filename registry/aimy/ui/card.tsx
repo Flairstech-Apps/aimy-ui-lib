@@ -98,11 +98,12 @@ export function CardBody({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="card-body" className={cn("relative px-4 pt-3", className)} {...props} />
 }
 
+/** Its actions wrap onto a line of their own when the card is too narrow for them side by side. */
 export function CardFoot({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-foot"
-      className={cn("relative mt-auto flex items-center justify-between gap-2 px-4 pt-4 pb-4", className)}
+      className={cn("relative mt-auto flex flex-wrap items-center justify-between gap-2 px-4 pt-4 pb-4", className)}
       {...props}
     />
   )

@@ -32,7 +32,8 @@ export const PATCHES = [
         for (const s of ["", "-rgb", "-dim", "-glow", "-label"]) rename(map, `--qa-accent${s}`, `--accent${s}`)
       }
       dark.set("--accent-label", "#ab7ffb")
-      dark.set("--accent-text", "#a06ff7")
+      // #a374f8, not #a06ff7: 4.7:1 on the raised card, where #a06ff7 was 4.46:1 (bench look step, 4 Dec)
+      dark.set("--accent-text", "#a374f8")
       light.set("--accent-label", "var(--accent)")
       light.set("--accent-text", "#6d3bd4")
     },

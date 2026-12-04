@@ -419,12 +419,12 @@ export function Deck({ label, count, titles, notes, problems, checkKey, onProble
         </IconButton>
         <span className="dk-keys">Arrows or Space when the deck is selected</span>
         {notes?.some(Boolean) ? (
-          <Button size="sm" variant="ghost" onClick={openSpeaker}>
+          <Button variant="ghost" onClick={openSpeaker}>
             <NotebookText />
             Speaker view
           </Button>
         ) : null}
-        <Button size="sm" variant="brand" onClick={present}>
+        <Button variant="brand" onClick={present}>
           <Maximize2 />
           Present
         </Button>

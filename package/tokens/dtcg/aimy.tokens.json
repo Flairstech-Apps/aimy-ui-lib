@@ -1,6 +1,29 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
   "color": {
+    "body": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0588,
+          0.0706,
+          0.0824
+        ],
+        "hex": "#0f1215"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--body-bg",
+          "classes": [
+            "bg-body"
+          ],
+          "for": [
+            "surface"
+          ]
+        }
+      }
+    },
     "transparent": {
       "$type": "color",
       "$value": {
@@ -25,29 +48,6 @@
             "surface",
             "border",
             "icon"
-          ]
-        }
-      }
-    },
-    "body": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.0588,
-          0.0706,
-          0.0824
-        ],
-        "hex": "#0f1215"
-      },
-      "$extensions": {
-        "com.aimy": {
-          "cssVar": "--body-bg",
-          "classes": [
-            "bg-body"
-          ],
-          "for": [
-            "surface"
           ]
         }
       }
@@ -501,11 +501,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.6275,
-          0.4353,
-          0.9686
+          0.6392,
+          0.4549,
+          0.9725
         ],
-        "hex": "#a06ff7"
+        "hex": "#a374f8"
       },
       "$extensions": {
         "com.aimy": {
@@ -922,11 +922,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.6275,
-          0.4353,
-          0.9686
+          0.6392,
+          0.4549,
+          0.9725
         ],
-        "hex": "#a06ff7"
+        "hex": "#a374f8"
       },
       "$extensions": {
         "com.aimy": {

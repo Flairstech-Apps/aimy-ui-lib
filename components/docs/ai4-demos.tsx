@@ -35,7 +35,7 @@ export function SetScopeBarDemo() {
       }
       actions={
         <>
-          <Button size="sm">Reassign owner</Button>
+          <Button>Reassign owner</Button>
           <EntryAction mode="review" onClick={() => toast("Opens the review: what this will do")}>
             Request verification
           </EntryAction>

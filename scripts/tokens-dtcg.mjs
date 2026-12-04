@@ -100,7 +100,10 @@ const CLASSES = {
 export function buildTokens() {
   const { dark, light } = declarations()
   const theme = read("theme.css")
-  const body = theme.match(/@theme inline\s*\{([\s\S]*)\}/)?.[1] ?? ""
+  // A colour kept out of the theme map so its name can't clash with a size (the page ground: text-body is the
+  // body type size) is a pair of @utility rules instead; it is still a token.
+  const utilityColours = [...theme.matchAll(/@utility bg-([\w-]+)\s*\{\s*background-color:\s*([^;]+);/g)].map(([, n, v]) => `--color-${n}: ${v};`)
+  const body = utilityColours.join("\n") + "\n" + (theme.match(/@theme inline\s*\{([\s\S]*?)\n\}/)?.[1] ?? "")
   const tokens = { $schema: "https://www.designtokens.org/schemas/2025.10/format.json", color: {}, radius: {}, "font-size": {}, "font-weight": {}, "font-family": {}, duration: {} }
   const lightTokens = { color: {} }
   const index = []

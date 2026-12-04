@@ -9,8 +9,8 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* Surfaces */
-  --color-body: var(--body-bg);
+  /* Surfaces. The page ground is no colour key: --color-body made text-body (the body type size) paint words
+     in the page's own colour. bg-body and border-body are utilities at the end. */
   --color-card: var(--card-bg);
   --color-raised: var(--card-bg-raised);
   --color-panel: var(--panel-bg);
@@ -214,4 +214,12 @@
   --breakpoint-column: 56.25rem;
   --breakpoint-rail: 65rem;
   --breakpoint-ref: 96rem;
+}
+
+/* The page ground, as a ground or an edge (a badge's ring cut out of the page). */
+@utility bg-body {
+  background-color: var(--body-bg);
+}
+@utility border-body {
+  border-color: var(--body-bg);
 }

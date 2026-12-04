@@ -85,6 +85,7 @@
     {
       "name": "CardFoot",
       "kind": "component",
+      "description": "Its actions wrap onto a line of their own when the card is too narrow for them side by side.",
       "props": [],
       "inherits": 280
     }
