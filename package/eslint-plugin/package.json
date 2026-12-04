@@ -1,6 +1,6 @@
 {
   "name": "@flairstech-aimy/eslint-plugin",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "AiMY's doctrine as ESLint rules: the same checks as the AiMY UI MCP server's check_code, in the editor, the terminal and CI. Internal to FlairsTech; served from the AiMY UI registry.",
   "type": "module",
   "main": "./index.js",

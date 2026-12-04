@@ -33,6 +33,31 @@ const c = (name: string) => `/components/${name}/`
 
 const ENTRIES: Entry[] = [
   {
+    label: "2.2.2",
+    type: "Patch",
+    date: "4 Dec 2026",
+    title: "Checked code & agent seams",
+    before: "An action no rule covers now asks first; give your own actions a level (tell) if they should act and tell.",
+    items: [
+      { kind: "changed", name: "check_code", href: "/ai-tools/", text: "Reads JSX as code, knows library copies by content, has seven new rules, and names the real import, prop or token when an agent's is wrong." },
+      { kind: "new", name: "ESLint plugin", href: "/ai-tools/", text: "@flairstech-aimy/eslint-plugin runs the same rules in the editor and CI, on TypeScript and CSS; the starters and init set it up." },
+      { kind: "new", name: "suggest_token, map_to_components", href: "/ai-tools/", text: "The MCP server gives the token for a raw value, and reads a mock's HTML as the AiMY parts it should become." },
+      { kind: "changed", name: "MCP search", href: "/ai-tools/", text: "Props from the types, a checked example for every item, several needs in one search, and the names the rules use." },
+      { kind: "changed", name: "ActionAutonomy", href: c("action-autonomy"), text: "One scale (ask, over, tell, log) on the page and the backend; \"Do it and stop asking\" keeps the rule, and Undo puts it back." },
+      { kind: "changed", name: "ActionReview", href: c("action-review"), text: "Only the person answers, never a page script; it says when AiMY stops waiting, and refuses a go-ahead for values that moved." },
+      { kind: "changed", name: "AgentBridge", href: c("agent-bridge"), text: "Receipts in a few words (AiMY changed Company, Taken back); WebMCP on the current draft." },
+      { kind: "changed", name: "Announcements", href: "/foundations/behaviors/", text: "Every part says its status through one live region (useAnnounce), so screen readers hear each change once." },
+      { kind: "new", name: "AI SDK, AG-UI, A2UI", href: c("agent-run"), text: "A Vercel AI SDK adapter; AG-UI interrupts answered as their schema asks; A2UI 1.0 messages pass through unchanged." },
+      { kind: "changed", name: "DatePicker, VirtualList", href: c("date-picker"), text: "Dates can be typed; a list says its total, so browser agents read both." },
+      { kind: "new", name: "BandFit", href: c("band-fit"), text: "How far a figure sits from its band, and the Data guide on which visual fits which data." },
+      { kind: "new", name: "DTCG tokens", href: "/tokens/aimy.tokens.json", text: "The tokens as DTCG 2025.10 files, for Figma and other design tools." },
+      { kind: "fixed", name: "TopNav, Deck, CardFoot, EntryAction", href: c("topnav"), text: "Buttons side by side share a height, and a card's actions wrap at phone width instead of spilling out." },
+      { kind: "fixed", name: "Citation, WorkState", href: c("citation"), text: "Numbers and state words reach 4.5:1 in both themes; the dark accent ink is a shade lighter for the same reason." },
+      { kind: "fixed", name: "text-body", href: "/foundations/typography/", text: "Sets the type size only; it no longer paints words in the page's own colour. bg-body and border-body still work." },
+    ],
+    run: BOTH,
+  },
+  {
     label: "2.2.1",
     type: "Patch",
     date: "1 Dec 2026",

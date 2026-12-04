@@ -12,7 +12,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@flairstech-aimy/tokens": "2.2.1",
+    "@flairstech-aimy/tokens": "2.2.2",
     "clsx": "2.1.1",
     "lucide-react": "1.62.0",
     "react": "19.3.1",
@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@eslint/css": "2.0.1",
-    "@flairstech-aimy/eslint-plugin": "1.1.0",
+    "@flairstech-aimy/eslint-plugin": "1.1.1",
     "@tailwindcss/vite": "4.3.3",
     "@types/node": "24.19.2",
     "@types/react": "19.3.0",
