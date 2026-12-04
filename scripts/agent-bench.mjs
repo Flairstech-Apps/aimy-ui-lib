@@ -20,7 +20,7 @@
 // Answers must sit inside this repo (answers/ is ignored by git), so their imports resolve.
 
 import { execFileSync } from "node:child_process"
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { ROOT, TS_PATHS } from "../bench/agent/paths.mjs"
@@ -245,6 +245,11 @@ if (process.argv[1]?.endsWith("agent-bench.mjs")) {
   const runs = runsUnder(path.resolve(answers), ids)
   const report = { date: new Date().toISOString().slice(0, 10), render, runs: [] }
   for (const run of runs) {
+    // In the agent's project answer/ sits beside src/, so "../src/conversation" is a fair import: give the
+    // run the same neighbour (the starter's src) while it is scored.
+    const src = path.join(run.dir, "src")
+    const linked = !existsSync(src)
+    if (linked) symlinkSync(path.join(ROOT, "starter/src"), src, "junction")
     const results = await scoreRun(run.dir, { render })
     // The look step: Chrome, three widths, both themes, the visual audit. A gate beside the score, not in it.
     if (args.includes("--look")) {
@@ -258,6 +263,7 @@ if (process.argv[1]?.endsWith("agent-bench.mjs")) {
         for (const p of fixes.slice(0, 3)) r.notes.push(`Looks: ${p}`)
       }
     }
+    if (linked) unlinkSync(src)
     report.runs.push({ label: run.label, average: mean(results.map((r) => r.score)), results })
     if (runs.length === 1) {
       for (const r of results) console.log(`${String(r.score).padStart(3)}  ${r.id}${r.notes.length ? `\n     ${r.notes.join("\n     ")}` : ""}`)

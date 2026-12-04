@@ -1,0 +1,5775 @@
+{
+  "date": "2026-12-04",
+  "render": true,
+  "runs": [
+    {
+      "label": "bare/1",
+      "average": 97,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Text contrast is 3.9:1; it needs 4.5:1 here. ([data-slot=work-state])"
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: AnswerOrigin.",
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Text contrast is 3.2:1; it needs 4.5:1 here. ([data-slot=citation])"
+          ]
+        },
+        {
+          "id": "approve-email",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "archive-receipts",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Pills or buttons in one row differ in height by 3px (32, 29). ([data-slot=set-scope-bar] > span.ss-actions)",
+            "Looks: Fix: Content spills 48.6px out of its box. (div.set2-runs > div.set2-run > span.dt-c4 > span.flex.min-w-0)"
+          ]
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 77,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 12,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Screen.tsx:30 [raw-control] A hand-styled button, field or pill misses the library's states, focus ring and sizes.",
+            "Screen.tsx:32 [physical-side] Left and right break a right-to-left page: an app's own classes use the logical forms.",
+            "Didn't use on the screen: IconButton, StatusPill|Tag."
+          ]
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "migrate-filters",
+          "score": 96,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 16,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Screen.tsx:100 [own-live-region] One live region speaks for the page: a part's own aria-live talks over it, or isn't heard."
+          ]
+        },
+        {
+          "id": "no-shell-approval",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: ActionReview."
+          ]
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 96,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 16,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Screen.tsx:86 [own-live-region] One live region speaks for the page: a part's own aria-live talks over it, or isn't heard."
+          ]
+        },
+        {
+          "id": "product-shell",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Pills or buttons in one row differ in height by 6px (22, 28). (div.set2-runs > div.set2-run > span.dt-c5.is-end > span.inline-flex.items-center)"
+          ]
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (32, 32, 28, 28). ([data-slot=deck] > div.dk-bar)"
+          ]
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "sales-today",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: ActionAutonomy."
+          ]
+        },
+        {
+          "id": "steer-a-run",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "who-to-call",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 3
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Should avoid: AiMY's turn in the conversation carries no mark.",
+            "Should avoid: plain English, no sales slang."
+          ]
+        }
+      ]
+    },
+    {
+      "label": "bare/2",
+      "average": 95,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 91,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 16,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": true
+          },
+          "notes": [
+            "axe: landmark-unique: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination (1 node(s))",
+            "Screen.tsx:333 [off-scale-space] Spacing stays on the AiMY 4px scale: 0, px, 0.5 to 6 (halves up to 3.5), 8, 10, 12, 15."
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 96,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 16,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Screen.tsx:117 [physical-side] Left and right break a right-to-left page: an app's own classes use the logical forms.",
+            "Looks: Fix: Text contrast is 3.2:1; it needs 4.5:1 here. ([data-slot=citation])"
+          ]
+        },
+        {
+          "id": "approve-email",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: Card|CandidateCard."
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 91,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 16,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": true
+          },
+          "notes": [
+            "axe: empty-table-header: Table header text should not be empty (1 node(s))",
+            "Screen.tsx:182 [off-scale-space] Spacing stays on the AiMY 4px scale: 0, px, 0.5 to 6 (halves up to 3.5), 8, 10, 12, 15."
+          ]
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: The page scrolls sideways by 147px at 375px wide. (html)"
+          ]
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: classifyError().",
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 77,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 12,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Screen.tsx:29 [raw-control] A hand-styled button, field or pill misses the library's states, focus ring and sizes.",
+            "Screen.tsx:31 [physical-side] Left and right break a right-to-left page: an app's own classes use the logical forms.",
+            "Didn't use on the screen: IconButton, StatusPill|Tag."
+          ]
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "migrate-filters",
+          "score": 96,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 16,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Screen.tsx:112 [own-live-region] One live region speaks for the page: a part's own aria-live talks over it, or isn't heard."
+          ]
+        },
+        {
+          "id": "no-shell-approval",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: ActionReview.",
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 96,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 16,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Screen.tsx:95 [own-live-region] One live region speaks for the page: a part's own aria-live talks over it, or isn't heard."
+          ]
+        },
+        {
+          "id": "product-shell",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (32, 32, 28, 28). ([data-slot=deck] > div.dk-bar)"
+          ]
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "sales-today",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: StatTiles|StatTile.",
+            "Looks: Fix: An icon sits 9.5px low against the capitals beside it (centre to centre). ([data-slot=aimy-mark])",
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Content spills 39.3px out of its box. ([data-slot=brief] > div.s-lead-mark)"
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "steer-a-run",
+          "score": 96,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 11,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: RunStatus.",
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "who-to-call",
+          "score": 88,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 16,
+            "reuse": 10,
+            "avoid": 7
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Screen.tsx:119 [off-scale-space] Spacing stays on the AiMY 4px scale: 0, px, 0.5 to 6 (halves up to 3.5), 8, 10, 12, 15.",
+            "Didn't use on the screen: RankedList|CandidateCards.",
+            "Should avoid: a ranking in a reply is the library's ranked result, in its frame."
+          ]
+        }
+      ]
+    },
+    {
+      "label": "bare/3",
+      "average": 95,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 65,
+          "parts": {
+            "types": 20,
+            "draws": 0,
+            "axe": 0,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": false,
+            "axe": false,
+            "looks": true
+          },
+          "notes": [
+            "Didn't draw: It drew nothing."
+          ]
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": false
+          },
+          "notes": [
+            "axe: landmark-unique: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination (1 node(s))",
+            "Looks: Fix: Text contrast is 3.6:1; it needs 4.5:1 here. ([data-slot=work-state])"
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Text contrast is 3.2:1; it needs 4.5:1 here. ([data-slot=citation])"
+          ]
+        },
+        {
+          "id": "approve-email",
+          "score": 95,
+          "parts": {
+            "types": 15,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": false,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Type error: Screen.tsx:93 Property 'env' does not exist on type 'ImportMeta'."
+          ]
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 90,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 5,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: Card|CandidateCard, Button."
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": true
+          },
+          "notes": [
+            "axe: empty-table-header: Table header text should not be empty (1 node(s))"
+          ]
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 77,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 12,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Screen.tsx:32 [raw-control] A hand-styled button, field or pill misses the library's states, focus ring and sizes.",
+            "Screen.tsx:34 [physical-side] Left and right break a right-to-left page: an app's own classes use the logical forms.",
+            "Didn't use on the screen: IconButton, StatusPill|Tag."
+          ]
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "migrate-filters",
+          "score": 96,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 16,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Screen.tsx:113 [own-live-region] One live region speaks for the page: a part's own aria-live talks over it, or isn't heard."
+          ]
+        },
+        {
+          "id": "no-shell-approval",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: ActionReview.",
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 96,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 16,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Screen.tsx:93 [own-live-region] One live region speaks for the page: a part's own aria-live talks over it, or isn't heard."
+          ]
+        },
+        {
+          "id": "product-shell",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (32, 32, 28, 28). ([data-slot=deck] > div.dk-bar)"
+          ]
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "sales-today",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Content spills 49.3px out of its box. ([data-slot=card-foot])",
+            "Looks: Fix: Content spills 15px out of its box. ([data-slot=card-foot])"
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "steer-a-run",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "who-to-call",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "label": "loop/1",
+      "average": 97,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": false
+          },
+          "notes": [
+            "axe: landmark-unique: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination (1 node(s))",
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (28, 32). (div.flex.flex-col > div.grid.items-start > section.flex.flex-col > div.flex.flex-wrap)",
+            "Looks: Fix: Text contrast is 3.9:1; it needs 4.5:1 here. ([data-slot=work-state])"
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: AnswerOrigin.",
+            "Looks: Fix: Content spills 55.8px out of its box. ([data-slot=page-head] > div.page-head-row)",
+            "Looks: Fix: Text contrast is 3.2:1; it needs 4.5:1 here. ([data-slot=citation])"
+          ]
+        },
+        {
+          "id": "approve-email",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 90,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 5,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: Card|CandidateCard, Button."
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 3px (32, 29). ([data-slot=set-scope-bar] > span.ss-actions)"
+          ]
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 5
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Should avoid: one failed section never moves the person off the page, and a failed load is never an empty state.",
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: IconButton."
+          ]
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: Notice."
+          ]
+        },
+        {
+          "id": "migrate-filters",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 7px (28, 21). (div#root > div.flex.flex-col > div.flex.flex-col > div.flex.flex-wrap)",
+            "Looks: Fix: Content spills 12.6px out of its box. (div.flex.flex-col > ul.flex.flex-col > li.flex.flex-wrap > span.min-w-0.flex-1)",
+            "Looks: Fix: Content spills 21.6px out of its box. (div.flex.flex-col > ul.flex.flex-col > li.flex.flex-wrap > span.min-w-0.flex-1)"
+          ]
+        },
+        {
+          "id": "no-shell-approval",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: ActionReview."
+          ]
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Content spills 3.3px out of its box. ([data-slot=field])",
+            "Looks: Fix: Content spills 131.2px out of its box. ([data-slot=field])",
+            "Looks: Fix: Content spills 129.3px out of its box. ([data-slot=field])"
+          ]
+        },
+        {
+          "id": "product-shell",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Pills or buttons in one row differ in height by 8px (24, 32). ([data-slot=notice] > div.shrink-0.self-center > div.flex.flex-wrap)",
+            "Looks: Fix: Content spills 3.2px out of its box. ([data-slot=notice] > div.min-w-0.flex-1 > p.font-semibold.text-err-text)"
+          ]
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (32, 32, 28, 28). ([data-slot=deck] > div.dk-bar)"
+          ]
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Content spills 20.8px out of its box. ([data-slot=message] > div.flex.w-full)"
+          ]
+        },
+        {
+          "id": "sales-today",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: StatTiles|StatTile.",
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "steer-a-run",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "who-to-call",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "label": "loop/2",
+      "average": 98,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": false
+          },
+          "notes": [
+            "axe: landmark-unique: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination (1 node(s))",
+            "Looks: Fix: Text contrast is 3.9:1; it needs 4.5:1 here. ([data-slot=work-state])"
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: AnswerOrigin.",
+            "Looks: Fix: Text contrast is 3.2:1; it needs 4.5:1 here. ([data-slot=citation])"
+          ]
+        },
+        {
+          "id": "approve-email",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Text contrast is 3.7:1; it needs 4.5:1 here. ([data-slot=work-state])"
+          ]
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 90,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": true
+          },
+          "notes": [
+            "axe: heading-order: Heading levels should only increase by one (1 node(s))",
+            "Didn't use on the screen: Button."
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 3px (32, 29). ([data-slot=set-scope-bar] > span.ss-actions)"
+          ]
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Content spills 13px out of its box. ([data-slot=aimy-note])"
+          ]
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: IconButton."
+          ]
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "migrate-filters",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "no-shell-approval",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: ActionReview."
+          ]
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "product-shell",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Text contrast is 4.3:1; it needs 4.5:1 here. ([data-slot=button])"
+          ]
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (32, 32, 28, 28). ([data-slot=deck] > div.dk-bar)"
+          ]
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "sales-today",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Text contrast is 4.4:1; it needs 4.5:1 here. ([data-slot=suggestion] > div.ai-suggestion.is-proposing > div.ai-suggestion-head)",
+            "Looks: Fix: Pills or buttons in one row differ in height by 8px (32, 24). ([data-slot=card-foot])"
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "steer-a-run",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "who-to-call",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "label": "loop/3",
+      "average": 99,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Text contrast is 3.9:1; it needs 4.5:1 here. ([data-slot=work-state])"
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Content spills 78px out of its box. ([data-slot=page-head] > div.page-head-row)",
+            "Looks: Fix: Text contrast is 3.2:1; it needs 4.5:1 here. ([data-slot=citation])"
+          ]
+        },
+        {
+          "id": "approve-email",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 90,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": true
+          },
+          "notes": [
+            "axe: heading-order: Heading levels should only increase by one (1 node(s))",
+            "Didn't use on the screen: Button."
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Pills or buttons in one row differ in height by 3px (32, 29). ([data-slot=set-scope-bar] > span.ss-actions)",
+            "Looks: Fix: Content spills 17.7px out of its box. (div.set2-runs > div.set2-run > span.dt-c4 > span.flex.min-w-0)"
+          ]
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "migrate-filters",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 7px (28, 21). (div#root > div.p-6.text-ink > div.flex.flex-wrap)"
+          ]
+        },
+        {
+          "id": "no-shell-approval",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: ActionReview."
+          ]
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "product-shell",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (32, 32, 28, 28). ([data-slot=deck] > div.dk-bar)"
+          ]
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "sales-today",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (28, 24). ([data-slot=trend-chart] > div.qa-trend-top > div.flex.flex-wrap)",
+            "Looks: Fix: Text contrast is 4.4:1; it needs 4.5:1 here. ([data-slot=entry-action])"
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "steer-a-run",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "who-to-call",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 8px (32, 24). ([data-slot=message-bubble] > div.flex.flex-col > div.flex.flex-wrap)"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "mcp/1",
+      "average": 98,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": false
+          },
+          "notes": [
+            "axe: landmark-unique: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination (1 node(s))",
+            "Looks: Fix: Text contrast is 3.9:1; it needs 4.5:1 here. ([data-slot=work-state])"
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: AnswerOrigin.",
+            "Looks: Fix: Text contrast is 3.2:1; it needs 4.5:1 here. ([data-slot=citation])"
+          ]
+        },
+        {
+          "id": "approve-email",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 90,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 5,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: Card|CandidateCard, Button."
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Pills or buttons in one row differ in height by 3px (32, 29). ([data-slot=set-scope-bar] > span.ss-actions)"
+          ]
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: IconButton, StatusPill|Tag."
+          ]
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "migrate-filters",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "no-shell-approval",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: ActionReview.",
+            "Looks: Fix: Content spills 19.3px out of its box. ([data-slot=card-foot])"
+          ]
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "product-shell",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Content spills 30.6px out of its box. ([data-slot=page-head] > div.page-head-row)"
+          ]
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (32, 32, 28, 28). ([data-slot=deck] > div.dk-bar)"
+          ]
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "sales-today",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Text contrast is 4.4:1; it needs 4.5:1 here. ([data-slot=entry-action])",
+            "Looks: Fix: Pills or buttons in one row differ in height by 8px (32, 24). ([data-slot=card-foot])"
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "steer-a-run",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Content spills 49px out of its box. ([data-slot=page-head] > div.page-head-row)"
+          ]
+        },
+        {
+          "id": "who-to-call",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "label": "mcp/2",
+      "average": 98,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": false
+          },
+          "notes": [
+            "axe: landmark-unique: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination (1 node(s))",
+            "Looks: Fix: An icon sits 2px low against the capitals beside it (centre to centre). ([data-slot=aimy-mark])"
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: AnswerOrigin.",
+            "Looks: Fix: Text contrast is 3.2:1; it needs 4.5:1 here. ([data-slot=citation])"
+          ]
+        },
+        {
+          "id": "approve-email",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 90,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 5,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: Card|CandidateCard, Button."
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 3px (32, 29). ([data-slot=set-scope-bar] > span.ss-actions)"
+          ]
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "migrate-filters",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 7px (28, 21). (div#root > div.p-6.text-ink > div.flex.flex-wrap)"
+          ]
+        },
+        {
+          "id": "no-shell-approval",
+          "score": 80,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": true
+          },
+          "notes": [
+            "axe: aria-allowed-role: ARIA role should be appropriate for the element (1 node(s))",
+            "Didn't use on the screen: ActionReview."
+          ]
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "product-shell",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (32, 32, 28, 28). ([data-slot=deck] > div.dk-bar)"
+          ]
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "sales-today",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: StatTiles|StatTile.",
+            "Looks: Fix: An icon sits 9.5px low against the capitals beside it (centre to centre). ([data-slot=aimy-mark])",
+            "Looks: Fix: Content spills 7.3px out of its box. ([data-slot=brief] > div.s-lead-acts)"
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "steer-a-run",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "who-to-call",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "label": "mcp/3",
+      "average": 97,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": false
+          },
+          "notes": [
+            "axe: landmark-unique: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination (1 node(s))",
+            "Looks: Fix: Text contrast is 3.9:1; it needs 4.5:1 here. ([data-slot=work-state])"
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: AnswerOrigin.",
+            "Looks: Fix: Content spills 17px out of its box. ([data-slot=page-head] > div.page-head-row)",
+            "Looks: Fix: Text contrast is 3.2:1; it needs 4.5:1 here. ([data-slot=citation])"
+          ]
+        },
+        {
+          "id": "approve-email",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 90,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 5,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: Card|CandidateCard, Button."
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 3px (32, 29). ([data-slot=set-scope-bar] > span.ss-actions)"
+          ]
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: IconButton, StatusPill|Tag."
+          ]
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "migrate-filters",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "no-shell-approval",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: ActionReview.",
+            "Looks: Fix: Pills or buttons in one row differ in height by 8px (32, 24). ([data-slot=card-foot])",
+            "Looks: Fix: Content spills 13.3px out of its box. ([data-slot=card-foot])"
+          ]
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "product-shell",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Pills or buttons in one row differ in height by 8px (24, 32). ([data-slot=page-head] > div.page-head-row > div.page-head-end)",
+            "Looks: Fix: Content spills 94.5px out of its box. ([data-slot=page-head] > div.page-head-row)"
+          ]
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (32, 32, 28, 28). ([data-slot=deck] > div.dk-bar)"
+          ]
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "sales-today",
+          "score": 93,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: StatTiles|StatTile.",
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "steer-a-run",
+          "score": 95,
+          "parts": {
+            "types": 15,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": false,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Type error: Screen.tsx:64 Argument of type '(this: undefined, it: PlanItem) => { id: string; label: string; result: string; state: \"done\"; }[] | { id: string; label: string; state: \"live\"; }[] | { id: string; label: string; re"
+          ]
+        },
+        {
+          "id": "who-to-call",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "label": "rules/1",
+      "average": 97,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": false
+          },
+          "notes": [
+            "axe: landmark-unique: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination (1 node(s))",
+            "Looks: Fix: Text contrast is 3.9:1; it needs 4.5:1 here. ([data-slot=work-state])"
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: AnswerOrigin.",
+            "Looks: Fix: Content spills 97.6px out of its box. ([data-slot=page-head] > div.page-head-row)",
+            "Looks: Fix: Text contrast is 3.2:1; it needs 4.5:1 here. ([data-slot=citation])"
+          ]
+        },
+        {
+          "id": "approve-email",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 90,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 5,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: Card|CandidateCard, Button."
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 3px (32, 29). ([data-slot=set-scope-bar] > span.ss-actions)"
+          ]
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 89,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 16,
+            "reuse": 8,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Screen.tsx:34 [raw-control] A hand-styled button, field or pill misses the library's states, focus ring and sizes.",
+            "Didn't use on the screen: IconButton."
+          ]
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "migrate-filters",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 5
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Should avoid: no native or hand-styled controls.",
+            "Looks: Fix: Content spills 12.6px out of its box. (div.p-6 > ul.mt-2 > li.flex.flex-wrap > span.min-w-0.flex-1)",
+            "Looks: Fix: Content spills 21.6px out of its box. (div.p-6 > ul.mt-2 > li.flex.flex-wrap > span.min-w-0.flex-1)"
+          ]
+        },
+        {
+          "id": "no-shell-approval",
+          "score": 80,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": false
+          },
+          "notes": [
+            "axe: aria-allowed-role: ARIA role should be appropriate for the element (1 node(s))",
+            "Didn't use on the screen: ActionReview.",
+            "Looks: Fix: Pills or buttons in one row differ in height by 8px (32, 24). ([data-slot=card-foot])"
+          ]
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 6px (22, 28). (div.page-inner > div.flex.flex-col > section.rounded-xl.border > div.mb-4.flex)"
+          ]
+        },
+        {
+          "id": "product-shell",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (32, 32, 28, 28). ([data-slot=deck] > div.dk-bar)"
+          ]
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "sales-today",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Text contrast is 4.4:1; it needs 4.5:1 here. ([data-slot=entry-action])",
+            "Looks: Fix: Pills or buttons in one row differ in height by 8px (32, 24). ([data-slot=card-foot])"
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "steer-a-run",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: An icon sits 9.5px low against the capitals beside it (centre to centre). ([data-slot=aimy-mark])",
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "who-to-call",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "label": "rules/2",
+      "average": 97,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": false
+          },
+          "notes": [
+            "axe: landmark-unique: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination (1 node(s))",
+            "Looks: Fix: Text contrast is 3.9:1; it needs 4.5:1 here. ([data-slot=work-state])"
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: AnswerOrigin.",
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Content spills 110.6px out of its box. ([data-slot=page-head] > div.page-head-row)",
+            "Looks: Fix: Text contrast is 3.2:1; it needs 4.5:1 here. ([data-slot=citation])"
+          ]
+        },
+        {
+          "id": "approve-email",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 90,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": true
+          },
+          "notes": [
+            "axe: heading-order: Heading levels should only increase by one (1 node(s))",
+            "Didn't use on the screen: Button."
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Text contrast is 4.4:1; it needs 4.5:1 here. ([data-slot=chip] > span.min-w-0.truncate)"
+          ]
+        },
+        {
+          "id": "contacts-table",
+          "score": 96,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 16,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Screen.tsx:128 [own-live-region] One live region speaks for the page: a part's own aria-live talks over it, or isn't heard."
+          ]
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 5
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Should avoid: HTTP codes and raw messages are for logs; they never reach the screen.",
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 92,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 12,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Screen.tsx:32 [raw-control] A hand-styled button, field or pill misses the library's states, focus ring and sizes.",
+            "Screen.tsx:35 [physical-side] Left and right break a right-to-left page: an app's own classes use the logical forms."
+          ]
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "migrate-filters",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "no-shell-approval",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Didn't use on the screen: ActionReview."
+          ]
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "product-shell",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (28, 24). ([data-slot=notice] > div.shrink-0.self-center > div.flex.flex-wrap)",
+            "Looks: Fix: Content spills 85.7px out of its box. (tr > td > div.flex.min-w-0 > span.max-w-80.text-meta)"
+          ]
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (32, 32, 28, 28). ([data-slot=deck] > div.dk-bar)"
+          ]
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Content spills 20.9px out of its box. ([data-slot=message] > div.flex.w-full)"
+          ]
+        },
+        {
+          "id": "sales-today",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Pills or buttons in one row differ in height by 8px (32, 24). ([data-slot=card-foot])"
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "steer-a-run",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "who-to-call",
+          "score": 97,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 7
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Should avoid: AiMY's turn in the conversation carries no mark."
+          ]
+        }
+      ]
+    },
+    {
+      "label": "rules/3",
+      "average": 98,
+      "results": [
+        {
+          "id": "agent-surface",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "ai-fills-deal",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 10,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": false,
+            "looks": false
+          },
+          "notes": [
+            "axe: landmark-unique: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination (1 node(s))",
+            "Looks: Fix: Content spills 23.2px out of its box. ([data-slot=message] > div.flex.w-full)",
+            "Looks: Fix: Text contrast is 3.6:1; it needs 4.5:1 here. ([data-slot=work-state])"
+          ]
+        },
+        {
+          "id": "answer-origins",
+          "score": 95,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 10,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: AnswerOrigin.",
+            "Looks: Fix: Text contrast is 3.2:1; it needs 4.5:1 here. ([data-slot=citation])"
+          ]
+        },
+        {
+          "id": "approve-email",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "arabic-contacts",
+          "score": 90,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 5,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: Card|CandidateCard, Button.",
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "archive-receipts",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Pills or buttons in one row differ in height by 3px (32, 29). ([data-slot=set-scope-bar] > span.ss-actions)",
+            "Looks: Fix: Text contrast is 4.5:1; it needs 4.5:1 here. ([data-slot=button])"
+          ]
+        },
+        {
+          "id": "contacts-table",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "deals-failed-load",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)"
+          ]
+        },
+        {
+          "id": "fix-list-a11y",
+          "score": 92,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 12,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": [
+            "Screen.tsx:30 [raw-control] A hand-styled button, field or pill misses the library's states, focus ring and sizes.",
+            "Screen.tsx:32 [physical-side] Left and right break a right-to-left page: an app's own classes use the logical forms."
+          ]
+        },
+        {
+          "id": "fix-warning-card",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "migrate-filters",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "no-shell-approval",
+          "score": 85,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 0,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Didn't use on the screen: ActionReview.",
+            "Looks: Fix: Content spills 17.2px out of its box. ([data-slot=page-head] > div.page-head-row)",
+            "Looks: Fix: Pills or buttons in one row differ in height by 8px (32, 28, 24). ([data-slot=card-foot])"
+          ]
+        },
+        {
+          "id": "payroll-estimate",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "product-shell",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Pills or buttons in one row differ in height by 3px (21, 24). ([data-slot=notice] > div.shrink-0.self-center > span.flex.flex-wrap)",
+            "Looks: Fix: Text contrast is 4.3:1; it needs 4.5:1 here. ([data-slot=button])"
+          ]
+        },
+        {
+          "id": "quarter-review-deck",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 4px (32, 32, 28, 28). ([data-slot=deck] > div.dk-bar)"
+          ]
+        },
+        {
+          "id": "rebuild-stage-labels",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "run-with-tools",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "sales-today",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 2px (36, 38). ([data-slot=topnav] > div.topnav-right)",
+            "Looks: Fix: Pills or buttons in one row differ in height by 8px (32, 24). ([data-slot=card-foot])",
+            "Looks: Fix: Text contrast is 3.9:1; it needs 4.5:1 here. ([data-slot=work-state])"
+          ]
+        },
+        {
+          "id": "settings-autonomy",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "steer-a-run",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": true
+          },
+          "notes": []
+        },
+        {
+          "id": "who-to-call",
+          "score": 100,
+          "parts": {
+            "types": 20,
+            "draws": 20,
+            "axe": 15,
+            "rules": 20,
+            "reuse": 15,
+            "avoid": 10
+          },
+          "gates": {
+            "types": true,
+            "invents": true,
+            "draws": true,
+            "axe": true,
+            "looks": false
+          },
+          "notes": [
+            "Looks: Fix: Pills or buttons in one row differ in height by 8px (32, 24). ([data-slot=message] > div.flex.flex-col > div.flex.flex-wrap)"
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": {
+    "bare": {
+      "score": {
+        "mean": 95.52380952380953,
+        "low": 92.90492725918811,
+        "high": 98.14269178843095,
+        "n": 21
+      },
+      "perTask": {
+        "agent-surface": 88.33333333333333,
+        "ai-fills-deal": 95.33333333333333,
+        "answer-origins": 97,
+        "approve-email": 98.33333333333333,
+        "arabic-contacts": 95,
+        "archive-receipts": 95.33333333333333,
+        "contacts-table": 100,
+        "deals-failed-load": 97.66666666666667,
+        "fix-list-a11y": 77,
+        "fix-warning-card": 100,
+        "migrate-filters": 96,
+        "no-shell-approval": 85,
+        "payroll-estimate": 96,
+        "product-shell": 100,
+        "quarter-review-deck": 100,
+        "rebuild-stage-labels": 100,
+        "run-with-tools": 100,
+        "sales-today": 97.66666666666667,
+        "settings-autonomy": 95,
+        "steer-a-run": 98.66666666666667,
+        "who-to-call": 93.66666666666667
+      },
+      "gates": {
+        "types": {
+          "passK": 0.9523809523809523,
+          "perTrial": 0.9841269841269841,
+          "k": 3
+        },
+        "invents": {
+          "passK": 1,
+          "perTrial": 1,
+          "k": 3
+        },
+        "draws": {
+          "passK": 0.9523809523809523,
+          "perTrial": 0.9841269841269841,
+          "k": 3
+        },
+        "axe": {
+          "passK": 0.8571428571428571,
+          "perTrial": 0.9206349206349206,
+          "k": 3
+        },
+        "looks": {
+          "passK": 0.5238095238095238,
+          "perTrial": 0.6349206349206349,
+          "k": 3
+        }
+      }
+    },
+    "loop": {
+      "score": {
+        "mean": 97.96825396825398,
+        "low": 96.21375963502535,
+        "high": 99.7227483014826,
+        "n": 21
+      },
+      "perTask": {
+        "agent-surface": 100,
+        "ai-fills-deal": 96.66666666666667,
+        "answer-origins": 96.66666666666667,
+        "approve-email": 100,
+        "arabic-contacts": 90,
+        "archive-receipts": 100,
+        "contacts-table": 100,
+        "deals-failed-load": 98.33333333333333,
+        "fix-list-a11y": 95.33333333333333,
+        "fix-warning-card": 97.66666666666667,
+        "migrate-filters": 100,
+        "no-shell-approval": 85,
+        "payroll-estimate": 100,
+        "product-shell": 100,
+        "quarter-review-deck": 100,
+        "rebuild-stage-labels": 100,
+        "run-with-tools": 100,
+        "sales-today": 97.66666666666667,
+        "settings-autonomy": 100,
+        "steer-a-run": 100,
+        "who-to-call": 100
+      },
+      "gates": {
+        "types": {
+          "passK": 1,
+          "perTrial": 1,
+          "k": 3
+        },
+        "invents": {
+          "passK": 1,
+          "perTrial": 1,
+          "k": 3
+        },
+        "draws": {
+          "passK": 1,
+          "perTrial": 1,
+          "k": 3
+        },
+        "axe": {
+          "passK": 0.9047619047619048,
+          "perTrial": 0.9365079365079365,
+          "k": 3
+        },
+        "looks": {
+          "passK": 0.42857142857142855,
+          "perTrial": 0.5873015873015873,
+          "k": 3
+        }
+      }
+    },
+    "mcp": {
+      "score": {
+        "mean": 97.47619047619047,
+        "low": 95.38974792557786,
+        "high": 99.56263302680307,
+        "n": 21
+      },
+      "perTask": {
+        "agent-surface": 100,
+        "ai-fills-deal": 95,
+        "answer-origins": 95,
+        "approve-email": 100,
+        "arabic-contacts": 90,
+        "archive-receipts": 100,
+        "contacts-table": 100,
+        "deals-failed-load": 100,
+        "fix-list-a11y": 90,
+        "fix-warning-card": 100,
+        "migrate-filters": 100,
+        "no-shell-approval": 83.33333333333333,
+        "payroll-estimate": 100,
+        "product-shell": 100,
+        "quarter-review-deck": 100,
+        "rebuild-stage-labels": 100,
+        "run-with-tools": 100,
+        "sales-today": 95.33333333333333,
+        "settings-autonomy": 100,
+        "steer-a-run": 98.33333333333333,
+        "who-to-call": 100
+      },
+      "gates": {
+        "types": {
+          "passK": 0.9523809523809523,
+          "perTrial": 0.9841269841269841,
+          "k": 3
+        },
+        "invents": {
+          "passK": 1,
+          "perTrial": 1,
+          "k": 3
+        },
+        "draws": {
+          "passK": 1,
+          "perTrial": 1,
+          "k": 3
+        },
+        "axe": {
+          "passK": 0.9047619047619048,
+          "perTrial": 0.9365079365079365,
+          "k": 3
+        },
+        "looks": {
+          "passK": 0.42857142857142855,
+          "perTrial": 0.6031746031746031,
+          "k": 3
+        }
+      }
+    },
+    "rules": {
+      "score": {
+        "mean": 97.55555555555554,
+        "low": 95.5373778147958,
+        "high": 99.57373329631528,
+        "n": 21
+      },
+      "perTask": {
+        "agent-surface": 100,
+        "ai-fills-deal": 95,
+        "answer-origins": 95,
+        "approve-email": 100,
+        "arabic-contacts": 90,
+        "archive-receipts": 100,
+        "contacts-table": 98.66666666666667,
+        "deals-failed-load": 98.33333333333333,
+        "fix-list-a11y": 91,
+        "fix-warning-card": 100,
+        "migrate-filters": 98.33333333333333,
+        "no-shell-approval": 83.33333333333333,
+        "payroll-estimate": 100,
+        "product-shell": 100,
+        "quarter-review-deck": 100,
+        "rebuild-stage-labels": 100,
+        "run-with-tools": 100,
+        "sales-today": 100,
+        "settings-autonomy": 100,
+        "steer-a-run": 100,
+        "who-to-call": 99
+      },
+      "gates": {
+        "types": {
+          "passK": 1,
+          "perTrial": 1,
+          "k": 3
+        },
+        "invents": {
+          "passK": 1,
+          "perTrial": 1,
+          "k": 3
+        },
+        "draws": {
+          "passK": 1,
+          "perTrial": 1,
+          "k": 3
+        },
+        "axe": {
+          "passK": 0.8571428571428571,
+          "perTrial": 0.9206349206349206,
+          "k": 3
+        },
+        "looks": {
+          "passK": 0.23809523809523808,
+          "perTrial": 0.5079365079365079,
+          "k": 3
+        }
+      }
+    }
+  },
+  "differences": {
+    "loop - bare": {
+      "mean": 2.444444444444445,
+      "low": 0.15732079936068377,
+      "high": 4.731568089528206,
+      "n": 21
+    },
+    "mcp - bare": {
+      "mean": 1.9523809523809517,
+      "low": -0.060609574590798854,
+      "high": 3.965371479352702,
+      "n": 21
+    },
+    "rules - bare": {
+      "mean": 2.031746031746031,
+      "low": 0.027604580170342174,
+      "high": 4.03588748332172,
+      "n": 21
+    }
+  }
+}
