@@ -15,7 +15,8 @@ export const TS_PATHS = {
   "@flairstech-aimy/ui/behaviors": ["package/ui/src/behaviors.ts"],
   "@flairstech-aimy/ui/primitives": ["package/ui/src/primitives.ts"],
   "@flairstech-aimy/ui/testing": ["package/ui/src/testing.ts"],
-  "@/*": ["./*"],
+  // The starter's own modules (src/conversation.tsx): an answer may import them as the project would.
+  "@/*": ["./*", "starter/src/*"],
 }
 
 /** The same, as a list of [prefix, candidate folders] for the render step's resolver. */
