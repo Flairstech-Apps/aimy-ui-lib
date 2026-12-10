@@ -1,0 +1,85 @@
+{
+  "name": "section-head",
+  "title": "Section head",
+  "group": "Components",
+  "kind": "component",
+  "description": "A page section's heading: a real h2 (or h3, h4) at the title step, how many it holds in words after it (\"Needs you · 8\"), an optional line under it and the section's one action at the end. Give the section aria-labelledby its id.",
+  "lead": "A page section's heading, with how many it holds and its one action.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/section-head/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/section-head.json",
+  "exports": [
+    {
+      "name": "SectionHead",
+      "kind": "component",
+      "description": "A page section's heading (Origin's plan, 10 Dec 2026; any page with more than one list: \"Needs you\", \"Your projects\"). A real heading at the title step, with how many it holds in words after it (\"Needs you · 8\"), an optional line under it, and the section's one action at the end. Give the section a…",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "description": "Its title, said first and shown as its heading."
+        },
+        {
+          "name": "count",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "How many the section holds: a number, or words such as \"at least 8\"."
+        },
+        {
+          "name": "lead",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "One line under the heading: what the section is, or how it is ordered."
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The section's one action, at the end of the heading's line."
+        },
+        {
+          "name": "level",
+          "type": "2 | 3 | 4",
+          "optional": true,
+          "description": "The heading's level in the page. Default 2."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": "The heading's id, for the section's aria-labelledby."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Extra classes for its outer element."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<section aria-labelledby=\"needs\">\n  <SectionHead id=\"needs\" title=\"Needs you\" count={8} action={<Button size=\"sm\">Show all</Button>} />\n  …\n</section>"
+  ],
+  "do": [
+    "Say the count in words when it isn't exact: at least 8.",
+    "One action at the end of the heading, for the whole section."
+  ],
+  "dont": [
+    "Show a total the data can't back.",
+    "Use a Disclosure for an open-ended list: the list stays open."
+  ],
+  "synonyms": [
+    "section heading",
+    "section title",
+    "section header",
+    "heading with count",
+    "list heading"
+  ],
+  "instead": [
+    "disclosure"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

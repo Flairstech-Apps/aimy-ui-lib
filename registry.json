@@ -1095,6 +1095,22 @@
       ]
     },
     {
+      "name": "section-head",
+      "type": "registry:component",
+      "title": "SectionHead",
+      "description": "A page section's heading: a real h2 (or h3, h4) at the title step, how many it holds in words after it (\"Needs you · 8\"), an optional line under it and the section's one action at the end. Give the section aria-labelledby its id.",
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/section-head.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:component",
       "title": "Avatar, AimyAvatar, AvatarGroup",
@@ -1362,6 +1378,25 @@
       "files": [
         {
           "path": "registry/aimy/ui/checkbox.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:component",
+      "title": "RadioGroup",
+      "description": "A required choice in a form among a few options, nothing chosen until the person chooses: a 17px ring that fills with the brand, words beside it and an optional hint under them, the whole row the target. Segmented is for a view or a filter, Select for many options. label, options, value, required, error, help, orientation.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/radio-group.tsx",
           "type": "registry:component"
         }
       ]
@@ -1739,8 +1774,8 @@
     {
       "name": "dialog",
       "type": "registry:component",
-      "title": "Dialog and TypeToConfirm",
-      "description": "Dialog: for ordered forms and changes with consequences, never to confirm what Undo can take back. Title, optional description, a scrolling body and an end-aligned footer; focus trapped, Escape closes, focus returns (transitions.dev modal, 06). TypeToConfirm: the last rung for destructive or governed changes: the named action stays disabled until the word or number is typed.",
+      "title": "Dialog, TypeToConfirm and TypeToConfirmInline",
+      "description": "Dialog: for ordered forms and changes with consequences, never to confirm what Undo can take back. Title, optional description, a scrolling body and an end-aligned footer; focus trapped, Escape closes, focus returns (transitions.dev modal, 06). TypeToConfirm: the last rung for destructive or governed changes: the named action stays disabled until the word or number is typed. TypeToConfirmInline: the same rung on the page itself, where the change is; ready keeps the action off until another required field (a reason) is filled.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2128,7 +2163,7 @@
       "name": "message",
       "type": "registry:component",
       "title": "Message",
-      "description": "One conversation turn in Sales' shape: 16px text, 12px corners with the square one on the speaker's side. Your turn is a bubble up to 540px on the accent's dim ground beside your 28px round face. AiMY's turn has no mark, takes 95% of the thread from its left edge, and sits on the Knowledge gate's see-through ground. Surfaces in ai.css (.aimy-msg-bubble). status thinking shows the think-mark instead of a bubble; stopped keeps the text and says Stopped; failed says nothing was lost. `after` holds ResponseActions or follow-up Suggestions, starting where AiMY's bubble starts. Its before slot holds AiMY's plan, steps or reasoning summary above the words; status cut keeps a turn stopped by a length limit and says so, refused says plainly that AiMY can't help.",
+      "description": "One conversation turn in Sales' shape: 16px text, 12px corners with the square one on the speaker's side. Your turn is a bubble up to 540px on the accent's dim ground beside your 28px round face. AiMY's turn has no mark, takes 95% of the thread from its left edge, and sits on the Knowledge gate's see-through ground. Surfaces in ai.css (.aimy-msg-bubble). status thinking shows the think-mark instead of a bubble; stopped keeps the text and says Stopped; failed says nothing was lost. `after` holds ResponseActions or follow-up Suggestions, starting where AiMY's bubble starts. Its before slot holds AiMY's plan, steps or reasoning summary above the words; status cut keeps a turn stopped by a length limit and says so, refused says plainly that AiMY can't help. side=\"start\" puts someone else's turn in a thread of people on the start side, with their face and name.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2539,7 +2574,7 @@
       "name": "work-state",
       "type": "registry:component",
       "title": "WorkState",
-      "description": "Where a surfaced item stands, required on every item (doctrine §2.3): detected (Found), recommended (Suggested), drafted (Drafted), staged (Awaiting you), completed (Done), failed (Stopped). Sales' pill; a specific label may replace the word, never the state.",
+      "description": "Where a surfaced item stands, required on every item (doctrine §2.3): detected (Found), recommended (Suggested), drafted (Drafted), staged (Awaiting you), completed (Done), failed (Stopped). Sales' pill; a specific label may replace the word, never the state. Also Working (running: AiMY doing it now) and Expired (a suggestion or offer whose time passed, not a failure).",
       "dependencies": [],
       "registryDependencies": [
         "@aimy/theme",
@@ -2576,7 +2611,7 @@
       "name": "suggestion",
       "type": "registry:component",
       "title": "Suggestion",
-      "description": "A change AiMY proposes, shown as a change (Knowledge's editor suggestion): old wording struck through, new wording after, Accept, Edit, Reject. Never applied silently; Edit makes the new wording editable and Accept applies what is there. pending shows the steps AiMY is on. Toasts Applied (with Undo) or Rejected.",
+      "description": "A change AiMY proposes, shown as a change (Knowledge's editor suggestion): old wording struck through, new wording after, Accept, Edit, Reject. Never applied silently; Edit makes the new wording editable and Accept applies what is there. pending shows the steps AiMY is on. Toasts Applied (with Undo) or Rejected. words and workingLabel put the receipts and steps in the product's own words, for a product without versions or a trail.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3267,7 +3302,7 @@
       "name": "decision-zone",
       "type": "registry:component",
       "title": "DecisionZone",
-      "description": "A proposal with operational consequences decided in place (design system spec): the question, its consequence and how long it stays reversible, Accept / Edit / Reject (edit required), Awaiting you, then what was decided and Undo.",
+      "description": "A proposal with operational consequences decided in place (design system spec): the question, its consequence and how long it stays reversible, Accept / Edit / Reject (edit required), Awaiting you, then what was decided and Undo. onRedo (Ask again) can stand in for onEdit where the system only takes a proposal whole.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3288,7 +3323,7 @@
       "name": "step-list",
       "type": "registry:component",
       "title": "StepList",
-      "description": "The compact step list (design system spec): done with what it found ('3 matches · 1.2s'), running, pending with its number, failed. For a long watched run use AgentSteps.",
+      "description": "The compact step list (design system spec): done with what it found ('3 matches · 1.2s'), running, pending with its number, failed. For a long watched run use AgentSteps. With onSelect and current, each step is a button and the current one is marked: a setup, tour or walkthrough the person moves around in.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3671,7 +3706,7 @@
       "name": "data-table",
       "type": "registry:component",
       "title": "DataTable",
-      "description": "Records in columns, in Knowledge's two forms: rows (each row a card, one height, the first column takes its own line below 46rem) and table (a real table in one card: a head band, a hairline between rows, a wash on hover, sub-labels, scrolls sideways). Knowledge's three-state sort (up, down, back to the original order) with the arrow always drawn. From the design-system spec: a head that stays put while the body scrolls, and row selection with a select-all box. SortHeader and TableEmpty are exported for sort bars and empty states.",
+      "description": "Records in columns, in Knowledge's two forms: rows (each row a card, one height, the first column takes its own line below 46rem) and table (a real table in one card: a head band, a hairline between rows, a wash on hover, sub-labels, scrolls sideways). Knowledge's three-state sort (up, down, back to the original order) with the arrow always drawn. From the design-system spec: a head that stays put while the body scrolls, and row selection with a select-all box. SortHeader and TableEmpty are exported for sort bars and empty states. detail opens a row in place, under it, from a chevron at its end; open and onOpenChange let the app hold which.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4133,7 +4168,7 @@
       "name": "topnav",
       "type": "registry:component",
       "title": "Topnav",
-      "description": "The bar: Knowledge's markup with Sales' values. Mark, products in a centred pill strip (current in the accent's ink and bolder; not-yet-open ones shown and named), the right-hand controls. Below 1120 the account drops its name, below 1040 a rail toggle appears, below 900 the strip becomes a chevron menu. UserMenu is the account pill and its menu.",
+      "description": "The bar: Knowledge's markup with Sales' values. Mark, products in a centred pill strip (current in the accent's ink and bolder; not-yet-open ones shown and named), the right-hand controls. Below 1120 the account drops its name, below 1040 a rail toggle appears, below 900 the strip becomes a chevron menu. UserMenu is the account pill and its menu. onNavigate sends the logo and product links through the app's router.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4156,7 +4191,7 @@
       "name": "side-nav",
       "type": "registry:component",
       "title": "Side navigation",
-      "description": "The pages of a product down the left, in two forms. The default is Sales' tabs, for a product with a few pages: one card at the top of the Rail, a row per page with its icon and count, the current page tinted and holding AiMY's reading of it (SideNavRead). variant=\"qa\" is QA's navigation, for a product with many pages and nested flows: its own column in AppShell's nav slot, open (272px) with each page's headline figures or collapsed (64px) to icons with counts, a drawer below 1100px of the shell. here={false} drops QA's \"You're here\" word; the page stays aria-current.",
+      "description": "The pages of a product down the left, in two forms. The default is Sales' tabs, for a product with a few pages: one card at the top of the Rail, a row per page with its icon and count, the current page tinted and holding AiMY's reading of it (SideNavRead). variant=\"qa\" is QA's navigation, for a product with many pages and nested flows: its own column in AppShell's nav slot, open (272px) with each page's headline figures or collapsed (64px) to icons with counts, a drawer below 1100px of the shell. here={false} drops QA's \"You're here\" word; the page stays aria-current. qa with order=\"fixed\": a page's group gives each group a heading, and a gap between the collapsed icons.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4219,7 +4254,7 @@
       "name": "notification-center",
       "type": "registry:component",
       "title": "NotificationCenter",
-      "description": "The bell and Sales' panel: Needs you with the unread count and Mark all read; a row per thing with a severity dot beside its type in words, when, one sentence and one action; a question for AiMY at the foot. Read rows keep their ink (hollow dot, 'read'). Empty says so.",
+      "description": "The bell and Sales' panel: Needs you with the unread count and Mark all read; a row per thing with a severity dot beside its type in words, when, one sentence and one action; a question for AiMY at the foot. Read rows keep their ink (hollow dot, 'read'). Empty says so. Rows can name a section (each gets its heading); status loading or failed with onRetry; empty words; onShowAll foot; a row's at gives the full date on hover.",
       "registryDependencies": [
         "@aimy/theme",
         "@aimy/utils",

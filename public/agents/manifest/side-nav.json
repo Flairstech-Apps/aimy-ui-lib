@@ -3,7 +3,7 @@
   "title": "Side navigation",
   "group": "Shell",
   "kind": "component",
-  "description": "The pages of a product down the left, in two forms. The default is Sales' tabs, for a product with a few pages: one card at the top of the Rail, a row per page with its icon and count, the current page tinted and holding AiMY's reading of it (SideNavRead). variant=\"qa\" is QA's navigation, for a product with many pages and nested flows: its own column in AppShell's nav slot, open (272px) with each page's headline figures or collapsed (64px) to icons with counts, a drawer below 1100px of the shell. here={false} drops QA's \"You're here\" word; the page stays aria-current.",
+  "description": "The pages of a product down the left, in two forms. The default is Sales' tabs, for a product with a few pages: one card at the top of the Rail, a row per page with its icon and count, the current page tinted and holding AiMY's reading of it (SideNavRead). variant=\"qa\" is QA's navigation, for a product with many pages and nested flows: its own column in AppShell's nav slot, open (272px) with each page's headline figures or collapsed (64px) to icons with counts, a drawer below 1100px of the shell. here={false} drops QA's \"You're here\" word; the page stays aria-current. qa with order=\"fixed\": a page's group gives each group a heading, and a gap between the collapsed icons.",
   "lead": "The pages of a product down the left. Sales' tabs are the main form: a few pages at the top of the rail, the one you are on holding AiMY's reading of it. QA's form is the variant, for a product with many pages and nested flows.",
   "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/side-nav/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/side-nav.json",
@@ -131,13 +131,13 @@
     {
       "name": "SideNavPage",
       "from": "side-nav",
-      "definition": "type SideNavPage = {\n  id: string\n  label: string\n  href: string\n  /** A Lucide icon, 24 grid at stroke 2. */\n  icon: React.ReactNode\n  current?: boolean\n  /** The page's count: at the end of its row (sales), on the collapsed icon (qa). */\n  badge?: React.ReactNode\n  /** qa: the collapsed icon's tooltip after the page name: \"29 points below target\". */\n  tip?: string\n  /** qa: the page's headline figures, under its name. */\n  findings?: SideNavFinding[]\n  /** sales: AiMY's reading of the page, shown under it while you are on it. A SideNavRead. */\n  read?: React.ReactNode\n}"
+      "definition": "type SideNavPage = {\n  id: string\n  label: string\n  href: string\n  /** A Lucide icon, 24 grid at stroke 2. */\n  icon: React.ReactNode\n  current?: boolean\n  /** The page's count: at the end of its row (sales), on the collapsed icon (qa). */\n  badge?: React.ReactNode\n  /** qa: the collapsed icon's tooltip after the page name: \"29 points below target\". */\n  tip?: string\n  /** qa: the page's headline figures, under its name. */\n  findings?: SideNavFinding[]\n  /** sales: AiMY's reading of the page, shown under it while you are on it. A SideNavRead. */\n  read?: React.ReactNode\n  /** qa with order=\"fixed\": the group the page belongs to (\"Delivery\", \"Rhythm\"). A heading opens each group,\n      and the collapsed icons leave a gap between groups. */\n  group?: string\n}"
     },
     {
       "name": "WorkStateValue",
       "from": "ai-types",
-      "definition": "type WorkStateValue = \"detected\" | \"recommended\" | \"drafted\" | \"staged\" | \"completed\" | \"failed\"",
-      "description": "Where a surfaced item stands (doctrine §2.3). Every item declares one. detected: AiMY noticed it · recommended: AiMY has an opinion · drafted: AiMY wrote it · staged: your turn · completed: it ran · failed: it did not."
+      "definition": "type WorkStateValue = \"detected\" | \"recommended\" | \"drafted\" | \"staged\" | \"running\" | \"completed\" | \"failed\" | \"expired\"",
+      "description": "Where a surfaced item stands. running: AiMY is doing it now; expired: a suggestion or offer whose time passed, not a failure."
     }
   ],
   "examples": [

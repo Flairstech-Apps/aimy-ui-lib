@@ -3,7 +3,7 @@
   "title": "Suggestion",
   "group": "AI: actions",
   "kind": "component",
-  "description": "A change AiMY proposes, shown as a change (Knowledge's editor suggestion): old wording struck through, new wording after, Accept, Edit, Reject. Never applied silently; Edit makes the new wording editable and Accept applies what is there. pending shows the steps AiMY is on. Toasts Applied (with Undo) or Rejected.",
+  "description": "A change AiMY proposes, shown as a change (Knowledge's editor suggestion): old wording struck through, new wording after, Accept, Edit, Reject. Never applied silently; Edit makes the new wording editable and Accept applies what is there. pending shows the steps AiMY is on. Toasts Applied (with Undo) or Rejected. words and workingLabel put the receipts and steps in the product's own words, for a product without versions or a trail.",
   "lead": "A change AiMY proposes, shown as a change, with Accept, Edit and Reject. Never applied silently.",
   "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/suggestion/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/suggestion.json",
@@ -51,12 +51,32 @@
           "description": "Takes an accepted change back."
         },
         {
+          "name": "words",
+          "type": "SuggestionWords",
+          "optional": true,
+          "description": "The receipts and lines, in the product's own words."
+        },
+        {
+          "name": "workingLabel",
+          "type": "string | string[]",
+          "optional": true,
+          "description": "What the steps say while AiMY writes it."
+        },
+        {
           "name": "className",
           "type": "string",
           "optional": true,
           "description": "Extra classes for its outer element."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "SuggestionWords",
+      "from": "suggestion",
+      "definition": "type SuggestionWords = {\n  /** The toast's title on Accept. Default \"Applied\". */\n  applied?: string\n  /** The toast's line on Accept. Default \"Filed as a version with AiMY as the author\". */\n  appliedSub?: string\n  /** The line under it once accepted. Default \"Applied to the document.\" */\n  appliedLine?: string\n  /** The toast's title on Reject. Default \"Rejected\". */\n  rejected?: string\n  /** The toast's line on Reject. Default \"Kept in the trail, not applied\". */\n  rejectedSub?: string\n  /** The line under it once rejected. Default \"Rejected. Kept in the trail.\" */\n  rejectedLine?: string\n  /** The line under it while it waits. Default \"Proposed in the document. Not applied.\" */\n  proposedLine?: string\n}",
+      "description": "What the suggestion says before and after it is decided. Each defaults to Knowledge's words."
     }
   ],
   "examples": [

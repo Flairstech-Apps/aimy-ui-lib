@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { StepListPressableDemo } from "@/components/docs/origin-gaps-demos"
 import { StepListDemo } from "@/components/docs/ai4-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
 import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
@@ -12,6 +13,11 @@ export default function Page() {
       <Section title="Done, running, pending">
         <ThemePair>
           <StepListDemo />
+        </ThemePair>
+      </Section>
+      <Section title="Pressable, with the current step" lead="With onSelect, each step is a button and current marks where the person is: a setup, a tour, a walkthrough.">
+        <ThemePair>
+          <StepListPressableDemo />
         </ThemePair>
       </Section>
       <Install name="step-list" exports="StepList" />

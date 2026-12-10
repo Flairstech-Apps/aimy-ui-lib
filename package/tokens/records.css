@@ -251,6 +251,26 @@
 /* A cell never draws over the next column: long words (an address, a link) break inside it. */
 .set2-run > [role="cell"] { min-width: 0; overflow-wrap: anywhere; }
 .set2-run > .is-end { justify-self: end; text-align: end; }
+/* A row that opens in place (DataTable detail): the chevron at its end, the detail joined under it. */
+.set2-pv .dt-open { width: 1px; }
+.set2-run > .dt-open { display: inline-flex; justify-self: end; }
+.dt-open-btn {
+  display: inline-grid; place-items: center; width: 2rem; height: 2rem; border: 0; border-radius: var(--r-md);
+  background: none; color: var(--ink-secondary); cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.dt-open-btn:hover { background: var(--card-bg-raised); color: var(--ink-primary); }
+.dt-open-btn:focus-visible { outline: 0.125rem solid var(--brand); outline-offset: 0.125rem; }
+.dt-open-btn svg { width: 1rem; height: 1rem; transition: transform var(--t-fast) var(--ease-out); }
+.dt-open-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.set2-run[data-open] { border-end-start-radius: 0; border-end-end-radius: 0; }
+.set2-run-detail {
+  grid-column: 1 / -1; margin-top: calc(-0.375rem + 1px); padding: 0.75rem 1rem 1rem;
+  background: var(--card-bg); border-radius: 0 0 var(--r-md) var(--r-md); border-top: 1px solid var(--hairline);
+  font-size: var(--fs-2xs); color: var(--ink-primary); overflow-wrap: anywhere; min-width: 0;
+}
+.set2-pv tr.dt-detail > td { padding-top: 0; color: var(--ink-primary); }
+@media (prefers-reduced-motion: reduce) { .dt-open-btn, .dt-open-btn svg { transition: none; } }
 @container (max-width: 735.98px) {
   .set2-runs { grid-template-columns: minmax(0, 1fr); }
   .set2-run:not(.set2-run-hd) { display: flex; flex-wrap: wrap; gap: 0.375rem 0.75rem; }

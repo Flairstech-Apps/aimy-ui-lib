@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { SuggestionWordsDemo } from "@/components/docs/origin-gaps-demos"
 import { SuggestionDemo } from "@/components/docs/ai3-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
 import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
@@ -15,6 +16,11 @@ export default function Page() {
       <Section title="AiMY drafting, then proposing">
         <ThemePair>
           <SuggestionDemo />
+        </ThemePair>
+      </Section>
+      <Section title="In the product's own words" lead="A product without versions or a trail passes its receipts in words, so they never claim what isn't there.">
+        <ThemePair>
+          <SuggestionWordsDemo />
         </ThemePair>
       </Section>
       <Install name="suggestion" exports="Suggestion" />

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { DataTableDetailDemo } from "@/components/docs/origin-gaps-demos"
 import { DataTableRowsDemo, DataTableTableDemo, DataTableSortBarDemo } from "@/components/docs/records-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
 import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
@@ -23,6 +24,11 @@ export default function Page() {
       <Section title="A sort bar above the rows, the narrow form, and the empty state">
         <ThemePair>
           <DataTableSortBarDemo />
+        </ThemePair>
+      </Section>
+      <Section title="A row that opens in place" lead="detail opens a row under it from the chevron at its end; a row with nothing to open has no chevron.">
+        <ThemePair>
+          <DataTableDetailDemo />
         </ThemePair>
       </Section>
       <Install name="data-table" exports="DataTable, SortHeader, TableEmpty, nextSort" />

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { MessageSideDemo } from "@/components/docs/origin-gaps-demos"
 import { TurnEndingsDemo } from "@/components/docs/agent-run-demos"
 import { MessageDemo } from "@/components/docs/ai1-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
@@ -21,6 +22,11 @@ export default function Page() {
       >
         <ThemePair>
           <TurnEndingsDemo />
+        </ThemePair>
+      </Section>
+      <Section title="A thread of people" lead={`Only the signed-in person's turns sit on the end side; everyone else's take side="start", with their face and name.`}>
+        <ThemePair>
+          <MessageSideDemo />
         </ThemePair>
       </Section>
       <Install name="message" exports="Message" />

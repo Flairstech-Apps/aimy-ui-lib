@@ -3,7 +3,7 @@
   "title": "Message",
   "group": "AI: conversation",
   "kind": "component",
-  "description": "One conversation turn in Sales' shape: 16px text, 12px corners with the square one on the speaker's side. Your turn is a bubble up to 540px on the accent's dim ground beside your 28px round face. AiMY's turn has no mark, takes 95% of the thread from its left edge, and sits on the Knowledge gate's see-through ground. Surfaces in ai.css (.aimy-msg-bubble). status thinking shows the think-mark instead of a bubble; stopped keeps the text and says Stopped; failed says nothing was lost. `after` holds ResponseActions or follow-up Suggestions, starting where AiMY's bubble starts. Its before slot holds AiMY's plan, steps or reasoning summary above the words; status cut keeps a turn stopped by a length limit and says so, refused says plainly that AiMY can't help.",
+  "description": "One conversation turn in Sales' shape: 16px text, 12px corners with the square one on the speaker's side. Your turn is a bubble up to 540px on the accent's dim ground beside your 28px round face. AiMY's turn has no mark, takes 95% of the thread from its left edge, and sits on the Knowledge gate's see-through ground. Surfaces in ai.css (.aimy-msg-bubble). status thinking shows the think-mark instead of a bubble; stopped keeps the text and says Stopped; failed says nothing was lost. `after` holds ResponseActions or follow-up Suggestions, starting where AiMY's bubble starts. Its before slot holds AiMY's plan, steps or reasoning summary above the words; status cut keeps a turn stopped by a length limit and says so, refused says plainly that AiMY can't help. side=\"start\" puts someone else's turn in a thread of people on the start side, with their face and name.",
   "lead": "One turn in a conversation: who said it, and what.",
   "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/message/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/message.json",
@@ -27,6 +27,12 @@
           "type": "Person",
           "optional": true,
           "description": "The person who asked (user turns)."
+        },
+        {
+          "name": "side",
+          "type": "\"end\" | \"start\"",
+          "optional": true,
+          "description": "A person's turn: \"end\" for the signed-in person (default), \"start\" for anyone else in a thread of people, with their name."
         },
         {
           "name": "thinkingLabel",

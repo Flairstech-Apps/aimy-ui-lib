@@ -27,8 +27,8 @@ Build from the library's parts. Nothing on the screen is a new design: when a pa
 
 Find the part in its family's file, read only the one you need (`../aimy-ui/reference/components-<family>.md`, beside this skill), or search with the MCP server's `search_components`:
 
-- Components (15): `components-components.md`
-- Forms (12): `components-forms.md`
+- Components (16): `components-components.md`
+- Forms (13): `components-forms.md`
 - Containers & navigation (9): `components-containers-and-navigation.md`
 - Feedback & overlays (10): `components-feedback-and-overlays.md`
 - Shell (8): `components-shell.md`

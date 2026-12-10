@@ -18,6 +18,12 @@
           "type": "Column<T>[]"
         },
         {
+          "name": "open",
+          "type": "string[]",
+          "optional": true,
+          "description": "The open rows' keys, when the app holds them; leave out to let the table keep its own."
+        },
+        {
           "name": "sort",
           "type": "SortState",
           "optional": true,
@@ -39,6 +45,12 @@
           "type": "string",
           "optional": true,
           "description": "Extra classes for its outer element."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(keys: string[]) => void",
+          "optional": true,
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "empty",
@@ -80,6 +92,12 @@
           "name": "onSortChange",
           "type": "(sort: SortState) => void",
           "optional": true
+        },
+        {
+          "name": "detail",
+          "type": "(row: T) => ReactNode",
+          "optional": true,
+          "description": "What opens under a row; return null for a row with nothing to open."
         },
         {
           "name": "loading",

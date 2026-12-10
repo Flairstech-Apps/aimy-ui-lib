@@ -102,8 +102,8 @@ Topics:
 - Pets: Each product has its own pet (`PET_FOR_PRODUCT`: Sales Lilac, Knowledge Wisp, Talent Indigo, QA Pixel, Voice Orb), in the product's chosen look (pixel, sticker or glossy), drawn with `AimyPet`. → `.agents/skills/aimy-ui/reference/rules-pets.md`
 
 Which component (one file per family; with the AiMY UI MCP server, `search_components` finds a part by what the screen needs):
-- Components (15) → `.agents/skills/aimy-ui/reference/components-components.md`
-- Forms (12) → `.agents/skills/aimy-ui/reference/components-forms.md`
+- Components (16) → `.agents/skills/aimy-ui/reference/components-components.md`
+- Forms (13) → `.agents/skills/aimy-ui/reference/components-forms.md`
 - Containers & navigation (9) → `.agents/skills/aimy-ui/reference/components-containers-and-navigation.md`
 - Feedback & overlays (10) → `.agents/skills/aimy-ui/reference/components-feedback-and-overlays.md`
 - Shell (8) → `.agents/skills/aimy-ui/reference/components-shell.md`

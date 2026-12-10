@@ -3,7 +3,7 @@
   "title": "Dialog",
   "group": "Feedback & overlays",
   "kind": "component",
-  "description": "Dialog: for ordered forms and changes with consequences, never to confirm what Undo can take back. Title, optional description, a scrolling body and an end-aligned footer; focus trapped, Escape closes, focus returns (transitions.dev modal, 06). TypeToConfirm: the last rung for destructive or governed changes: the named action stays disabled until the word or number is typed.",
+  "description": "Dialog: for ordered forms and changes with consequences, never to confirm what Undo can take back. Title, optional description, a scrolling body and an end-aligned footer; focus trapped, Escape closes, focus returns (transitions.dev modal, 06). TypeToConfirm: the last rung for destructive or governed changes: the named action stays disabled until the word or number is typed. TypeToConfirmInline: the same rung on the page itself, where the change is; ready keeps the action off until another required field (a reason) is filled.",
   "lead": "For an ordered form, or a change with consequences. Never to confirm something Undo can take back.",
   "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/dialog/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/dialog.json",
@@ -155,7 +155,67 @@
           "name": "children",
           "type": "ReactNode",
           "optional": true,
-          "description": "What else this affects, shown above the field."
+          "description": "What else this affects, shown above the field. A field of its own (a reason) goes here too, with ready."
+        },
+        {
+          "name": "ready",
+          "type": "boolean",
+          "optional": true,
+          "description": "False while something else the action needs is missing, such as a required reason. Default true."
+        }
+      ]
+    },
+    {
+      "name": "TypeToConfirmInline",
+      "kind": "component",
+      "description": "TypeToConfirm on the page itself, where the change is (a connection's row, a settings section), for products that keep dialogs for ordered forms (Origin's plan, 10 Dec 2026). The same rung: the named action stays disabled until the word is typed and anything in `ready` is there. Open it in place of…",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "description": "Its title, said first and shown as its heading."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "What else this affects, shown above the field. A field of its own (a reason) goes here too, with ready."
+        },
+        {
+          "name": "word",
+          "type": "string",
+          "description": "The word or number to type: \"delete\", \"1,284\". Matching ignores case, spaces and commas."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "description": "What happens, in one sentence, including what can't be undone."
+        },
+        {
+          "name": "actionLabel",
+          "type": "string",
+          "description": "The destructive action, named: \"Delete 1,284 records\"."
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void"
+        },
+        {
+          "name": "ready",
+          "type": "boolean",
+          "optional": true,
+          "description": "False while something else the action needs is missing, such as a required reason. Default true."
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "description": "Puts the page back as it was: the panel closes and nothing changes."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Extra classes for its outer element."
         }
       ]
     }

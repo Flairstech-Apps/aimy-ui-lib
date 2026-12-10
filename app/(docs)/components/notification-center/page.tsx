@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { NotificationMoreDemo } from "@/components/docs/origin-gaps-demos"
 import { NotificationCenterDemo } from "@/components/docs/shell-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
 import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
@@ -15,6 +16,11 @@ export default function Page() {
       <Section title="Three things, one read; then none">
         <ThemePair>
           <NotificationCenterDemo />
+        </ThemePair>
+      </Section>
+      <Section title="Sections, loading, failed and Show all" lead="Rows name their section and each gets its heading; hover a time for the full date.">
+        <ThemePair>
+          <NotificationMoreDemo />
         </ThemePair>
       </Section>
       <Install name="notification-center" exports="NotificationCenter" />

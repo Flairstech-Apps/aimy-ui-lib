@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { TypeToConfirmInlineDemo } from "@/components/docs/origin-gaps-demos"
 import { DialogDemo } from "@/components/docs/batch-d-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
 import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
@@ -12,6 +13,11 @@ export default function Page() {
       <Section title="A form, and type-to-confirm for a destructive change">
         <ThemePair>
           <DialogDemo />
+        </ThemePair>
+      </Section>
+      <Section title="TypeToConfirm on the page" lead="The same rung where the change is, for products that keep dialogs for ordered forms. ready keeps the action off until a required reason is there.">
+        <ThemePair>
+          <TypeToConfirmInlineDemo />
         </ThemePair>
       </Section>
       <Install name="dialog" exports="Dialog, DialogTrigger, DialogClose, DialogContent, TypeToConfirm" />

@@ -9,8 +9,11 @@ import { cn } from "@/lib/utils"
 // A proposal with operational consequences, decided in place: the design
 // system's .decision-zone (aimy-ds.css:3267), built from the spec because
 // neither product draws it. The question, what it will do and how long it
-// stays reversible, and Accept, Edit, Reject. Edit is not optional (the
-// spec's rule): the type requires an edit handler. It waits on you
+// stays reversible, and Accept, Edit, Reject. A proposal is never take-it-or-
+// leave-it (the spec's rule), so the type asks for a way to change it: Edit,
+// or, where the system can only take a proposal whole (a revision API with
+// approve, discard and regenerate; Origin's plan, 10 Dec 2026), Ask again,
+// which has AiMY redo it. It waits on you
 // (Awaiting you), then says what was decided, by whom, and until when it can
 // be undone. For a wording change, use Suggestion; for a governed change with
 // a diff, ChangeReview.
@@ -24,7 +27,21 @@ import { cn } from "@/lib/utils"
 
 type Outcome = { prompt: string; meta?: string }
 
-type DecisionZoneProps = {
+/** One way to change the proposal is required: edit it, or have AiMY redo it. */
+type ChangeIt =
+  | {
+      /** Opens the proposal's values to change them. */
+      onEdit: () => void
+      /** Also offer Ask again beside Edit. */
+      onRedo?: () => void
+    }
+  | {
+      onEdit?: undefined
+      /** Has AiMY write the proposal again, for a system that only takes it whole. */
+      onRedo: () => void
+    }
+
+type DecisionZoneProps = ChangeIt & {
   /** What AiMY proposes, as the question the person answers. */
   prompt: string
   /** What happens if they accept, said before they do. */
@@ -33,12 +50,12 @@ type DecisionZoneProps = {
   meta?: string[]
   /** Takes the proposal as it is. */
   onAccept: () => void
-  /** Required: a proposal you cannot edit is a proposal you can only take or leave. */
-  onEdit: () => void
   /** Turns it down; the zone then says rejected's words. */
   onReject: () => void
   /** The edit button's words. Default "Edit". */
   editLabel?: string
+  /** The redo button's words. Default "Ask again". */
+  redoLabel?: string
   /** What it says once accepted, and the line under it. */
   accepted: Outcome
   /** What it says once turned down, and the line under it. */
@@ -54,8 +71,10 @@ export function DecisionZone({
   meta = [],
   onAccept,
   onEdit,
+  onRedo,
   onReject,
   editLabel = "Edit",
+  redoLabel = "Ask again",
   accepted,
   rejected,
   onUndo,
@@ -97,9 +116,16 @@ export function DecisionZone({
             >
               Accept
             </Button>
-            <Button size="sm" onClick={onEdit}>
-              {editLabel}
-            </Button>
+            {onEdit ? (
+              <Button size="sm" onClick={onEdit}>
+                {editLabel}
+              </Button>
+            ) : null}
+            {onRedo ? (
+              <Button size="sm" onClick={onRedo}>
+                {redoLabel}
+              </Button>
+            ) : null}
             <Button
               size="sm"
               onClick={() => {

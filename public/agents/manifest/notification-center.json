@@ -3,7 +3,7 @@
   "title": "Notification center",
   "group": "Shell",
   "kind": "component",
-  "description": "The bell and Sales' panel: Needs you with the unread count and Mark all read; a row per thing with a severity dot beside its type in words, when, one sentence and one action; a question for AiMY at the foot. Read rows keep their ink (hollow dot, 'read'). Empty says so.",
+  "description": "The bell and Sales' panel: Needs you with the unread count and Mark all read; a row per thing with a severity dot beside its type in words, when, one sentence and one action; a question for AiMY at the foot. Read rows keep their ink (hollow dot, 'read'). Empty says so. Rows can name a section (each gets its heading); status loading or failed with onRetry; empty words; onShowAll foot; a row's at gives the full date on hover.",
   "lead": "The bell and what it opens: what needs you, and the one thing to do about each.",
   "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/notification-center/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/notification-center.json",
@@ -44,6 +44,41 @@
           "type": "(open: boolean) => void",
           "optional": true,
           "description": "Called when the panel opens or closes."
+        },
+        {
+          "name": "status",
+          "type": "\"failed\" | \"loading\" | \"ready\"",
+          "optional": true,
+          "description": "loading draws placeholder rows; failed says so, with Try again when onRetry is given. Default ready."
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "empty",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "What the panel says with nothing in it. Default \"Nothing is waiting on you.\""
+        },
+        {
+          "name": "onShowAll",
+          "type": "() => void",
+          "optional": true,
+          "description": "A foot that goes to the full list."
+        },
+        {
+          "name": "showAllLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Default \"Show all\"."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "The head's words. Default \"Needs you\", or \"Notifications\" when the rows name sections (one is \"Needs you\")."
         }
       ]
     }
@@ -52,7 +87,7 @@
     {
       "name": "NotificationItem",
       "from": "notification-center",
-      "definition": "type NotificationItem = {\n  id: string\n  /** What it is, in words: \"Callback overdue\". */\n  type: string\n  when: string\n  body: React.ReactNode\n  /** 1 needs you now, 2 soon, 3 for your information. */\n  severity?: 1 | 2 | 3\n  read?: boolean\n  action?: { label: string; onClick: () => void }\n}"
+      "definition": "type NotificationItem = {\n  id: string\n  /** What it is, in words: \"Callback overdue\". */\n  type: string\n  when: string\n  /** The exact time, as an ISO date: shown in full on hover and given to assistive tech. */\n  at?: string\n  /** The heading this row sits under: \"Needs you\", \"Updates\". Rows without one sit under the panel's head. */\n  section?: string\n  body: React.ReactNode\n  /** 1 needs you now, 2 soon, 3 for your information. */\n  severity?: 1 | 2 | 3\n  read?: boolean\n  action?: { label: string; onClick: () => void }\n}"
     },
     {
       "name": "BellPing",

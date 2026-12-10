@@ -396,6 +396,11 @@
   background: var(--accent-dim); border-color: rgba(var(--accent-rgb),0.22);
   color: var(--d100); border-start-end-radius: 0.25rem;
 }
+/* Someone else in a thread of people (Message side="start"): a plain raised card, square corner on their side. */
+.aimy-msg-bubble.is-other {
+  background: var(--card-bg-raised); border-color: var(--card-border);
+  color: var(--d100); border-start-start-radius: 0.25rem;
+}
 @media (prefers-reduced-motion: reduce) { .aimy-msg-bubble { transition: none; } }
 /* ── Chat widgets wear AiMY's bubble ───────────────────────────────────────
    Nour, 11 Nov: the widgets match the bubble. A WidgetFrame standing in the

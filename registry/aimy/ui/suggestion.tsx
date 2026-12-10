@@ -21,6 +21,43 @@ import { cn } from "@/lib/utils"
 //
 //   <Suggestion title="Tighten the refund rule" before={old} after={proposed}
 //     onAccept={(text, edited) => apply(text, edited)} onUndo={revert} onReject={reject} />
+//
+// Those words are Knowledge's, where a document has versions and a trail. A
+// product without them passes its own in `words` and `workingLabel`
+// (Origin's plan, 10 Dec 2026), so the receipts never claim a version or a
+// trail that isn't there.
+//
+//   <Suggestion after={plan} words={{ applied: "Saved to the plan", appliedSub: "You can change it any time",
+//     appliedLine: "Saved to the plan.", rejected: "Left out", rejectedLine: "Left out of the plan." }}
+//     workingLabel={["Reading the risk", "Drafting a plan"]} onAccept={save} onReject={drop} />
+
+/** What the suggestion says before and after it is decided. Each defaults to Knowledge's words. */
+export type SuggestionWords = {
+  /** The toast's title on Accept. Default "Applied". */
+  applied?: string
+  /** The toast's line on Accept. Default "Filed as a version with AiMY as the author". */
+  appliedSub?: string
+  /** The line under it once accepted. Default "Applied to the document." */
+  appliedLine?: string
+  /** The toast's title on Reject. Default "Rejected". */
+  rejected?: string
+  /** The toast's line on Reject. Default "Kept in the trail, not applied". */
+  rejectedSub?: string
+  /** The line under it once rejected. Default "Rejected. Kept in the trail." */
+  rejectedLine?: string
+  /** The line under it while it waits. Default "Proposed in the document. Not applied." */
+  proposedLine?: string
+}
+
+const KNOWLEDGE_WORDS: Required<SuggestionWords> = {
+  applied: "Applied",
+  appliedSub: "Filed as a version with AiMY as the author",
+  appliedLine: "Applied to the document.",
+  rejected: "Rejected",
+  rejectedSub: "Kept in the trail, not applied",
+  rejectedLine: "Rejected. Kept in the trail.",
+  proposedLine: "Proposed in the document. Not applied.",
+}
 
 type SuggestionProps = {
   /** What the change is, in the head. Defaults to "AiMY drafted this" when there is no `before`. */
@@ -35,10 +72,26 @@ type SuggestionProps = {
   onReject: () => void
   /** Takes an accepted change back. */
   onUndo?: () => void
+  /** The receipts and lines, in the product's own words. */
+  words?: SuggestionWords
+  /** What the steps say while AiMY writes it. */
+  workingLabel?: string | string[]
   className?: string
 }
 
-export function Suggestion({ title, before, after, pending, onAccept, onReject, onUndo, className }: SuggestionProps) {
+export function Suggestion({
+  title,
+  before,
+  after,
+  pending,
+  onAccept,
+  onReject,
+  onUndo,
+  words,
+  workingLabel = ["Reading the document", "Drafting the change", "Checking it against the sources"],
+  className,
+}: SuggestionProps) {
+  const w = { ...KNOWLEDGE_WORDS, ...words }
   const [editing, setEditing] = useState(false)
   const [outcome, setOutcome] = useState<"accept" | "reject" | null>(null)
   const ins = useRef<HTMLModElement>(null)
@@ -62,13 +115,13 @@ export function Suggestion({ title, before, after, pending, onAccept, onReject, 
     setEditing(false)
     setOutcome("accept")
     onAccept(text, text !== after.trim())
-    toast("Applied", { sub: "Filed as a version with AiMY as the author", onUndo })
+    toast(w.applied, { sub: w.appliedSub, onUndo })
   }
   const reject = () => {
     setEditing(false)
     setOutcome("reject")
     onReject()
-    toast("Rejected", { sub: "Kept in the trail, not applied" })
+    toast(w.rejected, { sub: w.rejectedSub })
   }
 
   return (
@@ -89,10 +142,7 @@ export function Suggestion({ title, before, after, pending, onAccept, onReject, 
               <Skeleton className="h-3 w-full" />
               <Skeleton className="h-3 w-4/5" />
               <Skeleton className="h-3 w-3/5" />
-              <ThinkingIndicator
-                variant="bare"
-                label={["Reading the document", "Drafting the change", "Checking it against the sources"]}
-              />
+              <ThinkingIndicator variant="bare" label={workingLabel} />
             </div>
           ) : (
             <>
@@ -128,10 +178,10 @@ export function Suggestion({ title, before, after, pending, onAccept, onReject, 
       {outcome ? (
         <p className={cn("ai-outcome", outcome === "accept" ? "is-accept" : "is-reject")} role="status">
           {outcome === "accept" ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}
-          {outcome === "accept" ? "Applied to the document." : "Rejected. Kept in the trail."}
+          {outcome === "accept" ? w.appliedLine : w.rejectedLine}
         </p>
       ) : !pending ? (
-        <p className="ai-outcome is-reject">Proposed in the document. Not applied.</p>
+        <p className="ai-outcome is-reject">{w.proposedLine}</p>
       ) : null}
     </div>
   )

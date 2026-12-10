@@ -25,6 +25,8 @@
 .ws-recommended { --ws: var(--accent-label); color: var(--ws); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
 .ws-drafted     { --ws: var(--cyan);         color: var(--cyan-text); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
 .ws-staged      { --ws: var(--warn);         color: var(--warn-text); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
+.ws-running     { --ws: var(--brand);        color: var(--text-link); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
+.ws-expired     { --ws: var(--ink-secondary); color: var(--ink-secondary); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
 .ws-completed   { --ws: var(--ok);           color: var(--ok-text); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
 .ws-failed      { --ws: var(--err);          color: var(--err-text); background: color-mix(in srgb, var(--ws) var(--ws-mix), transparent); }
 [data-theme="light"] .ws-detected:not(:where([data-theme="light"] [data-theme="dark"] *))  { color: var(--info-text); }
@@ -423,7 +425,22 @@ button.ver-item:focus-visible { outline: 2px solid var(--brand); outline-offset:
   animation: aimy-mini-spin 0.7s linear infinite;
 }
 @keyframes aimy-mini-spin { to { transform: rotate(360deg); } }
+.agent-step-text, .agent-step-label, .agent-step-meta { display: block; }
 .agent-step-label { font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--d200); line-height: 1.4; }
 .agent-step.pending .agent-step-label { color: var(--ink-secondary); font-weight: var(--fw-semibold); }
 .agent-step-meta { font-size: var(--fs-xs); color: var(--ink-secondary); margin-top: 1px; }
+/* Pressable steps (StepList onSelect): the whole row is the button; the current one has the brand edge. */
+.agent-steps.is-pressable .agent-step { padding: 0; }
+.agent-step-btn {
+  display: flex; gap: 11px; align-items: flex-start; width: 100%; min-height: 2.25rem;
+  padding: 6px 8px; margin: 0; border: 0; border-radius: var(--r-md);
+  background: none; color: inherit; font: inherit; text-align: start; cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+.agent-step-btn:hover { background: var(--card-bg-raised); }
+.agent-step-btn:focus-visible { outline: 0.125rem solid var(--brand); outline-offset: 0; }
+.agent-step.is-current .agent-step-ico { border-color: var(--brand); color: var(--ink-primary); }
+.agent-step.is-current .agent-step-label { color: var(--ink-primary); }
+.agent-step.is-current .agent-step-btn { background: var(--brand-dim); }
+@media (prefers-reduced-motion: reduce) { .agent-step-btn { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .mini-spin { animation: none; } }

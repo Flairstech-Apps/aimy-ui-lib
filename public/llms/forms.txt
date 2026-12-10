@@ -1,6 +1,6 @@
 # AiMY UI: Forms
 
-> 12 pages. Each link is the page as Markdown; drop .md for the page with live previews.
+> 13 pages. Each link is the page as Markdown; drop .md for the page with live previews.
 
 - [Inputs](https://aimy-ui-lib.aimy.flairstech.com/components/field.md): Wraps a form control with its label above and help or an error below, and wires them up: the control gets the id, aria-describedby and aria-invalid. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/field.json`
 - [Search field](https://aimy-ui-lib.aimy.flairstech.com/components/search-field.md): Find-as-you-type with a search icon, a clear button that appears only when there is text, and Escape to clear. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/search-field.json`
@@ -10,6 +10,7 @@
 - [Tag input](https://aimy-ui-lib.aimy.flairstech.com/components/tag-input.md): Values typed in as tags: Knowledge's .tag-input. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/tag-input.json`
 - [Inline edit](https://aimy-ui-lib.aimy.flairstech.com/components/inline-edit.md): Rename or change one value where it sits: at rest it reads as its text with a pencil on hover and focus; pressed, it becomes the box field in the same size. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/inline-edit.json`
 - [Checkbox](https://aimy-ui-lib.aimy.flairstech.com/components/checkbox.md): A 17px box: brand fill and a white tick when on, a dash for some (checked="indeterminate"). Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/checkbox.json`
+- [Radio group](https://aimy-ui-lib.aimy.flairstech.com/components/radio-group.md): A required choice in a form among a few options, nothing chosen until the person chooses: a 17px ring that fills with the brand, words beside it and an optional hint under them, the whole row the target. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/radio-group.json`
 - [Switch](https://aimy-ui-lib.aimy.flairstech.com/components/switch.md): An on/off switch, 36 by 20: the brand when on. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/switch.json`
 - [Segmented](https://aimy-ui-lib.aimy.flairstech.com/components/segmented.md): Two to five mutually exclusive options in a pill, as a radiogroup: arrow keys move and choose. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/segmented.json`
 - [Copy button](https://aimy-ui-lib.aimy.flairstech.com/components/copy-button.md): Copies a value and says so in words: Copy, then Copied for 1.4s (or Press Ctrl+C if the browser refuses), announced to screen readers. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/copy-button.json`

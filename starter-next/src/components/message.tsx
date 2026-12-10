@@ -25,6 +25,12 @@ import { cn } from "@/lib/utils"
 // and says Stopped under it (Knowledge's .msg-stopped).
 //
 //   <Message speaker="user" author={me}>Who is due today?</Message>
+//
+// In a thread of people, only the signed-in person's turns sit on the end
+// side; everyone else's take side="start": their face and name on the start
+// side, a plain raised bubble (Origin's team thread, 10 Dec 2026).
+//
+//   <Message speaker="user" author={sofia} side="start">The client signed.</Message>
 //   <Message speaker="aimy" status="streaming"><StreamingText text={t} streaming /></Message>
 //
 // Anything after the bubble (ResponseActions, follow-up Suggestions) goes in
@@ -42,6 +48,8 @@ type MessageProps = {
   status?: TurnStatus
   /** The person who asked (user turns). */
   author?: Person
+  /** A person's turn: "end" for the signed-in person (default), "start" for anyone else in a thread of people, with their name. */
+  side?: "start" | "end"
   /** What the think-mark says while AiMY works. */
   thinkingLabel?: string | string[]
   /** Above AiMY's words: its plan, steps or reasoning summary. */
@@ -58,6 +66,7 @@ export function Message({
   speaker,
   status = "done",
   author,
+  side = "end",
   thinkingLabel,
   before,
   note,
@@ -67,17 +76,19 @@ export function Message({
 }: MessageProps) {
   const aimy = speaker === "aimy"
   const thinking = aimy && status === "thinking"
+  const other = !aimy && side === "start"
   return (
     <div
       data-slot="message"
       data-speaker={speaker}
       data-status={status}
+      data-side={aimy ? undefined : side}
       // While words stream in, screen readers wait and read the answer once it is whole, never word by word.
       aria-busy={(aimy && (status === "streaming" || status === "thinking")) || undefined}
-      className={cn("flex flex-col gap-1.5 px-1", !aimy && "items-end", className)}
+      className={cn("flex flex-col gap-1.5 px-1", !aimy && !other && "items-end", className)}
     >
       {before && aimy ? <div className="flex w-full flex-col gap-2 pb-1">{before}</div> : null}
-      <div className={cn("flex w-full items-start gap-3", !aimy && "flex-row-reverse")}>
+      <div className={cn("flex w-full items-start gap-3", !aimy && !other && "flex-row-reverse")}>
         {aimy ? null : (
           <span className="mt-0.5 shrink-0">
             <Avatar name={author?.name ?? "You"} src={author?.src} size="sm" className="rounded-full" />
@@ -90,9 +101,10 @@ export function Message({
             data-slot="message-bubble"
             className={cn(
               "aimy-msg-bubble min-w-0",
-              aimy ? "is-aimy flex-[0_1_95%]" : "is-you max-w-[33.75rem]"
+              aimy ? "is-aimy flex-[0_1_95%]" : other ? "is-other max-w-[33.75rem]" : "is-you max-w-[33.75rem]"
             )}
           >
+            {other && author ? <p className="mb-1 text-xs font-semibold text-ink">{author.name}</p> : null}
             {children}
             {status === "stopped" ? (
               <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
@@ -124,7 +136,9 @@ export function Message({
           </div>
         )}
       </div>
-      {after && !thinking ? <div className={cn("flex flex-col gap-2", !aimy && "pe-10")}>{after}</div> : null}
+      {after && !thinking ? (
+        <div className={cn("flex flex-col gap-2", !aimy && (other ? "ps-10" : "pe-10"))}>{after}</div>
+      ) : null}
     </div>
   )
 }

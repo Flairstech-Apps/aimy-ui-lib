@@ -359,6 +359,9 @@
 .ntf-foot-btn svg { width: 13px; height: 14px; }
 .ntf-foot-btn:hover { background: var(--w08, rgba(255, 255, 255, 0.08)); color: var(--d50); }
 .ntf-foot-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.ntf-section + .ntf-section { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--hairline); }
+.ntf-section-head { margin: 0; padding: 4px 12px; font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--ink-secondary); }
+.ntf-foot + .ntf-foot { margin-top: 0; border-top: 0; padding-top: 0; }
 .ntf-empty { padding: 24px 12px; text-align: center; font-size: var(--fs-xs); color: var(--ink-secondary); }
 @media (max-width: 519.98px) {
   .ntf-panel { width: calc(100vw - 1.5rem); max-width: none; }

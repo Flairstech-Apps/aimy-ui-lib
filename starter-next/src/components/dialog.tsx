@@ -3,7 +3,7 @@
 
 import { X } from "lucide-react"
 import * as Primitive from "@/lib/dialog-primitive"
-import { useState } from "react"
+import { useId, useState } from "react"
 import { Button } from "@/components/button"
 import { Field } from "@/components/field"
 import { Input } from "@/components/input"
@@ -82,8 +82,10 @@ type TypeToConfirmProps = {
   /** The destructive action, named: "Delete 1,284 records". */
   actionLabel: string
   onConfirm: () => void
-  /** What else this affects, shown above the field. */
+  /** What else this affects, shown above the field. A field of its own (a reason) goes here too, with ready. */
   children?: React.ReactNode
+  /** False while something else the action needs is missing, such as a required reason. Default true. */
+  ready?: boolean
 }
 
 const loose = (s: string) => s.toLowerCase().replace(/[\s,]/g, "")
@@ -93,9 +95,19 @@ const loose = (s: string) => s.toLowerCase().replace(/[\s,]/g, "")
  * changes only: the action stays disabled until the word is typed
  * (Knowledge's commit surface and its delete-records modal).
  */
-export function TypeToConfirm({ open, onOpenChange, title, description, word, actionLabel, onConfirm, children }: TypeToConfirmProps) {
+export function TypeToConfirm({
+  open,
+  onOpenChange,
+  title,
+  description,
+  word,
+  actionLabel,
+  onConfirm,
+  children,
+  ready = true,
+}: TypeToConfirmProps) {
   const [typed, setTyped] = useState("")
-  const ok = loose(typed) === loose(word)
+  const ok = ready && loose(typed) === loose(word)
   return (
     <Dialog
       open={open}
@@ -134,5 +146,77 @@ export function TypeToConfirm({ open, onOpenChange, title, description, word, ac
         </div>
       </DialogContent>
     </Dialog>
+  )
+}
+
+type TypeToConfirmInlineProps = Omit<TypeToConfirmProps, "open" | "onOpenChange"> & {
+  /** Puts the page back as it was: the panel closes and nothing changes. */
+  onCancel: () => void
+  className?: string
+}
+
+/**
+ * TypeToConfirm on the page itself, where the change is (a connection's row, a
+ * settings section), for products that keep dialogs for ordered forms
+ * (Origin's plan, 10 Dec 2026). The same rung: the named action stays disabled
+ * until the word is typed and anything in `ready` is there. Open it in place
+ * of the button that asked for it, and move focus to its field.
+ */
+export function TypeToConfirmInline({
+  title,
+  description,
+  word,
+  actionLabel,
+  onConfirm,
+  onCancel,
+  children,
+  ready = true,
+  className,
+}: TypeToConfirmInlineProps) {
+  const [typed, setTyped] = useState("")
+  const id = useId()
+  const ok = ready && loose(typed) === loose(word)
+  return (
+    <section
+      data-slot="type-to-confirm-inline"
+      aria-labelledby={`${id}-t`}
+      aria-describedby={`${id}-d`}
+      className={cn("flex flex-col gap-4 rounded-lg border border-edge bg-raised p-4", className)}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") onCancel()
+      }}
+    >
+      <div className="flex flex-col gap-1">
+        <h3 id={`${id}-t`} className="text-body font-semibold text-ink">
+          {title}
+        </h3>
+        <p id={`${id}-d`} className="text-meta text-ink-secondary">
+          {description}
+        </p>
+      </div>
+      {children}
+      <Field label={`Type ${word} to confirm`}>
+        <Input
+          value={typed}
+          onChange={(e) => setTyped(e.target.value)}
+          autoComplete="off"
+          spellCheck={false}
+          autoFocus
+        />
+      </Field>
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        <Button onClick={onCancel}>Cancel</Button>
+        <Button
+          variant="err"
+          disabled={!ok}
+          onClick={() => {
+            onConfirm()
+            setTyped("")
+          }}
+        >
+          {actionLabel}
+        </Button>
+      </div>
+    </section>
   )
 }

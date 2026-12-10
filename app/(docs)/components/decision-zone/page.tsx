@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { DecisionRedoDemo } from "@/components/docs/origin-gaps-demos"
 import { DecisionZoneDemo } from "@/components/docs/ai4-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
 import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
@@ -15,6 +16,11 @@ export default function Page() {
       <Section title="A revised SLA, awaiting you">
         <ThemePair>
           <DecisionZoneDemo />
+        </ThemePair>
+      </Section>
+      <Section title="Ask again, where it can only be taken whole" lead="When the system takes a proposal whole (approve, discard, regenerate), onRedo stands in for Edit, so it is never take it or leave it.">
+        <ThemePair>
+          <DecisionRedoDemo />
         </ThemePair>
       </Section>
       <Install name="decision-zone" exports="DecisionZone" />

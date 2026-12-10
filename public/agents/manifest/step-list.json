@@ -3,7 +3,7 @@
   "title": "Step list",
   "group": "AI: actions",
   "kind": "component",
-  "description": "The compact step list (design system spec): done with what it found ('3 matches · 1.2s'), running, pending with its number, failed. For a long watched run use AgentSteps.",
+  "description": "The compact step list (design system spec): done with what it found ('3 matches · 1.2s'), running, pending with its number, failed. For a long watched run use AgentSteps. With onSelect and current, each step is a button and the current one is marked: a setup, tour or walkthrough the person moves around in.",
   "lead": "AiMY's steps in a compact list, with what each found.",
   "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/step-list/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/step-list.json",
@@ -16,6 +16,24 @@
         {
           "name": "steps",
           "type": "ListStep[]"
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "optional": true,
+          "description": "The step the person is on, by index; with onSelect."
+        },
+        {
+          "name": "onSelect",
+          "type": "(index: number) => void",
+          "optional": true,
+          "description": "Makes each step a button that goes to it."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "What the list is: \"Steps\" by default, \"Setup\", \"Tour\"."
         },
         {
           "name": "className",

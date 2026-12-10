@@ -1,7 +1,7 @@
 "use client"
 
 import { ChevronRight, PanelLeft } from "lucide-react"
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
+import { Fragment, useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import { AimyMark } from "@/components/aimy-mark"
 import { useShell } from "@/components/app-shell"
 import { Tooltip } from "@/components/tooltip"
@@ -65,6 +65,9 @@ export type SideNavPage = {
   findings?: SideNavFinding[]
   /** sales: AiMY's reading of the page, shown under it while you are on it. A SideNavRead. */
   read?: React.ReactNode
+  /** qa with order="fixed": the group the page belongs to ("Delivery", "Rhythm"). A heading opens each group,
+      and the collapsed icons leave a gap between groups. */
+  group?: string
 }
 
 type SideNavProps = {
@@ -179,7 +182,12 @@ function SalesSideNav({ pages, label = "Pages", onNavigate, className }: Omit<Si
               </span>
               <span className="snav-tab-name">{p.label}</span>
               {/* The space keeps "Lists 11" two words for a screen reader; the flex row draws none. */}
-              {p.badge != null ? <> <span className="snav-tab-n">{p.badge}</span></> : null}
+              {p.badge != null ? (
+                <>
+                  {" "}
+                  <span className="snav-tab-n">{p.badge}</span>
+                </>
+              ) : null}
             </a>
             {/* Every reading stays in the page, shut unless you are on it, so a change of page
                 closes one while the next opens (grid rows 0fr to 1fr) instead of jumping. */}
@@ -267,6 +275,8 @@ function QaSideNav({
   const mode = !narrow && pref === "open" ? "open" : "collapsed"
   // The current page leads, in both forms, unless the order is fixed.
   const ordered = order === "fixed" ? pages : [...pages.filter((p) => p.current), ...pages.filter((p) => !p.current)]
+  // Groups only hold in a fixed order: moving the current page to the top would split its group.
+  const grouped = order === "fixed"
 
   const expand = () => {
     if (narrow) {
@@ -329,59 +339,71 @@ function QaSideNav({
         </button>
       </div>
       <ul className="snav-groups">
-        {ordered.map((p) => (
-          <li key={p.id} className={cn("snav-section", p.current && "is-current")}>
-            {p.current ? (
-              <div className="snav-section-head" aria-current="page">
-                <span className="snav-section-icon" aria-hidden="true">
-                  {p.icon}
-                </span>
-                <span className="snav-section-name">{p.label}</span>
-                {here ? <span className="snav-here">{here}</span> : null}
-              </div>
-            ) : (
-              <a className="snav-section-head" href={p.href} onClick={follow(p.href)}>
-                <span className="snav-section-icon" aria-hidden="true">
-                  {p.icon}
-                </span>
-                <span className="snav-section-name">{p.label}</span>
-                <ChevronRight className="snav-chevron" aria-hidden="true" strokeWidth={2} />
-              </a>
-            )}
-            {p.findings?.length ? (
-              <ul className="snav-findings" aria-label={`${p.label} findings`}>
-                {p.findings.map((f, i) => {
-                  const body = (
-                    <>
-                      <span className="snav-fig">{f.fig}</span>
-                      <span>{f.text}</span>
-                      {f.bar != null ? (
-                        <span className="snav-bar" aria-hidden="true">
-                          <span style={{ width: `${Math.round(Math.max(0, Math.min(1, f.bar)) * 100)}%` }} />
-                        </span>
-                      ) : null}
-                    </>
-                  )
-                  const cls = cn("snav-finding", f.active && "is-active")
-                  return (
-                    <li key={i}>
-                      {f.href ? (
-                        <a className={cls} href={f.href} onClick={follow(f.href)} aria-current={f.active || undefined}>
-                          {body}
-                        </a>
-                      ) : f.onSelect ? (
-                        <button type="button" className={cls} onClick={f.onSelect} aria-pressed={f.active}>
-                          {body}
-                        </button>
-                      ) : (
-                        <div className={cls}>{body}</div>
-                      )}
-                    </li>
-                  )
-                })}
-              </ul>
+        {ordered.map((p, i) => (
+          <Fragment key={p.id}>
+            {grouped && p.group && p.group !== ordered[i - 1]?.group ? (
+              <li className="snav-group-head" role="presentation">
+                <h3>{p.group}</h3>
+              </li>
             ) : null}
-          </li>
+            <li className={cn("snav-section", p.current && "is-current")}>
+              {p.current ? (
+                <div className="snav-section-head" aria-current="page">
+                  <span className="snav-section-icon" aria-hidden="true">
+                    {p.icon}
+                  </span>
+                  <span className="snav-section-name">{p.label}</span>
+                  {here ? <span className="snav-here">{here}</span> : null}
+                </div>
+              ) : (
+                <a className="snav-section-head" href={p.href} onClick={follow(p.href)}>
+                  <span className="snav-section-icon" aria-hidden="true">
+                    {p.icon}
+                  </span>
+                  <span className="snav-section-name">{p.label}</span>
+                  <ChevronRight className="snav-chevron" aria-hidden="true" strokeWidth={2} />
+                </a>
+              )}
+              {p.findings?.length ? (
+                <ul className="snav-findings" aria-label={`${p.label} findings`}>
+                  {p.findings.map((f, i) => {
+                    const body = (
+                      <>
+                        <span className="snav-fig">{f.fig}</span>
+                        <span>{f.text}</span>
+                        {f.bar != null ? (
+                          <span className="snav-bar" aria-hidden="true">
+                            <span style={{ width: `${Math.round(Math.max(0, Math.min(1, f.bar)) * 100)}%` }} />
+                          </span>
+                        ) : null}
+                      </>
+                    )
+                    const cls = cn("snav-finding", f.active && "is-active")
+                    return (
+                      <li key={i}>
+                        {f.href ? (
+                          <a
+                            className={cls}
+                            href={f.href}
+                            onClick={follow(f.href)}
+                            aria-current={f.active || undefined}
+                          >
+                            {body}
+                          </a>
+                        ) : f.onSelect ? (
+                          <button type="button" className={cls} onClick={f.onSelect} aria-pressed={f.active}>
+                            {body}
+                          </button>
+                        ) : (
+                          <div className={cls}>{body}</div>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ul>
+              ) : null}
+            </li>
+          </Fragment>
         ))}
       </ul>
     </>
@@ -415,12 +437,13 @@ function QaSideNav({
                 <AimyMark title="" />
                 {count != null ? <span className="snav-badge">{count}</span> : null}
               </button>
-              {ordered.map((p) => {
+              {ordered.map((p, i) => {
                 const name = `${p.label}${p.tip ? `: ${p.tip}` : ""}${p.current ? " (you're here)" : ""}`
+                const newGroup = grouped && i > 0 && p.group !== ordered[i - 1]?.group
                 return (
                   <Tooltip key={p.id} side="right" content={name}>
                     <a
-                      className="snav-icon"
+                      className={cn("snav-icon", newGroup && "is-group-start")}
                       href={p.href}
                       aria-label={name}
                       aria-current={p.current ? "page" : undefined}

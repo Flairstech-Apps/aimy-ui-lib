@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { WorkStateMoreDemo } from "@/components/docs/origin-gaps-demos"
 import { WorkStateDemo } from "@/components/docs/ai3-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
 import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
@@ -15,6 +16,11 @@ export default function Page() {
       <Section title="The six states, and a state in its own words">
         <ThemePair>
           <WorkStateDemo />
+        </ThemePair>
+      </Section>
+      <Section title="Working and Expired" lead="Working: AiMY is doing it now (a build, a run). Expired: a suggestion or offer whose time passed, which Stopped would read as a failure.">
+        <ThemePair>
+          <WorkStateMoreDemo />
         </ThemePair>
       </Section>
       <Install name="work-state" exports="WorkState, workStateLabel" />

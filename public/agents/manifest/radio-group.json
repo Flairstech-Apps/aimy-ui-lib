@@ -1,0 +1,120 @@
+{
+  "name": "radio-group",
+  "title": "Radio group",
+  "group": "Forms",
+  "kind": "component",
+  "description": "A required choice in a form among a few options, nothing chosen until the person chooses: a 17px ring that fills with the brand, words beside it and an optional hint under them, the whole row the target. Segmented is for a view or a filter, Select for many options. label, options, value, required, error, help, orientation.",
+  "lead": "One required choice in a form, among a few options, with nothing chosen until the person chooses.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/radio-group/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/radio-group.json",
+  "exports": [
+    {
+      "name": "RadioGroup",
+      "kind": "component",
+      "description": "A required choice in a form, among a few options, with nothing chosen until the person chooses (Origin's plan, 10 Dec 2026: likelihood and impact, which dependents to skip). Segmented is for a view or a filter, and Select for many options; this is the form's choice. Each option is a 17px ring that …",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "description": "The question, above the options."
+        },
+        {
+          "name": "options",
+          "type": "RadioOption[]"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "The current value, when the app holds it (controlled)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "description": "The value it starts with, when it holds its own (uncontrolled)."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "description": "Called with the new value when the person changes it."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Sends the choice with a form under this name."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Turns it off: it can't be used, and says so to screen readers."
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "What is wrong, said under the options and read out as it appears."
+        },
+        {
+          "name": "help",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "One line under the options, when there is no error."
+        },
+        {
+          "name": "orientation",
+          "type": "\"row\" | \"column\"",
+          "optional": true,
+          "description": "column (the default) for words that wrap; row for a few short ones."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Extra classes for its outer element."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "RadioOption",
+      "from": "radio-group",
+      "definition": "type RadioOption = {\n  value: string\n  label: React.ReactNode\n  /** One line under the words: what this choice means. */\n  hint?: React.ReactNode\n  disabled?: boolean\n}"
+    }
+  ],
+  "examples": [
+    "<RadioGroup label=\"Likelihood\" required value={v} onValueChange={setV}\n  options={[{ value: \"low\", label: \"Low\" }, { value: \"medium\", label: \"Medium\" }, { value: \"high\", label: \"High\" }]}\n  error={tried && !v ? \"Choose how likely it is\" : undefined} />"
+  ],
+  "do": [
+    "Use a radio group for a form's choice that has no safe default.",
+    "Say what each option means in a hint when the words alone don't."
+  ],
+  "dont": [
+    "Use Segmented for it: Segmented switches a view or a filter.",
+    "Pre-choose an option to save a click when the choice matters."
+  ],
+  "synonyms": [
+    "radio",
+    "radio buttons",
+    "radio group",
+    "option buttons",
+    "choose one",
+    "single choice"
+  ],
+  "instead": [
+    "segmented"
+  ],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

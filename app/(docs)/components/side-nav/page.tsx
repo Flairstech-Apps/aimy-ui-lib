@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
+import { SideNavGroupsDemo } from "@/components/docs/origin-gaps-demos"
 import { A11y, Install, Source } from "@/components/docs/component"
 import { QaSideNavDemo, SideNavDemo } from "@/components/docs/nav-demos"
-import { CodeBlock, DoDont, PageHeader, Section } from "@/components/docs/page"
+import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
 
 export const metadata: Metadata = { title: "Side navigation" }
 
@@ -42,6 +43,11 @@ export default function Page() {
           collapsed, and the mark opens it as a drawer. In this demo it goes narrow below 900px, so the open form fits
           the page; in an app it is 1100px.
         </p>
+      </Section>
+      <Section title="Groups, in a fixed order" lead={`With order="fixed", each page's group opens with a heading; collapsed, a gap stands between the groups.`}>
+        <ThemePair>
+          <SideNavGroupsDemo />
+        </ThemePair>
       </Section>
       <Install name="side-nav" exports="SideNav, SideNavRead, SideNavPage, SideNavFinding" />
       <Section title="Use it">

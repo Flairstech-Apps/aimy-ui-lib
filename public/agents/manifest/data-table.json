@@ -3,7 +3,7 @@
   "title": "Data table",
   "group": "Data display",
   "kind": "component",
-  "description": "Records in columns, in Knowledge's two forms: rows (each row a card, one height, the first column takes its own line below 46rem) and table (a real table in one card: a head band, a hairline between rows, a wash on hover, sub-labels, scrolls sideways). Knowledge's three-state sort (up, down, back to the original order) with the arrow always drawn. From the design-system spec: a head that stays put while the body scrolls, and row selection with a select-all box. SortHeader and TableEmpty are exported for sort bars and empty states.",
+  "description": "Records in columns, in Knowledge's two forms: rows (each row a card, one height, the first column takes its own line below 46rem) and table (a real table in one card: a head band, a hairline between rows, a wash on hover, sub-labels, scrolls sideways). Knowledge's three-state sort (up, down, back to the original order) with the arrow always drawn. From the design-system spec: a head that stays put while the body scrolls, and row selection with a select-all box. SortHeader and TableEmpty are exported for sort bars and empty states. detail opens a row in place, under it, from a chevron at its end; open and onOpenChange let the app hold which.",
   "lead": "Records in columns: rows as cards, or a real table, sorted and selected in place.",
   "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/data-table/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/data-table.json",
@@ -78,6 +78,24 @@
           "type": "ReactNode",
           "optional": true,
           "description": "Shown in place of the rows when there are none."
+        },
+        {
+          "name": "detail",
+          "type": "(row: T) => ReactNode",
+          "optional": true,
+          "description": "What opens under a row; return null for a row with nothing to open."
+        },
+        {
+          "name": "open",
+          "type": "string[]",
+          "optional": true,
+          "description": "The open rows' keys, when the app holds them; leave out to let the table keep its own."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(keys: string[]) => void",
+          "optional": true,
+          "description": "Called with true or false as it opens or closes."
         },
         {
           "name": "className",

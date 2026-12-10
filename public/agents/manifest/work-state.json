@@ -3,7 +3,7 @@
   "title": "Work state",
   "group": "AI: actions",
   "kind": "component",
-  "description": "Where a surfaced item stands, required on every item (doctrine §2.3): detected (Found), recommended (Suggested), drafted (Drafted), staged (Awaiting you), completed (Done), failed (Stopped). Sales' pill; a specific label may replace the word, never the state.",
+  "description": "Where a surfaced item stands, required on every item (doctrine §2.3): detected (Found), recommended (Suggested), drafted (Drafted), staged (Awaiting you), completed (Done), failed (Stopped). Sales' pill; a specific label may replace the word, never the state. Also Working (running: AiMY doing it now) and Expired (a suggestion or offer whose time passed, not a failure).",
   "lead": "Where every item AiMY surfaces stands: noticed, suggested, written, waiting on you, done, or stopped.",
   "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/work-state/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/work-state.json",
@@ -11,7 +11,7 @@
     {
       "name": "WorkState",
       "kind": "component",
-      "description": "Where a surfaced item stands, on every item AiMY surfaces (doctrine §2.3): six claims, six hues. Sales' pill (sales.css:455), with Sales' words, Nour's choice (28 Oct): Found, Suggested, Drafted, Awaiting you, Done, Stopped. A pill can say something more specific, as Sales does beside the AiMY mark…",
+      "description": "Where a surfaced item stands, on every item AiMY surfaces (doctrine §2.3). Sales' six claims, six hues, plus two Origin's plan needed (10 Dec 2026): Working, for what AiMY is doing right now (a build, a run), and Expired, for a suggestion or offer whose time passed, which \"Stopped\" would misread as…",
       "props": [
         {
           "name": "state",
@@ -41,8 +41,8 @@
     {
       "name": "WorkStateValue",
       "from": "ai-types",
-      "definition": "type WorkStateValue = \"detected\" | \"recommended\" | \"drafted\" | \"staged\" | \"completed\" | \"failed\"",
-      "description": "Where a surfaced item stands (doctrine §2.3). Every item declares one. detected: AiMY noticed it · recommended: AiMY has an opinion · drafted: AiMY wrote it · staged: your turn · completed: it ran · failed: it did not."
+      "definition": "type WorkStateValue = \"detected\" | \"recommended\" | \"drafted\" | \"staged\" | \"running\" | \"completed\" | \"failed\" | \"expired\"",
+      "description": "Where a surfaced item stands. running: AiMY is doing it now; expired: a suggestion or offer whose time passed, not a failure."
     }
   ],
   "examples": [

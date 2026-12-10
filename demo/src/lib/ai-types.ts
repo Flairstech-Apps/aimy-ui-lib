@@ -72,7 +72,8 @@ export type Source = {
  * detected: AiMY noticed it · recommended: AiMY has an opinion · drafted:
  * AiMY wrote it · staged: your turn · completed: it ran · failed: it did not.
  */
-export type WorkStateValue = "detected" | "recommended" | "drafted" | "staged" | "completed" | "failed"
+/** Where a surfaced item stands. running: AiMY is doing it now; expired: a suggestion or offer whose time passed, not a failure. */
+export type WorkStateValue = "detected" | "recommended" | "drafted" | "staged" | "running" | "completed" | "failed" | "expired"
 
 /**
  * How an action behaves when pressed (doctrine §3). Classification is

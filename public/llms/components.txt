@@ -1,6 +1,6 @@
 # AiMY UI: Components
 
-> 15 pages. Each link is the page as Markdown; drop .md for the page with live previews.
+> 16 pages. Each link is the page as Markdown; drop .md for the page with live previews.
 
 - [Button](https://aimy-ui-lib.aimy.flairstech.com/components/button.md): The AiMY button, a pill as both products draw it. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/button.json`
 - [Icon button](https://aimy-ui-lib.aimy.flairstech.com/components/icon-button.md): A square control for an icon alone, with a required label that becomes its accessible name and tooltip. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/icon-button.json`
@@ -11,6 +11,7 @@
 - [Status](https://aimy-ui-lib.aimy.flairstech.com/components/status.md): Presence in words with a coloured dot: online, busy, away, offline. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/status.json`
 - [Kbd](https://aimy-ui-lib.aimy.flairstech.com/components/kbd.md): Key caps for a keyboard shortcut: <Kbd keys={["Ctrl", "K"]} />. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/kbd.json`
 - [Divider](https://aimy-ui-lib.aimy.flairstech.com/components/divider.md): A 1px rule in the edge colour, horizontal or vertical. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/divider.json`
+- [Section head](https://aimy-ui-lib.aimy.flairstech.com/components/section-head.md): A page section's heading: a real h2 (or h3, h4) at the title step, how many it holds in words after it ("Needs you · 8"), an optional line under it and the section's one action at the end. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/section-head.json`
 - [Avatar](https://aimy-ui-lib.aimy.flairstech.com/components/avatar.md): A person as their photo (with the face ring) or initials on the avatar gradient; AiMY as its mark on the AiMY tile, so AiMY is never shown with a person's face. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/avatar.json`
 - [Agent avatar](https://aimy-ui-lib.aimy.flairstech.com/components/agent-avatar.md): AiMY's agents (AiMY, Sales, Talent, Knowledge, QA, Voice), each the AiMY mark on its own gradient: liquid glass in the light theme, holographic chrome in the dark one, following the nearest theme. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/agent-avatar.json`
 - [Face stack](https://aimy-ui-lib.aimy.flairstech.com/components/face-stack.md): Sales' face stack: faces over each other as one group, the first on top, each ringed in the ground colour, the rest past four as one more circle with the count. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/face-stack.json`

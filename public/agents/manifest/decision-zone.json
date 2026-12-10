@@ -3,7 +3,7 @@
   "title": "Decision zone",
   "group": "AI: actions",
   "kind": "component",
-  "description": "A proposal with operational consequences decided in place (design system spec): the question, its consequence and how long it stays reversible, Accept / Edit / Reject (edit required), Awaiting you, then what was decided and Undo.",
+  "description": "A proposal with operational consequences decided in place (design system spec): the question, its consequence and how long it stays reversible, Accept / Edit / Reject (edit required), Awaiting you, then what was decided and Undo. onRedo (Ask again) can stand in for onEdit where the system only takes a proposal whole.",
   "lead": "A proposal with consequences, decided in place: Accept, Edit or Reject.",
   "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/decision-zone/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/decision-zone.json",
@@ -11,8 +11,20 @@
     {
       "name": "DecisionZone",
       "kind": "component",
-      "description": "A proposal with operational consequences, decided in place: the design system's .decision-zone (aimy-ds.css:3267), built from the spec because neither product draws it. The question, what it will do and how long it stays reversible, and Accept, Edit, Reject. Edit is not optional (the spec's rule): …",
+      "description": "A proposal with operational consequences, decided in place: the design system's .decision-zone (aimy-ds.css:3267), built from the spec because neither product draws it. The question, what it will do and how long it stays reversible, and Accept, Edit, Reject. A proposal is never take-it-or- leave-it…",
       "props": [
+        {
+          "name": "onEdit",
+          "type": "() => void",
+          "optional": true,
+          "description": "Opens the proposal's values to change them."
+        },
+        {
+          "name": "onRedo",
+          "type": "() => void) | (() => void",
+          "optional": true,
+          "description": "Also offer Ask again beside Edit. Has AiMY write the proposal again, for a system that only takes it whole."
+        },
         {
           "name": "prompt",
           "type": "string",
@@ -36,11 +48,6 @@
           "description": "Takes the proposal as it is."
         },
         {
-          "name": "onEdit",
-          "type": "() => void",
-          "description": "Required: a proposal you cannot edit is a proposal you can only take or leave."
-        },
-        {
           "name": "onReject",
           "type": "() => void",
           "description": "Turns it down; the zone then says rejected's words."
@@ -50,6 +57,12 @@
           "type": "string",
           "optional": true,
           "description": "The edit button's words. Default \"Edit\"."
+        },
+        {
+          "name": "redoLabel",
+          "type": "string",
+          "optional": true,
+          "description": "The redo button's words. Default \"Ask again\"."
         },
         {
           "name": "accepted",

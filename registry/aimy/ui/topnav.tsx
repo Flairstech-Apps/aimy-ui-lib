@@ -37,11 +37,20 @@ type TopnavProps = {
   products?: TopnavProduct[]
   /** The right-hand controls, in order. */
   actions?: React.ReactNode
+  /** Called instead of following the logo's or a product's href, for an app's own router (a plain click only;
+      a new-tab click still opens the address). */
+  onNavigate?: (href: string) => void
   className?: string
 }
 
-export function Topnav({ logo, logoHref = "/", products = [], actions, className }: TopnavProps) {
+export function Topnav({ logo, logoHref = "/", products = [], actions, onNavigate, className }: TopnavProps) {
   const { hasRail, railOpen, setRailOpen, railId } = useShell()
+  const follow = (href: string, also?: () => void) => (e: React.MouseEvent) => {
+    also?.()
+    if (!onNavigate || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+    e.preventDefault()
+    onNavigate(href)
+  }
   return (
     <header className={cn("app-topnav", className)} data-slot="topnav">
       <div className="topnav-logo">
@@ -57,7 +66,7 @@ export function Topnav({ logo, logoHref = "/", products = [], actions, className
             <PanelLeft />
           </IconButton>
         ) : null}
-        <a className="topnav-logo-link" href={logoHref}>
+        <a className="topnav-logo-link" href={logoHref} onClick={follow(logoHref)}>
           {logo}
         </a>
         {products.length ? (
@@ -111,7 +120,7 @@ export function Topnav({ logo, logoHref = "/", products = [], actions, className
                   </span>
                 )
               return p.href ? (
-                <a key={p.label} className="topnav-tab" href={p.href} onClick={p.onSelect}>
+                <a key={p.label} className="topnav-tab" href={p.href} onClick={follow(p.href, p.onSelect)}>
                   {inner}
                 </a>
               ) : (

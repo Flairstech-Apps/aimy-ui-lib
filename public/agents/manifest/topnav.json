@@ -3,7 +3,7 @@
   "title": "Top navigation",
   "group": "Shell",
   "kind": "component",
-  "description": "The bar: Knowledge's markup with Sales' values. Mark, products in a centred pill strip (current in the accent's ink and bolder; not-yet-open ones shown and named), the right-hand controls. Below 1120 the account drops its name, below 1040 a rail toggle appears, below 900 the strip becomes a chevron menu. UserMenu is the account pill and its menu.",
+  "description": "The bar: Knowledge's markup with Sales' values. Mark, products in a centred pill strip (current in the accent's ink and bolder; not-yet-open ones shown and named), the right-hand controls. Below 1120 the account drops its name, below 1040 a rail toggle appears, below 900 the strip becomes a chevron menu. UserMenu is the account pill and its menu. onNavigate sends the logo and product links through the app's router.",
   "lead": "The bar across the top of every AiMY product: the mark, the products, and on the right the theme, the bell and the account.",
   "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/topnav/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/topnav.json",
@@ -32,6 +32,12 @@
           "type": "ReactNode",
           "optional": true,
           "description": "The right-hand controls, in order."
+        },
+        {
+          "name": "onNavigate",
+          "type": "(href: string) => void",
+          "optional": true,
+          "description": "Called instead of following the logo's or a product's href, for an app's own router (a plain click only; a new-tab click still opens the address)."
         },
         {
           "name": "className",

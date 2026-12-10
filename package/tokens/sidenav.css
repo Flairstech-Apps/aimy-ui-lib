@@ -49,6 +49,11 @@
 
 /* ── The open form: a section per page ── */
 .snav-groups { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+/* A group's heading (SideNavPage.group, order="fixed"): small bold words in secondary ink, a gap above it. */
+.snav-group-head { padding: 0.75rem 0.625rem 0.25rem; } /* its letters start where the page icons are drawn */
+.snav-group-head:first-child { padding-top: 0.25rem; }
+.snav-group-head h3 { margin: 0; font-size: var(--fs-2xs); font-weight: var(--fw-bold); color: var(--ink-secondary); }
+.snav-icon.is-group-start { margin-top: 0.75rem; }
 .snav-section { position: relative; padding: 0.5rem 0.25rem; border-radius: 0.625rem; transition: background-color var(--t-fast) ease; }
 .snav-section:not(.is-current) + .snav-section:not(.is-current) { border-top: 0.0625rem solid var(--w07); }
 .snav-section.is-current {

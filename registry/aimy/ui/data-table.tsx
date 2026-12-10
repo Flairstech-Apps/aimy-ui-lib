@@ -1,7 +1,7 @@
 "use client"
 
-import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react"
-import { useState } from "react"
+import { ArrowDown, ArrowUp, ChevronDown, ChevronsUpDown } from "lucide-react"
+import { Fragment, useId, useState } from "react"
 import { Checkbox } from "@/components/checkbox"
 import { cn } from "@/lib/utils"
 
@@ -21,6 +21,15 @@ import { cn } from "@/lib/utils"
 // stays put while the body scrolls (`stickyHead` with `maxHeight`), and row
 // selection (a checkbox column; the head's box selects all or none). For a
 // long list, render rows in a VirtualList instead.
+//
+// A row can open in place (Origin's plan, 10 Dec 2026: a task's detail, a
+// triage row): give `detail`, and each row that has one gets a chevron at its
+// end that opens it under the row, joined to it. Which rows are open can be
+// held by the app (`open`, `onOpenChange`), so an address such as ?task= can
+// open one.
+//
+//   <DataTable label="Tasks" rows={tasks} rowKey={(t) => t.id} rowName={(t) => t.title}
+//     columns={cols} detail={(t) => <TaskDetail task={t} />} />
 //
 //   <DataTable label="Syncs" rows={runs} rowKey={(r) => r.id} columns={[
 //     { key: "when", header: "When", width: "5.5rem", cell: (r) => r.when, sort: byDate },
@@ -64,6 +73,11 @@ type DataTableProps<T> = {
   onSortChange?: (sort: SortState) => void
   /** Shown in place of the rows when there are none. */
   empty?: React.ReactNode
+  /** What opens under a row; return null for a row with nothing to open. */
+  detail?: (row: T) => React.ReactNode
+  /** The open rows' keys, when the app holds them; leave out to let the table keep its own. */
+  open?: string[]
+  onOpenChange?: (keys: string[]) => void
   className?: string
 }
 
@@ -134,9 +148,34 @@ export function DataTable<T>({
   sort: sortProp,
   onSortChange,
   empty,
+  detail,
+  open: openProp,
+  onOpenChange,
   className,
 }: DataTableProps<T>) {
   const [own, setOwn] = useState<SortState>(null)
+  const [ownOpen, setOwnOpen] = useState<string[]>([])
+  const openKeys = new Set(openProp ?? ownOpen)
+  const toggle = (k: string) => {
+    const next = openKeys.has(k) ? [...openKeys].filter((x) => x !== k) : [...openKeys, k]
+    if (openProp === undefined) setOwnOpen(next)
+    onOpenChange?.(next)
+  }
+  const uid = useId()
+  const detailId = (k: string) => `${uid}-detail-${k}`
+  const opener = (row: T, k: string, has: boolean) =>
+    has ? (
+      <button
+        type="button"
+        className="dt-open-btn"
+        aria-expanded={openKeys.has(k)}
+        aria-controls={openKeys.has(k) ? detailId(k) : undefined}
+        aria-label={`${openKeys.has(k) ? "Close" : "Open"} ${rowName ? rowName(row) : k}`}
+        onClick={() => toggle(k)}
+      >
+        <ChevronDown aria-hidden="true" strokeWidth={2} />
+      </button>
+    ) : null
   const sort = sortProp !== undefined ? sortProp : own
   const setSort = (s: SortState) => {
     if (sortProp === undefined) setOwn(s)
@@ -207,20 +246,35 @@ export function DataTable<T>({
                   {c.sub ? <span className="set2-pv-sub">{c.sub}</span> : null}
                 </th>
               ))}
+              {detail ? (
+                <th className="dt-open">
+                  <span className="sr-only">Details</span>
+                </th>
+              ) : null}
             </tr>
           </thead>
           <tbody>
             {shown.map((r) => {
               const k = rowKey(r)
+              const more = detail?.(r)
+              const isOpen = more != null && openKeys.has(k)
               return (
-                <tr key={k} data-selected={chosen.has(k) || undefined}>
-                  {picking ? <td className="dt-pick">{pickOne(r)}</td> : null}
-                  {columns.map((c) => (
-                    <td key={c.key} className={c.end ? "is-end" : undefined}>
-                      {c.cell(r)}
-                    </td>
-                  ))}
-                </tr>
+                <Fragment key={k}>
+                  <tr data-selected={chosen.has(k) || undefined} data-open={isOpen || undefined}>
+                    {picking ? <td className="dt-pick">{pickOne(r)}</td> : null}
+                    {columns.map((c) => (
+                      <td key={c.key} className={c.end ? "is-end" : undefined}>
+                        {c.cell(r)}
+                      </td>
+                    ))}
+                    {detail ? <td className="dt-open">{opener(r, k, more != null)}</td> : null}
+                  </tr>
+                  {isOpen ? (
+                    <tr className="dt-detail" id={detailId(k)}>
+                      <td colSpan={columns.length + (picking ? 1 : 0) + 1}>{more}</td>
+                    </tr>
+                  ) : null}
+                </Fragment>
               )
             })}
           </tbody>
@@ -228,7 +282,11 @@ export function DataTable<T>({
       </div>
     )
 
-  const tracks = [...(picking ? ["auto"] : []), ...columns.map((c) => c.width ?? "minmax(0, 1fr)")].join(" ")
+  const tracks = [
+    ...(picking ? ["auto"] : []),
+    ...columns.map((c) => c.width ?? "minmax(0, 1fr)"),
+    ...(detail ? ["auto"] : []),
+  ].join(" ")
   return (
     <div className={cn("dt", className)} data-slot="data-table">
       <div className="set2-runs" role="table" aria-label={label} style={{ "--dt-cols": tracks } as React.CSSProperties}>
@@ -248,22 +306,46 @@ export function DataTable<T>({
               {head(c)}
             </span>
           ))}
+          {detail ? (
+            <span role="columnheader" className="dt-open">
+              <span className="sr-only">Details</span>
+            </span>
+          ) : null}
         </div>
         {shown.map((r) => {
           const k = rowKey(r)
+          const more = detail?.(r)
+          const isOpen = more != null && openKeys.has(k)
           return (
-            <div key={k} className="set2-run" role="row" data-selected={chosen.has(k) || undefined}>
-              {picking ? (
-                <span role="cell" className="dt-pick">
-                  {pickOne(r)}
-                </span>
+            <Fragment key={k}>
+              <div
+                className="set2-run"
+                role="row"
+                data-selected={chosen.has(k) || undefined}
+                data-open={isOpen || undefined}
+              >
+                {picking ? (
+                  <span role="cell" className="dt-pick">
+                    {pickOne(r)}
+                  </span>
+                ) : null}
+                {columns.map((c, i) => (
+                  <span key={c.key} role="cell" className={cn(`dt-c${i + 1}`, c.end && "is-end")}>
+                    {c.cell(r)}
+                  </span>
+                ))}
+                {detail ? (
+                  <span role="cell" className="dt-open">
+                    {opener(r, k, more != null)}
+                  </span>
+                ) : null}
+              </div>
+              {isOpen ? (
+                <div className="set2-run-detail" role="row" id={detailId(k)}>
+                  <div role="cell">{more}</div>
+                </div>
               ) : null}
-              {columns.map((c, i) => (
-                <span key={c.key} role="cell" className={cn(`dt-c${i + 1}`, c.end && "is-end")}>
-                  {c.cell(r)}
-                </span>
-              ))}
-            </div>
+            </Fragment>
           )
         })}
       </div>
