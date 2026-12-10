@@ -522,10 +522,20 @@ function Row({ item }: { item: Item }) {
   )
 }
 
-const entryId = (e: Entry) => slug(`${e.label} ${e.type}`)
+// Each entry's anchor: its label and type ("2-3-0-release"), and its date too when an earlier entry
+// already took that anchor (two site changes both labelled Agents). Duplicate ids broke "On this page",
+// which keys its links by id (10 Dec 2026).
+const ENTRY_IDS: string[] = (() => {
+  const seen = new Set<string>()
+  return ENTRIES.map((e) => {
+    let id = slug(`${e.label} ${e.type}`)
+    if (seen.has(id)) id = slug(`${e.label} ${e.type} ${e.date}`)
+    seen.add(id)
+    return id
+  })
+})()
 
-function EntryBlock({ entry, last }: { entry: Entry; last: boolean }) {
-  const id = entryId(entry)
+function EntryBlock({ entry, id, last }: { entry: Entry; id: string; last: boolean }) {
   const release = entry.type === "Release"
   return (
     <section className="grid grid-cols-[7rem_1.25rem_minmax(0,1fr)] gap-x-5 max-canvas:grid-cols-[1.25rem_minmax(0,1fr)] max-canvas:gap-x-3">
@@ -624,7 +634,7 @@ export default function WhatsNew() {
 
       <div className="mt-15 border-t border-hairline pt-12">
         {ENTRIES.map((e, i) => (
-          <EntryBlock key={e.label + e.date} entry={e} last={i === ENTRIES.length - 1} />
+          <EntryBlock key={ENTRY_IDS[i]} entry={e} id={ENTRY_IDS[i]!} last={i === ENTRIES.length - 1} />
         ))}
       </div>
     </>
