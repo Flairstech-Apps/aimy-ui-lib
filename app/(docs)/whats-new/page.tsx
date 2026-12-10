@@ -33,6 +33,28 @@ const c = (name: string) => `/components/${name}/`
 
 const ENTRIES: Entry[] = [
   {
+    label: "2.3.0",
+    type: "Release",
+    date: "10 Dec 2026",
+    title: "Agent avatars & the AiMY team",
+    items: [
+      { kind: "new", name: "AgentAvatar", href: c("agent-avatar"), text: "Each AiMY agent as the mark on its own gradient: glass in light, chrome in dark, with the files for profile photos and app icons." },
+      { kind: "new", name: "AiMY team", href: "/ai-tools/", text: "The /aimy-team skill and six Claude Code subagents, from brief to reviewed screen; npx shadcn add @aimy/team." },
+      { kind: "new", name: "RadioGroup", href: c("radio-group"), text: "A required choice in a form, with nothing picked until the person picks." },
+      { kind: "new", name: "SectionHead", href: c("section-head"), text: "A section's heading with how many it holds and its one action." },
+      { kind: "new", name: "TypeToConfirmInline", href: c("dialog"), text: "The typed confirmation on the page itself; ready waits for a required reason." },
+      { kind: "changed", name: "NotificationCenter", href: c("notification-center"), text: "Sections, loading and failed states, its own empty words, a Show all foot, and the full date on hover." },
+      { kind: "changed", name: "DataTable", href: c("data-table"), text: "A row can open in place, from a chevron at its end." },
+      { kind: "changed", name: "StepList", href: c("step-list"), text: "Steps can be pressed, with the current one marked: a setup or a tour." },
+      { kind: "changed", name: "WorkState", href: c("work-state"), text: "Working, for what AiMY is doing now, and Expired, for a suggestion whose time passed." },
+      { kind: "changed", name: "Suggestion, DecisionZone", href: c("decision-zone"), text: "Receipts in the product's own words; Ask again can stand in for Edit." },
+      { kind: "changed", name: "Message", href: c("message"), text: "side=\"start\" puts other people's turns on their own side, with their names." },
+      { kind: "changed", name: "SideNav, TopNav", href: c("side-nav"), text: "Page groups with headings; links can go through the app's router." },
+      { kind: "fixed", name: "Composer", href: c("composer"), text: "Attach and Dictate are Send's height, so the row's buttons line up." },
+    ],
+    run: BOTH,
+  },
+  {
     label: "2.2.2",
     type: "Patch",
     date: "4 Dec 2026",
