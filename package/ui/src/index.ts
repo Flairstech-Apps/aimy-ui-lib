@@ -5,6 +5,18 @@ export { ThemeScript } from "../../../registry/aimy/ui/theme-script"
 export { ThemeToggle } from "../../../registry/aimy/ui/theme-toggle"
 export { Icon } from "../../../registry/aimy/ui/icon"
 export { AimyMark } from "../../../registry/aimy/brand/aimy-mark"
+export { AgentAvatar } from "../../../registry/aimy/brand/agent-avatar"
+export {
+  agentAvatarSvg,
+  agentOutlineSvg,
+  agentById,
+  AIMY_AGENTS,
+  AGENT_PHOTO_SIZES,
+  type AgentId,
+  type Agent,
+  type AgentLook,
+  type AgentShape,
+} from "../../../registry/aimy/lib/agent-avatars"
 export { Button, buttonVariants } from "../../../registry/aimy/ui/button"
 export { IconButton, iconButtonVariants } from "../../../registry/aimy/ui/icon-button"
 export { Link } from "../../../registry/aimy/ui/link"

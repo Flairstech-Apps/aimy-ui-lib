@@ -287,6 +287,15 @@
     "swipe to delete",
     "mobile row actions"
   ],
+  "agent-avatar": [
+    "agent avatar",
+    "agent logo",
+    "bot avatar",
+    "assistant avatar",
+    "profile photo",
+    "app icon",
+    "sender avatar"
+  ],
   "avatar": [
     "profile picture",
     "user photo",

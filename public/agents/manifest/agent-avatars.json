@@ -1,0 +1,68 @@
+{
+  "name": "agent-avatars",
+  "title": "Agent avatars: data & files",
+  "group": "Libraries and hooks",
+  "kind": "lib",
+  "description": "AIMY_AGENTS (each agent's id, names and two colours), the glass and chrome drawing, and agentAvatarSvg() / agentOutlineSvg() for the standalone files: profile photos (always glass), app icons, favicons. A plain module, so a server component can use it.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-avatar/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/agent-avatars.json",
+  "exports": [
+    {
+      "name": "agentById",
+      "kind": "function",
+      "signature": "agentById(id: \"aimy\" | \"sales\" | \"talent\" | \"knowledge\" | \"qa\" | \"voice\"): { readonly id: \"aimy\"; readonly name: \"AiMY\"; readonly senderName: \"AiMY\"; readonly colourName: \"AiMY blue\"; readonly main: \"#3369ff\"; readonly second: \"#8b4ff4\"; readonly token: \"--brand\"; } | { readonly id: \"sales\"; readon…",
+      "description": "AiMY's agents' data and drawing, in a plain module so a server component can read the list and write the files. AgentAvatar (@aimy/agent-avatar) draws them in the page. AiMY's agents, each the AiMY mark on its own gradient (decided 9 Dec 2026, \"AiMY agent avatars\"). The drawing is ported from that …"
+    },
+    {
+      "name": "agentTile",
+      "kind": "function",
+      "signature": "agentTile(a: { readonly id: \"aimy\"; readonly name: \"AiMY\"; readonly senderName: \"AiMY\"; readonly colourName: \"AiMY blue\"; readonly main: \"#3369ff\"; readonly second: \"#8b4ff4\"; readonly token: \"--brand\"; } | { readonly id: \"sales\"; readonly name: \"Sales\"; readonly senderName: \"AiMY Sales\"; readonly …"
+    },
+    {
+      "name": "agentAvatarSvg",
+      "kind": "function",
+      "signature": "agentAvatarSvg(agent: \"aimy\" | \"sales\" | \"talent\" | \"knowledge\" | \"qa\" | \"voice\", look?: AgentLook, { shape, px }?: { shape?: AgentShape | undefined; px?: number | undefined; }): string",
+      "description": "The agent's avatar as a standalone SVG file, 200 units drawn at `px` (1024 by default). Square and full-bleed unless a shape is given. Export profile photos from the glass look."
+    },
+    {
+      "name": "agentOutlineSvg",
+      "kind": "function",
+      "signature": "agentOutlineSvg(px?: number): string",
+      "description": "The white mark alone on a transparent ground: only for the Teams 32px outline icon."
+    },
+    {
+      "name": "AIMY_AGENTS",
+      "kind": "value",
+      "type": "readonly [{ readonly id: \"aimy\"; readonly name: \"AiMY\"; readonly senderName: \"AiMY\"; readonly colourName: \"AiMY blue\"; …"
+    },
+    {
+      "name": "AGENT_PHOTO_SIZES",
+      "kind": "value",
+      "type": "{ readonly outlook: 648; readonly whatsapp: 640; readonly teamsColour: 192; readonly teamsOutline: 32; }",
+      "description": "Profile photo sizes in px. Upload the glass look square and full-bleed: the app crops it to a circle."
+    }
+  ],
+  "types": [
+    {
+      "name": "AgentLook",
+      "from": "agent-avatars",
+      "definition": "type AgentLook = \"glass\" | \"chrome\"",
+      "description": "glass is the light theme's look and every profile photo; chrome is the dark theme's."
+    },
+    {
+      "name": "AgentShape",
+      "from": "agent-avatars",
+      "definition": "type AgentShape = \"round\" | \"tile\" | \"square\"",
+      "description": "round: a circle, as in lists and chats. tile: corners at 23% with a light edge, as in logos and app icons. square: full-bleed, for uploads."
+    }
+  ],
+  "examples": [
+    "import { AgentAvatar } from \"@/components/agent-avatar\"\nimport { agentAvatarSvg, agentOutlineSvg } from \"@/lib/agent-avatars\"\n\n<AgentAvatar agent=\"sales\" />\n<AgentAvatar agent=\"talent\" shape=\"tile\" size=\"lg\" />\n<AgentAvatar agent=\"qa\" label=\"\" />  {/* its name is written beside it */}\n\n// The files: glass for profile photos, chrome for the dark app icon.\nagentAvatarSvg(\"voice\", \"glass\", { px: 648 })\nagentOutlineSvg() // Teams' 32px outline icon only"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": [
+    "aimy-mark"
+  ]
+}

@@ -98,7 +98,7 @@ Topics:
 - Pets: Each product has its own pet (`PET_FOR_PRODUCT`: Sales Lilac, Knowledge Wisp, Talent Indigo, QA Pixel, Voice Orb), in the product's chosen look (pixel, sticker or glossy), drawn with `AimyPet`. → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/rules-pets.md`
 
 Which component (one file per family; with the AiMY UI MCP server, `search_components` finds a part by what the screen needs):
-- Components (14) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-components.md`
+- Components (15) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-components.md`
 - Forms (12) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-forms.md`
 - Containers & navigation (9) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-containers-and-navigation.md`
 - Feedback & overlays (10) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-feedback-and-overlays.md`
@@ -115,4 +115,4 @@ Which component (one file per family; with the AiMY UI MCP server, `search_compo
 - AI: voice (5) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-ai-voice.md`
 - AI: standards (2) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-ai-standards.md`
 - Also in the registry (18) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-also-in-the-registry.md`
-- Libraries and hooks (23) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-libraries-and-hooks.md`
+- Libraries and hooks (24) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-libraries-and-hooks.md`

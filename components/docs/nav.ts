@@ -45,6 +45,7 @@ const LIBRARY: NavGroup[] = [
       { href: "/components/kbd/", label: "Kbd" },
       { href: "/components/divider/", label: "Divider" },
       { href: "/components/avatar/", label: "Avatar" },
+      { href: "/components/agent-avatar/", label: "Agent avatar" },
       { href: "/components/face-stack/", label: "Face stack" },
       { href: "/components/call-recording/", label: "Call recording" },
       { href: "/components/highlight/", label: "Search highlighting" },

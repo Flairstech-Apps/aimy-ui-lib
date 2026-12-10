@@ -178,6 +178,28 @@
     ]
   },
   {
+    "name": "agent-avatar",
+    "title": "Agent avatar",
+    "group": "Components",
+    "kind": "component",
+    "description": "AiMY's agents (AiMY, Sales, Talent, Knowledge, QA, Voice), each the AiMY mark on its own gradient: liquid glass in the light theme, holographic chrome in the dark one, following the nearest theme. Round in lists and chats, tile beside a product name. The data and the standalone files are in @aimy/agent-avatars.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-avatar/",
+    "words": [
+      "agent avatar",
+      "agent logo",
+      "bot avatar",
+      "assistant avatar",
+      "profile photo",
+      "app icon",
+      "sender avatar",
+      "AgentAvatar"
+    ],
+    "use": [
+      "Give each agent its own colours, from AIMY_AGENTS.",
+      "Use the glass look for every profile photo."
+    ]
+  },
+  {
     "name": "face-stack",
     "title": "Face stack",
     "group": "Components",
@@ -3175,6 +3197,22 @@
       "MARK_ICON",
       "MARK_GRADIENT",
       "MARK_BOX"
+    ]
+  },
+  {
+    "name": "agent-avatars",
+    "title": "Agent avatars: data & files",
+    "group": "Libraries and hooks",
+    "kind": "lib",
+    "description": "AIMY_AGENTS (each agent's id, names and two colours), the glass and chrome drawing, and agentAvatarSvg() / agentOutlineSvg() for the standalone files: profile photos (always glass), app icons, favicons. A plain module, so a server component can use it.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-avatar/",
+    "words": [
+      "agentById",
+      "agentTile",
+      "agentAvatarSvg",
+      "agentOutlineSvg",
+      "AIMY_AGENTS",
+      "AGENT_PHOTO_SIZES"
     ]
   },
   {

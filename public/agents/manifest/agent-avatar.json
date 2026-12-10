@@ -1,0 +1,88 @@
+{
+  "name": "agent-avatar",
+  "title": "Agent avatar",
+  "group": "Components",
+  "kind": "component",
+  "description": "AiMY's agents (AiMY, Sales, Talent, Knowledge, QA, Voice), each the AiMY mark on its own gradient: liquid glass in the light theme, holographic chrome in the dark one, following the nearest theme. Round in lists and chats, tile beside a product name. The data and the standalone files are in @aimy/agent-avatars.",
+  "lead": "Each AiMY agent is the AiMY mark on its own gradient: liquid glass in the light theme, holographic chrome in the dark one. The colour tells the agents apart; the mark says it is AiMY.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/agent-avatar/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/agent-avatar.json",
+  "exports": [
+    {
+      "name": "AgentAvatar",
+      "kind": "component",
+      "description": "AiMY's agents in the page: the AiMY mark on the agent's own gradient, liquid glass in the light theme and holographic chrome in the dark one. The data, the drawing and the standalone files (agentAvatarSvg, agentOutlineSvg) are in @/lib/agent-avatars, so a server component can use them. A client com…",
+      "props": [
+        {
+          "name": "agent",
+          "type": "\"aimy\" | \"sales\" | \"talent\" | \"knowledge\" | \"qa\" | \"voice\""
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\"",
+          "optional": true,
+          "description": "Which size, from the sizes it lists."
+        },
+        {
+          "name": "shape",
+          "type": "\"round\" | \"tile\"",
+          "optional": true,
+          "description": "round in lists, chats and senders; tile beside a product name and in app icons."
+        },
+        {
+          "name": "look",
+          "type": "AgentLook",
+          "optional": true,
+          "description": "Follows the nearest theme by default (glass in light, chrome in dark). Set one to fix it."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name; the agent's sender name by default. Pass \"\" when the name is written beside it."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Extra classes for its outer element."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "AgentLook",
+      "from": "agent-avatars",
+      "definition": "type AgentLook = \"glass\" | \"chrome\"",
+      "description": "glass is the light theme's look and every profile photo; chrome is the dark theme's."
+    }
+  ],
+  "examples": [
+    "import { AgentAvatar } from \"@/components/agent-avatar\"\nimport { agentAvatarSvg, agentOutlineSvg } from \"@/lib/agent-avatars\"\n\n<AgentAvatar agent=\"sales\" />\n<AgentAvatar agent=\"talent\" shape=\"tile\" size=\"lg\" />\n<AgentAvatar agent=\"qa\" label=\"\" />  {/* its name is written beside it */}\n\n// The files: glass for profile photos, chrome for the dark app icon.\nagentAvatarSvg(\"voice\", \"glass\", { px: 648 })\nagentOutlineSvg() // Teams' 32px outline icon only",
+    "import { AgentAvatar } from \"@/components/agent-avatar\"\n\n// Who sent it: the agent's own avatar beside its sender name, glass in light and chrome in dark.\nexport function SentBy() {\n  return (\n    <span className=\"inline-flex items-center gap-2 text-sm font-semibold text-ink\">\n      <AgentAvatar agent=\"talent\" size=\"sm\" label=\"\" />\n      AiMY Talent\n    </span>\n  )\n}"
+  ],
+  "do": [
+    "Give each agent its own colours, from AIMY_AGENTS.",
+    "Use the glass look for every profile photo.",
+    "Show an agent as the AiMY mark on its tile."
+  ],
+  "dont": [
+    "Give one agent another agent's colours, or a flat or outlined tile.",
+    "Upload chrome to email, Teams or WhatsApp: they show one photo in both modes.",
+    "Add a face, initials, a badge, text or sparkles to the tile, or redraw the mark."
+  ],
+  "synonyms": [
+    "agent avatar",
+    "agent logo",
+    "bot avatar",
+    "assistant avatar",
+    "profile photo",
+    "app icon",
+    "sender avatar"
+  ],
+  "dependsOn": [
+    "utils",
+    "agent-avatars"
+  ]
+}

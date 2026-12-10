@@ -268,6 +268,9 @@ export const LIBRARY_EXEMPT = {
   "aimy-mark.tsx": {
     "raw-colour": "The logo's own gradient stops and wordmark blue are the brand mark, not UI colour.",
   },
+  "agent-avatars.ts": {
+    "raw-colour": "Each agent's two colours and their glass and chrome mixes are the agent avatars as decided (9 Dec 2026), drawn like the logo, not UI colour.",
+  },
   "orb.tsx": {
     "raw-colour": "The Silk orb is a canvas drawing in the products' own strand colours (voice.js makeSilk), not UI colour.",
   },

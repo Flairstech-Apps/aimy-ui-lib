@@ -27,7 +27,7 @@ Build from the library's parts. Nothing on the screen is a new design: when a pa
 
 Find the part in its family's file, read only the one you need (`../aimy-ui/reference/components-<family>.md`, beside this skill), or search with the MCP server's `search_components`:
 
-- Components (14): `components-components.md`
+- Components (15): `components-components.md`
 - Forms (12): `components-forms.md`
 - Containers & navigation (9): `components-containers-and-navigation.md`
 - Feedback & overlays (10): `components-feedback-and-overlays.md`
@@ -44,4 +44,4 @@ Find the part in its family's file, read only the one you need (`../aimy-ui/refe
 - AI: voice (5): `components-ai-voice.md`
 - AI: standards (2): `components-ai-standards.md`
 - Also in the registry (18): `components-also-in-the-registry.md`
-- Libraries and hooks (23): `components-libraries-and-hooks.md`
+- Libraries and hooks (24): `components-libraries-and-hooks.md`

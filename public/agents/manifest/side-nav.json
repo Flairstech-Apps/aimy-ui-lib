@@ -15,7 +15,7 @@
       "props": [
         {
           "name": "variant",
-          "type": "\"qa\" | \"sales\"",
+          "type": "\"sales\" | \"qa\"",
           "optional": true,
           "description": "sales (the default) for a few pages, in the Rail; qa for many pages and nested flows, in its own column."
         },
