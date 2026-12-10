@@ -32,6 +32,21 @@ const SKILLS: [string, string][] = [
   ],
 ]
 
+// The AiMY team (agents/team), served under /team as the team item installs it.
+const TEAM: [string, string, string][] = [
+  [
+    "/aimy-team",
+    "skills/aimy-team/SKILL.md",
+    "The Chief of Staff: asks its questions in one batch, plans the fewest steps, briefs each agent and routes the reviewer's fixes. It never designs.",
+  ],
+  ["aimy-business-analyst", "agents/aimy-business-analyst.md", "Turns a request into a brief: the problem, who has it, constraints, requirements and testable acceptance criteria."],
+  ["aimy-ux", "agents/aimy-ux.md", "Maps the whole journey to find friction and hard scenarios, then plans every state and writes the copy."],
+  ["aimy-ai-flows", "agents/aimy-ai-flows.md", "Designs how AiMY thinks and behaves, and every AI moment from how a person asks to what AiMY does, shows and reports back."],
+  ["aimy-design-system", "agents/aimy-design-system.md", "Picks the AiMY UI parts and tokens for the flow; this library is its source of truth."],
+  ["aimy-ui", "agents/aimy-ui.md", "Builds the screen from library parts and tokens, and checks it at desk, middle and phone widths in both themes."],
+  ["aimy-reviewer", "agents/aimy-reviewer.md", "Checks the result against the brief, the AiMY rules and WCAG 2.2 AA, and gives Pass, Pass with fixes or Fail."],
+]
+
 const MCP: [string, string][] = [
   ["Claude Code", `claude mcp add --transport http aimy-ui ${SITE}/mcp`],
   ["Codex (CLI, IDE extension and app)", `codex mcp add aimy-ui --url ${SITE}/mcp`],
@@ -166,6 +181,30 @@ export default function AiTools() {
         <p data-ai="p" className="mt-4 max-w-[46rem] text-meta text-ink-secondary">
           Both starters ship with all of them, for every agent. Each is a plain SKILL.md file, so you can also read it
           or copy it by hand.
+        </p>
+      </Section>
+
+      <Section
+        title="The AiMY team"
+        lead="A design team inside Claude Code: a Chief of Staff and six subagents that take AiMY work from a request to a reviewed screen, built with this library. One command puts them in your project's .claude folder."
+      >
+        <CodeBlock>{`npx shadcn@latest add ${SITE}/r/team.json`}</CodeBlock>
+        <ul data-ai="li" className="mt-6 flex max-w-[46rem] flex-col gap-4 text-body text-ink-secondary">
+          {TEAM.map(([name, file, words]) => (
+            <li key={name}>
+              <a className="font-mono text-ink underline" href={`/team/${file}`}>
+                {name}
+              </a>
+              : {words}
+            </li>
+          ))}
+        </ul>
+        <p data-ai="p" className="mt-4 max-w-[46rem] text-body text-ink-secondary">
+          Type <Code>/aimy-team</Code> and what you need, for example{" "}
+          <Code>/aimy-team add a follow-up list to Sales for contacts nobody called this week</Code>. For a smaller job,
+          ask for one agent by name. The team saves its work in the project&apos;s <Code>docs/</Code> folder and asks
+          before it deletes, commits or deploys anything. Both starters ship with it. To have it in every project, copy
+          the same files into the <Code>.claude</Code> folder in your home folder instead.
         </p>
       </Section>
 

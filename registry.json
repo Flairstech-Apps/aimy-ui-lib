@@ -426,6 +426,84 @@
       ]
     },
     {
+      "name": "team",
+      "type": "registry:item",
+      "title": "AiMY team",
+      "description": "The AiMY design team for Claude Code: the /aimy-team skill (the Chief of Staff, who plans, briefs and routes fixes) and six subagents, aimy-business-analyst, aimy-ux, aimy-ai-flows, aimy-design-system, aimy-ui and aimy-reviewer, with the team's rules and a write-up of each AiMY product. They take a request to a brief, flows, a build with AiMY UI and a review. Installs into the project's .claude folder.",
+      "files": [
+        {
+          "path": "starter/.claude/agents/aimy-ai-flows.md",
+          "type": "registry:file",
+          "target": "~/.claude/agents/aimy-ai-flows.md"
+        },
+        {
+          "path": "starter/.claude/agents/aimy-business-analyst.md",
+          "type": "registry:file",
+          "target": "~/.claude/agents/aimy-business-analyst.md"
+        },
+        {
+          "path": "starter/.claude/agents/aimy-design-system.md",
+          "type": "registry:file",
+          "target": "~/.claude/agents/aimy-design-system.md"
+        },
+        {
+          "path": "starter/.claude/agents/aimy-reviewer.md",
+          "type": "registry:file",
+          "target": "~/.claude/agents/aimy-reviewer.md"
+        },
+        {
+          "path": "starter/.claude/agents/aimy-ui.md",
+          "type": "registry:file",
+          "target": "~/.claude/agents/aimy-ui.md"
+        },
+        {
+          "path": "starter/.claude/agents/aimy-ux.md",
+          "type": "registry:file",
+          "target": "~/.claude/agents/aimy-ux.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-team/context/01_AiMY_Ecosystem_Overview.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-team/context/01_AiMY_Ecosystem_Overview.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-team/context/03_Product_AiMY_Connect.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-team/context/03_Product_AiMY_Connect.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-team/context/04_Product_AiMY_Knowledge.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-team/context/04_Product_AiMY_Knowledge.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-team/context/05_Product_AiMY_Talent.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-team/context/05_Product_AiMY_Talent.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-team/context/06_Product_AiMY_Sales.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-team/context/06_Product_AiMY_Sales.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-team/context/07_Product_AiMY_QA.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-team/context/07_Product_AiMY_QA.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-team/rules.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-team/rules.md"
+        },
+        {
+          "path": "starter/.claude/skills/aimy-team/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/aimy-team/SKILL.md"
+        }
+      ]
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "title": "cn() class helper",

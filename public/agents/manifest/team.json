@@ -1,0 +1,16 @@
+{
+  "name": "team",
+  "title": "AiMY team",
+  "group": "Setup",
+  "kind": "item",
+  "description": "The AiMY design team for Claude Code: the /aimy-team skill (the Chief of Staff, who plans, briefs and routes fixes) and six subagents, aimy-business-analyst, aimy-ux, aimy-ai-flows, aimy-design-system, aimy-ui and aimy-reviewer, with the team's rules and a write-up of each AiMY product. They take a request to a brief, flows, a build with AiMY UI and a review. Installs into the project's .claude folder.",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/team.json",
+  "exports": [],
+  "examples": [
+    "# The AiMY design team for Claude Code (the /aimy-team skill and six subagents), into this project's .claude folder:\nnpx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/team.json"
+  ],
+  "do": [],
+  "dont": [],
+  "synonyms": [],
+  "dependsOn": []
+}

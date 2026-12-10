@@ -475,6 +475,42 @@ for (const k of SKILLS)
   }
 }
 
+// The AiMY team: the /aimy-team skill (the Chief of Staff) and its six Claude Code subagents, from agents/team.
+// Both starters carry them in .claude, the site serves them under /team, and the team item installs them into
+// any project (npx shadcn add @aimy/team). Subagents are Claude Code's, so they go in .claude only.
+{
+  const walk = (dir) =>
+    readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]
+    )
+  const team = [
+    ...walk("agents/team/agents").map((src) => ({ src, dest: `.claude/agents/${path.basename(src)}` })),
+    ...walk("agents/team/skill").map((src) => ({ src, dest: `.claude/skills/aimy-team/${src.slice("agents/team/skill/".length)}` })),
+  ].sort((a, b) => a.dest.localeCompare(b.dest))
+  for (const { src, dest } of team) {
+    const text = read(src)
+    for (const s of STARTERS) out[`${s}/${dest}`] = text
+    out[`public/team/${dest.slice(".claude/".length)}`] = text
+  }
+  const files = team.map(({ dest }) => ({ path: `starter/${dest}`, type: "registry:file", target: `~/${dest}` }))
+  let item = registry.items.find((i) => i.name === "team")
+  if (!item) {
+    item = {
+      name: "team",
+      type: "registry:item",
+      title: "AiMY team",
+      description:
+        "The AiMY design team for Claude Code: the /aimy-team skill (the Chief of Staff, who plans, briefs and routes fixes) and six subagents, aimy-business-analyst, aimy-ux, aimy-ai-flows, aimy-design-system, aimy-ui and aimy-reviewer, with the team's rules and a write-up of each AiMY product. They take a request to a brief, flows, a build with AiMY UI and a review. Installs into the project's .claude folder.",
+      files: [],
+    }
+    registry.items.splice(registry.items.findIndex((i) => i.name === "init") + 1, 0, item)
+  }
+  if (JSON.stringify(item.files) !== JSON.stringify(files)) {
+    item.files = files
+    out["registry.json"] = JSON.stringify(registry, null, 2) + "\n"
+  }
+}
+
 const check = process.argv.includes("--check")
 let stale = 0
 for (const [p, text] of Object.entries(out)) {
