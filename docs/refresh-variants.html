@@ -129,7 +129,22 @@
   .pp [data-slot="checkbox"][data-state="unchecked"] { border-color: var(--control-edge); }
   /* Navigation: a quiet blue ground, strong words, a blue icon; no gradient, no glowing edge. */
   .pp .snav-tabs > ul { box-shadow: none; }
-  .pp .snav-tab::before { background: rgba(48,94,219,0.10); box-shadow: none; }
+  /* The current page: a neutral card with a quiet blue edge, not a blue wash, so the state's amber never sits on blue. */
+  .pp .snav-tab::before { background: rgba(48,94,219,0.04); box-shadow: inset 0 0 0 1px rgba(48,94,219,0.32); }
+  :root[data-theme="dark"] .pp .snav-tab::before { background: rgba(48,94,219,0.12); box-shadow: inset 0 0 0 1px rgba(145,182,255,0.30); }
+  /* Its state as a status: an amber dot and plain words. One ink for the sentence. */
+  .pp .snav-read-state { display: flex; align-items: center; gap: 8px; color: var(--ink-primary); font-weight: 600; }
+  .pp .snav-read-state::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--warn); }
+  .pp .snav-read-state[data-tone="err"]::before { background: var(--err); }
+  .pp .snav-read-state[data-tone="ok"]::before { background: var(--ok); }
+  .pp .snav-read-text { color: var(--ink-secondary); }
+  .pp .snav-read-text b, .pp .snav-read-val { color: var(--ink-primary); }
+  /* Its action: an 8px ghost button, like the others. */
+  .pp .snav-read-act { border-radius: var(--r-md); border-color: var(--control-edge); background: var(--card-bg); color: var(--ink-primary); }
+  .pp .snav-read-act:hover { background: rgba(48,94,219,0.06); color: var(--ink-primary); }
+  .pp .snav-read-pill { border-radius: var(--r-sm); }
+  /* Violet means AiMY; the current tab's count is navigation, so it takes the link blue. */
+  .pp [data-slot="tab"][data-state="active"] > span:not(.sr-only) { color: var(--text-link); }
   .pp .snav-tab.is-on .snav-tab-name { color: var(--ink-primary); }
   .pp .snav-tab.is-on .snav-tab-icon { color: var(--text-link); }
   .pp .snav-section.is-current { background: rgba(48,94,219,0.08); border-color: var(--card-border); }
