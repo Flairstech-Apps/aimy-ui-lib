@@ -106,7 +106,7 @@
   .sky-dots { background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.4px); background-size: 18px 18px; background-position: right -1px top 7px; }
   .sky-rings ellipse { stroke: var(--ring); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .sky { --dot: rgba(178,196,255,0.30); --ring: rgba(178,196,255,0.16); }
-  :root[data-theme="light"] .sky { --dot: rgba(37,55,92,0.20); --ring: rgba(48,94,219,0.14); }
+  :root[data-theme="light"] .sky { --dot: rgba(37,55,92,0.20); --ring: rgba(var(--brand-rgb),0.14); }
   /* Moving lights: four soft lights drifting slowly through the top of the page on their own paths,
      transform only, masked to fade before the content; still under reduced motion. */
   .sky-lights { position: absolute; inset: 0 0 auto; height: min(520px, 85%);
@@ -150,22 +150,28 @@
   .pp [data-slot="tag"][data-tone="err"] { --dot: var(--err); color: var(--err-text) !important; font-weight: 600; }
   /* Chips stay capsules; selected reads in link blue. */
   .pp [data-slot="chip"] { border-color: var(--card-border); background: transparent; color: var(--ink-secondary); }
-  .pp [data-slot="chip"][aria-pressed="true"] { border-color: rgba(48,94,219,0.45); background: rgba(48,94,219,0.10); color: var(--text-link); }
+  .pp [data-slot="chip"][aria-pressed="true"] { border-color: rgba(var(--brand-rgb),0.45); background: rgba(var(--brand-rgb),0.10); color: var(--text-link); }
   /* Segmented: 8px outside, 6px inside. */
   .pp [data-slot="segmented"] { border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--control-edge); }
   .pp [data-slot="segmented"] > .rounded-pill, .pp [data-slot="segmented"] [role="radio"] { border-radius: 6px; }
-  .pp [data-slot="segmented"] .t-tabs-pill { background: rgba(48,94,219,0.12); box-shadow: none; }
+  .pp [data-slot="segmented"] .t-tabs-pill { background: rgba(var(--brand-rgb),0.12); box-shadow: none; }
   /* Fields: an edge that reads as a control. */
   .pp [data-slot="input"] { border-color: var(--field-edge); }
   .pp [data-slot="input"]:hover, .pp [data-slot="search-field"]:hover, .pp [data-slot="select"]:hover, .pp [data-slot="button"][data-variant="ghost"]:hover, .pp .snav-read-act:hover { border-color: var(--edge-hover); }
   .pp [data-slot="search-field"] { border-radius: var(--r-md); border-color: var(--field-edge); }
   .pp [data-slot="checkbox"] { border-radius: 4px; }
+  /* When the system asks for more contrast, fields firm up to 3.5:1, so an empty one is easy to find. Buttons stay soft: their labels identify them. */
+  @media (prefers-contrast: more) {
+    :root[data-theme="light"] .pp { --field-edge: #7F889D; --edge-hover: #5D6782; }
+    :root[data-theme="dark"] .pp { --field-edge: #6B7791; --edge-hover: #8C97B4; }
+    .pp [data-slot="checkbox"][data-state="unchecked"] { border-color: var(--field-edge); }
+  }
   .pp [data-slot="checkbox"][data-state="unchecked"] { border-color: var(--edge-hover); }
   /* Navigation: a quiet blue ground, strong words, a blue icon; no gradient, no glowing edge. */
   .pp .snav-tabs > ul { box-shadow: none; }
   /* The current page: a neutral card with a quiet blue edge, not a blue wash, so the state's amber never sits on blue. */
-  .pp .snav-tab::before { background: rgba(48,94,219,0.04); box-shadow: inset 0 0 0 1px rgba(48,94,219,0.32); }
-  :root[data-theme="dark"] .pp .snav-tab::before { background: rgba(48,94,219,0.12); box-shadow: inset 0 0 0 1px rgba(145,182,255,0.30); }
+  .pp .snav-tab::before { background: rgba(var(--brand-rgb),0.04); box-shadow: inset 0 0 0 1px rgba(var(--brand-rgb),0.32); }
+  :root[data-theme="dark"] .pp .snav-tab::before { background: rgba(var(--brand-rgb),0.12); box-shadow: inset 0 0 0 1px rgba(145,182,255,0.30); }
   /* Its state as a status: an amber dot and plain words. One ink for the sentence. */
   .pp .snav-read-state { display: flex; align-items: center; gap: 8px; color: var(--ink-primary); font-weight: 600; }
   .pp .snav-read-state::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--warn); }
@@ -175,15 +181,15 @@
   .pp .snav-read-text b, .pp .snav-read-val { color: var(--ink-primary); }
   /* Its action: an 8px ghost button, like the others. */
   .pp .snav-read-act { border-radius: var(--r-md); border-color: var(--control-edge); background: var(--card-bg); color: var(--ink-primary); }
-  .pp .snav-read-act:hover { background: rgba(48,94,219,0.06); color: var(--ink-primary); }
+  .pp .snav-read-act:hover { background: rgba(var(--brand-rgb),0.06); color: var(--ink-primary); }
   .pp .snav-read-pill { border-radius: var(--r-sm); }
   /* Violet means AiMY; the current tab's count is navigation, so it takes the link blue. */
   .pp [data-slot="tab"][data-state="active"] > span:not(.sr-only) { color: var(--text-link); }
   .pp .snav-tab.is-on .snav-tab-name { color: var(--ink-primary); }
   .pp .snav-tab.is-on .snav-tab-icon { color: var(--text-link); }
-  .pp .snav-section.is-current { background: rgba(48,94,219,0.08); border-color: var(--card-border); }
+  .pp .snav-section.is-current { background: rgba(var(--brand-rgb),0.08); border-color: var(--card-border); }
   .pp .topnav-tabs-inner { border-color: var(--card-border); }
-  .pp .topnav-tab[aria-current="page"] { color: var(--ink-primary); background: rgba(48,94,219,0.12); }
+  .pp .topnav-tab[aria-current="page"] { color: var(--ink-primary); background: rgba(var(--brand-rgb),0.12); }
   .pp .app-topnav [data-slot="theme-toggle"] { border-color: var(--control-edge); }
   /* Table: one surface, hairline rows. */
   .pp .dt { border: 1px solid var(--card-border); border-radius: var(--r-xl); background: var(--card-bg); overflow: hidden; }
@@ -191,7 +197,7 @@
   .pp .set2-run { border-radius: 0; background: transparent; }
   .pp .set2-run:not(.set2-run-hd) { border-top: 1px solid var(--card-border); }
   .pp .set2-run-hd { padding-top: 0.75rem; }
-  .pp .set2-run[data-selected] { background: rgba(48,94,219,0.08); }
+  .pp .set2-run[data-selected] { background: rgba(var(--brand-rgb),0.08); }
   /* Sentence case: no uppercase, letter-spaced labels. */
   .pp .set2-th, .pp .set2-th-l, .pp .uppercase, .pp .snav-read-state { text-transform: none; letter-spacing: 0; }
   .pp .tracking-wide, .pp .tracking-wider { letter-spacing: 0; }
@@ -200,7 +206,7 @@
   :root[data-theme="light"] .pp {
     --body-bg: #F8F9FD; --ambient-body: #F8F9FD; --card-bg: #FFFFFF; --card-bg-raised: #FFFFFF; --panel-bg: #FFFFFF; --surface-float: #FFFFFF;
     --card-border: #25375C22; --card-border-hover: #25375C40;
-    --text-strong: #192137; --ink-primary: #192137; --ink-secondary: #404B62; --ink-muted: #606D84;
+    --text-strong: #192137; --ink-primary: #192137; --ink-secondary: #404B62; --ink-muted: #404B62;
     --brand: #305EDB; --brand-hover: #244FC2; --brand-rgb: 48,94,219; --brand-dim: rgba(48,94,219,0.10); --brand-glow: rgba(48,94,219,0.18);
     --text-link: #255BD6; --accent-text: #6640CA; --ink-action: #6640CA;
     --control-edge: rgba(37,55,92,0.20); --field-edge: rgba(37,55,92,0.26); --edge-hover: rgba(37,55,92,0.42); --pop-shadow: 0 8px 28px rgba(25,33,55,0.10);
@@ -210,8 +216,8 @@
   :root[data-theme="dark"] .pp {
     --body-bg: #0B101A; --ambient-body: #0B101A; --card-bg: #192231; --card-bg-raised: #192231; --panel-bg: #192231; --surface-float: #192231;
     --card-border: #ADC4FA26; --card-border-hover: #ADC4FA40;
-    --text-strong: #F2F5FF; --ink-primary: #F2F5FF; --ink-secondary: #C6CFE1; --ink-muted: #A3AFC8;
-    --brand: #305EDB; --brand-hover: #244FC2; --brand-rgb: 48,94,219; --brand-dim: rgba(48,94,219,0.15); --brand-glow: rgba(48,94,219,0.25);
+    --text-strong: #F2F5FF; --ink-primary: #F2F5FF; --ink-secondary: #C6CFE1; --ink-muted: #C6CFE1;
+    --brand: #3B68E8; --brand-hover: #305EDB; --brand-rgb: 59,104,232; --brand-dim: rgba(59,104,232,0.15); --brand-glow: rgba(59,104,232,0.25);
     --text-link: #91B6FF; --accent-text: #C4A6FF; --ink-action: #C4A6FF;
     --control-edge: rgba(173,196,250,0.20); --field-edge: rgba(173,196,250,0.26); --edge-hover: rgba(173,196,250,0.42); --pop-shadow: 0 10px 32px rgba(0,0,0,0.28);
     --ambient-1: radial-gradient(ellipse at center, rgba(74,156,255,0.16) 0%, rgba(74,156,255,0.06) 30%, transparent 60%);
@@ -224,8 +230,8 @@
   /* Select: corners like the buttons; the menu a solid panel with one soft shadow. */
   .pp [data-slot="select"] { border-radius: var(--r-md); border-color: var(--field-edge); }
   .pp .menu-demo { border-radius: var(--r-xl); border-color: var(--card-border); background: var(--panel-bg); box-shadow: var(--pop-shadow); }
-  .pp .menu-demo [role="option"][data-highlighted] { background: rgba(48,94,219,0.06); color: var(--ink-primary); }
-  .pp .menu-demo [role="option"][data-state="checked"] { background: rgba(48,94,219,0.10); color: var(--text-link); }
+  .pp .menu-demo [role="option"][data-highlighted] { background: rgba(var(--brand-rgb),0.06); color: var(--ink-primary); }
+  .pp .menu-demo [role="option"][data-state="checked"] { background: rgba(var(--brand-rgb),0.10); color: var(--text-link); }
   .pp .menu-demo [role="option"][data-state="checked"]::before { background: var(--text-link); }
   /* Card: no inset shine, no hover shadow; the edge does the work. */
   .pp [data-slot="card"] { box-shadow: none !important; }
@@ -282,8 +288,8 @@
       <ul>
         <li><b>Ground and surfaces:</b> page <code>#F8F9FD</code> / <code>#0B101A</code>, cards and panels <code>#FFFFFF</code> / <code>#192231</code>, quieter card edges.</li>
         <li><b>Ink:</b> strong <code>#192137</code> / <code>#F2F5FF</code>, secondary <code>#404B62</code> / <code>#C6CFE1</code>; links <code>#255BD6</code> / <code>#91B6FF</code>; AiMY violet <code>#6640CA</code> / <code>#C4A6FF</code>.</li>
-        <li><b>Action blue:</b> <code>#305EDB</code> in both themes, hover <code>#244FC2</code>, white words at 5.6:1.</li>
-        <li><b>Corners:</b> text buttons and select triggers 8px; menus 12px; avatars, chips and the composer stay round.</li>
+        <li><b>Action blue:</b> <code>#305EDB</code> in light (hover <code>#244FC2</code>), <code>#3B68E8</code> in dark (hover <code>#305EDB</code>); white words 5.6:1 and 4.85:1.</li>
+        <li><b>Shapes mean something:</b> round marks where you are or AiMY (the product nav, the composer, filter chips, avatars); 8px marks what you do (buttons, fields, select); menus 12px.</li>
         <li><b>Depth:</b> no shine or hover shadow on cards; one soft shadow on menus, the composer and Peek.</li>
         <li><b>Statuses:</b> a dot and plain words instead of coloured capsules; warnings and failures keep colour in the words. Chips stay capsules, selected in link blue.</li>
         <li><b>Navigation:</b> the current page is a quiet blue ground with strong words; no violet gradient or glowing edge. The product switcher keeps its round capsule.</li>
@@ -293,12 +299,12 @@
       </ul>
     </div>
     <div>
-      <h2>Open questions</h2>
+      <h2>Decided (14 Dec)</h2>
       <ul>
-        <li><b>Pills to 8px</b> is the change people will notice most, and it reaches every product that uses the library (Unified, the homepage, login, Origin). Go?</li>
-        <li><b>Muted ink.</b> The brief uses <code>--ink-muted</code> for timestamps and metadata. It passes contrast, but your rule is no muted text. Keep metadata in secondary ink instead?</li>
-        <li><b>Subtle edges.</b> Buttons and fields now have a quiet edge (20–26%) that firms up on hover; the focus ring is unchanged. That is softer than the 3:1 a field’s outline needs to be found by everyone (WCAG 1.4.11). Keep it this soft, or firm the fields only?</li>
-        <li><b>One blue in both themes</b> makes the dark primary a little duller than today’s <code>#3369FF</code>. OK?</li>
+        <li><b>8px for actions, round for place and AiMY.</b> Ships as its own minor release with a What’s new note; Knowledge isn’t on the library yet, so its 1536 view is untouched.</li>
+        <li><b>No muted ink.</b> Timestamps and metadata use secondary ink; the hierarchy comes from size and weight.</li>
+        <li><b>Soft edges by default.</b> Fields firm up to 3.5:1 when the system’s “increase contrast” setting is on (light <code>#7F889D</code>, dark <code>#6B7791</code>). By default, field edges stay under WCAG AA’s 3:1.</li>
+        <li><b>Two blues.</b> Light keeps <code>#305EDB</code> (white words 5.6:1); dark uses <code>#3B68E8</code> (white words 4.85:1, 3.3:1 against a dark card, where <code>#305EDB</code> was 2.85:1).</li>
       </ul>
     </div>
   </div>
