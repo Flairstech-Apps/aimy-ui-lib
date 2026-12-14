@@ -238,6 +238,34 @@
   .frame.pp .aimy-float-send { background: #6740CC; box-shadow: none; }
   .frame.pp .aimy-float-send:hover { background: #5B37B8; box-shadow: none; transform: none; }
   .frame.pp .is-generating .aimy-float-send { background: rgba(103,64,204,0.22); }
+  /* The working beam in the new palette: blue, violet and the moon-peach, no mint or teal. Same motion. */
+  .frame.pp .beam {
+    --beam-blobs:
+      radial-gradient(ellipse 130px 30px at 16% -8%, rgb(139,79,244), transparent),
+      radial-gradient(ellipse 104px 26px at 41% -5%, rgb(74,156,255), transparent),
+      radial-gradient(ellipse 84px 26px at 87% -4%, rgb(106,91,245), transparent),
+      radial-gradient(ellipse 30px 42px at 1% 60%, rgb(120,170,255), transparent),
+      radial-gradient(ellipse 28px 40px at 100% 32%, rgb(236,200,214), transparent),
+      radial-gradient(ellipse 168px 28px at 68% 104%, rgb(74,156,255), transparent),
+      radial-gradient(ellipse 96px 24px at 31% 104%, rgb(168,120,255), transparent);
+  }
+  /* Light mode: the same hues, softer, so the beam reads as a glow on white, not neon. */
+  :root[data-theme="light"] .frame.pp .beam {
+    --beam-blobs:
+      radial-gradient(ellipse 130px 30px at 16% -8%, rgb(160,130,240), transparent),
+      radial-gradient(ellipse 104px 26px at 41% -5%, rgb(120,160,240), transparent),
+      radial-gradient(ellipse 84px 26px at 87% -4%, rgb(170,150,240), transparent),
+      radial-gradient(ellipse 30px 42px at 1% 60%, rgb(150,180,245), transparent),
+      radial-gradient(ellipse 28px 40px at 100% 32%, rgb(240,200,215), transparent),
+      radial-gradient(ellipse 168px 28px at 68% 104%, rgb(130,165,240), transparent),
+      radial-gradient(ellipse 96px 24px at 31% 104%, rgb(185,160,245), transparent);
+  }
+  :root[data-theme="light"] .frame.pp .beam::before { opacity: 0.45; }
+  :root[data-theme="light"] .frame.pp .beam::after { opacity: 0.4; }
+  :root[data-theme="light"] .frame.pp .beam > i { opacity: 0.25; }
+  /* The library swings the hue ±30°, which turns blue into cyan; ±10° keeps it in the palette. */
+  .frame.pp .is-generating > .beam::before, .frame.pp .is-generating > .beam::after { animation-name: beam-hue-soft; }
+  @keyframes beam-hue-soft { 0%, 100% { filter: hue-rotate(-10deg) brightness(1.15) saturate(1.05); } 50% { filter: hue-rotate(10deg) brightness(1.15) saturate(1.05); } }
   .frame.pp .aimy-peek-card { background: var(--panel-bg); border-color: var(--card-border); box-shadow: var(--pop-shadow); }
   .frame.pp .aimy-peek-body { color: var(--ink-secondary); }
   .frame.pp .aimy-peek-body b { color: var(--ink-primary); }
