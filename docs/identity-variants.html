@@ -211,31 +211,50 @@
   @keyframes pulse { 0% { opacity: 0.3; } 35% { opacity: 1; } 100% { opacity: 0.6; } }
   @media (prefers-reduced-motion: reduce) { .fb .lights > i, .fb .sky-lines { animation: none !important; } }
 
-  .az { position: relative; z-index: 1; padding: 32px 40px 28px; }
-  .az::after { content: ""; position: absolute; left: 40px; right: 40px; bottom: 0; height: 1px; background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.55), rgba(var(--brand-rgb), 0.35) 45%, var(--w07)); }
-  .az-status { display: flex; align-items: center; gap: 12px; min-height: 40px; margin: 0 0 14px; font-size: 14px; font-weight: 600; color: var(--accent-text); }
+  .az { position: relative; z-index: 1; padding: 32px 40px 24px; }
+  .az-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 24px; margin: 0 0 10px; font-size: 13px; font-weight: 500; color: var(--accent-text); }
+  .az-status .az-tile { width: 22px; height: 22px; background: none; border: 0; }
+  .az-status .az-tile .mk { width: 18px; height: 18px; }
+  .az-status .az-tile .think { width: 22px; height: 22px; }
+  .az-status .az-tile .ok { width: 16px; height: 16px; }
+  .az-when { color: var(--ink-secondary); font-weight: 400; }
+  .az-when::before { content: "· "; }
   .az-status .t-think { text-align: start; }
   .fb[data-state="done"] .az-status { color: var(--ok-text); }
   .az-tile { position: relative; width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--aimy-tile); border: 1px solid var(--aimy-tile-edge); }
   .az-tile > * { grid-area: 1 / 1; transition: opacity var(--t-base, 200ms) var(--ease-out, ease); }
   .az-tile .mk { width: 22px; height: 22px; }
   .az-tile .think { width: 26px; height: 26px; opacity: 0; }
-  .az-tile .orb { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 64px; height: 64px; opacity: 0; pointer-events: none; }
   .az-tile .ok { width: 20px; height: 20px; color: var(--ok-text); opacity: 0; stroke-width: 2.5; }
-  .fb[data-state="working"] .az-tile .think, .fb[data-state="speaking"] .az-tile .orb, .fb[data-state="done"] .az-tile .ok { opacity: 1; }
-  .fb[data-state="working"] .az-tile .mk, .fb[data-state="speaking"] .az-tile .mk, .fb[data-state="done"] .az-tile .mk { opacity: 0; }
-  .fb[data-state="speaking"] .az-tile { background: transparent; border-color: transparent; }
-  .fb-h { margin: 0 0 8px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
-  .fb-lede { margin: 0 0 20px; max-width: 64ch; font-size: 16px; line-height: 1.6; }
-  .fb-steps { display: none; margin: 0 0 20px; padding: 0; list-style: none; gap: 8px; font-size: 14px; }
+  .fb[data-state="working"] .az-tile .think, .fb[data-state="done"] .az-tile .ok { opacity: 1; }
+  .fb[data-state="working"] .az-tile .mk, .fb[data-state="done"] .az-tile .mk { opacity: 0; }
+  /* Listen: the orb beside AiMY's words, still until you press Listen, then it speaks. */
+  .az { container: az / inline-size; }
+  .az-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: start; }
+  .az-orb { display: grid; justify-items: center; gap: 4px; }
+  .az-orb canvas { width: 152px; height: 152px; }
+  .listen { min-width: 9.5rem; }
+  .fb[data-state="speaking"] .listen { color: var(--accent-text); }
+  @container az (max-width: 600px) {
+    .az-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .az-orb { grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 12px; }
+    .az-orb canvas { width: 72px; height: 72px; }
+  }
+  @container az (max-width: 440px) { .az-when { flex-basis: 100%; } .az-when::before { content: none; } }
+  .fb-h { margin: 0 0 12px; font-size: 38px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; }
+  .fb-lede { margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.7; color: var(--ink-secondary); }
+  .fb-steps { display: none; margin: 16px 0 0; padding: 0; list-style: none; gap: 8px; font-size: 14px; }
   .fb[data-state="working"] .fb-steps { display: grid; }
   .fb-steps li { display: flex; align-items: center; gap: 10px; }
   .fb-steps .i { width: 16px; height: 16px; }
   .fb-steps .is-done .i { color: var(--ok-text); }
   .fb-steps .is-now { color: var(--accent-text); font-weight: 500; }
 
-  .wz { position: relative; z-index: 1; padding: 24px 40px 24px; }
-  .wz-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 16px; }
+  .wz { position: relative; z-index: 1; padding: 0 40px 24px; }
+  .wz-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid var(--w07); }
+  .wz-head .btns { margin-inline-start: auto; }
+  .wz-tools { display: flex; margin: 0 0 16px; }
+  .wz-tools .find { margin-inline-start: auto; }
   .wz-head h4 { margin: 0; font-size: 17px; font-weight: 600; }
   .wz-head .find { margin-inline-start: auto; }
 
@@ -295,8 +314,8 @@
   /* Agent review B */
   .rec { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr); }
   .rec .az { padding-top: 28px; }
-  .rec .az::after { display: none; }
   .rec .wz { border-inline-end: 1px solid var(--w07); padding-top: 28px; }
+  .rec .fb-h { font-size: 26px; letter-spacing: -0.02em; }
   .rec-h { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
   .rec-sub { margin: 2px 0 16px; font-size: 14px; color: var(--ink-secondary); }
   .prop { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; gap: 6px 16px; align-items: start; padding: 14px 0; border-top: 1px solid var(--w07); }
@@ -320,12 +339,11 @@
   .formula .o { padding-bottom: 2px; font-size: 17px; color: var(--ink-secondary); }
   .f-say { margin: 0 0 20px; font-size: 14px; line-height: 1.55; }
   .f-h { margin: 0 0 10px; font-size: 14px; font-weight: 600; }
-  @container (max-width: 860px) { .rec { grid-template-columns: 1fr; } .rec .az { order: -1; } .rec .wz { border-inline-end: 0; } .rec .az::after { display: block; } }
+  @container (max-width: 860px) { .rec { grid-template-columns: 1fr; } .rec .az { order: -1; } .rec .wz { border-inline-end: 0; } }
   @container (max-width: 640px) {
     .az, .wz { padding-inline: 16px; }
-    .az::after { left: 16px; right: 16px; }
     .ask { padding-inline: 16px; }
-    .fb-h { font-size: 26px; }
+    .fb-h { font-size: 30px; }
     .fb-grid { grid-template-columns: 1fr; }
     .prop { grid-template-columns: 1fr auto; }
     .prop-l { grid-column: 1 / -1; }
@@ -365,14 +383,13 @@
       <h2>What B takes from each</h2>
       <ul>
         <li><b>Astra:</b> neutral work surfaces, 8px controls, sentence case, the evidence beside the claim, one primary action per moment.</li>
-        <li><b>You:</b> Poppins everywhere; the composer with its beam, thinking mark and stop; the orb; Astra’s sky behind the whole page (the washes and the wave lines), in the library’s colours; the library’s own peek; cards and inline actions instead of tables, forms and modals.</li>
+        <li><b>You:</b> Poppins everywhere; the composer with its beam, thinking mark and stop; the orb with Listen to brief; Astra’s sky behind the whole page (the washes and the wave lines), in the library’s colours; the library’s own peek; cards and inline actions instead of tables, forms and modals.</li>
         <li><b>Me:</b> the sky shows AiMY’s state (still when it rests, brighter, more saturated and drifting while it works, breathing while it speaks, one pulse when it needs you); AiMY’s handwriting on any value it set, until someone keeps it; the decision as the heading; each thing said once; JetBrains Mono for times and figures; numbers with what they mean.</li>
       </ul>
     </div>
     <div>
       <h2>Open questions</h2>
       <ul>
-        <li>The hairline under AiMY’s part of the page (violet into blue): keep it as the edge of AiMY’s voice, or let the lights alone do that?</li>
         <li>Handwriting marks clear when someone presses Keep. Should they also clear on their own, say after a day untouched?</li>
         <li>Does the greeting go everywhere, or stay on the home Stage only, with the decision as the heading on product pages?</li>
         <li>Pilot B in Unified and design-origin first, so Knowledge’s 1536 view stays byte-identical until we’re sure?</li>
@@ -408,7 +425,7 @@
     <div class="pv-var">
       <div class="pv-var-head"><span class="pv-var-key">B</span><h3 class="pv-var-name">Combined</h3></div>
       <div class="pv-notes">
-        <div class="good"><h4>What changed</h4><ul><li>The heading is the decision; the reason and the 2 left out are said once, with one Undo.</li><li>Cards stay, quieter: the order AiMY chose is its handwriting on each card (click it for the reason, Keep or Undo).</li><li>“Call 4 of 6” counts against the campaign’s limit, so it says how many tries are left.</li><li>Times in mono; status in words and colour.</li></ul></div>
+        <div class="good"><h4>What changed</h4><ul><li>Astra’s hierarchy: a small line on top (AiMY’s state, then the date), the decision as the big heading, the reason under it, the orb with Listen to brief beside it. The actions sit with the list they act on.</li><li>The reason and the 2 left out are said once, with one Undo.</li><li>Cards stay, quieter: the order AiMY chose is its handwriting on each card (click it for the reason, Keep or Undo).</li><li>“Call 4 of 6” counts against the campaign’s limit, so it says how many tries are left.</li><li>Times in mono; status in words and colour.</li><li>Listen to brief stays, with the orb beside AiMY’s words: still until you press it, then it speaks and the sky breathes.</li></ul></div>
         <div class="weak"><h4>Still open</h4><ul><li>Two cards a row instead of three: easier to read, but you see fewer at once.</li></ul></div>
       </div>
       <div class="frame fb" data-screen="sales" data-state="idle"></div>
@@ -599,7 +616,7 @@ function composer(placeholder) {
     <button type="button" class="cmp-clip" aria-label="Attach a file">${ic("paperclip")}</button>
     <button type="button" class="aimy-float-send" aria-label="Voice">${ic("audio", "vx-i-voice")}<span class="vx-i-stop aimy-stop-square" aria-hidden="true"></span></button></div>`
 }
-const status = (s) => `<div class="az-status"><span class="az-tile">${mark()}<canvas class="think" aria-hidden="true"></canvas><canvas class="orb" aria-hidden="true"></canvas>${ic("check", "ok")}</span><span class="az-words" role="status"></span></div>`
+const status = (when) => `<div class="az-status"><span class="az-tile">${mark()}<canvas class="think" aria-hidden="true"></canvas>${ic("check", "ok")}</span><span class="az-words" role="status"></span>${when ? `<span class="az-when">${when}</span>` : ""}</div>`
 /* The peek: the library's Peek (registry/aimy/ui/peek.tsx), answered, as static markup. */
 function peek(text, acts) {
   return `<div class="aimy-peek"><div class="aimy-peek-card"><div class="aimy-peek-lip"><button type="button" class="aimy-peek-grip" aria-expanded="true" aria-label="Put this answer away"><span class="aimy-peek-grip-bar" aria-hidden="true"></span></button><button type="button" class="aimy-peek-x" aria-label="Dismiss this answer">${ic("x")}</button></div>
@@ -608,6 +625,8 @@ function peek(text, acts) {
 /* The sky's wave lines, as Astra drew them: 25 strands, the first 13 brand, the rest accent. */
 const SKY = `<svg class="sky-lines" viewBox="0 0 1000 320" preserveAspectRatio="none" fill="none" aria-hidden="true">${Array.from({ length: 25 }, (_, i) => `<path class="${i < 13 ? "b" : "v"}" d="M-30 ${150 + i * 4} C300 ${35 + i * 3} 400 ${400 - i * 9} 660 ${160 + i * 2} S910 ${70 + i * 6} 1100 ${185 - i * 3}"/>`).join("")}</svg>`
 const sky = (b) => `<div class="lights">${SKY}${b ? "<i></i>" : ""}</div>`
+/* Listen: Astra's orb and "Listen to brief", in B. */
+const listen = (label) => `<div class="az-orb"><canvas class="orb-b" aria-hidden="true"></canvas><button type="button" class="btn btn-quiet btn-sm listen" data-label="${label}">${ic("headphones")}<span>${label}</span></button></div>`
 /* Handwriting: what AiMY set, with its reason, Keep and Undo. */
 let hwN = 0
 function hw(label, title, reason, from) {
@@ -646,12 +665,13 @@ function salesB() {
     <div>${hw(p.why, p.whyT, p.whyR, p.whyF)}</div>
     <div class="fb-card-foot"><span class="tries num">Call ${p.tries} of 6${p.tries === 5 ? " · <b style='color:var(--warn-text);font-weight:600'>last before the limit</b>" : ""}</span><button type="button" class="btn btn-sec btn-sm">${ic("phone")}Call</button></div></div>`).join("")
   return `${sky(true)}${topbar("Sales", SALES_TABS, 0, "ES")}
-    <section class="az" aria-label="AiMY">${status()}
+    <section class="az" aria-label="AiMY"><div class="az-grid"><div>${status("Monday, December 14 · 12:37 PM Cairo")}
       <h4 class="fb-h">Call Ruby Gray first</h4>
-      <ul class="fb-steps"><li class="is-done">${ic("circleCheck")}Read your call log for 46 contacts</li><li class="is-done">${ic("circleCheck")}Checked 46 office hours</li><li class="is-now">${ic("circle")}Putting the 4 in order</li></ul>
       <p class="fb-lede">Her office in Dhaka closes in 23 minutes. I queued the 4 who didn’t answer last time and left out 2 who met you this week.</p>
-      <div class="btns"><button type="button" class="btn btn-brand" data-toast="Run started|Ruby Gray first, 3 to follow">${ic("phone")}Start run · 4</button><button type="button" class="btn btn-sec">Show the 2 I left out</button><button type="button" class="btn btn-quiet" data-toast="Queue undone|Back to your own order">${ic("undo")}Undo</button></div></section>
-    <section class="wz" aria-label="Contacts"><div class="wz-head"><h4>Support directors · Logistics</h4><span class="find">${ic("search")}Find a contact…</span></div><div class="fb-grid">${cards}</div></section>
+      <ul class="fb-steps"><li class="is-done">${ic("circleCheck")}Read your call log for 46 contacts</li><li class="is-done">${ic("circleCheck")}Checked 46 office hours</li><li class="is-now">${ic("circle")}Putting the 4 in order</li></ul>
+      </div>${listen("Listen to brief")}</div></section>
+    <section class="wz" aria-label="Contacts"><div class="wz-head"><h4>Support directors · Logistics</h4><div class="btns"><button type="button" class="btn btn-quiet" data-toast="Queue undone|Back to your own order">${ic("undo")}Undo</button><button type="button" class="btn btn-sec">Show the 2 I left out</button><button type="button" class="btn btn-brand" data-toast="Run started|Ruby Gray first, 3 to follow">${ic("phone")}Start run · 4</button></div></div>
+      <div class="wz-tools"><span class="find">${ic("search")}Find a contact…</span></div><div class="fb-grid">${cards}</div></section>
     <div class="cmp-wrap">${composer("Change the order, or ask why…")}</div>`
 }
 
@@ -670,13 +690,13 @@ function knowA() {
 function knowB() {
   return `${sky(true)}${topbar("Knowledge", K_TABS, 0, "NA")}
     <div class="ask"><span class="av">NA</span><div><small>You asked at <span class="mono">09:14</span></small><p>What’s the refund window for annual plans in the EU?</p></div></div>
-    <section class="az" aria-label="AiMY">${status()}
+    <section class="az" aria-label="AiMY"><div class="az-grid"><div>${status()}
       <h4 class="fb-h">30 days from payment, for a full refund</h4>
       <ul class="fb-steps"><li class="is-done">${ic("circleCheck")}Searched 1,240 documents</li><li class="is-done">${ic("circleCheck")}Read the 3 that answer it</li><li class="is-now">${ic("circle")}Checking where they disagree</li></ul>
       <div class="doc"><p>Customers on an annual plan in the EU can cancel within 30 days of paying and get all of it <span class="nb">back<button type="button" class="cite" data-src="1" aria-label="Source 1">1</button>.</span> After 30 days they keep access until the year ends, with no <span class="nb">refund<button type="button" class="cite" data-src="1" aria-label="Source 1">1</button><button type="button" class="cite" data-src="3" aria-label="Source 3">3</button>.</span></p></div>
       <div class="clash">${ic("alert")}<div><b>Two sources disagree</b><p>The refunds help <span class="nb">page<button type="button" class="cite" data-src="2" aria-label="Source 2">2</button></span> says 14 days. The EU terms Legal signed in March 2025 say 30, so I went with those.</p>
         <button type="button" class="btn btn-sec btn-sm" data-toast="Asked Hana|To update the refunds help page">Ask Hana to update the help page</button></div></div>
-    </section>
+    </div>${listen("Listen to the answer")}</div></section>
     <section class="wz" aria-label="Sources"><div class="wz-head"><h4>Sources I used</h4></div>
       <div class="src" data-n="1"><span class="src-n">1</span><div class="src-t"><b>EU subscription terms</b><span>Legal · PDF · signed March 2025</span></div><span class="src-s" style="color:var(--ok-text)">Checked <span class="mono">3</span> days ago</span><button type="button" class="btn btn-quiet btn-sm">Open</button></div>
       <div class="src" data-n="2"><span class="src-n">2</span><div class="src-t"><b>Refunds help page</b><span>Support · web page · Hana Adel</span></div><span class="src-s">${hw("<b>Out of date</b> · 14 months unchanged", "Why I marked it out of date", "It says 14 days. The signed EU terms from March 2025 say 30, and the page hasn’t changed since October 2025.", "From the page history and source 1.")}</span><button type="button" class="btn btn-quiet btn-sm">Open</button></div>
@@ -708,14 +728,14 @@ function agentB() {
       <span class="quote"><span class="mono">${c.when} · ${c.src}</span><span>${c.q}</span></span></div>`).join("")
   return `${sky(true)}${topbar("Sales", A_TABS, 2, "NA")}<div class="rec">
     <section class="wz" aria-label="Acme Corporation"><h4 class="rec-h">Acme Corporation</h4><p class="rec-sub">Opportunity · Owner Nour Ali · Source Referral</p>${rows}</section>
-    <section class="az" aria-label="AiMY">${status()}
+    <section class="az" aria-label="AiMY"><div class="az-grid"><div>${status()}
       <h4 class="fb-h" style="font-size:24px">3 changes from Monday’s call</h4>
       <ul class="fb-steps"><li class="is-done">${ic("circleCheck")}Read Monday’s call transcript</li><li class="is-done">${ic("circleCheck")}Read Tuesday’s follow-up email</li><li class="is-now">${ic("circle")}Comparing with the deal</li></ul>
       <p class="f-say">Each change shows the line it came from. Skip any you don’t want.</p>
       <p class="f-h">What it does to this quarter</p>
       <div class="formula num"><span class="q"><span>Forecast now</span><span>$1,082,000</span></span><span class="o">+</span><span class="q"><span>This deal’s rise</span><span class="rise">$6,500</span></span><span class="o">=</span><span class="q"><span>New forecast</span><span class="newf">$1,088,500</span></span></div>
       <p class="f-say">That leaves <b class="gap">$111,500</b> to find for the $1,200,000 target Sara set.</p>
-      <div class="btns"><button type="button" class="btn btn-brand apply">Apply 3 changes</button><button type="button" class="btn btn-quiet skip-all">Skip all</button></div></section></div>
+      <div class="btns"><button type="button" class="btn btn-brand apply">Apply 3 changes</button><button type="button" class="btn btn-quiet skip-all">Skip all</button></div></div>${listen("Listen to the changes")}</div></section></div>
     <div class="cmp-wrap">${composer("Ask about Acme, or change a value…")}</div>`
 }
 
@@ -736,10 +756,13 @@ function setState(frame, s) {
   words.innerHTML = s === "working" ? `<span class="t-think"><span class="t-think-sizer" aria-hidden="true">${w}</span><span class="t-think-text" data-text="${w}">${w}</span></span>` : w
   for (const bar of frame.querySelectorAll(".aimy-float-bar")) bar.classList.toggle("is-generating", s === "working")
   for (const b of frame.querySelectorAll(".aimy-float-send")) b.setAttribute("aria-label", s === "working" ? "Stop" : "Voice")
-  const orb = frame.querySelector(".az-tile .orb")
+  const orb = frame.querySelector(".orb-b")
   let silk = silks.get(orb)
   if (!silk) { silk = makeSilk(orb, "speaking"); silks.set(orb, silk) }
-  s === "speaking" ? silk.start() : silk.stop()
+  if (s === "speaking") silk.start()
+  else { silk.stop(); requestAnimationFrame(() => silk.redraw()) }
+  const lb = frame.querySelector(".listen")
+  lb.innerHTML = s === "speaking" ? `${ic("x")}<span>Stop listening</span>` : `${ic("headphones")}<span>${lb.dataset.label}</span>`
 }
 let thinkT0 = performance.now()
 function thinkLoop(now) {
@@ -803,6 +826,8 @@ document.addEventListener("click", (e) => {
   if (k) { const on = k.getAttribute("aria-pressed") !== "true"; k.setAttribute("aria-pressed", String(on)); k.innerHTML = on ? `${ic("check")}Keep` : `${ic("x")}Skip`; k.closest(".prop").classList.toggle("is-skip", !on); recount(k.closest(".frame")); return }
   const sk = e.target.closest(".skip-all")
   if (sk) { const f = sk.closest(".frame"); for (const b of f.querySelectorAll(".keep")) { b.setAttribute("aria-pressed", "false"); b.innerHTML = `${ic("x")}Skip`; b.closest(".prop").classList.add("is-skip") } recount(f); toast("All 3 skipped", "Nothing changed on the deal", () => { for (const b of f.querySelectorAll(".keep")) { b.setAttribute("aria-pressed", "true"); b.innerHTML = `${ic("check")}Keep`; b.closest(".prop").classList.remove("is-skip") } recount(f) }); return }
+  const li = e.target.closest(".listen")
+  if (li) { const f = li.closest(".frame"); if (f.dataset.state === "speaking") setState(f, f.dataset.prev || "idle"); else { f.dataset.prev = f.dataset.state; setState(f, "speaking") } li.focus(); return }
   const ap = e.target.closest(".apply")
   if (ap) { const f = ap.closest(".frame"), n = f.querySelectorAll('.keep[aria-pressed="true"]').length; if (!n) return; const before = f.dataset.state; setState(f, "done"); toast(`${n} change${n > 1 ? "s" : ""} applied`, "Marked until you keep them", () => setState(f, before)) }
 })
