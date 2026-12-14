@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Identity variants</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../package/tokens/aimy.css" />
+<link rel="stylesheet" href="../package/tokens/motion.css" />
+<link rel="stylesheet" href="../package/tokens/transitions.css" />
+<link rel="stylesheet" href="../package/tokens/ai.css" />
+<style>
+  html, body { margin: 0; }
+  body { font-family: var(--font-sans); color: var(--ink-primary); background: var(--body-bg); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  button { font-family: inherit; }
+  .i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mk { flex: none; display: block; }
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .mono { font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+  .num { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  /* ── The exploration page ── */
+  .pv-page { max-width: 1200px; margin: 0 auto; padding: 40px 24px 160px; }
+  .pv-h1 { margin: 0 0 10px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+  .pv-say { margin: 0 0 16px; max-width: 76ch; font-size: 15px; line-height: 1.6; color: var(--ink-secondary); }
+  .pv-say b { color: var(--ink-primary); font-weight: 600; }
+  .pv-view { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; margin: 24px 0 8px; }
+  .pv-view h2 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+  .pv-view ul, .pv-notes ul { margin: 0; padding-inline-start: 18px; font-size: 14px; line-height: 1.6; color: var(--ink-secondary); }
+  .pv-view li + li, .pv-notes li + li { margin-top: 4px; }
+  .pv-view b, .pv-notes b { color: var(--ink-primary); font-weight: 600; }
+  @media (max-width: 760px) { .pv-view { grid-template-columns: 1fr; } }
+
+  .bar { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin: 24px -24px 0; padding: 10px 24px; background: color-mix(in srgb, var(--body-bg) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--w07); }
+  .bar-g { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  @media (max-width: 760px) { .bar { position: static; } .bar-end { margin-inline-start: 0; } }
+  .bar-l { font-size: 13px; font-weight: 500; color: var(--ink-secondary); }
+  .bar a { display: inline-flex; align-items: center; height: 32px; padding: 0 8px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--text-link); text-decoration: none; }
+  .bar a:hover { background: var(--w06); }
+  .bar-end { margin-inline-start: auto; }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 10px; background: var(--w06); }
+  .seg button { height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--ink-secondary); font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color var(--t-fast, 150ms) var(--ease-out, ease), color var(--t-fast, 150ms) var(--ease-out, ease); }
+  .seg button:hover { color: var(--ink-primary); }
+  .seg button[aria-pressed="true"] { background: var(--card-bg-raised); color: var(--ink-primary); box-shadow: var(--shadow-sm); }
+
+  .screen { margin-top: 56px; scroll-margin-top: 80px; }
+  .screen-h { margin: 0 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .pv-var { margin-top: 32px; }
+  .pv-var-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 8px; }
+  .pv-var-key { font-size: 15px; font-weight: 600; color: var(--accent-text); }
+  .pv-var-name { margin: 0; font-size: 18px; font-weight: 600; }
+  .pv-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; margin: 0 0 14px; }
+  .pv-notes h4 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+  .pv-notes .good h4 { color: var(--ok-text); }
+  .pv-notes .weak h4 { color: var(--warn-text); }
+  @media (max-width: 760px) { .pv-notes { grid-template-columns: 1fr; } }
+
+  /* ── A mock app window ── */
+  .frame { position: relative; isolation: isolate; overflow: hidden; container-type: inline-size; border-radius: 16px; border: 1px solid var(--card-border); background: var(--ambient-body); }
+  .lights { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .lights::before, .lights::after { content: ""; position: absolute; transition: opacity 700ms var(--ease-out, ease), transform 1200ms var(--ease-out, ease); }
+  .lights::before { top: 30%; left: 50%; width: 1300px; height: 1050px; translate: -50% -50%; background: var(--ambient-1); }
+  .lights::after { bottom: -20%; right: -10%; width: 750px; height: 650px; background: var(--ambient-2); }
+
+  .top { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; min-height: 56px; padding: 0 24px; border-bottom: 1px solid var(--w07); }
+  .lock { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+  .lock .mk { width: 26px; height: 26px; }
+  .lock span { font-weight: 400; }
+  .nav { display: flex; gap: 2px; }
+  .nav a { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 10px; font-size: 14px; font-weight: 500; color: var(--ink-secondary); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .nav a[aria-current] { color: var(--ink-primary); border-bottom-color: var(--brand); }
+  .top-end { margin-inline-start: auto; display: flex; align-items: center; gap: 4px; }
+  .ib { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--ink-secondary); cursor: pointer; }
+  .ib:hover { background: var(--w06); color: var(--ink-primary); }
+  .av { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; font-size: 12px; font-weight: 600; background: var(--w07); color: var(--ink-primary); }
+  .av.lg { width: 40px; height: 40px; font-size: 13px; }
+  @container (max-width: 700px) {
+    .top { padding: 0 16px; }
+    .nav { order: 3; width: 100%; overflow-x: auto; border-top: 1px solid var(--w07); }
+    .nav a { height: 44px; }
+  }
+
+  /* Buttons: 8px rectangles (both variants); the composer is the capsule. */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--ink-primary); font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color var(--t-fast, 150ms) var(--ease-out, ease), border-color var(--t-fast, 150ms) var(--ease-out, ease), transform 100ms var(--ease-out, ease); }
+  .btn:active { transform: scale(0.97); }
+  .btn-brand { background: var(--brand); color: var(--on-brand); }
+  .btn-brand:hover { background: var(--brand-hover); }
+  .btn-sec { background: var(--card-bg); border-color: var(--card-border); }
+  .btn-sec:hover { border-color: var(--card-border-hover, var(--w14)); }
+  .btn-quiet { color: var(--ink-secondary); }
+  .btn-quiet:hover { background: var(--w06); color: var(--ink-primary); }
+  .btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
+  .btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+  /* The composer: the library's own (ai.css), with its send/voice/stop faces in one cell. */
+  .cmp-wrap { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; padding: 8px 24px 24px; }
+  .cmp-wrap .aimy-float-bar { max-width: 760px; min-width: 0; }
+  .aimy-float-input { width: 0; }
+  .aimy-float-input { font-size: 15px; height: 36px; }
+  .cmp-clip { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ink-secondary); cursor: pointer; }
+  .cmp-clip:hover { color: var(--ink-primary); background: var(--w06); }
+  .aimy-float-send { display: grid; place-items: center; }
+  .aimy-float-send > * { grid-area: 1 / 1; }
+  .aimy-float-send .i { width: 16px; height: 16px; }
+  .aimy-float-send > .vx-i-voice { transition: opacity var(--t-base, 200ms) ease-in-out, transform var(--t-base, 200ms) ease-in-out, filter var(--t-base, 200ms) ease-in-out; }
+  .sugs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .sug { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 9999px; border: 1px solid var(--card-border); background: var(--glass-bg); color: var(--ink-primary); font-size: 13px; font-weight: 500; cursor: pointer; }
+  .sug .i { width: 14px; height: 14px; color: var(--ink-secondary); }
+
+  /* ── A: Astra's direction as built ── */
+  .fa-body { position: relative; z-index: 1; padding: 32px 40px 8px; }
+  .fa-hero { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 24px; align-items: start; }
+  .fa-date { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 13px; color: var(--ink-secondary); }
+  .fa-date .i { width: 15px; height: 15px; }
+  .fa-hi { margin: 0 0 12px; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+  .fa-hi span { color: var(--text-link); }
+  .fa-kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 13px; color: var(--ink-secondary); }
+  .fa-title { margin: 0 0 12px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+  .fa-lede { margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.7; color: var(--ink-secondary); }
+  .fa-lede a { color: var(--text-link); }
+  .fa-orb { display: grid; justify-items: center; gap: 4px; }
+  .fa-orb canvas { width: 168px; height: 168px; }
+  .fa-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 24px 0 14px; padding-top: 24px; border-top: 1px solid var(--w07); }
+  .fa-head h4 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 19px; font-weight: 600; }
+  .fa-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 8px 8px 14px; border-radius: 10px; background: var(--w06); font-size: 13px; }
+  .fa-banner .mk { width: 18px; height: 18px; }
+  .fa-banner b { font-weight: 500; color: var(--accent-text); }
+  .fa-banner span { color: var(--ink-secondary); }
+  .fa-banner .btn { margin-inline-start: auto; }
+  .fa-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 14px 0; }
+  .fa-tab { height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--ink-secondary); font-size: 13px; font-weight: 500; cursor: pointer; }
+  .fa-tab[aria-pressed="true"] { background: rgba(var(--brand-rgb), 0.1); color: var(--text-link); }
+  .find { display: flex; align-items: center; gap: 8px; height: 36px; width: 210px; margin-inline-start: auto; padding: 0 12px; border: 1px solid var(--card-border); border-radius: 8px; background: var(--card-bg); color: var(--ink-secondary); font-size: 13px; }
+  .fa-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .fa-card { display: grid; gap: 12px; padding: 16px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card-bg); }
+  .fa-card.is-on { border-color: rgba(var(--brand-rgb), 0.55); }
+  .fa-card-top { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-secondary); }
+  .fa-card-top .r { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; }
+  .fa-card-top .i { width: 14px; height: 14px; }
+  .ck { width: 18px; height: 18px; flex: none; display: grid; place-items: center; border-radius: 4px; border: 1.5px solid var(--w20); }
+  .ck.on { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+  .ck .i { width: 12px; height: 12px; stroke-width: 3; }
+  .who { display: flex; align-items: center; gap: 12px; }
+  .who b { display: block; font-size: 16px; font-weight: 600; }
+  .who span { display: block; font-size: 13px; color: var(--ink-secondary); }
+  .co b { display: block; font-size: 14px; font-weight: 500; }
+  .co span { display: block; font-size: 12px; color: var(--ink-secondary); }
+  .fa-last { margin: 0; font-size: 13px; line-height: 1.5; }
+  .fa-foot { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--w07); }
+  .fa-foot .st { font-size: 13px; font-weight: 500; }
+  .fa-foot .st::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-end: 6px; border-radius: 50%; background: currentColor; vertical-align: 2px; }
+  .fa-foot small { display: block; font-size: 12px; color: var(--ink-secondary); }
+  .fa-foot .btns { margin-inline-start: auto; }
+  .fa-peek { position: relative; z-index: 2; width: min(760px, 100%); margin: 0 auto; padding: 16px 18px; border-radius: 16px; background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-lg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .fa-peek p { margin: 0 0 6px; font-size: 13px; color: var(--ink-secondary); }
+  .fa-peek p + p { font-size: 15px; line-height: 1.55; color: var(--ink-primary); margin-bottom: 12px; }
+  .fa-proof { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--card-border); background: var(--card-bg); }
+  .fa-proof h5 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--ink-secondary); }
+  .fa-proof dl { margin: 0; }
+  .fa-proof div { padding: 10px 0; border-top: 1px solid var(--w07); }
+  .fa-proof dt { font-size: 12px; color: var(--ink-secondary); }
+  .fa-proof dd { display: flex; justify-content: space-between; gap: 12px; margin: 2px 0 0; font-size: 14px; font-weight: 500; }
+  .fa-proof a { display: flex; align-items: center; gap: 6px; min-height: 24px; margin-top: 10px; font-size: 13px; color: var(--accent-text); text-decoration: none; }
+  .fa-cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; margin-top: 8px; }
+  .fa-sec { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--w07); }
+  .fa-sec h4 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+  .fa-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+  .fa-steps li { display: flex; align-items: center; gap: 10px; }
+  .fa-steps .i { width: 16px; height: 16px; }
+  .fa-tbl { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0 12px; }
+  .fa-tbl th { text-align: start; font-size: 13px; font-weight: 500; color: var(--ink-secondary); padding: 0 12px 8px 0; }
+  .fa-tbl td { padding: 12px 12px 12px 0; border-top: 1px solid var(--w07); }
+  @container (max-width: 900px) { .fa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fa-cols { grid-template-columns: 1fr; } }
+  @container (max-width: 640px) {
+    .fa-body { padding: 24px 16px 8px; }
+    .fa-hero { grid-template-columns: 1fr; }
+    .fa-orb { justify-items: start; grid-template-columns: auto 1fr; align-items: center; }
+    .fa-orb canvas { width: 96px; height: 96px; }
+    .fa-hi { font-size: 32px; }
+    .fa-grid { grid-template-columns: 1fr; }
+    .find { width: 100%; }
+  }
+
+  /* ── B: the combined direction ── */
+  /* The lights are AiMY's presence: they rest, brighten and drift while it works, pulse once when it needs you, settle when it's done. */
+  .fb .lights > i { position: absolute; top: -30%; left: -10%; width: 90%; height: 110%; opacity: 0.3; background: radial-gradient(closest-side at 40% 45%, rgba(var(--brand-rgb), 0.32), rgba(var(--accent-rgb), 0.16) 55%, transparent); transition: opacity 700ms var(--ease-out, ease); }
+  [data-theme="light"] .fb .lights > i { background: radial-gradient(closest-side at 40% 45%, rgba(var(--brand-rgb), 0.16), rgba(var(--accent-rgb), 0.08) 55%, transparent); }
+  .fb[data-state="working"] .lights > i { opacity: 1; animation: drift 7s ease-in-out infinite alternate; }
+  .fb[data-state="working"] .lights::after { animation: drift2 9s ease-in-out infinite alternate; }
+  .fb[data-state="speaking"] .lights > i { opacity: 0.85; animation: breathe 2.4s ease-in-out infinite; }
+  .fb[data-state="needs"] .lights > i { opacity: 0.6; animation: pulse 1.6s var(--ease-out, ease) 1; }
+  .fb[data-state="done"] .lights > i { opacity: 0; }
+  .fb[data-state="done"] .lights::before, .fb[data-state="done"] .lights::after { opacity: 0.6; }
+  @keyframes drift { from { transform: translate(-4%, 2%) scale(1); } to { transform: translate(5%, -4%) scale(1.08); } }
+  @keyframes drift2 { from { transform: translate(0, 0); } to { transform: translate(-8%, -6%); } }
+  @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  @keyframes pulse { 0% { opacity: 0.3; } 35% { opacity: 1; } 100% { opacity: 0.6; } }
+  @media (prefers-reduced-motion: reduce) { .fb .lights > i, .fb .lights::after { animation: none !important; } }
+
+  .az { position: relative; z-index: 1; padding: 32px 40px 28px; }
+  .az::after { content: ""; position: absolute; left: 40px; right: 40px; bottom: 0; height: 1px; background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.55), rgba(var(--brand-rgb), 0.35) 45%, var(--w07)); }
+  .az-status { display: flex; align-items: center; gap: 12px; min-height: 40px; margin: 0 0 14px; font-size: 14px; font-weight: 600; color: var(--accent-text); }
+  .az-status .t-think { text-align: start; }
+  .fb[data-state="done"] .az-status { color: var(--ok-text); }
+  .az-tile { position: relative; width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--aimy-tile); border: 1px solid var(--aimy-tile-edge); }
+  .az-tile > * { grid-area: 1 / 1; transition: opacity var(--t-base, 200ms) var(--ease-out, ease); }
+  .az-tile .mk { width: 22px; height: 22px; }
+  .az-tile .think { width: 26px; height: 26px; opacity: 0; }
+  .az-tile .orb { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 64px; height: 64px; opacity: 0; pointer-events: none; }
+  .az-tile .ok { width: 20px; height: 20px; color: var(--ok-text); opacity: 0; stroke-width: 2.5; }
+  .fb[data-state="working"] .az-tile .think, .fb[data-state="speaking"] .az-tile .orb, .fb[data-state="done"] .az-tile .ok { opacity: 1; }
+  .fb[data-state="working"] .az-tile .mk, .fb[data-state="speaking"] .az-tile .mk, .fb[data-state="done"] .az-tile .mk { opacity: 0; }
+  .fb[data-state="speaking"] .az-tile { background: transparent; border-color: transparent; }
+  .fb-h { margin: 0 0 8px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+  .fb-lede { margin: 0 0 20px; max-width: 64ch; font-size: 16px; line-height: 1.6; }
+  .fb-steps { display: none; margin: 0 0 20px; padding: 0; list-style: none; gap: 8px; font-size: 14px; }
+  .fb[data-state="working"] .fb-steps { display: grid; }
+  .fb-steps li { display: flex; align-items: center; gap: 10px; }
+  .fb-steps .i { width: 16px; height: 16px; }
+  .fb-steps .is-done .i { color: var(--ok-text); }
+  .fb-steps .is-now { color: var(--accent-text); font-weight: 500; }
+
+  .wz { position: relative; z-index: 1; padding: 24px 40px 24px; }
+  .wz-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 16px; }
+  .wz-head h4 { margin: 0; font-size: 17px; font-weight: 600; }
+  .wz-head .find { margin-inline-start: auto; }
+
+  /* Sales B: cards stay (AiMY's form), quieter, AiMY's reason on each. */
+  .fb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .fb-card { display: grid; gap: 14px; align-content: start; padding: 18px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card-bg); }
+  .fb-card-top { display: flex; align-items: flex-start; gap: 12px; }
+  .fb-card-top .who b { line-height: 32px; }
+  .fb-card-top .pos { margin-block: 2px; }
+  .fb-card-top .who { flex: 1; min-width: 0; }
+  .pos { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 8px; background: rgba(var(--accent-rgb), 0.14); color: var(--accent-text); font-size: 13px; font-weight: 600; }
+  .when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 14px; }
+  .when .st { font-weight: 500; }
+  .fb-card-foot { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--w07); }
+  .fb-card-foot .tries { font-size: 13px; }
+  .fb-card-foot .btn { margin-inline-start: auto; }
+
+  /* AiMY's handwriting: a value AiMY set, marked until a person keeps it. */
+  .hw-wrap { position: relative; display: inline-block; max-width: 100%; }
+  .hw { display: inline-flex; align-items: flex-start; gap: 8px; max-width: 100%; min-height: 24px; padding: 2px 0; border: 0; background: none; color: var(--ink-primary); font-size: 14px; line-height: 1.45; text-align: start; cursor: pointer; }
+  .hw .mk { width: 14px; height: 14px; margin-top: 3px; }
+  .hw .hw-t { text-decoration: underline dotted rgba(var(--accent-rgb), 0.8); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  .hw .hw-t b { color: var(--accent-text); font-weight: 600; }
+  .hw.is-kept { cursor: default; }
+  .hw.is-kept .mk { display: none; }
+  .hw.is-kept .hw-t { text-decoration: none; }
+  .hw.is-kept .hw-t b { color: var(--ink-primary); }
+  .pop { position: absolute; z-index: 30; top: calc(100% + 8px); inset-inline-start: 0; width: 300px; max-width: calc(100cqw - 32px); padding: 14px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card-bg-raised); box-shadow: var(--shadow-lg); font-size: 13px; line-height: 1.5; }
+  .pop[hidden] { display: none; }
+  .pop h5 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+  .pop h5 .mk { width: 16px; height: 16px; }
+  .pop p { margin: 0 0 6px; }
+  .pop .from { color: var(--ink-secondary); }
+  .pop .btns { margin-top: 10px; }
+
+  /* Knowledge B */
+  .ask { display: flex; align-items: flex-start; gap: 12px; padding: 28px 40px 0; position: relative; z-index: 1; }
+  .ask small { display: block; font-size: 13px; color: var(--ink-secondary); }
+  .ask p { margin: 2px 0 0; font-size: 16px; font-weight: 500; }
+  .doc { max-width: 68ch; font-size: 16px; line-height: 1.7; }
+  .doc p { margin: 0 0 14px; }
+  .cite { display: inline-grid; place-items: center; min-width: 22px; height: 20px; margin: 0 2px; padding: 0 5px; border: 1px solid rgba(var(--brand-rgb), 0.4); border-radius: 6px; background: rgba(var(--brand-rgb), 0.1); color: var(--text-link); font-family: var(--font-mono); font-size: 12px; font-weight: 500; vertical-align: 2px; cursor: pointer; }
+  .nb { white-space: nowrap; }
+  .clash { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; max-width: 72ch; margin: 4px 0 20px; padding: 14px 16px; border-radius: 12px; background: var(--warn-bg); }
+  .clash .btn { height: auto; min-height: 32px; padding-block: 6px; white-space: normal; text-align: start; line-height: 1.35; }
+  .clash .i { width: 18px; height: 18px; margin-top: 2px; color: var(--warn-text); }
+  .clash b { display: block; font-size: 14px; font-weight: 600; color: var(--warn-text); }
+  .clash p { margin: 2px 0 10px; font-size: 14px; line-height: 1.55; }
+  .src { display: grid; grid-template-columns: 36px minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--w07); }
+  .src.is-hit { background: rgba(var(--brand-rgb), 0.06); }
+  .src-n { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--text-link); }
+  .src-t b { display: block; font-size: 15px; font-weight: 500; }
+  .src-t span { display: block; font-size: 13px; color: var(--ink-secondary); }
+  .src-s { font-size: 14px; }
+  @container (max-width: 700px) { .src { grid-template-columns: 28px minmax(0, 1fr); } .src-s, .src > .btn { grid-column: 2; justify-self: start; } }
+
+  /* Agent review B */
+  .rec { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr); }
+  .rec .az { padding-top: 28px; }
+  .rec .az::after { display: none; }
+  .rec .wz { border-inline-end: 1px solid var(--w07); padding-top: 28px; }
+  .rec-h { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .rec-sub { margin: 2px 0 16px; font-size: 14px; color: var(--ink-secondary); }
+  .prop { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; gap: 6px 16px; align-items: start; padding: 14px 0; border-top: 1px solid var(--w07); }
+  .prop-l { padding-top: 5px; font-size: 14px; color: var(--ink-secondary); }
+  .prop-v { font-size: 15px; font-weight: 500; }
+  .prop-v s { color: var(--ink-secondary); font-weight: 400; margin-inline-end: 8px; }
+  .prop-v { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 8px; }
+  .prop-v s { padding-top: 5px; margin: 0; line-height: 22px; }
+  .chg { display: inline-flex; align-items: flex-start; gap: 8px; }
+  .chg .arrow { padding-top: 5px; line-height: 22px; color: var(--ink-secondary); }
+  .prop-v .hw { font-size: 15px; line-height: 22px; padding-top: 5px; }
+  .quote { grid-column: 2 / -1; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.5; }
+  .quote .mono { color: var(--ink-secondary); font-size: 12px; }
+  .prop.is-skip .prop-v .hw, .prop.is-skip .quote { opacity: 1; }
+  .prop.is-skip .prop-v .hw-t { text-decoration: line-through; }
+  .keep[aria-pressed="true"] { color: var(--ok-text); border-color: rgba(var(--ok-rgb), 0.45); }
+  .formula { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 10px; margin: 0 0 6px; }
+  .formula .q { display: grid; gap: 2px; }
+  .formula .q span:first-child { font-size: 12px; color: var(--ink-secondary); }
+  .formula .q span:last-child { font-size: 17px; font-weight: 600; }
+  .formula .o { padding-bottom: 2px; font-size: 17px; color: var(--ink-secondary); }
+  .f-say { margin: 0 0 20px; font-size: 14px; line-height: 1.55; }
+  .f-h { margin: 0 0 10px; font-size: 14px; font-weight: 600; }
+  @container (max-width: 860px) { .rec { grid-template-columns: 1fr; } .rec .az { order: -1; } .rec .wz { border-inline-end: 0; } .rec .az::after { display: block; } }
+  @container (max-width: 640px) {
+    .az, .wz { padding-inline: 16px; }
+    .az::after { left: 16px; right: 16px; }
+    .ask { padding-inline: 16px; }
+    .fb-h { font-size: 26px; }
+    .fb-grid { grid-template-columns: 1fr; }
+    .prop { grid-template-columns: 1fr auto; }
+    .prop-l { grid-column: 1 / -1; }
+    .prop-v { grid-column: 1; }
+    .quote { grid-column: 1 / -1; }
+    .cmp-wrap { padding-inline: 12px; }
+  }
+
+  /* The toast: a receipt with Undo. */
+  .toast { position: fixed; z-index: 60; left: 50%; bottom: 24px; translate: -50% 0; display: flex; align-items: center; gap: 12px; width: min(380px, calc(100vw - 32px)); padding: 10px 10px 10px 12px; border-radius: 14px; border: 1px solid var(--card-border); background: var(--card-bg-raised); box-shadow: var(--shadow-xl, var(--shadow-lg)); transition: opacity var(--t-base, 200ms) var(--ease-out, ease), translate var(--t-base, 200ms) var(--ease-out, ease); }
+  .toast[hidden] { display: none; }
+  @starting-style { .toast { opacity: 0; translate: -50% 8px; } }
+  .toast .az-tile { width: 28px; height: 28px; border-radius: 8px; }
+  .toast .az-tile .mk { width: 16px; height: 16px; }
+  .toast-t { flex: 1; min-width: 0; }
+  .toast-t b { display: block; font-size: 14px; font-weight: 600; }
+  .toast-t span { display: block; font-size: 13px; }
+  .toast .btn { color: var(--accent-text); }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="mkg" cx="75.72" cy="73.83" fx="75.72" fy="73.83" r="70.54" gradientUnits="userSpaceOnUse">
+      <stop offset="0.26" stop-color="#8c4ff4" /><stop offset="0.36" stop-color="#8250f4" /><stop offset="0.51" stop-color="#6954f6" /><stop offset="0.7" stop-color="#3f5bf9" /><stop offset="0.92" stop-color="#0764fe" /><stop offset="0.95" stop-color="#0066ff" />
+    </radialGradient>
+    <symbol id="aimy-mark" viewBox="0 0 151.43 147.66"><path fill="url(#mkg)" d="m84.2,6.76c1.09-2.9,3.26-3.67,6.2-3.46,3.04.21,6.12-.04,9.17.09,3.09.13,4.19,1.99,2.72,4.73-2.8,5.23-5.69,10.4-8.64,15.54-.91,1.59-1.31,2.9-.3,4.69,1.09,1.94,1.68,4.16,2.47,6.27.56,1.48,1.14,2.9,3.1,2.84,2.03-.06,2.38-1.54,2.71-3.11,1.1-5.1,2.22-10.19,3.39-15.28.66-2.88,1.64-3.2,3.7-1.18,3.15,3.08,6.22,6.25,9.37,9.33,1.29,1.26,1.36,2.4.1,3.7-1.25,1.29-2.47,2.62-3.66,3.97-.61.69-1.13,1.49-.46,2.42.68.94,1.55.61,2.42.27,4.51-1.8,9.04-3.53,13.53-5.39,1.83-.76,3.32-.47,4.67.87,2.49,2.47,5.04,4.9,7.42,7.47,2.54,2.73,1.91,4.74-1.77,5.82-5.69,1.67-11.39,3.26-17.1,4.85-1.37.38-2.26.89-2.75,2.47-.76,2.47-2.02,4.8-3.1,7.17-.61,1.35-.72,2.59.51,3.68,1.25,1.11,2.44.75,3.68-.05,4.53-2.92,9.07-5.83,13.64-8.69,2.5-1.57,3.33-1.08,3.36,1.91.04,4.22-.08,8.45.05,12.67.07,2.39-.98,3.24-3.21,3.2-1.53-.03-3.06.06-4.59.14-1.02.06-2.06.26-2.2,1.52-.13,1.15.81,1.46,1.65,1.82,4.29,1.85,8.54,3.8,12.88,5.53,2.16.86,3.1,2.23,3.06,4.5-.06,3.33.02,6.65-.04,9.98-.08,3.82-1.88,4.89-5.2,3.07-5.2-2.84-10.38-5.72-15.53-8.66-1.34-.76-2.38-1.03-3.92-.2-2.28,1.22-4.82,1.95-7.26,2.86-1.4.53-2.29,1.38-2.17,3,.13,1.67,1.24,2.19,2.69,2.5,5.27,1.12,10.53,2.27,15.78,3.49,2.92.67,3.16,1.56,1.07,3.69-3.09,3.14-6.26,6.21-9.33,9.38-1.27,1.3-2.36,1.38-3.66.09-1.27-1.27-2.63-2.45-3.98-3.65-.69-.62-1.48-1.14-2.42-.5-.97.66-.64,1.53-.29,2.4,1.76,4.42,3.43,8.88,5.28,13.26.95,2.24.47,3.9-1.24,5.51-2.23,2.09-4.32,4.33-6.51,6.47-3.13,3.06-5.22,2.5-6.45-1.76-1.58-5.52-3.13-11.05-4.64-16.59-.4-1.48-1.02-2.39-2.66-2.9-2.39-.74-4.62-1.97-6.92-3.01-1.43-.65-2.78-.8-3.9.57-1.05,1.29-.54,2.46.25,3.69,2.88,4.45,5.73,8.92,8.55,13.41,1.65,2.62,1.17,3.48-1.98,3.52-4.14.05-8.28-.06-12.41.06-2.47.07-3.33-1.01-3.38-3.37-.04-1.94.39-3.96-.55-5.82-1.74-2.18-2.36-.35-2.92.91-1.76,3.94-3.56,7.87-5.08,11.9-1.11,2.96-2.92,4.25-6.1,4.03-2.77-.2-5.57-.01-8.36-.06-4.27-.07-5.4-1.95-3.37-5.63,2.74-4.95,5.49-9.9,8.31-14.8.9-1.56,1.33-2.86.29-4.67-1.15-2-1.75-4.32-2.56-6.51-.53-1.44-1.25-2.6-3.04-2.53-1.83.08-2.32,1.31-2.64,2.85-1.1,5.18-2.24,10.36-3.44,15.52-.67,2.88-1.65,3.17-3.72,1.13-3.08-3.02-6.08-6.14-9.19-9.14-1.49-1.44-1.54-2.68-.06-4.1,1.1-1.06,2.11-2.22,3.13-3.36.73-.81,1.57-1.72.72-2.83-.76-1-1.8-.44-2.72-.08-4.27,1.69-8.56,3.31-12.78,5.1-2.23.95-3.93.54-5.56-1.18-2.29-2.42-4.75-4.67-7.02-7.1-2.34-2.51-1.78-4.64,1.49-5.62,5.6-1.67,11.22-3.27,16.86-4.79,1.77-.48,2.96-1.11,3.53-3.1.67-2.31,1.91-4.45,2.9-6.66.65-1.44.72-2.79-.65-3.89-1.32-1.05-2.45-.47-3.67.32-4.36,2.84-8.76,5.65-13.17,8.41-2.76,1.73-3.71,1.23-3.74-1.95-.04-4.14.09-8.28-.03-12.41-.06-2.34.89-3.26,3.18-3.21,1.7.04,3.41-.17,5.12-.3.87-.06,1.62-.4,1.76-1.36.15-1-.58-1.41-1.36-1.75-4.37-1.89-8.7-3.87-13.12-5.63-2.25-.9-3.23-2.35-3.19-4.71.06-3.33-.07-6.66.04-9.98.12-3.56,2.07-4.64,5.2-2.93,5.13,2.79,10.23,5.62,15.3,8.52,1.5.86,2.72,1.22,4.44.29,2.12-1.15,4.5-1.81,6.77-2.67,1.47-.55,2.53-1.38,2.37-3.15-.15-1.68-1.35-2.16-2.76-2.46-5.19-1.13-10.37-2.25-15.55-3.44-2.86-.66-3.17-1.67-1.16-3.73,3.02-3.09,6.14-6.07,9.13-9.19,1.44-1.51,2.67-1.53,4.1-.06,1.07,1.09,2.21,2.12,3.36,3.12.8.7,1.66,1.64,2.81.74,1-.78.45-1.8.08-2.71-1.69-4.27-3.3-8.56-5.1-12.78-.97-2.26-.48-3.92,1.19-5.56,2.24-2.2,4.29-4.6,6.51-6.82,2.52-2.52,5.28-1.85,6.29,1.53,1.68,5.69,3.31,11.4,4.86,17.13.42,1.53,1.09,2.38,2.7,2.9,2.47.8,4.79,2.05,7.17,3.11,1.38.61,2.62.55,3.64-.69.98-1.19.61-2.32-.13-3.46-2.82-4.38-5.65-8.75-8.42-13.17-.58-.93-1.69-1.87-.93-3.15.68-1.15,1.94-.76,2.97-.77,4.13-.04,8.27.06,12.4-.03,2.07-.04,2.97.78,2.95,2.84-.01,1.71.14,3.41.26,5.12.07.94.34,1.85,1.47,1.96.98.1,1.41-.63,1.73-1.42,1.76-4.23,3.52-8.46,5.28-12.68Zm-22.36,61.41c-3.34,1.86-6.31,1.33-9.12-1.21-2.13-1.92-4.4-3.7-6.68-5.44-1.37-1.05-5.46-.12-5.88,1.48-.4,1.51,1.45,1.62,2.35,2.26,2.26,1.62,2.42,2.82.44,4.99-1.2,1.31-1.86,2.77-.81,4.36,1.07,1.61,2.68,2.01,4.5,1.25,1.66-.69,3.35-1.31,4.95-2.11,3.35-1.67,6.39-1.47,9.13,1.21,2.48,5.78.4,9.43-5.84,10.19-2.94.36-5.9.59-8.84.99-1.71.24-3.72,3.37-3.04,4.99.74,1.75,2.14.27,3.18.13,2.82-.39,3.74.25,3.89,3.17.09,1.76.6,3.29,2.48,3.69,2.06.43,3.44-.64,4.21-2.52.82-1.99,1.6-4,2.44-5.99,1.06-2.53,2.86-4.12,5.72-4.2,2.6-.07,4.55,1.12,5.68,3.4,1.22,2.48.87,4.87-.94,7.03-1.56,1.86-3.06,3.77-4.61,5.63-2.97,3.57-2.9,4.91.52,8.4.47-.79.92-1.56,1.38-2.32,1.77-2.93,2.86-3.11,5.4-.87,1.35,1.19,2.84,1.7,4.39.59,1.5-1.08,1.78-2.66,1.12-4.34-.89-2.26-1.96-4.45-2.77-6.73-1.32-3.73.56-7.35,4.17-8.3,3.57-.94,7.08,1.37,7.7,5.21.4,2.48.6,5,.8,7.5.41,4.94.97,5.53,5.99,5.97.04.05.08.11.13.14.01,0,.07-.05.11-.08-.09,0-.19,0-.28,0,.48-1.21-.26-2.26-.46-3.37-.48-2.69.29-3.75,2.95-3.8,1.88-.03,3.52-.5,3.93-2.51.45-2.19-.81-3.54-2.79-4.32-2.01-.78-4.01-1.57-5.99-2.42-2.45-1.05-3.89-2.93-3.98-5.6-.08-2.55,1.12-4.54,3.41-5.68,2.38-1.18,4.72-.92,6.82.76,1.9,1.51,3.77,3.05,5.64,4.6,3.87,3.21,4.66,3.2,8.75-.27-1.04-.61-2.07-1.14-3.02-1.79-2.24-1.53-2.4-2.82-.54-4.79,1.28-1.36,2.12-2.83.94-4.56-1.2-1.75-2.96-1.85-4.82-1.09-2.08.86-4.11,1.83-6.22,2.59-3.73,1.35-7.49-.5-8.38-4.02-.96-3.81,1.3-7.23,5.33-7.83,2.48-.37,5-.59,7.51-.78,4.75-.36,5.44-1.05,5.77-6.3-1.15.29-2.24.62-3.35.82-2.62.49-3.71-.35-3.78-3.03-.05-1.89-.52-3.49-2.57-3.85-2.07-.36-3.39.78-4.14,2.67-.83,2.09-1.62,4.2-2.57,6.23-1.68,3.6-5.57,4.91-8.76,3.05-3.36-1.96-4.18-6.1-1.75-9.32,1.57-2.08,3.27-4.06,4.93-6.07,2.94-3.56,2.89-4.57-.43-8.15-.08.02-.2.01-.23.06-.3.44-.6.89-.88,1.35-2.3,3.81-2.75,3.89-6.21,1.3-1.24-.93-2.61-1.34-3.97-.31-1.33,1.02-1.89,2.42-1.26,4.06.84,2.18,1.74,4.33,2.67,6.47,1.16,2.67.88,5.12-1.13,7.24-1.79,1.89-4.12,2.26-6.47,1.44-2.61-.91-3.96-2.91-4.18-5.72-.25-3.13-.61-6.26-1.01-9.38-.24-1.92-3.07-4.03-5.03-3.37-2.01.68-.22,2.24-.11,3.34.27,2.74-.36,3.64-3.35,3.81-1.79.1-3.25.69-3.58,2.6-.31,1.81.57,3.15,2.24,3.88,1.73.76,3.5,1.42,5.24,2.15,5.82,2.41,6.87,6.44,2.99,11.41Z" /></symbol>
+  </defs>
+</svg>
+
+<div class="pv-page">
+  <h1 class="pv-h1">AiMY identity: Astra’s direction, combined</h1>
+  <p class="pv-say">Astra’s three test screens, each drawn twice. <b>A</b> is Astra’s direction as he built it (the Sales and briefing demos of 14 Dec, after your notes). <b>B</b> is the combined one: his foundations, your keeps (Poppins, the composer with its thinking and loading states, the orb, the lights across the page, few tables, forms or modals) and the rules from my answer. The AiMY state control changes only the B frames: it shows the lights, the composer and the mark following what AiMY is doing.</p>
+
+  <div class="pv-view">
+    <div>
+      <h2>What B takes from each</h2>
+      <ul>
+        <li><b>Astra:</b> neutral work surfaces, 8px controls, sentence case, the evidence beside the claim, one primary action per moment.</li>
+        <li><b>You:</b> Poppins everywhere; the composer with its beam, thinking mark and stop; the orb; the lights behind the whole page; cards and inline actions instead of tables, forms and modals.</li>
+        <li><b>Me:</b> the lights show AiMY’s state (still when it rests, brighter and drifting while it works, one pulse when it needs you); AiMY’s handwriting on any value it set, until someone keeps it; the decision as the heading; each thing said once; JetBrains Mono for times and figures; numbers with what they mean.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Open questions</h2>
+      <ul>
+        <li>The hairline under AiMY’s part of the page (violet into blue): keep it as the edge of AiMY’s voice, or let the lights alone do that?</li>
+        <li>Handwriting marks clear when someone presses Keep. Should they also clear on their own, say after a day untouched?</li>
+        <li>Does the greeting go everywhere, or stay on the home Stage only, with the decision as the heading on product pages?</li>
+        <li>Pilot B in Unified and design-origin first, so Knowledge’s 1536 view stays byte-identical until we’re sure?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bar" role="region" aria-label="Page controls">
+    <div class="bar-g"><span class="bar-l">Screens</span><a href="#sales">Sales</a><a href="#knowledge">Knowledge</a><a href="#agent">Agent review</a></div>
+    <div class="bar-g"><span class="bar-l" id="state-l">AiMY state (B)</span>
+      <div class="seg" role="group" aria-labelledby="state-l" id="states">
+        <button type="button" data-s="idle" aria-pressed="true">Resting</button>
+        <button type="button" data-s="working" aria-pressed="false">Working</button>
+        <button type="button" data-s="speaking" aria-pressed="false">Speaking</button>
+        <button type="button" data-s="needs" aria-pressed="false">Needs you</button>
+        <button type="button" data-s="done" aria-pressed="false">Done</button>
+      </div>
+    </div>
+    <div class="bar-g bar-end"><button type="button" class="btn btn-sec btn-sm" id="theme"></button></div>
+  </div>
+
+  <section class="screen" id="sales">
+    <h2 class="screen-h">1. Sales: the BDR’s queue</h2>
+    <p class="pv-say">Tests density, hierarchy and the controls someone uses all day.</p>
+    <div class="pv-var">
+      <div class="pv-var-head"><span class="pv-var-key">A</span><h3 class="pv-var-name">Astra’s direction, as built</h3></div>
+      <div class="pv-notes">
+        <div class="good"><h4>Good</h4><ul><li>Calm and clear: one primary button, sentence case, no stripes or badges fighting.</li><li>AiMY explains its choice in a sentence a person would say.</li></ul></div>
+        <div class="weak"><h4>Weak</h4><ul><li>The greeting with the name in colour is the most common AI-product heading; the decision sits under it.</li><li>The same sentence appears twice (heading and peek) and Undo three times.</li><li>“4 touchpoints”, “Worked 0” and “All 46” are figures with nothing to act on.</li><li>The lights and orb never change, so they read as wallpaper.</li></ul></div>
+      </div>
+      <div class="frame fa" data-screen="sales"></div>
+    </div>
+    <div class="pv-var">
+      <div class="pv-var-head"><span class="pv-var-key">B</span><h3 class="pv-var-name">Combined</h3></div>
+      <div class="pv-notes">
+        <div class="good"><h4>What changed</h4><ul><li>The heading is the decision; the reason and the 2 left out are said once, with one Undo.</li><li>Cards stay, quieter: the order AiMY chose is its handwriting on each card (click it for the reason, Keep or Undo).</li><li>“Call 4 of 6” counts against the campaign’s limit, so it says how many tries are left.</li><li>Times in mono; status in words and colour.</li></ul></div>
+        <div class="weak"><h4>Still open</h4><ul><li>Two cards a row instead of three: easier to read, but you see fewer at once.</li></ul></div>
+      </div>
+      <div class="frame fb" data-screen="sales" data-state="idle"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="knowledge">
+    <h2 class="screen-h">2. Knowledge: a researched answer</h2>
+    <p class="pv-say">Tests reading, citations, sources that disagree, and the AI moments.</p>
+    <div class="pv-var">
+      <div class="pv-var-head"><span class="pv-var-key">A</span><h3 class="pv-var-name">Astra’s direction, as built</h3></div>
+      <div class="pv-notes">
+        <div class="good"><h4>Good</h4><ul><li>The answer reads as a document, with “How I connected this” beside it.</li><li>One primary action, and links inside the prose.</li></ul></div>
+        <div class="weak"><h4>Weak</h4><ul><li>“Evidence (2)” is behind a button; which claim comes from which source isn’t shown.</li><li>The disagreement between the two sources is in the side card, not in the answer.</li><li>Suggestion pills repeat what the buttons above already offer.</li></ul></div>
+      </div>
+      <div class="frame fa" data-screen="knowledge"></div>
+    </div>
+    <div class="pv-var">
+      <div class="pv-var-head"><span class="pv-var-key">B</span><h3 class="pv-var-name">Combined</h3></div>
+      <div class="pv-notes">
+        <div class="good"><h4>What changed</h4><ul><li>Each claim carries its source number; clicking one lights up the source below.</li><li>The disagreement is in the answer, in words, with the one-click fix beside it.</li><li>“Out of date” is AiMY’s judgement, so it is handwriting until someone keeps it.</li></ul></div>
+        <div class="weak"><h4>Still open</h4><ul><li>Sources as a list on the page, or folded under the answer until asked?</li></ul></div>
+      </div>
+      <div class="frame fb" data-screen="knowledge" data-state="idle"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="agent">
+    <h2 class="screen-h">3. Agent review: changes AiMY proposes</h2>
+    <p class="pv-say">Tests trust, progress, what a change does, and who stays in control.</p>
+    <div class="pv-var">
+      <div class="pv-var-head"><span class="pv-var-key">A</span><h3 class="pv-var-name">Astra’s direction, as written</h3></div>
+      <div class="pv-notes">
+        <div class="good"><h4>Good</h4><ul><li>Observable progress instead of a spinner.</li><li>Current next to proposed, so the change is plain.</li></ul></div>
+        <div class="weak"><h4>Weak</h4><ul><li>A table and an Edit that would open a form: the kind of screen AiMY avoids.</li><li>Dismiss has no Undo, and the evidence is one line for all three changes.</li><li>Nothing says what applying does to the quarter.</li></ul></div>
+      </div>
+      <div class="frame fa" data-screen="agent"></div>
+    </div>
+    <div class="pv-var">
+      <div class="pv-var-head"><span class="pv-var-key">B</span><h3 class="pv-var-name">Combined</h3></div>
+      <div class="pv-notes">
+        <div class="good"><h4>What changed</h4><ul><li>The changes sit on the record itself, each with the line it came from and its own Keep or Skip.</li><li>What applying does is an equation with the deal’s own figures, against the target Sara set.</li><li>Apply lands with a toast and Undo; values stay handwritten until someone keeps them.</li></ul></div>
+        <div class="weak"><h4>Still open</h4><ul><li>Should Skip ask why, to teach AiMY, or stay one click?</li></ul></div>
+      </div>
+      <div class="frame fb" data-screen="agent" data-state="idle"></div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="az-tile"><svg class="mk" viewBox="0 0 151.43 147.66" aria-hidden="true"><use href="#aimy-mark" /></svg></span>
+  <span class="toast-t"><b></b><span></span></span>
+  <button type="button" class="btn btn-quiet btn-sm">Undo</button>
+</div>
+
+<script>
+/* ── Icons (Lucide, verbatim) and the mark ── */
+const ICONS = {
+  phone: '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
+  paperclip: '<path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/>',
+  audio: '<path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>',
+  calendar: '<path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>',
+  search: '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  headphones: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  moon: '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
+  note: '<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/>',
+  book: '<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/>',
+  msg: '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/>',
+  corner: '<path d="m15 10 5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/>',
+  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  file: '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  mail: '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  list: '<path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>',
+  circle: '<circle cx="12" cy="12" r="10"/>',
+  circleCheck: '<circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/>',
+}
+const ic = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`
+const mark = (cls = "") => `<svg class="mk ${cls}" viewBox="0 0 151.43 147.66" aria-hidden="true"><use href="#aimy-mark"/></svg>`
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches
+
+/* ── The orb: Silk, ported from registry/aimy/ui/orb.tsx ── */
+const SILK_DARK = [[69, 211, 230], [64, 140, 255], [140, 110, 255]]
+const SILK_LIGHT = [[0, 120, 214], [0, 86, 230], [86, 58, 214]]
+function makeSilk(canvas, phase) {
+  const ctx = canvas.getContext("2d"), off = document.createElement("canvas"), octx = off.getContext("2d")
+  const TAU = Math.PI * 2, N = 40, P = 64
+  let w = 0, h = 0, dpr = 1, raf = 0, last = 0, t = 0, rot = 0, ph = 0, light = false
+  const breath = phase === "speaking" ? 1 : 0
+  const spin = phase === "speaking" ? 0.42 : 0.2, height = 0.86, amp = 0.045
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, a).toFixed(3)})`
+  function fit() {
+    dpr = Math.min(2, devicePixelRatio || 1)
+    const cw = Math.round(canvas.clientWidth * dpr), ch = Math.round(canvas.clientHeight * dpr)
+    if (cw && (cw !== w || ch !== h)) { w = canvas.width = off.width = cw; h = canvas.height = off.height = ch }
+    light = canvas.closest("[data-theme]")?.getAttribute("data-theme") === "light"
+  }
+  function draw(dt) {
+    t += dt; rot += dt * spin; ph += dt * (0.9 + spin * 1.4)
+    if (!w) return
+    const cx = w / 2, cy = h / 2, S = Math.min(w, h) * 0.44
+    const swell = breath * (0.5 - 0.5 * Math.cos(t * TAU / 2.4))
+    const H = S * height * (1 + swell * 0.04), A = S * (amp + swell * 0.065)
+    const pal = light ? SILK_LIGHT : SILK_DARK
+    octx.clearRect(0, 0, w, h)
+    octx.globalCompositeOperation = light ? "source-over" : "lighter"
+    for (let k = 0; k < N; k++) {
+      const th = (k / N) * TAU + rot, depth = (Math.cos(th) + 1) / 2, base = Math.sin(th) * H
+      const L = Math.sqrt(Math.max(S * S * 0.03, S * S - base * base))
+      const a = (0.06 + 0.72 * depth * depth) * (light ? 1.15 : 1)
+      const g = octx.createLinearGradient(cx - L, 0, cx + L, 0)
+      g.addColorStop(0, rgba(pal[0], 0)); g.addColorStop(0.26, rgba(pal[0], a * 0.8)); g.addColorStop(0.5, rgba(pal[1], a)); g.addColorStop(0.74, rgba(pal[2], a * 0.8)); g.addColorStop(1, rgba(pal[2], 0))
+      octx.beginPath()
+      for (let i = 0; i <= P; i++) {
+        const u = (i / P) * 2 - 1, env = Math.pow(Math.max(0, 1 - u * u), 0.8)
+        const wave = Math.sin(u * 3.1 + ph + k * 0.43) + 0.5 * Math.sin(u * 5.9 - ph * 1.27 + k * 0.91) + breath * 0.55 * Math.sin(Math.abs(u) * 5 - t * 2.6)
+        const x = cx + u * L, y = cy + base + env * wave * A * (0.55 + 0.45 * depth)
+        i ? octx.lineTo(x, y) : octx.moveTo(x, y)
+      }
+      octx.strokeStyle = g; octx.lineWidth = (0.4 + 1.1 * depth) * dpr; octx.stroke()
+    }
+    octx.globalCompositeOperation = "source-over"
+    ctx.clearRect(0, 0, w, h)
+    if (typeof ctx.filter === "string") {
+      ctx.globalCompositeOperation = light ? "source-over" : "lighter"; ctx.globalAlpha = light ? 0.35 : 0.85
+      ctx.filter = `blur(${7 * dpr}px)`; ctx.drawImage(off, 0, 0); ctx.filter = "none"; ctx.globalAlpha = 1
+    }
+    ctx.globalCompositeOperation = light ? "source-over" : "lighter"; ctx.drawImage(off, 0, 0); ctx.globalCompositeOperation = "source-over"
+  }
+  const loop = (now) => { const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; fit(); draw(dt); raf = requestAnimationFrame(loop) }
+  return {
+    start() { if (reduced()) { fit(); draw(0.5); return } if (!raf) { last = 0; raf = requestAnimationFrame(loop) } },
+    stop() { cancelAnimationFrame(raf); raf = 0 },
+    redraw() { fit(); draw(0) },
+  }
+}
+
+/* ── The think mark: ported from registry/aimy/ui/thinking.tsx ── */
+const MARK_D = document.querySelector("#aimy-mark path").getAttribute("d")
+const STOPS = [[0.26, "#8c4ff4"], [0.36, "#8250f4"], [0.51, "#6954f6"], [0.7, "#3f5bf9"], [0.92, "#0764fe"], [0.95, "#0066ff"]].map(([o, c]) => { const n = parseInt(c.slice(1), 16); return { o, c: [(n >> 16) & 255, (n >> 8) & 255, n & 255] } })
+function stopColour(o) { let p = STOPS[0]; if (o <= p.o) return p.c; for (const n of STOPS.slice(1)) { if (o <= n.o) { const t = (o - p.o) / (n.o - p.o || 1); return [0, 1, 2].map((k) => Math.round(p.c[k] + (n.c[k] - p.c[k]) * t)) } p = n } return p.c }
+let POINTS = null
+function sampleMark() {
+  if (POINTS) return POINTS
+  const cv = document.createElement("canvas"), ctx = cv.getContext("2d"), p2 = new Path2D(MARK_D), VW = 151.43, VH = 147.66
+  cv.width = 152; cv.height = 148
+  const pts = [], step = Math.sqrt((VW * VH) / (90 * 2.2))
+  for (let y = step / 2; y < VH; y += step) for (let x = step / 2; x < VW; x += step) {
+    const jx = x + (((x * 7 + y * 13) % 10) / 10 - 0.5) * step * 0.8, jy = y + (((x * 11 + y * 5) % 10) / 10 - 0.5) * step * 0.8
+    if (ctx.isPointInPath(p2, jx, jy)) { const c = stopColour(Math.hypot(jx - 75.72, jy - 73.83) / 70.54); pts.push({ x: jx / VW - 0.5, y: jy / VH - 0.5, c: `rgb(${c})` }) }
+  }
+  pts.forEach((p, i) => { const a = Math.atan2(p.y, p.x) + (i % 5) * 0.21, r = 0.34 + ((i * 37) % 11) / 55; p.ox = Math.cos(a) * r; p.oy = Math.sin(a) * r; p.sp = 0.6 + ((i * 17) % 7) / 10; p.sz = 0.7 + ((i * 23) % 5) / 8 })
+  return (POINTS = pts)
+}
+const ease3 = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+function thinkFrame(cv, ms) {
+  const ctx = cv.getContext("2d"), pts = sampleMark(), dpr = Math.min(devicePixelRatio || 1, 2), css = cv.clientWidth || 26
+  if (cv.width !== Math.round(css * dpr)) { cv.width = cv.height = Math.round(css * dpr) }
+  const S = cv.width, ph = ms % 2560
+  const mix = ph < 620 ? ease3(ph / 620) : ph < 1520 ? 1 : ph < 2140 ? 1 - ease3((ph - 1520) / 620) : 0
+  const spin = (ms / 2600) * Math.PI * 2
+  ctx.clearRect(0, 0, S, S)
+  for (const p of pts) {
+    const a = spin * p.sp, ox = p.ox * Math.cos(a) - p.oy * Math.sin(a), oy = p.ox * Math.sin(a) + p.oy * Math.cos(a)
+    ctx.globalAlpha = 0.45 + (1 - mix) * 0.55; ctx.fillStyle = p.c; ctx.beginPath()
+    ctx.arc((p.x + (ox - p.x) * mix) * S * 0.92 + S / 2, (p.y + (oy - p.y) * mix) * S * 0.92 + S / 2, Math.max(0.6, p.sz * (S / 26) * (1 - mix * 0.25)), 0, Math.PI * 2); ctx.fill()
+  }
+  ctx.globalAlpha = 1
+}
+
+/* ── Shared pieces ── */
+function topbar(product, tabs, on, who) {
+  return `<div class="top"><div class="lock">${mark()}AiMY${product ? ` <span>${product}</span>` : ""}</div>
+    <nav class="nav" aria-label="${product || "AiMY"}">${tabs.map(([n, t], i) => `<a href="#" ${i === on ? 'aria-current="page"' : ""}>${ic(n)}${t}</a>`).join("")}</nav>
+    <div class="top-end"><button type="button" class="ib" aria-label="Search">${ic("search")}</button><span class="av">${who}</span></div></div>`
+}
+function composer(placeholder) {
+  return `<div class="aimy-float-bar"><span class="beam" aria-hidden="true"><i></i></span>
+    <span class="aimy-float-icon">${mark()}</span>
+    <input class="aimy-float-input" placeholder="${placeholder}" aria-label="Ask AiMY" />
+    <button type="button" class="cmp-clip" aria-label="Attach a file">${ic("paperclip")}</button>
+    <button type="button" class="aimy-float-send" aria-label="Voice">${ic("audio", "vx-i-voice")}<span class="vx-i-stop aimy-stop-square" aria-hidden="true"></span></button></div>`
+}
+const sugs = (list) => `<div class="sugs">${list.map(([n, t]) => `<button type="button" class="sug">${ic(n)}${t}</button>`).join("")}</div>`
+const status = (s) => `<div class="az-status"><span class="az-tile">${mark()}<canvas class="think" aria-hidden="true"></canvas><canvas class="orb" aria-hidden="true"></canvas>${ic("check", "ok")}</span><span class="az-words" role="status"></span></div>`
+/* Handwriting: what AiMY set, with its reason, Keep and Undo. */
+let hwN = 0
+function hw(label, title, reason, from) {
+  const id = "hw" + ++hwN
+  return `<span class="hw-wrap"><button type="button" class="hw" aria-expanded="false" aria-controls="${id}">${mark()}<span class="hw-t">${label}</span></button>
+    <span class="pop" id="${id}" role="dialog" aria-label="${title}" hidden><h5>${mark()}${title}</h5><p>${reason}</p><p class="from">${from}</p>
+    <span class="btns"><button type="button" class="btn btn-sec btn-sm" data-keep>${ic("check")}Keep</button><button type="button" class="btn btn-quiet btn-sm" data-undo>${ic("undo")}Undo</button></span></span></span>`
+}
+/* ── Sales ── */
+const SALES_TABS = [["target", "Today"], ["users", "Contacts"], ["mail", "Campaigns"], ["list", "Lists"]]
+const PEOPLE = [
+  { i: "RG", n: "Ruby Gray", r: "Customer Care Lead", co: "Marton Logistics", m: "Logistics · 80 staff · Dhaka", t: "16:37", city: "Dhaka", st: "Closes in 23 min", tone: "warn", last: "2 Nov · No answer · Left a voicemail", tries: 4, why: "<b>1st</b> · her office closes soonest", whyT: "Why Ruby is first", whyR: "Marton’s office in Dhaka closes at 17:00, the earliest of the four. After that, the next chance is tomorrow.", whyF: "From office hours on Marton’s site and your call log." },
+  { i: "MP", n: "Michael Price", r: "QA Manager", co: "Amberstone Supply", m: "Logistics · 140 staff · Haarlem", t: "11:37", city: "Haarlem", st: "Open until 17:00", tone: "ok", last: "31 Oct · No answer · Straight to answerphone", tries: 3, why: "<b>2nd</b> · picked up at this hour in May", whyT: "Why Michael is second", whyR: "The one call he answered, in May, was at 11:40 his time. It’s 11:37 there now.", whyF: "From your call log." },
+  { i: "MJ", n: "Matthew Jackson", r: "Head of Customer Experience", co: "Ormhaven Freight", m: "Logistics · 1,600 staff · Karachi", t: "15:37", city: "Karachi", st: "Open until 18:00", tone: "ok", last: "28 Nov · No answer", tries: 2, why: "<b>3rd</b> · opened your email on Friday", whyT: "Why Matthew is third", whyR: "He opened your follow-up twice on Friday but didn’t reply. A call now lands while it’s fresh.", whyF: "From email tracking on the campaign." },
+  { i: "EB", n: "Ella Bailey", r: "QA Manager", co: "Northwind Haulage", m: "Logistics · 300 staff · Leeds", t: "10:37", city: "Leeds", st: "Open until 17:30", tone: "ok", last: "3 Dec · No answer", tries: 5, why: "<b>4th</b> · her office is open the longest", whyT: "Why Ella is last", whyR: "Leeds is open until 17:30, so she can wait for the others. This is her last call before the campaign’s limit.", whyF: "From office hours and the campaign’s limit of 6 calls." },
+]
+function salesA() {
+  const cards = PEOPLE.slice(0, 3).map((p) => `<div class="fa-card is-on"><div class="fa-card-top"><span class="ck on">${ic("check")}</span>No answer<span class="r">${ic("clock")}${p.tries} touchpoints</span></div>
+    <div class="who"><span class="av lg">${p.i}</span><div><b>${p.n}</b><span>${p.r}</span></div></div>
+    <div class="co"><b>${p.co}</b><span>${p.m}</span></div><p class="fa-last">Last outbound · ${p.last}</p>
+    <div class="fa-foot"><div><span class="st" style="color:var(--${p.tone}-text)">${p.st === "Closes in 23 min" ? p.st : "Available now"}</span><small>${p.t} in ${p.city}</small></div><span class="btns"><button type="button" class="ib" aria-label="Note">${ic("note")}</button><button type="button" class="btn btn-sec btn-sm">${ic("phone")}Call</button></span></div></div>`).join("")
+  return `<div class="lights"></div>${topbar("Sales", SALES_TABS, 0, "ES")}<div class="fa-body">
+    <div class="fa-hero"><div><p class="fa-date">${ic("calendar")}Monday, December 14 · 12:37 PM Cairo</p><h4 class="fa-hi">Good afternoon, <span>Engy.</span></h4>
+      <p class="fa-lede">I queued 4 who didn’t answer your last call. I’d start with Ruby because the office closes in 23 minutes. I left out 2 who already had meetings.</p></div>
+      <div class="fa-orb"><canvas class="orb-a" aria-hidden="true"></canvas><button type="button" class="btn btn-quiet btn-sm">${ic("headphones")}Listen to brief</button></div></div>
+    <div class="fa-head"><h4>Support directors · Logistics ${ic("chevron")}</h4><div class="btns"><button type="button" class="btn btn-quiet">${ic("clock")}Call log</button><button type="button" class="btn btn-sec">Clear 4</button><button type="button" class="btn btn-brand">${ic("phone")}Start run · 4</button></div></div>
+    <div class="fa-banner">${mark()}<b>No answer last time</b><span>4 selected · 2 unavailable</span><button type="button" class="btn btn-quiet btn-sm">${ic("undo")}Undo</button></div>
+    <div class="fa-tabs">${["All 46", "Ready now 25", "New 31", "Callbacks 2", "No answer 4", "Answered 3", "Worked 0"].map((t, i) => `<button type="button" class="fa-tab" aria-pressed="${i === 0}">${t}</button>`).join("")}<span class="find">${ic("search")}Find a lead…</span></div>
+    <div class="fa-grid">${cards}</div></div>
+    <div class="cmp-wrap"><div class="fa-peek"><p>Prioritize leads who didn’t answer last time</p><p>I queued 4 who didn’t answer your last call. I’d start with Ruby because the office closes in 23 minutes. I left out 2 who already had meetings.</p>
+      <div class="btns"><button type="button" class="btn btn-brand btn-sm">${ic("phone")}Start run · 4</button><button type="button" class="btn btn-quiet btn-sm">Review grid</button><button type="button" class="btn btn-quiet btn-sm">Undo</button></div></div>
+      ${sugs([["note", "Why first?"], ["msg", "Who’s in the run?"], ["corner", "Undo"]])}${composer("Adjust the run or ask why…")}</div>`
+}
+function salesB() {
+  const cards = PEOPLE.map((p, k) => `<div class="fb-card"><div class="fb-card-top"><span class="pos num">${k + 1}</span><div class="who"><div><b>${p.n}</b><span>${p.r}</span></div></div><span class="av">${p.i}</span></div>
+    <div class="co"><b>${p.co}</b><span>${p.m}</span></div>
+    <div class="when"><span class="mono">${p.t} ${p.city}</span><span class="st" style="color:var(--${p.tone}-text)">${p.st}</span></div>
+    <div>${hw(p.why, p.whyT, p.whyR, p.whyF)}</div>
+    <div class="fb-card-foot"><span class="tries num">Call ${p.tries} of 6${p.tries === 5 ? " · <b style='color:var(--warn-text);font-weight:600'>last before the limit</b>" : ""}</span><button type="button" class="btn btn-sec btn-sm">${ic("phone")}Call</button></div></div>`).join("")
+  return `<div class="lights"><i></i></div>${topbar("Sales", SALES_TABS, 0, "ES")}
+    <section class="az" aria-label="AiMY">${status()}
+      <h4 class="fb-h">Call Ruby Gray first</h4>
+      <ul class="fb-steps"><li class="is-done">${ic("circleCheck")}Read your call log for 46 contacts</li><li class="is-done">${ic("circleCheck")}Checked 46 office hours</li><li class="is-now">${ic("circle")}Putting the 4 in order</li></ul>
+      <p class="fb-lede">Her office in Dhaka closes in 23 minutes. I queued the 4 who didn’t answer last time and left out 2 who met you this week.</p>
+      <div class="btns"><button type="button" class="btn btn-brand" data-toast="Run started|Ruby Gray first, 3 to follow">${ic("phone")}Start run · 4</button><button type="button" class="btn btn-sec">Show the 2 I left out</button><button type="button" class="btn btn-quiet" data-toast="Queue undone|Back to your own order">${ic("undo")}Undo</button></div></section>
+    <section class="wz" aria-label="Contacts"><div class="wz-head"><h4>Support directors · Logistics</h4><span class="find">${ic("search")}Find a contact…</span></div><div class="fb-grid">${cards}</div></section>
+    <div class="cmp-wrap">${composer("Change the order, or ask why…")}</div>`
+}
+
+/* ── Knowledge ── */
+const K_TABS = [["msg", "Ask"], ["book", "Sources"], ["list", "Collections"]]
+function knowA() {
+  return `<div class="lights"></div>${topbar("Knowledge", K_TABS, 0, "NA")}<div class="fa-body">
+    <div class="fa-hero"><div><p class="fa-kicker">${ic("book")}Policy · Refunds</p><h4 class="fa-title">Annual plans in the EU can be refunded within 30 days</h4>
+      <p class="fa-lede">Customers on an annual plan in the EU can cancel within 30 days of paying for a full refund. After that, they keep access until the year ends. <a href="#">The refunds help page</a> still says 14 days.</p></div>
+      <div class="fa-orb"><canvas class="orb-a" aria-hidden="true"></canvas><button type="button" class="btn btn-quiet btn-sm">${ic("headphones")}Listen</button></div></div>
+    <div class="fa-cols"><div><div class="btns" style="margin-top:20px"><button type="button" class="btn btn-brand">Review sources</button><button type="button" class="btn btn-sec">${ic("book")}Evidence (2)</button><button type="button" class="btn btn-quiet">${ic("msg")}Why this?</button></div>
+      <div class="fa-sec"><h4>What I’d do next</h4><p class="fa-lede">Ask Hana to update <a href="#">the refunds help page</a>, then tell <a href="#">the support team</a> the window changed.</p></div></div>
+      <div class="fa-proof"><h5>${ic("corner")}How I connected this</h5><dl><div><dt>EU subscription terms · March 2025</dt><dd><span>Refund window</span><span>30 days</span></dd></div><div><dt>Refunds help page · 2023</dt><dd><span>Refund window</span><span>14 days</span></dd></div></dl><a href="#">${ic("corner")}The newer, signed source wins</a></div></div></div>
+    <div class="cmp-wrap">${sugs([["note", "Draft the update"], ["msg", "Who owns this page?"], ["corner", "Next action"]])}${composer("Ask about refunds, or anything else…")}</div>`
+}
+function knowB() {
+  return `<div class="lights"><i></i></div>${topbar("Knowledge", K_TABS, 0, "NA")}
+    <div class="ask"><span class="av">NA</span><div><small>You asked at <span class="mono">09:14</span></small><p>What’s the refund window for annual plans in the EU?</p></div></div>
+    <section class="az" aria-label="AiMY">${status()}
+      <h4 class="fb-h">30 days from payment, for a full refund</h4>
+      <ul class="fb-steps"><li class="is-done">${ic("circleCheck")}Searched 1,240 documents</li><li class="is-done">${ic("circleCheck")}Read the 3 that answer it</li><li class="is-now">${ic("circle")}Checking where they disagree</li></ul>
+      <div class="doc"><p>Customers on an annual plan in the EU can cancel within 30 days of paying and get all of it <span class="nb">back<button type="button" class="cite" data-src="1" aria-label="Source 1">1</button>.</span> After 30 days they keep access until the year ends, with no <span class="nb">refund<button type="button" class="cite" data-src="1" aria-label="Source 1">1</button><button type="button" class="cite" data-src="3" aria-label="Source 3">3</button>.</span></p></div>
+      <div class="clash">${ic("alert")}<div><b>Two sources disagree</b><p>The refunds help <span class="nb">page<button type="button" class="cite" data-src="2" aria-label="Source 2">2</button></span> says 14 days. The EU terms Legal signed in March 2025 say 30, so I went with those.</p>
+        <button type="button" class="btn btn-sec btn-sm" data-toast="Asked Hana|To update the refunds help page">Ask Hana to update the help page</button></div></div>
+    </section>
+    <section class="wz" aria-label="Sources"><div class="wz-head"><h4>Sources I used</h4></div>
+      <div class="src" data-n="1"><span class="src-n">1</span><div class="src-t"><b>EU subscription terms</b><span>Legal · PDF · signed March 2025</span></div><span class="src-s" style="color:var(--ok-text)">Checked <span class="mono">3</span> days ago</span><button type="button" class="btn btn-quiet btn-sm">Open</button></div>
+      <div class="src" data-n="2"><span class="src-n">2</span><div class="src-t"><b>Refunds help page</b><span>Support · web page · Hana Adel</span></div><span class="src-s">${hw("<b>Out of date</b> · 14 months unchanged", "Why I marked it out of date", "It says 14 days. The signed EU terms from March 2025 say 30, and the page hasn’t changed since October 2025.", "From the page history and source 1.")}</span><button type="button" class="btn btn-quiet btn-sm">Open</button></div>
+      <div class="src" data-n="3"><span class="src-n">3</span><div class="src-t"><b>Billing questions</b><span>Slack · #billing · 2 Dec</span></div><span class="src-s" style="color:var(--ok-text)">Agrees with source 1</span><button type="button" class="btn btn-quiet btn-sm">Open</button></div>
+    </section>
+    <div class="cmp-wrap">${composer("Ask a follow-up…")}</div>`
+}
+
+/* ── Agent review ── */
+const A_TABS = [["target", "Today"], ["users", "Contacts"], ["file", "Deals"], ["list", "Lists"]]
+const CHANGES = [
+  { l: "Stage", was: "Discovery", now: "Negotiation", q: "“Send the contract draft over by Friday.”", when: "Mon 14:40", src: "Call transcript", why: "Asking for the contract draft is how your team marks Negotiation." },
+  { l: "Deal value", was: "$42,000", now: "$48,500", q: "“We can do forty-eight five if onboarding’s included.”", when: "Mon 14:32", src: "Call transcript", why: "Their number, with onboarding added at your list price." },
+  { l: "Expected close", was: "12 Dec", now: "30 Dec", q: "“Legal needs until the 30th to sign.”", when: "Tue 09:05", src: "Follow-up email", why: "Their date. It stays inside this quarter." },
+]
+function agentA() {
+  return `<div class="lights"></div>${topbar("Sales", A_TABS, 2, "NA")}<div class="fa-body">
+    <p class="fa-kicker">${ic("file")}Opportunity · Acme Corporation</p>
+    <div class="fa-proof" style="max-width:520px"><h5>Preparing your account briefing</h5><ul class="fa-steps"><li>${ic("check")}Reviewed 24 recent emails</li><li>${ic("check")}Read the last 3 meeting transcripts</li><li style="color:var(--accent-text)">${ic("circle")}Comparing open opportunities</li><li>${ic("circle")}Preparing recommendations</li></ul><div class="btns" style="margin-top:12px"><button type="button" class="btn btn-quiet btn-sm">Stop</button></div></div>
+    <div class="fa-sec"><h4 class="fa-title" style="font-size:24px">AiMY proposes 3 updates</h4><p class="fa-lede">Based on the latest client meeting.</p>
+      <table class="fa-tbl"><thead><tr><th>Property</th><th>Current</th><th>Proposed</th></tr></thead><tbody>${CHANGES.map((c) => `<tr><td>${c.l}</td><td>${c.was}</td><td><b>${c.now}</b></td></tr>`).join("")}</tbody></table>
+      <p class="fa-lede" style="font-size:14px">Evidence available from the meeting transcript and follow-up email.</p>
+      <div class="btns" style="margin-top:14px"><button type="button" class="btn btn-brand">Apply 3 changes</button><button type="button" class="btn btn-sec">Edit</button><button type="button" class="btn btn-quiet">Dismiss</button></div></div></div>
+    <div class="cmp-wrap">${composer("Ask about Acme…")}</div>`
+}
+function agentB() {
+  const rows = CHANGES.map((c, k) => `<div class="prop" data-k="${k}"><span class="prop-l">${c.l}</span><span class="prop-v"><s>${c.was}</s><span class="chg"><span class="arrow" aria-hidden="true">→</span>${hw(`<b>${c.now}</b>`, `Why ${c.l.toLowerCase()} changes`, c.why, `From the ${c.src.toLowerCase()}, ${c.when}.`)}</span></span>
+      <button type="button" class="btn btn-sec btn-sm keep" aria-pressed="true">${ic("check")}Keep</button>
+      <span class="quote"><span class="mono">${c.when} · ${c.src}</span><span>${c.q}</span></span></div>`).join("")
+  return `<div class="lights"><i></i></div>${topbar("Sales", A_TABS, 2, "NA")}<div class="rec">
+    <section class="wz" aria-label="Acme Corporation"><h4 class="rec-h">Acme Corporation</h4><p class="rec-sub">Opportunity · Owner Nour Ali · Source Referral</p>${rows}</section>
+    <section class="az" aria-label="AiMY">${status()}
+      <h4 class="fb-h" style="font-size:24px">3 changes from Monday’s call</h4>
+      <ul class="fb-steps"><li class="is-done">${ic("circleCheck")}Read Monday’s call transcript</li><li class="is-done">${ic("circleCheck")}Read Tuesday’s follow-up email</li><li class="is-now">${ic("circle")}Comparing with the deal</li></ul>
+      <p class="f-say">Each change shows the line it came from. Skip any you don’t want.</p>
+      <p class="f-h">What it does to this quarter</p>
+      <div class="formula num"><span class="q"><span>Forecast now</span><span>$1,082,000</span></span><span class="o">+</span><span class="q"><span>This deal’s rise</span><span class="rise">$6,500</span></span><span class="o">=</span><span class="q"><span>New forecast</span><span class="newf">$1,088,500</span></span></div>
+      <p class="f-say">That leaves <b class="gap">$111,500</b> to find for the $1,200,000 target Sara set.</p>
+      <div class="btns"><button type="button" class="btn btn-brand apply">Apply 3 changes</button><button type="button" class="btn btn-quiet skip-all">Skip all</button></div></section></div>
+    <div class="cmp-wrap">${composer("Ask about Acme, or change a value…")}</div>`
+}
+
+/* ── Wiring ── */
+const SCREENS = { sales: [salesA, salesB], knowledge: [knowA, knowB], agent: [agentA, agentB] }
+for (const f of document.querySelectorAll(".frame")) f.innerHTML = SCREENS[f.dataset.screen][f.classList.contains("fb") ? 1 : 0]()
+
+const WORDS = {
+  sales: { idle: "Queue ready", working: "Putting the 4 in order", speaking: "Reading you the brief", needs: "2 left out: check them?", done: "Run started at 12:38" },
+  knowledge: { idle: "Answered from 3 sources", working: "Reading 3 documents", speaking: "Reading the answer aloud", needs: "Two sources disagree", done: "Saved to Policy · Refunds" },
+  agent: { idle: "3 changes ready", working: "Reading Monday’s call", speaking: "Talking you through the changes", needs: "3 changes need your OK", done: "3 changes applied" },
+}
+const silks = new Map()
+function setState(frame, s) {
+  frame.dataset.state = s
+  const w = WORDS[frame.dataset.screen][s]
+  const words = frame.querySelector(".az-words")
+  words.innerHTML = s === "working" ? `<span class="t-think"><span class="t-think-sizer" aria-hidden="true">${w}</span><span class="t-think-text" data-text="${w}">${w}</span></span>` : w
+  for (const bar of frame.querySelectorAll(".aimy-float-bar")) bar.classList.toggle("is-generating", s === "working")
+  for (const b of frame.querySelectorAll(".aimy-float-send")) b.setAttribute("aria-label", s === "working" ? "Stop" : "Voice")
+  const orb = frame.querySelector(".az-tile .orb")
+  let silk = silks.get(orb)
+  if (!silk) { silk = makeSilk(orb, "speaking"); silks.set(orb, silk) }
+  s === "speaking" ? silk.start() : silk.stop()
+}
+let thinkT0 = performance.now()
+function thinkLoop(now) {
+  for (const cv of document.querySelectorAll('.fb[data-state="working"] .az-tile .think')) thinkFrame(cv, now - thinkT0)
+  if (!reduced()) requestAnimationFrame(thinkLoop)
+}
+requestAnimationFrame(thinkLoop)
+const pick = (s) => {
+  for (const b of document.querySelectorAll("#states button")) b.setAttribute("aria-pressed", String(b.dataset.s === s))
+  for (const f of document.querySelectorAll(".fb")) setState(f, s)
+  if (reduced()) for (const cv of document.querySelectorAll(".fb .az-tile .think")) thinkFrame(cv, 1600)
+}
+document.getElementById("states").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pick(b.dataset.s) })
+pick("idle")
+
+/* A's orbs run all the time, as built; each stops while off screen. */
+const io = new IntersectionObserver((es) => { for (const e of es) { const s = silks.get(e.target); s && (e.isIntersecting ? s.start() : s.stop()) } })
+for (const cv of document.querySelectorAll(".orb-a")) { silks.set(cv, makeSilk(cv, "speaking")); io.observe(cv) }
+
+/* Theme */
+const themeBtn = document.getElementById("theme")
+const paintTheme = () => { const dark = document.documentElement.dataset.theme === "dark"; themeBtn.innerHTML = `${ic(dark ? "sun" : "moon")}${dark ? "Light" : "Dark"}`; for (const s of silks.values()) s.redraw() }
+themeBtn.addEventListener("click", () => { document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; paintTheme() })
+if (new URLSearchParams(location.search).get("theme") === "light") document.documentElement.dataset.theme = "light"
+paintTheme()
+
+/* Toast: a receipt with Undo, 6s, paused on hover. */
+const toastEl = document.getElementById("toast")
+let toastTimer = 0, toastUndo = null
+function toast(title, sub, undo) {
+  toastEl.querySelector("b").textContent = title
+  toastEl.querySelector(".toast-t span").textContent = sub || ""
+  toastUndo = undo || null
+  toastEl.querySelector("button").hidden = !undo
+  toastEl.hidden = true; void toastEl.offsetWidth; toastEl.hidden = false
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => (toastEl.hidden = true), undo ? 6000 : 4000)
+}
+toastEl.addEventListener("mouseenter", () => clearTimeout(toastTimer))
+toastEl.addEventListener("mouseleave", () => { toastTimer = setTimeout(() => (toastEl.hidden = true), 3000) })
+toastEl.querySelector("button").addEventListener("click", () => { toastUndo?.(); toastEl.hidden = true })
+
+/* Handwriting popovers, citations, Keep/Skip, Apply */
+const closePops = (except) => { for (const b of document.querySelectorAll('.hw[aria-expanded="true"]')) if (b !== except) { b.setAttribute("aria-expanded", "false"); document.getElementById(b.getAttribute("aria-controls")).hidden = true } }
+document.addEventListener("click", (e) => {
+  const hwb = e.target.closest(".hw")
+  if (hwb && !hwb.classList.contains("is-kept")) { const open = hwb.getAttribute("aria-expanded") === "true"; closePops(hwb); hwb.setAttribute("aria-expanded", String(!open)); document.getElementById(hwb.getAttribute("aria-controls")).hidden = open; return }
+  const keep = e.target.closest("[data-keep]"), undo = e.target.closest("[data-undo]")
+  if (keep || undo) {
+    const wrap = e.target.closest(".hw-wrap"), b = wrap.querySelector(".hw")
+    closePops(); b.focus()
+    if (keep) { b.classList.add("is-kept"); b.removeAttribute("aria-expanded"); toast("Kept", "AiMY’s mark is gone; it’s yours now", () => b.classList.remove("is-kept")) }
+    else toast("Undone", "Back to how it was", () => {})
+    return
+  }
+  if (!e.target.closest(".pop")) closePops()
+  const cite = e.target.closest(".cite")
+  if (cite) { const f = cite.closest(".frame"); for (const r of f.querySelectorAll(".src")) r.classList.toggle("is-hit", r.dataset.n === cite.dataset.src); return }
+  const t = e.target.closest("[data-toast]")
+  if (t) { const [a, b] = t.dataset.toast.split("|"); toast(a, b, () => {}); return }
+  const k = e.target.closest(".keep")
+  if (k) { const on = k.getAttribute("aria-pressed") !== "true"; k.setAttribute("aria-pressed", String(on)); k.innerHTML = on ? `${ic("check")}Keep` : `${ic("x")}Skip`; k.closest(".prop").classList.toggle("is-skip", !on); recount(k.closest(".frame")); return }
+  const sk = e.target.closest(".skip-all")
+  if (sk) { const f = sk.closest(".frame"); for (const b of f.querySelectorAll(".keep")) { b.setAttribute("aria-pressed", "false"); b.innerHTML = `${ic("x")}Skip`; b.closest(".prop").classList.add("is-skip") } recount(f); toast("All 3 skipped", "Nothing changed on the deal", () => { for (const b of f.querySelectorAll(".keep")) { b.setAttribute("aria-pressed", "true"); b.innerHTML = `${ic("check")}Keep`; b.closest(".prop").classList.remove("is-skip") } recount(f) }); return }
+  const ap = e.target.closest(".apply")
+  if (ap) { const f = ap.closest(".frame"), n = f.querySelectorAll('.keep[aria-pressed="true"]').length; if (!n) return; const before = f.dataset.state; setState(f, "done"); toast(`${n} change${n > 1 ? "s" : ""} applied`, "Marked until you keep them", () => setState(f, before)) }
+})
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const open = document.querySelector('.hw[aria-expanded="true"]'); closePops(); open?.focus() } })
+const fmt = (n) => "$" + n.toLocaleString("en-US")
+function recount(f) {
+  const kept = [...f.querySelectorAll(".keep")].map((b) => b.getAttribute("aria-pressed") === "true")
+  const n = kept.filter(Boolean).length, rise = kept[1] ? 6500 : 0
+  f.querySelector(".apply").textContent = n ? `Apply ${n} change${n > 1 ? "s" : ""}` : "Nothing to apply"
+  f.querySelector(".apply").disabled = !n
+  f.querySelector(".rise").textContent = fmt(rise)
+  f.querySelector(".newf").textContent = fmt(1082000 + rise)
+  f.querySelector(".gap").textContent = fmt(1200000 - 1082000 - rise)
+}
+</script>
+</body>
+</html>
