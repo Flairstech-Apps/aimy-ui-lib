@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../package/tokens/motion.css" />
 <link rel="stylesheet" href="../package/tokens/transitions.css" />
 <link rel="stylesheet" href="../package/tokens/ai.css" />
+<link rel="stylesheet" href="../package/tokens/peek.css" />
 <style>
   html, body { margin: 0; }
   body { font-family: var(--font-sans); color: var(--ink-primary); background: var(--body-bg); -webkit-font-smoothing: antialiased; }
@@ -59,10 +60,19 @@
 
   /* ── A mock app window ── */
   .frame { position: relative; isolation: isolate; overflow: hidden; container-type: inline-size; border-radius: 16px; border: 1px solid var(--card-border); background: var(--ambient-body); }
-  .lights { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-  .lights::before, .lights::after { content: ""; position: absolute; transition: opacity 700ms var(--ease-out, ease), transform 1200ms var(--ease-out, ease); }
-  .lights::before { top: 30%; left: 50%; width: 1300px; height: 1050px; translate: -50% -50%; background: var(--ambient-1); }
-  .lights::after { bottom: -20%; right: -10%; width: 750px; height: 650px; background: var(--ambient-2); }
+  /* The sky: Astra's background (four washes and a fan of wave lines across the top right), drawn in the library's brand, accent and cyan. */
+  .lights { --sky: 1; position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+    background:
+      radial-gradient(ellipse 35% 44% at 85% 4%, rgba(var(--accent-rgb), calc(0.22 * var(--sky))), transparent),
+      radial-gradient(ellipse 37% 42% at 68% 9%, rgba(var(--brand-rgb), calc(0.22 * var(--sky))), transparent),
+      radial-gradient(ellipse 48% 67% at -10% 46%, rgba(var(--cyan-rgb), calc(0.11 * var(--sky))), transparent),
+      radial-gradient(ellipse 60% 28% at 46% 106%, rgba(var(--accent-rgb), calc(0.2 * var(--sky))), transparent);
+    transition: filter 700ms var(--ease-out, ease), opacity 700ms var(--ease-out, ease); }
+  [data-theme="dark"] .lights { --sky: 0.74; }
+  .sky-lines { position: absolute; top: 24px; right: 0; width: min(67%, 1110px); height: 330px; opacity: 0.36; -webkit-mask-image: linear-gradient(90deg, transparent, #000 65%); mask-image: linear-gradient(90deg, transparent, #000 65%); }
+  .sky-lines path { stroke-opacity: 0.32; stroke-width: 0.7; vector-effect: non-scaling-stroke; }
+  .sky-lines .b { stroke: rgb(var(--brand-rgb)); }
+  .sky-lines .v { stroke: rgb(var(--accent-rgb)); }
 
   .top { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; min-height: 56px; padding: 0 24px; border-bottom: 1px solid var(--w07); }
   .lock { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
@@ -105,9 +115,6 @@
   .aimy-float-send > * { grid-area: 1 / 1; }
   .aimy-float-send .i { width: 16px; height: 16px; }
   .aimy-float-send > .vx-i-voice { transition: opacity var(--t-base, 200ms) ease-in-out, transform var(--t-base, 200ms) ease-in-out, filter var(--t-base, 200ms) ease-in-out; }
-  .sugs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .sug { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 9999px; border: 1px solid var(--card-border); background: var(--glass-bg); color: var(--ink-primary); font-size: 13px; font-weight: 500; cursor: pointer; }
-  .sug .i { width: 14px; height: 14px; color: var(--ink-secondary); }
 
   /* ── A: Astra's direction as built ── */
   .fa-body { position: relative; z-index: 1; padding: 32px 40px 8px; }
@@ -145,6 +152,7 @@
   .who { display: flex; align-items: center; gap: 12px; }
   .who b { display: block; font-size: 16px; font-weight: 600; }
   .who span { display: block; font-size: 13px; color: var(--ink-secondary); }
+  .who .av { display: grid; font-size: 13px; color: var(--ink-primary); }
   .co b { display: block; font-size: 14px; font-weight: 500; }
   .co span { display: block; font-size: 12px; color: var(--ink-secondary); }
   .fa-last { margin: 0; font-size: 13px; line-height: 1.5; }
@@ -153,9 +161,11 @@
   .fa-foot .st::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-end: 6px; border-radius: 50%; background: currentColor; vertical-align: 2px; }
   .fa-foot small { display: block; font-size: 12px; color: var(--ink-secondary); }
   .fa-foot .btns { margin-inline-start: auto; }
-  .fa-peek { position: relative; z-index: 2; width: min(760px, 100%); margin: 0 auto; padding: 16px 18px; border-radius: 16px; background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-lg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-  .fa-peek p { margin: 0 0 6px; font-size: 13px; color: var(--ink-secondary); }
-  .fa-peek p + p { font-size: 15px; line-height: 1.55; color: var(--ink-primary); margin-bottom: 12px; }
+  .dock { position: relative; width: 100%; max-width: 760px; }
+  .dock .aimy-float-bar { width: 100%; }
+  .block { display: block; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .aimy-peek[hidden] { display: none; }
   .fa-proof { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--card-border); background: var(--card-bg); }
   .fa-proof h5 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--ink-secondary); }
   .fa-proof dl { margin: 0; }
@@ -188,16 +198,18 @@
   .fb .lights > i { position: absolute; top: -30%; left: -10%; width: 90%; height: 110%; opacity: 0.3; background: radial-gradient(closest-side at 40% 45%, rgba(var(--brand-rgb), 0.32), rgba(var(--accent-rgb), 0.16) 55%, transparent); transition: opacity 700ms var(--ease-out, ease); }
   [data-theme="light"] .fb .lights > i { background: radial-gradient(closest-side at 40% 45%, rgba(var(--brand-rgb), 0.16), rgba(var(--accent-rgb), 0.08) 55%, transparent); }
   .fb[data-state="working"] .lights > i { opacity: 1; animation: drift 7s ease-in-out infinite alternate; }
-  .fb[data-state="working"] .lights::after { animation: drift2 9s ease-in-out infinite alternate; }
+  .fb[data-state="working"] .lights { filter: saturate(1.7); }
+  .fb[data-state="working"] .sky-lines { opacity: 0.5; animation: lines 6s ease-in-out infinite alternate; }
+  .fb[data-state="speaking"] .sky-lines { opacity: 0.46; animation: breathe 2.4s ease-in-out infinite; transform-origin: 70% 50%; }
   .fb[data-state="speaking"] .lights > i { opacity: 0.85; animation: breathe 2.4s ease-in-out infinite; }
   .fb[data-state="needs"] .lights > i { opacity: 0.6; animation: pulse 1.6s var(--ease-out, ease) 1; }
   .fb[data-state="done"] .lights > i { opacity: 0; }
-  .fb[data-state="done"] .lights::before, .fb[data-state="done"] .lights::after { opacity: 0.6; }
+  .fb[data-state="done"] .lights { opacity: 0.7; }
   @keyframes drift { from { transform: translate(-4%, 2%) scale(1); } to { transform: translate(5%, -4%) scale(1.08); } }
-  @keyframes drift2 { from { transform: translate(0, 0); } to { transform: translate(-8%, -6%); } }
+  @keyframes lines { from { transform: translateX(0) scaleY(1); } to { transform: translateX(-3%) scaleY(1.08); } }
   @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
   @keyframes pulse { 0% { opacity: 0.3; } 35% { opacity: 1; } 100% { opacity: 0.6; } }
-  @media (prefers-reduced-motion: reduce) { .fb .lights > i, .fb .lights::after { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .fb .lights > i, .fb .sky-lines { animation: none !important; } }
 
   .az { position: relative; z-index: 1; padding: 32px 40px 28px; }
   .az::after { content: ""; position: absolute; left: 40px; right: 40px; bottom: 0; height: 1px; background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.55), rgba(var(--brand-rgb), 0.35) 45%, var(--w07)); }
@@ -353,8 +365,8 @@
       <h2>What B takes from each</h2>
       <ul>
         <li><b>Astra:</b> neutral work surfaces, 8px controls, sentence case, the evidence beside the claim, one primary action per moment.</li>
-        <li><b>You:</b> Poppins everywhere; the composer with its beam, thinking mark and stop; the orb; the lights behind the whole page; cards and inline actions instead of tables, forms and modals.</li>
-        <li><b>Me:</b> the lights show AiMY’s state (still when it rests, brighter and drifting while it works, one pulse when it needs you); AiMY’s handwriting on any value it set, until someone keeps it; the decision as the heading; each thing said once; JetBrains Mono for times and figures; numbers with what they mean.</li>
+        <li><b>You:</b> Poppins everywhere; the composer with its beam, thinking mark and stop; the orb; Astra’s sky behind the whole page (the washes and the wave lines), in the library’s colours; the library’s own peek; cards and inline actions instead of tables, forms and modals.</li>
+        <li><b>Me:</b> the sky shows AiMY’s state (still when it rests, brighter, more saturated and drifting while it works, breathing while it speaks, one pulse when it needs you); AiMY’s handwriting on any value it set, until someone keeps it; the decision as the heading; each thing said once; JetBrains Mono for times and figures; numbers with what they mean.</li>
       </ul>
     </div>
     <div>
@@ -389,7 +401,7 @@
       <div class="pv-var-head"><span class="pv-var-key">A</span><h3 class="pv-var-name">Astra’s direction, as built</h3></div>
       <div class="pv-notes">
         <div class="good"><h4>Good</h4><ul><li>Calm and clear: one primary button, sentence case, no stripes or badges fighting.</li><li>AiMY explains its choice in a sentence a person would say.</li></ul></div>
-        <div class="weak"><h4>Weak</h4><ul><li>The greeting with the name in colour is the most common AI-product heading; the decision sits under it.</li><li>The same sentence appears twice (heading and peek) and Undo three times.</li><li>“4 touchpoints”, “Worked 0” and “All 46” are figures with nothing to act on.</li><li>The lights and orb never change, so they read as wallpaper.</li></ul></div>
+        <div class="weak"><h4>Weak</h4><ul><li>The greeting with the name in colour is the most common AI-product heading; the decision sits under it.</li><li>The same sentence appears twice (heading and peek), and so does Undo.</li><li>“4 touchpoints”, “Worked 0” and “All 46” are figures with nothing to act on.</li><li>The lights and orb never change, so they read as wallpaper.</li></ul></div>
       </div>
       <div class="frame fa" data-screen="sales"></div>
     </div>
@@ -410,7 +422,7 @@
       <div class="pv-var-head"><span class="pv-var-key">A</span><h3 class="pv-var-name">Astra’s direction, as built</h3></div>
       <div class="pv-notes">
         <div class="good"><h4>Good</h4><ul><li>The answer reads as a document, with “How I connected this” beside it.</li><li>One primary action, and links inside the prose.</li></ul></div>
-        <div class="weak"><h4>Weak</h4><ul><li>“Evidence (2)” is behind a button; which claim comes from which source isn’t shown.</li><li>The disagreement between the two sources is in the side card, not in the answer.</li><li>Suggestion pills repeat what the buttons above already offer.</li></ul></div>
+        <div class="weak"><h4>Weak</h4><ul><li>“Evidence (2)” is behind a button; which claim comes from which source isn’t shown.</li><li>The disagreement between the two sources is in the side card, not in the answer.</li></ul></div>
       </div>
       <div class="frame fa" data-screen="knowledge"></div>
     </div>
@@ -587,8 +599,15 @@ function composer(placeholder) {
     <button type="button" class="cmp-clip" aria-label="Attach a file">${ic("paperclip")}</button>
     <button type="button" class="aimy-float-send" aria-label="Voice">${ic("audio", "vx-i-voice")}<span class="vx-i-stop aimy-stop-square" aria-hidden="true"></span></button></div>`
 }
-const sugs = (list) => `<div class="sugs">${list.map(([n, t]) => `<button type="button" class="sug">${ic(n)}${t}</button>`).join("")}</div>`
 const status = (s) => `<div class="az-status"><span class="az-tile">${mark()}<canvas class="think" aria-hidden="true"></canvas><canvas class="orb" aria-hidden="true"></canvas>${ic("check", "ok")}</span><span class="az-words" role="status"></span></div>`
+/* The peek: the library's Peek (registry/aimy/ui/peek.tsx), answered, as static markup. */
+function peek(text, acts) {
+  return `<div class="aimy-peek"><div class="aimy-peek-card"><div class="aimy-peek-lip"><button type="button" class="aimy-peek-grip" aria-expanded="true" aria-label="Put this answer away"><span class="aimy-peek-grip-bar" aria-hidden="true"></span></button><button type="button" class="aimy-peek-x" aria-label="Dismiss this answer">${ic("x")}</button></div>
+    <div class="aimy-peek-main"><button type="button" class="aimy-peek-open"><span class="aimy-peek-body"><span class="block">${text}</span></span><span class="sr-only">Open in the AiMY canvas</span></button><div class="aimy-peek-acts"><div>${acts}</div></div></div></div></div>`
+}
+/* The sky's wave lines, as Astra drew them: 25 strands, the first 13 brand, the rest accent. */
+const SKY = `<svg class="sky-lines" viewBox="0 0 1000 320" preserveAspectRatio="none" fill="none" aria-hidden="true">${Array.from({ length: 25 }, (_, i) => `<path class="${i < 13 ? "b" : "v"}" d="M-30 ${150 + i * 4} C300 ${35 + i * 3} 400 ${400 - i * 9} 660 ${160 + i * 2} S910 ${70 + i * 6} 1100 ${185 - i * 3}"/>`).join("")}</svg>`
+const sky = (b) => `<div class="lights">${SKY}${b ? "<i></i>" : ""}</div>`
 /* Handwriting: what AiMY set, with its reason, Keep and Undo. */
 let hwN = 0
 function hw(label, title, reason, from) {
@@ -610,7 +629,7 @@ function salesA() {
     <div class="who"><span class="av lg">${p.i}</span><div><b>${p.n}</b><span>${p.r}</span></div></div>
     <div class="co"><b>${p.co}</b><span>${p.m}</span></div><p class="fa-last">Last outbound · ${p.last}</p>
     <div class="fa-foot"><div><span class="st" style="color:var(--${p.tone}-text)">${p.st === "Closes in 23 min" ? p.st : "Available now"}</span><small>${p.t} in ${p.city}</small></div><span class="btns"><button type="button" class="ib" aria-label="Note">${ic("note")}</button><button type="button" class="btn btn-sec btn-sm">${ic("phone")}Call</button></span></div></div>`).join("")
-  return `<div class="lights"></div>${topbar("Sales", SALES_TABS, 0, "ES")}<div class="fa-body">
+  return `${sky()}${topbar("Sales", SALES_TABS, 0, "ES")}<div class="fa-body">
     <div class="fa-hero"><div><p class="fa-date">${ic("calendar")}Monday, December 14 · 12:37 PM Cairo</p><h4 class="fa-hi">Good afternoon, <span>Engy.</span></h4>
       <p class="fa-lede">I queued 4 who didn’t answer your last call. I’d start with Ruby because the office closes in 23 minutes. I left out 2 who already had meetings.</p></div>
       <div class="fa-orb"><canvas class="orb-a" aria-hidden="true"></canvas><button type="button" class="btn btn-quiet btn-sm">${ic("headphones")}Listen to brief</button></div></div>
@@ -618,9 +637,7 @@ function salesA() {
     <div class="fa-banner">${mark()}<b>No answer last time</b><span>4 selected · 2 unavailable</span><button type="button" class="btn btn-quiet btn-sm">${ic("undo")}Undo</button></div>
     <div class="fa-tabs">${["All 46", "Ready now 25", "New 31", "Callbacks 2", "No answer 4", "Answered 3", "Worked 0"].map((t, i) => `<button type="button" class="fa-tab" aria-pressed="${i === 0}">${t}</button>`).join("")}<span class="find">${ic("search")}Find a lead…</span></div>
     <div class="fa-grid">${cards}</div></div>
-    <div class="cmp-wrap"><div class="fa-peek"><p>Prioritize leads who didn’t answer last time</p><p>I queued 4 who didn’t answer your last call. I’d start with Ruby because the office closes in 23 minutes. I left out 2 who already had meetings.</p>
-      <div class="btns"><button type="button" class="btn btn-brand btn-sm">${ic("phone")}Start run · 4</button><button type="button" class="btn btn-quiet btn-sm">Review grid</button><button type="button" class="btn btn-quiet btn-sm">Undo</button></div></div>
-      ${sugs([["note", "Why first?"], ["msg", "Who’s in the run?"], ["corner", "Undo"]])}${composer("Adjust the run or ask why…")}</div>`
+    <div class="cmp-wrap"><div class="dock">${peek("<b>Prioritize leads who didn’t answer last time.</b> I queued 4 who didn’t answer your last call. I’d start with Ruby because the office closes in 23 minutes. I left out 2 who already had meetings.", `<button type="button" class="btn btn-brand btn-sm">${ic("phone")}Start run · 4</button><button type="button" class="btn btn-quiet btn-sm">Review grid</button><button type="button" class="btn btn-quiet btn-sm">${ic("undo")}Undo</button>`)}${composer("Adjust the run or ask why…")}</div></div>`
 }
 function salesB() {
   const cards = PEOPLE.map((p, k) => `<div class="fb-card"><div class="fb-card-top"><span class="pos num">${k + 1}</span><div class="who"><div><b>${p.n}</b><span>${p.r}</span></div></div><span class="av">${p.i}</span></div>
@@ -628,7 +645,7 @@ function salesB() {
     <div class="when"><span class="mono">${p.t} ${p.city}</span><span class="st" style="color:var(--${p.tone}-text)">${p.st}</span></div>
     <div>${hw(p.why, p.whyT, p.whyR, p.whyF)}</div>
     <div class="fb-card-foot"><span class="tries num">Call ${p.tries} of 6${p.tries === 5 ? " · <b style='color:var(--warn-text);font-weight:600'>last before the limit</b>" : ""}</span><button type="button" class="btn btn-sec btn-sm">${ic("phone")}Call</button></div></div>`).join("")
-  return `<div class="lights"><i></i></div>${topbar("Sales", SALES_TABS, 0, "ES")}
+  return `${sky(true)}${topbar("Sales", SALES_TABS, 0, "ES")}
     <section class="az" aria-label="AiMY">${status()}
       <h4 class="fb-h">Call Ruby Gray first</h4>
       <ul class="fb-steps"><li class="is-done">${ic("circleCheck")}Read your call log for 46 contacts</li><li class="is-done">${ic("circleCheck")}Checked 46 office hours</li><li class="is-now">${ic("circle")}Putting the 4 in order</li></ul>
@@ -641,17 +658,17 @@ function salesB() {
 /* ── Knowledge ── */
 const K_TABS = [["msg", "Ask"], ["book", "Sources"], ["list", "Collections"]]
 function knowA() {
-  return `<div class="lights"></div>${topbar("Knowledge", K_TABS, 0, "NA")}<div class="fa-body">
+  return `${sky()}${topbar("Knowledge", K_TABS, 0, "NA")}<div class="fa-body">
     <div class="fa-hero"><div><p class="fa-kicker">${ic("book")}Policy · Refunds</p><h4 class="fa-title">Annual plans in the EU can be refunded within 30 days</h4>
       <p class="fa-lede">Customers on an annual plan in the EU can cancel within 30 days of paying for a full refund. After that, they keep access until the year ends. <a href="#">The refunds help page</a> still says 14 days.</p></div>
       <div class="fa-orb"><canvas class="orb-a" aria-hidden="true"></canvas><button type="button" class="btn btn-quiet btn-sm">${ic("headphones")}Listen</button></div></div>
     <div class="fa-cols"><div><div class="btns" style="margin-top:20px"><button type="button" class="btn btn-brand">Review sources</button><button type="button" class="btn btn-sec">${ic("book")}Evidence (2)</button><button type="button" class="btn btn-quiet">${ic("msg")}Why this?</button></div>
       <div class="fa-sec"><h4>What I’d do next</h4><p class="fa-lede">Ask Hana to update <a href="#">the refunds help page</a>, then tell <a href="#">the support team</a> the window changed.</p></div></div>
       <div class="fa-proof"><h5>${ic("corner")}How I connected this</h5><dl><div><dt>EU subscription terms · March 2025</dt><dd><span>Refund window</span><span>30 days</span></dd></div><div><dt>Refunds help page · 2023</dt><dd><span>Refund window</span><span>14 days</span></dd></div></dl><a href="#">${ic("corner")}The newer, signed source wins</a></div></div></div>
-    <div class="cmp-wrap">${sugs([["note", "Draft the update"], ["msg", "Who owns this page?"], ["corner", "Next action"]])}${composer("Ask about refunds, or anything else…")}</div>`
+    <div class="cmp-wrap">${composer("Ask about refunds, or anything else…")}</div>`
 }
 function knowB() {
-  return `<div class="lights"><i></i></div>${topbar("Knowledge", K_TABS, 0, "NA")}
+  return `${sky(true)}${topbar("Knowledge", K_TABS, 0, "NA")}
     <div class="ask"><span class="av">NA</span><div><small>You asked at <span class="mono">09:14</span></small><p>What’s the refund window for annual plans in the EU?</p></div></div>
     <section class="az" aria-label="AiMY">${status()}
       <h4 class="fb-h">30 days from payment, for a full refund</h4>
@@ -676,7 +693,7 @@ const CHANGES = [
   { l: "Expected close", was: "12 Dec", now: "30 Dec", q: "“Legal needs until the 30th to sign.”", when: "Tue 09:05", src: "Follow-up email", why: "Their date. It stays inside this quarter." },
 ]
 function agentA() {
-  return `<div class="lights"></div>${topbar("Sales", A_TABS, 2, "NA")}<div class="fa-body">
+  return `${sky()}${topbar("Sales", A_TABS, 2, "NA")}<div class="fa-body">
     <p class="fa-kicker">${ic("file")}Opportunity · Acme Corporation</p>
     <div class="fa-proof" style="max-width:520px"><h5>Preparing your account briefing</h5><ul class="fa-steps"><li>${ic("check")}Reviewed 24 recent emails</li><li>${ic("check")}Read the last 3 meeting transcripts</li><li style="color:var(--accent-text)">${ic("circle")}Comparing open opportunities</li><li>${ic("circle")}Preparing recommendations</li></ul><div class="btns" style="margin-top:12px"><button type="button" class="btn btn-quiet btn-sm">Stop</button></div></div>
     <div class="fa-sec"><h4 class="fa-title" style="font-size:24px">AiMY proposes 3 updates</h4><p class="fa-lede">Based on the latest client meeting.</p>
@@ -689,7 +706,7 @@ function agentB() {
   const rows = CHANGES.map((c, k) => `<div class="prop" data-k="${k}"><span class="prop-l">${c.l}</span><span class="prop-v"><s>${c.was}</s><span class="chg"><span class="arrow" aria-hidden="true">→</span>${hw(`<b>${c.now}</b>`, `Why ${c.l.toLowerCase()} changes`, c.why, `From the ${c.src.toLowerCase()}, ${c.when}.`)}</span></span>
       <button type="button" class="btn btn-sec btn-sm keep" aria-pressed="true">${ic("check")}Keep</button>
       <span class="quote"><span class="mono">${c.when} · ${c.src}</span><span>${c.q}</span></span></div>`).join("")
-  return `<div class="lights"><i></i></div>${topbar("Sales", A_TABS, 2, "NA")}<div class="rec">
+  return `${sky(true)}${topbar("Sales", A_TABS, 2, "NA")}<div class="rec">
     <section class="wz" aria-label="Acme Corporation"><h4 class="rec-h">Acme Corporation</h4><p class="rec-sub">Opportunity · Owner Nour Ali · Source Referral</p>${rows}</section>
     <section class="az" aria-label="AiMY">${status()}
       <h4 class="fb-h" style="font-size:24px">3 changes from Monday’s call</h4>
@@ -789,7 +806,20 @@ document.addEventListener("click", (e) => {
   const ap = e.target.closest(".apply")
   if (ap) { const f = ap.closest(".frame"), n = f.querySelectorAll('.keep[aria-pressed="true"]').length; if (!n) return; const before = f.dataset.state; setState(f, "done"); toast(`${n} change${n > 1 ? "s" : ""} applied`, "Marked until you keep them", () => setState(f, before)) }
 })
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const open = document.querySelector('.hw[aria-expanded="true"]'); closePops(); open?.focus() } })
+document.addEventListener("click", (e) => {
+  const grip = e.target.closest(".aimy-peek-grip")
+  if (grip) { const p = grip.closest(".aimy-peek"), shut = !p.classList.contains("is-shut"); p.classList.toggle("is-shut", shut); grip.setAttribute("aria-expanded", String(!shut)); grip.setAttribute("aria-label", shut ? "Bring this answer back" : "Put this answer away"); p.querySelector(".aimy-peek-main").inert = shut; return }
+  const x = e.target.closest(".aimy-peek-x")
+  if (x) { const p = x.closest(".aimy-peek"); p.hidden = true; toast("Answer dismissed", "", () => (p.hidden = false)); return }
+  if (e.target.closest(".aimy-peek-open")) toast("Opens in the canvas", "The full answer, with its sources")
+})
+/* As the library does: when the answer runs past three lines, the last fades (is-clipped). */
+const clip = () => { for (const p of document.querySelectorAll(".aimy-peek")) { const b = p.querySelector(".aimy-peek-body"); p.classList.toggle("is-clipped", b.scrollHeight > b.clientHeight + 1) } }
+new ResizeObserver(clip).observe(document.body)
+document.fonts.ready.then(clip)
+document.addEventListener("keydown", (e) => {
+  const p = e.target.closest?.(".aimy-peek")
+  if (e.key === "Escape" && p && !p.classList.contains("is-shut")) { const g = p.querySelector(".aimy-peek-grip"); g.focus(); g.click(); return } if (e.key === "Escape") { const open = document.querySelector('.hw[aria-expanded="true"]'); closePops(); open?.focus() } })
 const fmt = (n) => "$" + n.toLocaleString("en-US")
 function recount(f) {
   const kept = [...f.querySelectorAll(".keep")].map((b) => b.getAttribute("aria-pressed") === "true")
