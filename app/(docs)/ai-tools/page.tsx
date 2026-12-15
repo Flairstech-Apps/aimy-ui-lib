@@ -206,6 +206,16 @@ export default function AiTools() {
           before it deletes, commits or deploys anything. Both starters ship with it. To have it in every project, copy
           the same files into the <Code>.claude</Code> folder in your home folder instead.
         </p>
+        <p data-ai="p" className="mt-4 max-w-[46rem] text-body text-ink-secondary">
+          The team also uses FlairsTech&apos;s shared skills from <Code>Flairstech-AIMY/aimy-engineering-skills</Code>:
+          the business analyst drafts Jira stories, triages bug tickets and writes decision briefs; aimy-ux critiques
+          existing screens; aimy-design-system writes engineering handoffs; the reviewer reviews code and diagnoses
+          failures; the Chief of Staff writes status updates. They stay in that repo, so install them once for every
+          project:
+        </p>
+        <div className="mt-4">
+          <CodeBlock>{`gh skill install Flairstech-AIMY/aimy-engineering-skills --all --agent claude-code --scope user`}</CodeBlock>
+        </div>
       </Section>
 
       <Section

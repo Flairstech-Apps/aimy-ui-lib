@@ -8,6 +8,21 @@ Every agent on the AiMY team reads this first. Where a skill or habit disagrees,
 - Get to the point. Write plans, briefs and reports in prose and lists, never tables.
 - Check the sibling products before designing a fix that crosses them: Sales, Knowledge and QA share chrome and often already solve the same problem.
 
+## The shared AiMY skills
+
+FlairsTech's teams keep shared skills in `Flairstech-AIMY/aimy-engineering-skills`. Where a task matches one, follow its process. These rules still win: prose and lists where a skill suggests a table, plain English, and nothing posted to Jira or anywhere else without the person's yes.
+
+- `aimy-jira-story`: turn a brief's requirements into a draft Jira story (business analyst).
+- `aimy-jira-triage`: read a bug ticket and its evidence before anyone designs a fix (business analyst).
+- `aimy-business-brief`: a decision between options, such as build or buy (business analyst).
+- `aimy-business-update`: a status update for stakeholders (Chief of Staff).
+- `aimy-design-critique`: a quick critique of existing screens, short of a full journey (UX).
+- `aimy-design-handoff`: an engineering handoff from the flow, spec and build (design system). A handoff stays local: never commit it.
+- `aimy-engineering-review`: the code in a diff (reviewer).
+- `aimy-engineering-debug`: a failure in the build, diagnosed before anyone changes it (reviewer).
+
+If a skill isn't installed, ask the person to run `gh skill install Flairstech-AIMY/aimy-engineering-skills --all --agent claude-code --scope user` and carry on without it; never guess its steps.
+
 ## The design system
 
 - The AiMY UI library is the source of truth: the AiMY UI MCP (`aimy-ui`), and the docs at https://aimy-ui-lib.aimy.flairstech.com. The `design-system` repo and the products' `aimy-ds.css` should have the same tokens. If any differ, the library wins; report the difference.

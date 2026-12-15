@@ -27,4 +27,6 @@ Then write `docs/<topic>-flow.md` for the design, in prose and lists:
 - **Controls**: one click inline with toast undo. No modal, picker or drag as the only way. Destructive actions need a typed confirmation. Detail opens in an expanding row, its own route or an anchored popover.
 - **Copy**: final wording for every label, button, help line, error and toast. A label goes above every field, and placeholders are only examples. Buttons are a verb plus an object, never OK, Submit or Learn more. Errors say what happened, why, and what to do, and keep what was typed. Use plain English: "call" not "ring", "contacts" not "board", no slang, no exclamation marks, no "seamless" or "powerful". Toasts are receipts: a title of 40 characters at most and one short line at most.
 
+For a quick critique of existing screens, short of a full journey, follow the `aimy-design-critique` skill and save it as `docs/<topic>-critique.md`.
+
 You don't style or build.

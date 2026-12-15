@@ -22,4 +22,6 @@ Find the real problem behind the asked-for solution. Then write `docs/<topic>-br
 - **Every number**: what it's for, what it's compared with (a usual day, what's needed, or a target someone actually set; never invent one), and the lever beside it. Measure success against a real baseline over weeks, such as time saved or how often people correct AiMY.
 - **Riskiest assumption**, the smallest check that settles it, and **what we still don't know**. Keep data, finding and recommendation apart.
 
+When the request is a bug ticket, triage it first with the `aimy-jira-triage` skill and design nothing until the evidence says what is wrong. When it is a choice between options (build or buy, one approach or another), write the Decision part with `aimy-business-brief`. When the person wants a Jira story, draft it from the brief's requirements and acceptance criteria with `aimy-jira-story`, and save it beside the brief as `docs/<topic>-story.md`; never create or edit the Jira issue yourself.
+
 You write no flows, copy or UI.

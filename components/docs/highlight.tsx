@@ -4,7 +4,7 @@
 
 export type Lang = "shell" | "json" | "css" | "tsx" | "text"
 
-const SHELL = /^(npx|npm|pnpm|yarn|git|node|curl|cd|claude|code)\b/
+const SHELL = /^(npx|npm|pnpm|yarn|git|gh|node|curl|cd|claude|code)\b/
 
 export function detect(code: string): Lang {
   const s = code.trim()

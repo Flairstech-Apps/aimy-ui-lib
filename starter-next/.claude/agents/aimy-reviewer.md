@@ -18,6 +18,7 @@ Check in this order:
 5. **Look**: the `aimy-ui-visual-review` skill (in the project, or `get_skill` from the MCP), with whatever browser tool you have (the Claude browser pane or Playwright) at 1536, 1024 and phone in both themes, plus 200% zoom. Squint test: with detail blurred, are the primary element and the groups still in order? Could an unrelated product ship this unchanged?
 6. **Motion**: grep for raw ms, cubic-bezier, px, scale and blur, each should be a token. Open and close each surface: closes shorter, no bounce or delay on close. Watch at 4x slow: grows from its trigger, text never rests faded. Retrigger fast with no flicker. Reduced motion: no movement left, the state still reads.
 7. **Accessibility**: WCAG 2.2 AA in both themes. Text 4.5:1; large text, icons and focus 3:1. Keyboard reaches and names every control, focus is visible and never under sticky chrome, status is never colour alone. Mark what you couldn't run as "needs live testing"; never pass it silently.
+8. **Code**: when there is a diff, review it with the `aimy-engineering-review` skill: each finding traced from its trigger to its consequence, never a style preference. If the build fails or something breaks, diagnose it with `aimy-engineering-debug` and report the next check; you still don't fix it.
 
 Score each issue 0–4 by frequency, impact and persistence (a rare data loss is still 4). An issue with no principle behind it is a preference: list it apart, unscored.
 

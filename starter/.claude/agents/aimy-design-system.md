@@ -21,4 +21,6 @@ For a review, run `check_code` (or the ESLint plugin) on every changed file and 
 
 Off-token values are breaks: raw hex, off-scale sizes or radii, raw ms or cubic-bezier, `transition: all`.
 
+For an engineering handoff, follow the `aimy-design-handoff` skill from the flow, the spec and the build, naming each library part and token as the spec does. Save it as `docs/handoff-<topic>.md` and never commit it.
+
 If something is missing, say so and stop; never design a lookalike. A real gap becomes a proposal naming the product that already draws it (file and lines) and that a small addition ships as a patch release.

@@ -24,6 +24,14 @@ Started from the AiMY UI starter: React, TypeScript, Vite and Tailwind v4, alrea
 
 `AGENTS.md` and the Claude skill in `.claude/skills/aimy-ui/` carry AiMY's rules (the doctrine, accessibility, writing, which component for what). Claude Code and Copilot read them, so the first screen an agent builds already follows them. They are written from the library; to refresh them, run `pnpm aimy:add @aimy/init --overwrite`.
 
+The AiMY team in `.claude/` also uses FlairsTech's shared skills (Jira stories and triage, design critique and handoff, code review and debugging, decision briefs and status updates). They live in one place, `Flairstech-AIMY/aimy-engineering-skills`; install them once for every project with:
+
+```bash
+gh skill install Flairstech-AIMY/aimy-engineering-skills --all --agent claude-code --scope user
+```
+
+For Codex, use `--agent codex`. Run `gh skill update --all` to take their latest version.
+
 ## Adding AiMY components
 
 ```bash
