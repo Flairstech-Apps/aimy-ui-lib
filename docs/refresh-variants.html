@@ -110,24 +110,26 @@
   /* Moving lights: four soft lights drifting slowly through the top of the page on their own paths,
      transform only, masked to fade before the content; still under reduced motion. */
   .sky-lights { position: absolute; inset: 0; }
-  .sky-lights i { position: absolute; width: 300px; height: 300px; border-radius: 50%; scale: 1.5; opacity: var(--lo); will-change: transform;
-    background: radial-gradient(closest-side, rgb(var(--c) / var(--a)) 0%, rgb(var(--c) / calc(var(--a) * 0.55)) 38%, rgb(var(--c) / calc(var(--a) * 0.18)) 68%, rgb(var(--c) / 0) 100%) !important; }
-  .sky-lights i:nth-child(1) { top: -120px; left: 8%; --c: 74 156 255; --a: 0.9; animation: light-a 26s ease-in-out infinite alternate; }
-  .sky-lights i:nth-child(2) { top: -80px; left: 46%; width: 240px; height: 240px; --c: 168 120 255; --a: 0.9; animation: light-b 32s ease-in-out infinite alternate; }
-  .sky-lights i:nth-child(3) { top: -140px; right: 4%; --c: 236 200 214; --a: 0.9; animation: light-c 29s ease-in-out infinite alternate; }
-  .sky-lights i:nth-child(4) { top: 42%; left: 14%; width: 260px; height: 260px; --c: 110 190 255; --a: 0.8; animation: light-d 37s ease-in-out infinite alternate; }
-  .sky-lights i:nth-child(5) { bottom: -120px; left: 44%; width: 340px; height: 340px; --c: 168 120 255; --a: 0.85; animation: light-e 34s ease-in-out infinite alternate; }
-  .sky-lights i:nth-child(6) { top: 58%; right: 6%; width: 280px; height: 280px; --c: 74 156 255; --a: 0.85; animation: light-f 31s ease-in-out infinite alternate; }
+  /* The light moves; its blur sits on a still layer inside it, so the browser paints each soft light once and only slides it (no blur re-applied per frame). */
+  .sky-lights i { position: absolute; width: 300px; height: 300px; opacity: var(--lo); will-change: transform; }
+  .sky-lights i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--bg); filter: blur(46px); }
+  .sky-lights i:nth-child(1) { top: -120px; left: 8%; --bg: rgba(74,156,255,0.9); animation: light-a 26s ease-in-out infinite alternate; }
+  .sky-lights i:nth-child(2) { top: -80px; left: 46%; width: 240px; height: 240px; --bg: rgba(168,120,255,0.9); animation: light-b 32s ease-in-out infinite alternate; }
+  .sky-lights i:nth-child(3) { top: -140px; right: 4%; --bg: rgba(236,200,214,0.9); animation: light-c 29s ease-in-out infinite alternate; }
+  .sky-lights i:nth-child(4) { top: 42%; left: 14%; width: 260px; height: 260px; --bg: rgba(110,190,255,0.8); animation: light-d 37s ease-in-out infinite alternate; }
+  .sky-lights i:nth-child(5) { bottom: -120px; left: 44%; width: 340px; height: 340px; --bg: rgba(168,120,255,0.85); animation: light-e 34s ease-in-out infinite alternate; }
+  .sky-lights i:nth-child(6) { top: 58%; right: 6%; width: 280px; height: 280px; --bg: rgba(74,156,255,0.85); animation: light-f 31s ease-in-out infinite alternate; }
   .sky { --lo: 0.22; }
   /* Light mode: pastel, wider and softer, so the light reads as mist on the page, not coloured spots. */
   :root[data-theme="light"] .sky { --lo: 0.55; }
-  :root[data-theme="light"] .sky-lights i { scale: 2.1; }
-  :root[data-theme="light"] .sky-lights i:nth-child(1) { --c: 196 214 255; --a: 1; }
-  :root[data-theme="light"] .sky-lights i:nth-child(2) { --c: 222 210 255; --a: 1; }
-  :root[data-theme="light"] .sky-lights i:nth-child(3) { --c: 250 224 232; --a: 1; }
-  :root[data-theme="light"] .sky-lights i:nth-child(4) { --c: 206 230 255; --a: 1; }
-  :root[data-theme="light"] .sky-lights i:nth-child(5) { --c: 222 210 255; --a: 1; }
-  :root[data-theme="light"] .sky-lights i:nth-child(6) { --c: 196 214 255; --a: 1; }
+  :root[data-theme="light"] .sky-lights i { scale: 1.45; }
+  :root[data-theme="light"] .sky-lights i::before { filter: blur(80px); }
+  :root[data-theme="light"] .sky-lights i:nth-child(1) { --bg: rgb(196,214,255); }
+  :root[data-theme="light"] .sky-lights i:nth-child(2) { --bg: rgb(222,210,255); }
+  :root[data-theme="light"] .sky-lights i:nth-child(3) { --bg: rgb(250,224,232); }
+  :root[data-theme="light"] .sky-lights i:nth-child(4) { --bg: rgb(206,230,255); }
+  :root[data-theme="light"] .sky-lights i:nth-child(5) { --bg: rgb(222,210,255); }
+  :root[data-theme="light"] .sky-lights i:nth-child(6) { --bg: rgb(196,214,255); }
   @keyframes light-a { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(18vw, 40px) scale(1.15); } 100% { transform: translate(6vw, -20px) scale(0.95); } }
   @keyframes light-b { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-14vw, 60px) scale(0.9); } 100% { transform: translate(10vw, 10px) scale(1.1); } }
   @keyframes light-c { 0% { transform: translate(0, 0) scale(1.05); } 50% { transform: translate(-20vw, 30px) scale(1); } 100% { transform: translate(-6vw, 70px) scale(1.12); } }
