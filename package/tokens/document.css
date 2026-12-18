@@ -550,7 +550,7 @@
 .rv-compare:hover { text-decoration: underline; text-underline-offset: 3px; }
 .rv-wait { font-size: 14px; font-weight: var(--fw-semibold); color: var(--ink-secondary); }
 /* Quotes in the body. */
-.doc-paper .doc-body blockquote { margin: 0 0 14px; padding: 0; border: 0; color: var(--ink-secondary); } /* plain, as the review draws it */
+.doc-paper .doc-body.is-reading blockquote { margin: 0 0 14px; padding: 0; border: 0; color: var(--ink-secondary); } /* plain while read, as the review draws it */
 /* A document as the page (the review's Knowledge): the whole width, no page padding; the bar has its own 24px 32px
    12px and the sheet's column 16px at the left and 8px at the right. Its pills sit 2px and 5px into the bar's padding. */
 .page-inner:has(> .doc-wrap) { max-width: none; }
@@ -619,3 +619,55 @@
   .ed .gd.is-split .gd-row:not(.gd-cols) > :last-child { order: 4; border-inline-start: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ed-tog svg { transition: none; } }
+
+/* ── Notion-style editing (REFRESH-LOG 1.26; the review's rf-notion-edit.js and its rules, measured at 1536) ──
+   Editing looks like reading: no frame, ground or block tint while typing; the block you are in is the cue. */
+.doc-paper .doc-body:is(.is-writing, :focus, :hover) { border-color: transparent; background: transparent; }
+.doc-paper .doc-body:not(.is-reading) > *:hover { background: none; box-shadow: none; }
+.doc-paper .doc-title[contenteditable]:is(:focus, :focus-visible) { outline: none; box-shadow: none; }
+/* The handle: 52px left of the block under the pointer, centred on its first line; + and ⋮⋮ as 24px buttons. */
+.nb-handle { position: absolute; z-index: 6; display: flex; gap: 2px; }
+.nb-handle button {
+  display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px;
+  background: none; color: var(--ink-secondary); cursor: pointer;
+}
+.nb-handle button svg { width: 16px; height: 16px; }
+.nb-handle button:hover { background: color-mix(in srgb, var(--ink-primary) 8%, transparent); color: var(--ink-primary); }
+.nb-handle .nb-grip { cursor: grab; touch-action: none; }
+.nb-handle button:focus-visible { outline: 2px solid var(--text-link); outline-offset: 1px; }
+/* The block menu: 300px, at most min(420px, 60vh), the panel ground, the card edge, 12px corners, the pop shadow. */
+.nb-menu {
+  position: fixed; z-index: var(--z-popover, 1001); width: 300px; max-height: min(420px, 60vh); overflow-y: auto; padding: 6px;
+  border: 1px solid var(--card-border); border-radius: var(--r-menu); background: var(--panel-bg); box-shadow: var(--shadow-pop);
+}
+.nb-cap { margin: 6px 8px 4px; font-size: 12px; font-weight: var(--fw-semibold); color: var(--ink-secondary); }
+.nb-sep { height: 1px; margin: 6px 4px; background: var(--card-border); }
+.nb-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; border: 0; border-radius: 6px; background: none;
+  font: inherit; color: var(--ink-primary); text-align: start; cursor: pointer;
+}
+.nb-item.is-on { background: color-mix(in srgb, var(--ink-primary) 8%, transparent); }
+.nb-ico {
+  display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: 1px solid var(--card-border); border-radius: 6px;
+  color: var(--ink-secondary);
+}
+.nb-ico svg { width: 16px; height: 16px; }
+.nb-ico .nb-mark { width: 15px; height: 16px; }
+.nb-item.is-ai .nb-ico { border-color: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--accent-text); }
+.nb-item.is-ai b { color: var(--accent-text); }
+.nb-item.is-danger :is(b, .nb-ico) { color: var(--err-text); }
+.nb-t { display: grid; gap: 1px; min-width: 0; }
+.nb-t b { font-size: 14px; font-weight: var(--fw-semibold); }
+.nb-t span { font-size: 12px; color: var(--ink-secondary); }
+.nb-none { margin: 8px; font-size: 13px; color: var(--ink-secondary); }
+/* Dragging: the block lifts to 40%, a 2px brand line shows where it lands, the pointer grabs. */
+.nb-drop { position: absolute; z-index: 6; height: 2px; border-radius: 1px; background: var(--brand); pointer-events: none; }
+.doc-body > .is-lifted { opacity: 0.4; }
+:root.is-block-dragging, :root.is-block-dragging * { cursor: grabbing !important; }
+/* The empty line's hint: floats over the line in the block's own type, never written into the document. */
+.nb-hint { position: absolute; z-index: 5; color: var(--ink-secondary); white-space: nowrap; pointer-events: none; }
+/* The blocks the menu makes. */
+.doc-body:not(.is-reading) blockquote { margin: 0 0 14px; padding: 2px 0 2px 16px; border-inline-start: 3px solid var(--card-border-hover); color: var(--ink-primary); }
+.doc-body .doc-callout { margin: 0 0 14px; padding: 12px 16px; border-radius: var(--r-action); background: color-mix(in srgb, var(--ink-primary) 5%, transparent); }
+.doc-body hr { margin: 20px 0; border: 0; border-top: 1px solid var(--card-border); }
+.doc-paper .doc-body:not(.is-reading) h2 { margin: 36px 0 10px; font-size: 26px; line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }

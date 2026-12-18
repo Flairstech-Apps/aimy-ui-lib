@@ -1,10 +1,31 @@
 // From AiMY UI (@aimy/doc-editor). To update: npx shadcn@latest add @aimy/doc-editor --overwrite
 "use client"
 
-import { Code, Heading2, Heading3, List, ListOrdered, Pilcrow, Plus, Quote, Redo2, Undo2 } from "lucide-react"
+import {
+  ArrowDown,
+  ArrowUp,
+  Code,
+  Copy,
+  GripVertical,
+  Heading1,
+  Heading2,
+  Heading3,
+  List,
+  ListOrdered,
+  MessageSquare,
+  Minus,
+  Pilcrow,
+  Plus,
+  Quote,
+  Redo2,
+  Trash2,
+  Type,
+  Undo2,
+} from "lucide-react"
 import * as Primitive from "@/lib/popover-primitive"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { AimyMark } from "@/components/aimy-mark"
+import { toast } from "@/components/toast"
 import { cn } from "@/lib/utils"
 
 // Knowledge's writing tools on the document page (knowledge.js 7681-8313):
@@ -34,8 +55,56 @@ import { cn } from "@/lib/utils"
 // The blocks and marks the editor makes, and plain links. Anything else is unwrapped to its text;
 // scripts, styles, frames and embeds are dropped with their contents; attributes are dropped except
 // a link's http(s), mailto or relative href.
-const KEEP = new Set(["P", "H1", "H2", "H3", "H4", "UL", "OL", "LI", "BLOCKQUOTE", "PRE", "CODE", "B", "STRONG", "I", "EM", "U", "S", "BR", "HR", "A", "SPAN", "DIV", "MARK", "SUB", "SUP"])
-const DROP = new Set(["SCRIPT", "STYLE", "IFRAME", "OBJECT", "EMBED", "TEMPLATE", "LINK", "META", "BASE", "FORM", "INPUT", "BUTTON", "TEXTAREA", "SELECT", "SVG", "MATH", "IMG", "VIDEO", "AUDIO", "SOURCE", "NOSCRIPT"])
+const KEEP = new Set([
+  "P",
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "UL",
+  "OL",
+  "LI",
+  "BLOCKQUOTE",
+  "PRE",
+  "CODE",
+  "B",
+  "STRONG",
+  "I",
+  "EM",
+  "U",
+  "S",
+  "BR",
+  "HR",
+  "A",
+  "SPAN",
+  "DIV",
+  "MARK",
+  "SUB",
+  "SUP",
+])
+const DROP = new Set([
+  "SCRIPT",
+  "STYLE",
+  "IFRAME",
+  "OBJECT",
+  "EMBED",
+  "TEMPLATE",
+  "LINK",
+  "META",
+  "BASE",
+  "FORM",
+  "INPUT",
+  "BUTTON",
+  "TEXTAREA",
+  "SELECT",
+  "SVG",
+  "MATH",
+  "IMG",
+  "VIDEO",
+  "AUDIO",
+  "SOURCE",
+  "NOSCRIPT",
+])
 const SAFE_HREF = /^(https?:|mailto:|#|\/(?!\/))/i
 
 /** Parses html inertly (nothing runs or loads) and keeps only the editor's own tags. */
@@ -53,7 +122,10 @@ export function cleanHtml(html: string): Node[] {
         continue
       }
       for (const attr of Array.from(el.attributes)) {
-        const keep = el.tagName === "A" && attr.name === "href" && SAFE_HREF.test(attr.value.trim())
+        const keep =
+          (el.tagName === "A" && attr.name === "href" && SAFE_HREF.test(attr.value.trim())) ||
+          // A callout the block menu made keeps its one class.
+          (el.tagName === "DIV" && attr.name === "class" && attr.value === "doc-callout")
         if (!keep) el.removeAttribute(attr.name)
       }
       if (el.tagName === "A") el.setAttribute("rel", "noopener noreferrer")
@@ -80,15 +152,7 @@ const rove = (e: React.KeyboardEvent<HTMLElement>, keys: [string, string] = ["Ar
   const i = items.indexOf(document.activeElement as HTMLElement)
   const key = readingKey(e)
   const to =
-    key === keys[1]
-      ? i + 1
-      : key === keys[0]
-        ? i - 1
-        : e.key === "Home"
-          ? 0
-          : e.key === "End"
-            ? items.length - 1
-            : null
+    key === keys[1] ? i + 1 : key === keys[0] ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 : null
   if (to == null || i < 0) return
   e.preventDefault()
   items[(to + items.length) % items.length]?.focus()
@@ -416,6 +480,160 @@ type DocEditorProps = {
 
 type Box = { left: number; top: number }
 
+/* ── Notion-style blocks (the visual-identity refresh, REFRESH-LOG 1.26; the review's rf-notion-edit.js) ──
+   A + and a ⋮⋮ at the left of the block under the pointer; + adds a block below and opens the block menu, "/" on an
+   empty line opens it too and what follows the "/" filters it; ⋮⋮ opens the block's own menu (Turn into, Ask AiMY,
+   Move up, Move down, Duplicate, Delete with Undo) or, pressed and moved, drags the block with a line where it
+   lands; an empty line says "Write, or type / for blocks and AiMY". Every change fires the editor's input. */
+type NBlock = {
+  k: string
+  label: string
+  hint?: string
+  tag?: string
+  icon?: React.ReactNode
+  ai?: boolean
+  danger?: boolean
+  turn?: boolean
+}
+const NBLOCKS: NBlock[] = [
+  { k: "text", label: "Text", hint: "Plain writing", tag: "p", icon: <Type aria-hidden="true" /> },
+  { k: "h1", label: "Heading", hint: "A section", tag: "h2", icon: <Heading1 aria-hidden="true" /> },
+  { k: "h2", label: "Subheading", hint: "Within a section", tag: "h3", icon: <Heading2 aria-hidden="true" /> },
+  { k: "ul", label: "Bulleted list", hint: "Points in any order", tag: "ul", icon: <List aria-hidden="true" /> },
+  { k: "ol", label: "Numbered list", hint: "Steps in order", tag: "ol", icon: <ListOrdered aria-hidden="true" /> },
+  { k: "quote", label: "Quote", hint: "Someone's words", tag: "blockquote", icon: <Quote aria-hidden="true" /> },
+  {
+    k: "callout",
+    label: "Callout",
+    hint: "A note that stands out",
+    tag: "callout",
+    icon: <MessageSquare aria-hidden="true" />,
+  },
+  { k: "divider", label: "Divider", hint: "A line between parts", tag: "hr", icon: <Minus aria-hidden="true" /> },
+]
+const NAI: NBlock = { k: "aimy", label: "Ask AiMY", hint: "Rewrite, shorten, add what is missing", ai: true }
+const BLOCK_ACTS: NBlock[] = [
+  ...NBLOCKS.filter((b) => b.k !== "divider").map((b) => ({ ...b, hint: undefined, turn: true })),
+  { ...NAI, hint: undefined },
+  { k: "up", label: "Move up", icon: <ArrowUp aria-hidden="true" /> },
+  { k: "down", label: "Move down", icon: <ArrowDown aria-hidden="true" /> },
+  { k: "dup", label: "Duplicate", icon: <Copy aria-hidden="true" /> },
+  { k: "del", label: "Delete", icon: <Trash2 aria-hidden="true" />, danger: true },
+]
+const textOf = (b: Element) => (b.textContent ?? "").replace(/\u200b/g, "")
+const isEmptyBlock = (b: Element | null) => !!b && b.tagName !== "HR" && !textOf(b).trim()
+// Blocks are made and turned by moving the nodes that are already there, never from HTML strings.
+const br = () => document.createElement("br")
+function makeBlock(tag: string, content: Node[] = []) {
+  if (tag === "hr") return document.createElement("hr")
+  const fill = (el: Element) => el.replaceChildren(...(content.length ? content : [br()]))
+  if (tag === "ul" || tag === "ol") {
+    const l = document.createElement(tag)
+    const li = document.createElement("li")
+    fill(li)
+    l.append(li)
+    return l
+  }
+  const e = document.createElement(tag === "callout" ? "div" : tag)
+  if (tag === "callout") e.className = "doc-callout"
+  fill(e)
+  return e
+}
+/** A block's content as nodes; a list's items joined by line breaks. */
+const contentOf = (b: Element): Node[] =>
+  b.tagName === "UL" || b.tagName === "OL"
+    ? [...b.children].flatMap((li, i) => [...(i ? [br()] : []), ...Array.from(li.childNodes)])
+    : Array.from(b.childNodes)
+function caretInto(el: Element, atEnd = false) {
+  const r = document.createRange()
+  r.selectNodeContents(el)
+  r.collapse(!atEnd)
+  const s = window.getSelection()
+  s?.removeAllRanges()
+  s?.addRange(r)
+}
+
+/** The block menu's panel: "/" (Blocks, then AiMY) or a block's own (Turn into, then the rest). */
+function BlockPanel({
+  mode,
+  items,
+  sel,
+  query,
+  onHover,
+  onPick,
+  style,
+}: {
+  mode: "slash" | "block"
+  items: NBlock[]
+  sel: number
+  query: string
+  onHover: (i: number) => void
+  onPick: (it: NBlock) => void
+  style: React.CSSProperties
+}) {
+  const item = (it: NBlock) => {
+    const i = items.indexOf(it)
+    const label = it.turn ? it.label : it.label
+    return (
+      <button
+        key={it.k + (it.turn ? "-t" : "")}
+        type="button"
+        role="option"
+        aria-selected={i === sel}
+        className={cn("nb-item", i === sel && "is-on", it.ai && "is-ai", it.danger && "is-danger")}
+        ref={(el) => {
+          if (i === sel) el?.scrollIntoView?.({ block: "nearest" })
+        }}
+        onMouseDown={keep}
+        onMouseMove={() => i !== sel && onHover(i)}
+        onClick={() => onPick(it)}
+      >
+        <span className="nb-ico">{it.ai ? <AimyMark title="" className="nb-mark" /> : it.icon}</span>
+        <span className="nb-t">
+          <b>{label}</b>
+          {it.hint ? <span>{it.hint}</span> : null}
+        </span>
+      </button>
+    )
+  }
+  let body: React.ReactNode
+  if (mode === "slash") {
+    const basic = items.filter((it) => !it.ai)
+    const ai = items.filter((it) => it.ai)
+    body = items.length ? (
+      <>
+        {basic.length ? <p className="nb-cap">Blocks</p> : null}
+        {basic.map(item)}
+        {ai.length ? <p className="nb-cap">AiMY</p> : null}
+        {ai.map(item)}
+      </>
+    ) : (
+      <p className="nb-none">No block called “{query}”</p>
+    )
+  } else {
+    body = (
+      <>
+        <p className="nb-cap">Turn into</p>
+        {items.filter((it) => it.turn).map(item)}
+        <div className="nb-sep" />
+        {items.filter((it) => !it.turn).map(item)}
+      </>
+    )
+  }
+  return (
+    <div
+      className="nb-menu"
+      role="listbox"
+      aria-label={mode === "slash" ? "Blocks" : "Block"}
+      style={style}
+      onMouseDown={keep}
+      data-slot="block-panel"
+    >
+      {body}
+    </div>
+  )
+}
+
 export function DocEditor({
   html,
   onChange,
@@ -435,6 +653,20 @@ export function DocEditor({
   const [menu, setMenu] = useState<Box | null>(null)
   const [active, setActive] = useState<Active>({})
   const [blank, setBlank] = useState(!html.trim())
+  const [hover, setHover] = useState<{ left: number; top: number } | null>(null)
+  const hoverEl = useRef<HTMLElement | null>(null)
+  const [bm, setBm] = useState<{
+    mode: "slash" | "block"
+    sel: number
+    query: string
+    pos: React.CSSProperties
+  } | null>(null)
+  const bmEl = useRef<HTMLElement | null>(null)
+  const [line, setLine] = useState<{ left: number; top: number; width: number } | null>(null)
+  const [hint, setHint] = useState<{ left: number; top: number; font: string; lh: string } | null>(null)
+  const placeHintRef = useRef<() => void>(() => {})
+  const drag = useRef<{ el: HTMLElement; x: number; y: number; moved: boolean; target?: Element | null } | null>(null)
+  const swallow = useRef(false)
 
   // The body is the browser's to edit; React sets it once, cleaned first: the html can come from
   // another person, an import or an AI draft, so nothing in it may run.
@@ -472,6 +704,7 @@ export function DocEditor({
   useEffect(() => {
     const onChangeSel = () => {
       if (wrap.current?.contains(document.activeElement)) read()
+      placeHintRef.current()
     }
     document.addEventListener("selectionchange", onChangeSel)
     return () => document.removeEventListener("selectionchange", onChangeSel)
@@ -481,6 +714,7 @@ export function DocEditor({
     const h = body.current?.innerHTML ?? ""
     setBlank(!body.current?.textContent?.trim())
     onChange?.(h)
+    window.setTimeout(() => placeHintRef.current(), 0)
   }
   const format = (f: Format) => {
     body.current?.focus()
@@ -488,6 +722,220 @@ export function DocEditor({
     changed()
     read()
   }
+
+  // ── the blocks: what is under the pointer, the menus, the moves ──
+  const blockOf = (node: Node | null) => {
+    const b = body.current
+    let n: Node | null = node && node.nodeType === 3 ? node.parentNode : node
+    while (n && n.parentNode !== b) n = n.parentNode
+    return n instanceof HTMLElement && n.parentNode === b ? n : null
+  }
+  const caretBlock = () => {
+    const s = window.getSelection()
+    return s && s.rangeCount ? blockOf(s.anchorNode) : null
+  }
+  const rel = (el: Element) => {
+    const r = el.getBoundingClientRect()
+    const wr = wrap.current?.getBoundingClientRect() ?? r
+    return { r, left: r.left - wr.left, top: r.top - wr.top }
+  }
+  const placeHandle = (el: HTMLElement | null) => {
+    hoverEl.current = el
+    if (!el) return void setHover(null)
+    const { r, left, top } = rel(el)
+    const lh = parseFloat(getComputedStyle(el).lineHeight) || 24
+    setHover({ left: left - 52, top: top + (Math.min(lh, r.height) - 24) / 2 })
+  }
+  const items = bm
+    ? bm.mode === "slash"
+      ? [...NBLOCKS, NAI].filter((it) => {
+          const q = bm.query.toLowerCase()
+          return !q || it.label.toLowerCase().includes(q) || it.k.includes(q)
+        })
+      : BLOCK_ACTS
+    : []
+  const openBm = (mode: "slash" | "block", el: HTMLElement) => {
+    bmEl.current = el
+    // Fixed to the window, as the review's menu, so a scrolling column never cuts it: under the block, or over it
+    // when there is no room below.
+    const r = el.getBoundingClientRect()
+    const below = window.innerHeight - r.bottom - 12
+    const pos =
+      below >= Math.min(420, window.innerHeight * 0.6)
+        ? { left: r.left, top: r.bottom + 6 }
+        : { left: r.left, bottom: window.innerHeight - r.top + 6 }
+    setBm({ mode, sel: 0, query: "", pos })
+  }
+  const placeHint = () => {
+    const b = !readOnly && !bm ? caretBlock() : null
+    if (!b || !isEmptyBlock(b) || !wrap.current?.contains(document.activeElement)) return setHint(null)
+    const { left, top } = rel(b)
+    const cs = getComputedStyle(b)
+    setHint({
+      left: left + parseFloat(cs.paddingLeft || "0"),
+      top: top + parseFloat(cs.paddingTop || "0"),
+      font: cs.font,
+      lh: cs.lineHeight,
+    })
+  }
+  useEffect(() => {
+    placeHintRef.current = placeHint
+  })
+  const act = (it: NBlock) => {
+    const s = bm
+    setBm(null)
+    const ed = body.current
+    const b = bmEl.current
+    if (!s || !ed || !b || !b.isConnected) return
+    if (s.mode === "slash" && textOf(b).startsWith("/")) b.replaceChildren(br())
+    if (it.ai) {
+      if (isEmptyBlock(b)) return void toast("Write something first, then ask AiMY")
+      const r = document.createRange()
+      r.selectNodeContents(b)
+      const sel = window.getSelection()
+      sel?.removeAllRanges()
+      sel?.addRange(r)
+      return void window.setTimeout(read, 0)
+    }
+    if (it.tag) {
+      const nb = makeBlock(it.tag, isEmptyBlock(b) ? [] : contentOf(b))
+      b.replaceWith(nb)
+      if (it.tag === "hr") {
+        const p = makeBlock("p")
+        nb.after(p)
+        caretInto(p)
+      } else caretInto(nb.tagName === "UL" || nb.tagName === "OL" ? nb.firstElementChild! : nb, true)
+      return changed()
+    }
+    if (it.k === "up" && b.previousElementSibling) return void (b.previousElementSibling.before(b), changed())
+    if (it.k === "down" && b.nextElementSibling) return void (b.nextElementSibling.after(b), changed())
+    if (it.k === "dup") {
+      b.after(b.cloneNode(true))
+      changed()
+      return void toast("Block duplicated")
+    }
+    if (it.k === "del") {
+      const next = b.nextSibling
+      b.remove()
+      changed()
+      placeHandle(null)
+      toast("Block deleted", {
+        onUndo: () => {
+          ed.insertBefore(b, next)
+          changed()
+        },
+      })
+    }
+  }
+
+  // The handle follows the pointer over the body and its gutter; scrolling clears what floats.
+  useEffect(() => {
+    if (readOnly) return
+    const move = (e: MouseEvent) => {
+      const ed = body.current
+      if (!ed || bm || drag.current) return
+      if ((e.target as Element)?.closest?.(".nb-handle")) return
+      const r = ed.getBoundingClientRect()
+      if (e.clientX < r.left - 64 || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+        return placeHandle(null)
+      const probe = document.elementFromPoint(Math.max(r.left + 4, e.clientX), e.clientY)
+      const b = probe && ed.contains(probe) ? blockOf(probe) : null
+      if (b && b !== hoverEl.current) placeHandle(b)
+    }
+    const scroll = () => {
+      if (drag.current) return
+      placeHandle(null)
+      setBm(null)
+      setHint(null)
+    }
+    document.addEventListener("mousemove", move, { passive: true })
+    document.addEventListener("scroll", scroll, true)
+    return () => {
+      document.removeEventListener("mousemove", move)
+      document.removeEventListener("scroll", scroll, true)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [readOnly, bm])
+
+  // Drag a block by its ⋮⋮: a 4px threshold, the block lifts, a line shows where it lands, the page scrolls near its
+  // edges, Esc cancels. A press without a move is a click, which opens the block's menu.
+  const scrollerOf = (el: Element) => {
+    for (let n = el.parentElement; n; n = n.parentElement) {
+      const o = getComputedStyle(n).overflowY
+      if ((o === "auto" || o === "scroll") && n.scrollHeight > n.clientHeight) return n
+    }
+    return document.scrollingElement as HTMLElement
+  }
+  const gripDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.button !== 0 || !hoverEl.current) return
+    drag.current = { el: hoverEl.current, x: e.clientX, y: e.clientY, moved: false }
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch {
+      // The pointer may already be gone.
+    }
+  }
+  const gripMove = (e: React.PointerEvent) => {
+    const dr = drag.current
+    const ed = body.current
+    if (!dr || !ed) return
+    if (!dr.moved && Math.hypot(e.clientX - dr.x, e.clientY - dr.y) < 4) return
+    if (!dr.moved) {
+      dr.moved = true
+      setBm(null)
+      dr.el.classList.add("is-lifted")
+      document.documentElement.classList.add("is-block-dragging")
+    }
+    const sc = scrollerOf(ed)
+    if (e.clientY < 48) sc.scrollBy(0, -12)
+    else if (e.clientY > window.innerHeight - 48) sc.scrollBy(0, 12)
+    const kids = [...ed.children].filter((k) => k !== dr.el)
+    dr.target =
+      kids.find((k) => {
+        const r = k.getBoundingClientRect()
+        return e.clientY < r.top + r.height / 2
+      }) ?? null
+    let y: number
+    if (dr.target) {
+      const tr = dr.target.getBoundingClientRect()
+      const prev = dr.target.previousElementSibling
+      y = prev && prev !== dr.el ? (prev.getBoundingClientRect().bottom + tr.top) / 2 : tr.top - 4
+    } else {
+      const last = kids[kids.length - 1]
+      y = last ? last.getBoundingClientRect().bottom + 4 : ed.getBoundingClientRect().top
+    }
+    const er = ed.getBoundingClientRect()
+    const wr = wrap.current!.getBoundingClientRect()
+    setLine({
+      left: er.left - wr.left + parseFloat(getComputedStyle(ed).paddingLeft || "0"),
+      top: y - wr.top - 1,
+      width: Math.min(er.width, 760),
+    })
+  }
+  const endDrag = (commit: boolean) => {
+    const dr = drag.current
+    if (!dr) return false
+    drag.current = null
+    setLine(null)
+    document.documentElement.classList.remove("is-block-dragging")
+    dr.el.classList.remove("is-lifted")
+    const ed = body.current
+    if (!commit || !dr.moved || !ed || dr.target === undefined) return dr.moved
+    if (dr.target === dr.el || dr.target === dr.el.nextElementSibling) return true
+    if (dr.target) dr.target.before(dr.el)
+    else ed.append(dr.el)
+    changed()
+    placeHandle(dr.el)
+    return true
+  }
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => {
+      if (drag.current && e.key === "Escape") endDrag(false)
+    }
+    document.addEventListener("keydown", esc, true)
+    return () => document.removeEventListener("keydown", esc, true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   // The selection menu: under the words, inside the page, above them when there is no room below.
   const place = (el: HTMLDivElement | null) => {
@@ -527,25 +975,37 @@ export function DocEditor({
         aria-readonly={readOnly || undefined}
         data-placeholder={placeholder}
         tabIndex={0}
-        onInput={changed}
+        onInput={() => {
+          changed()
+          if (bm?.mode === "slash" && bmEl.current) {
+            const t = textOf(bmEl.current)
+            if (!t.startsWith("/")) setBm(null)
+            else setBm({ ...bm, query: t.slice(1), sel: 0 })
+          }
+        }}
         onMouseUp={() => window.setTimeout(read, 10)}
         onKeyUp={read}
         onKeyDown={(e) => {
+          if (bm) {
+            const n = items.length
+            if (e.key === "ArrowDown" && n) return void (e.preventDefault(), setBm({ ...bm, sel: (bm.sel + 1) % n }))
+            if (e.key === "ArrowUp" && n) return void (e.preventDefault(), setBm({ ...bm, sel: (bm.sel - 1 + n) % n }))
+            if (e.key === "Enter") {
+              e.preventDefault()
+              return void (n ? act(items[bm.sel]!) : setBm(null))
+            }
+            if (e.key === "Escape") return void (e.preventDefault(), setBm(null))
+          }
           if (e.key === "Escape") {
             if (menu) setMenu(null)
             else if (sel) setSel(null)
             else e.currentTarget.blur()
             return
           }
-          // "/" on an empty line opens the block menu.
-          if (e.key === "/" && block) {
-            const s = window.getSelection()
-            let n: Node | null = s?.anchorNode ?? null
-            while (n && n.parentNode !== body.current) n = n.parentNode
-            if (!(n?.textContent ?? "").trim()) {
-              e.preventDefault()
-              setMenu({ left: block.left, top: block.top + 28 })
-            }
+          // "/" on an empty line opens the block menu; what follows it filters the menu.
+          if (e.key === "/" && !e.ctrlKey && !e.metaKey) {
+            const b = caretBlock()
+            if (b && isEmptyBlock(b)) window.setTimeout(() => openBm("slash", b), 0)
           }
         }}
       />
@@ -580,10 +1040,80 @@ export function DocEditor({
             document.execCommand("redo")
             changed()
           }}
-          onAdd={() => setMenu({ left: block.left, top: block.top + 28 })}
+          onAdd={() => {
+            const b = caretBlock()
+            const ed = body.current
+            if (!b || !ed) return
+            const p = makeBlock("p")
+            b.after(p)
+            caretInto(p)
+            changed()
+            openBm("slash", p)
+          }}
           ai={docActions?.length && onDocAction ? <AiMenu items={docActions} onPick={onDocAction} /> : undefined}
           style={{ left: block.left, top: Math.max(0, block.top - 48) }}
         />
+      ) : null}
+      {!readOnly && hover ? (
+        <div className="nb-handle" style={{ left: hover.left, top: hover.top }} onMouseDown={keep}>
+          <button
+            type="button"
+            className="nb-add"
+            aria-label="Add a block below"
+            title="Add a block below"
+            onClick={() => {
+              const b = hoverEl.current
+              if (!b) return
+              const p = makeBlock("p")
+              b.after(p)
+              caretInto(p)
+              changed()
+              openBm("slash", p)
+            }}
+          >
+            <Plus aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="nb-grip"
+            aria-label="Block menu"
+            title="Drag to move, or click for the block's menu"
+            onPointerDown={gripDown}
+            onPointerMove={gripMove}
+            onPointerUp={() => {
+              swallow.current = endDrag(true) === true
+            }}
+            onPointerCancel={() => endDrag(false)}
+            onClick={() => {
+              if (swallow.current) return void (swallow.current = false)
+              if (bm && bmEl.current === hoverEl.current) setBm(null)
+              else if (hoverEl.current) openBm("block", hoverEl.current)
+            }}
+          >
+            <GripVertical aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
+      {!readOnly && bm ? (
+        <BlockPanel
+          mode={bm.mode}
+          items={items}
+          sel={bm.sel}
+          query={bm.query}
+          onHover={(i) => setBm({ ...bm, sel: i })}
+          onPick={act}
+          style={bm.pos}
+        />
+      ) : null}
+      {line ? <div className="nb-drop" style={{ left: line.left, top: line.top, width: line.width }} /> : null}
+      {hint ? (
+        <div
+          className="nb-hint"
+          style={{ left: hint.left, top: hint.top, font: hint.font, lineHeight: hint.lh }}
+          aria-hidden="true"
+        >
+          Write, or type / for blocks and AiMY
+        </div>
       ) : null}
       {!readOnly && menu ? (
         <BlockMenu

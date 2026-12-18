@@ -9,7 +9,7 @@ import { useColorScheme } from "@/registry/aimy/lib/behaviors-react"
 import { checkUi } from "@/registry/aimy/lib/generative-ui"
 import { Combobox } from "@/registry/aimy/ui/combobox"
 import { DatePicker } from "@/registry/aimy/ui/date-picker"
-import { cleanHtml } from "@/registry/aimy/ui/doc-editor"
+import { cleanHtml, DocEditor } from "@/registry/aimy/ui/doc-editor"
 import { Field } from "@/registry/aimy/ui/field"
 import { AIMY_UI } from "@/registry/aimy/ui/generative-ui"
 import { InlineEdit } from "@/registry/aimy/ui/inline-edit"
@@ -56,7 +56,13 @@ describe("AI surfaces", () => {
     const approve = vi.fn(async () => false)
     const bridge = createAgentBridge({ approve })
     const run = vi.fn()
-    bridge.register({ id: "mail", kind: "button", label: "Mail", state: () => null, actions: { send: { description: "Send the email", undoable: false, run } } })
+    bridge.register({
+      id: "mail",
+      kind: "button",
+      label: "Mail",
+      state: () => null,
+      actions: { send: { description: "Send the email", undoable: false, run } },
+    })
     await bridge.act({ surface: "mail", action: "send" }, {}, { by: "person" })
     expect(approve).toHaveBeenCalled()
     expect(run).not.toHaveBeenCalled()
@@ -66,8 +72,22 @@ describe("AI surfaces", () => {
     const bridge = createAgentBridge()
     const a = vi.fn()
     const b = vi.fn()
-    bridge.register({ id: "deal.title", kind: "x", label: "A", state: () => null, actions: { set: { description: "Set", level: "tell", params: { to: { type: "string", description: "To" } }, run: a } } })
-    bridge.register({ id: "deal_title", kind: "x", label: "B", state: () => null, actions: { set: { description: "Set", level: "tell", run: b } } })
+    bridge.register({
+      id: "deal.title",
+      kind: "x",
+      label: "A",
+      state: () => null,
+      actions: {
+        set: { description: "Set", level: "tell", params: { to: { type: "string", description: "To" } }, run: a },
+      },
+    })
+    bridge.register({
+      id: "deal_title",
+      kind: "x",
+      label: "B",
+      state: () => null,
+      actions: { set: { description: "Set", level: "tell", run: b } },
+    })
     const r = await bridge.act("deal_title__set", {})
     expect(r.ok).toBe(false)
     expect(a).not.toHaveBeenCalled()
@@ -85,7 +105,13 @@ describe("AI surfaces", () => {
         return true
       },
     })
-    off = bridge.register({ id: "deal", kind: "x", label: "Deal", state: () => null, actions: { close: { description: "Close", undoable: false, run } } })
+    off = bridge.register({
+      id: "deal",
+      kind: "x",
+      label: "Deal",
+      state: () => null,
+      actions: { close: { description: "Close", undoable: false, run } },
+    })
     const r = await bridge.act({ surface: "deal", action: "close" })
     expect(r.ok).toBe(false)
     expect(run).not.toHaveBeenCalled()
@@ -97,13 +123,52 @@ describe("agent bridge: several steps and finding", () => {
     let owner = ""
     let stage = ""
     const bridge = createAgentBridge({ approve: async () => false })
-    bridge.register({ id: "owner", kind: "select", label: "Owner", state: () => owner, actions: { choose: { description: "Choose", level: "tell", params: { who: { type: "string", description: "Owner", enum: ["Dana", "Rami"] } }, run: (p) => void (owner = String(p.who)) } } })
-    bridge.register({ id: "stage", kind: "select", label: "Stage", state: () => stage, actions: { set: { description: "Set", level: "tell", params: { to: { type: "string", description: "Stage" } }, run: (p) => void (stage = String(p.to)) } } })
-    bridge.register({ id: "deal", kind: "x", label: "Deal", state: () => null, actions: { close: { description: "Close", undoable: false, run: () => {} } } })
-    const ok = await bridge.act("do_steps", { steps: [{ tool: "owner__choose", input: { who: "Rami" } }, { tool: "stage__set", input: { to: "Won" } }] })
+    bridge.register({
+      id: "owner",
+      kind: "select",
+      label: "Owner",
+      state: () => owner,
+      actions: {
+        choose: {
+          description: "Choose",
+          level: "tell",
+          params: { who: { type: "string", description: "Owner", enum: ["Dana", "Rami"] } },
+          run: (p) => void (owner = String(p.who)),
+        },
+      },
+    })
+    bridge.register({
+      id: "stage",
+      kind: "select",
+      label: "Stage",
+      state: () => stage,
+      actions: {
+        set: {
+          description: "Set",
+          level: "tell",
+          params: { to: { type: "string", description: "Stage" } },
+          run: (p) => void (stage = String(p.to)),
+        },
+      },
+    })
+    bridge.register({
+      id: "deal",
+      kind: "x",
+      label: "Deal",
+      state: () => null,
+      actions: { close: { description: "Close", undoable: false, run: () => {} } },
+    })
+    const ok = await bridge.act("do_steps", {
+      steps: [
+        { tool: "owner__choose", input: { who: "Rami" } },
+        { tool: "stage__set", input: { to: "Won" } },
+      ],
+    })
     expect(ok.ok).toBe(true)
     expect([owner, stage]).toEqual(["Rami", "Won"])
-    const stopped = await bridge.act("do_steps", { steps: [{ tool: "deal__close" }, { tool: "owner__choose", input: { who: "Dana" } }] })
+    const stopped = await bridge.act("do_steps", {
+      steps: [{ tool: "deal__close" }, { tool: "owner__choose", input: { who: "Dana" } }],
+    })
     expect(stopped.ok).toBe(false)
     expect(stopped.message).toMatch(/Stopped at step 1 of 2/)
     expect(owner).toBe("Rami")
@@ -111,7 +176,25 @@ describe("agent bridge: several steps and finding", () => {
 
   it("finds a field's choices by words without opening anything", async () => {
     const bridge = createAgentBridge()
-    bridge.register({ id: "company", kind: "combobox", label: "Company", state: () => null, actions: { choose: { description: "Choose", params: { name: { type: "string", description: "Company", enum: ["Atlas Energy", "Kestrel Logistics", "Atlas Foods"] } }, run: () => {} } } })
+    bridge.register({
+      id: "company",
+      kind: "combobox",
+      label: "Company",
+      state: () => null,
+      actions: {
+        choose: {
+          description: "Choose",
+          params: {
+            name: {
+              type: "string",
+              description: "Company",
+              enum: ["Atlas Energy", "Kestrel Logistics", "Atlas Foods"],
+            },
+          },
+          run: () => {},
+        },
+      },
+    })
     const r = await bridge.act("find", { words: "atlas" })
     expect(r.ok && (r.state as { options?: string[] }[])[0]?.options).toEqual(["Atlas Energy", "Atlas Foods"])
   })
@@ -120,8 +203,45 @@ describe("agent bridge: several steps and finding", () => {
 describe("DocEditor", () => {
   it("keeps the editor's tags and drops anything that could run", () => {
     const box = document.createElement("div")
-    box.append(...cleanHtml(`<p onclick="x()">Hi <b>there</b></p><img src=x onerror="alert(1)"><script>alert(2)</script><a href="javascript:alert(3)">bad</a><a href="https://flairstech.com">ok</a><custom-tag>kept text</custom-tag>`))
-    expect(box.innerHTML).toBe(`<p>Hi <b>there</b></p><a rel="noopener noreferrer">bad</a><a href="https://flairstech.com" rel="noopener noreferrer">ok</a>kept text`)
+    box.append(
+      ...cleanHtml(
+        `<p onclick="x()">Hi <b>there</b></p><img src=x onerror="alert(1)"><script>alert(2)</script><a href="javascript:alert(3)">bad</a><a href="https://flairstech.com">ok</a><custom-tag>kept text</custom-tag>`
+      )
+    )
+    expect(box.innerHTML).toBe(
+      `<p>Hi <b>there</b></p><a rel="noopener noreferrer">bad</a><a href="https://flairstech.com" rel="noopener noreferrer">ok</a>kept text`
+    )
+  })
+
+  it("keeps a callout's one class", () => {
+    const box = document.createElement("div")
+    box.append(...cleanHtml(`<div class="doc-callout" style="color:red">Note</div><div class="other">x</div>`))
+    expect(box.innerHTML).toBe(`<div class="doc-callout">Note</div><div>x</div>`)
+  })
+
+  it('"/" on an empty line opens the block menu, and what follows it filters the menu', async () => {
+    // jsdom has no editing commands; the toolbar only reads them.
+    Object.assign(document, { queryCommandValue: () => "", queryCommandState: () => false })
+    render(<DocEditor html="<p>One</p><p><br></p>" />)
+    const body = screen.getByRole("textbox", { name: "Document" })
+    const empty = body.children[1] as HTMLElement
+    body.focus()
+    const r = document.createRange()
+    r.selectNodeContents(empty)
+    r.collapse(true)
+    getSelection()!.removeAllRanges()
+    getSelection()!.addRange(r)
+    act(() => {
+      body.dispatchEvent(new KeyboardEvent("keydown", { key: "/", bubbles: true }))
+    })
+    await act(() => new Promise((res) => setTimeout(res, 10)))
+    expect(screen.getByRole("listbox", { name: "Blocks" })).toBeInTheDocument()
+    expect(screen.getByRole("option", { name: /Ask AiMY/ })).toBeInTheDocument()
+    empty.textContent = "/quo"
+    act(() => {
+      body.dispatchEvent(new Event("input", { bubbles: true }))
+    })
+    expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["QuoteSomeone's words"])
   })
 })
 
@@ -144,7 +264,17 @@ describe("forms", () => {
 
   it("Combobox: clearing the text and leaving clears the choice", async () => {
     const onValueChange = vi.fn()
-    render(<Combobox label="Product" options={[{ value: "a", label: "Atlas" }, { value: "b", label: "Beacon" }]} defaultValue="a" onValueChange={onValueChange} />)
+    render(
+      <Combobox
+        label="Product"
+        options={[
+          { value: "a", label: "Atlas" },
+          { value: "b", label: "Beacon" },
+        ]}
+        defaultValue="a"
+        onValueChange={onValueChange}
+      />
+    )
     const input = screen.getByRole("combobox", { name: "Product" })
     await userEvent.click(input)
     await userEvent.clear(input)
@@ -165,7 +295,10 @@ describe("forms", () => {
     const onValueChange = vi.fn()
     render(<DatePicker label="Created" onValueChange={onValueChange} disableFuture={false} />)
     await userEvent.click(screen.getByRole("button", { name: /Created/ }))
-    const days = screen.getAllByRole("gridcell").map((c) => c.querySelector("button")!).filter(Boolean)
+    const days = screen
+      .getAllByRole("gridcell")
+      .map((c) => c.querySelector("button")!)
+      .filter(Boolean)
     await userEvent.click(days[10]!)
     expect(onValueChange).not.toHaveBeenCalled()
     await userEvent.click(days[12]!)
@@ -188,7 +321,14 @@ describe("forms", () => {
   it("Segmented sends its choice with a form", () => {
     const { container } = render(
       <form>
-        <Segmented label="Show" name="show" options={[{ value: "all", label: "All" }, { value: "mine", label: "Mine" }]} />
+        <Segmented
+          label="Show"
+          name="show"
+          options={[
+            { value: "all", label: "All" },
+            { value: "mine", label: "Mine" },
+          ]}
+        />
       </form>
     )
     expect(new FormData(container.querySelector("form")!).get("show")).toBe("all")
@@ -196,7 +336,10 @@ describe("forms", () => {
 
   it("an older save that lands counts, so a newer failure goes back to it", async () => {
     let finish: ((ok: boolean) => void)[] = []
-    const o = createOptimistic<string>({ value: "O", save: () => new Promise((res, rej) => finish.push((ok) => (ok ? res(null) : rej(new Error("no"))))) })
+    const o = createOptimistic<string>({
+      value: "O",
+      save: () => new Promise((res, rej) => finish.push((ok) => (ok ? res(null) : rej(new Error("no"))))),
+    })
     o.set("A")
     o.set("B")
     const [a, b] = finish

@@ -4382,7 +4382,8 @@
         "@aimy/theme",
         "@aimy/utils",
         "@aimy/aimy-mark",
-        "@aimy/popover-primitive"
+        "@aimy/popover-primitive",
+        "@aimy/toast"
       ],
       "files": [
         {

@@ -243,6 +243,7 @@
     "theme",
     "utils",
     "aimy-mark",
-    "popover-primitive"
+    "popover-primitive",
+    "toast"
   ]
 }
