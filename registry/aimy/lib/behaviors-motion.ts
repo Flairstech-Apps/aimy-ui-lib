@@ -17,6 +17,55 @@ export function animationsDone(el: Element): Promise<void> {
   return Promise.allSettled(running.map((a) => a.finished)).then(() => undefined)
 }
 
+// ── FLIP: move a layout change, never ease it ──────────────
+
+/**
+ * Moves a layout change instead of easing it (the visual-identity refresh, REFRESH-LOG 1.9b): reads where each
+ * element is, applies the change at once, so the page lays out once, then moves each element from where it was to
+ * where it is with transform only, in the opening motion (the --duration-open and --ease-open tokens; pass the
+ * --duration-close value for a close).
+ * A width or a height the page around depends on is never eased: that lays the whole page out on every frame,
+ * which is what lags. Under reduced motion the change simply happens. Resolves when the moves end.
+ *
+ *   await flip(list.children, () => list.prepend(item))
+ *   flip([panel], () => panel.classList.toggle("is-wide"), { scale: true })
+ */
+export function flip(
+  elements: Iterable<Element>,
+  change: () => void,
+  { duration, easing, scale = false }: { duration?: number; easing?: string; scale?: boolean } = {}
+): Promise<void> {
+  const before = new Map<Element, DOMRect>()
+  for (const el of elements) before.set(el, el.getBoundingClientRect())
+  change()
+  // The motion tokens (motion.css: --duration-open, --ease-open), read from the page; a close passes its own.
+  const token = (name: string) =>
+    typeof document === "undefined" ? "" : getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+  const ms = duration ?? (parseFloat(token("--duration-open")) || 0)
+  const curve = easing ?? (token("--ease-open") || "ease-out")
+  if (reducedMotion() || !ms) return Promise.resolve()
+  const moves: Animation[] = []
+  for (const [el, was] of before) {
+    if (!el.isConnected || typeof el.animate !== "function") continue
+    const now = el.getBoundingClientRect()
+    const dx = was.left - now.left
+    const dy = was.top - now.top
+    const sx = scale && now.width ? was.width / now.width : 1
+    const sy = scale && now.height ? was.height / now.height : 1
+    if (!dx && !dy && sx === 1 && sy === 1) continue
+    moves.push(
+      el.animate(
+        [
+          { transformOrigin: "0 0", transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+          { transformOrigin: "0 0", transform: "none" },
+        ],
+        { duration: ms, easing: curve }
+      )
+    )
+  }
+  return Promise.allSettled(moves.map((m) => m.finished)).then(() => undefined)
+}
+
 /**
  * Sets data-starting-style for one frame so a CSS transition runs from it,
  * for browsers without @starting-style. Returns a cleanup.
@@ -73,7 +122,10 @@ export function bindFindable(el: HTMLElement, onReveal: () => void): Cleanup {
  * data-state, hides the body once closed, and moves focus back to the
  * trigger if it was inside when the panel closed.
  */
-export function bindPanel(panel: HTMLElement, options: { trigger?: HTMLElement | null; findable?: boolean; onReveal?: () => void }) {
+export function bindPanel(
+  panel: HTMLElement,
+  options: { trigger?: HTMLElement | null; findable?: boolean; onReveal?: () => void }
+) {
   let token = 0
   const c = cleanups()
   if (options.findable && options.onReveal) c.add(bindFindable(panel, options.onReveal))
@@ -199,7 +251,13 @@ export function sectorOf(dx: number, dy: number, count: number, start = -Math.PI
 }
 
 /** Runs a spring with requestAnimationFrame; returns a stop function. */
-export function runSpring(from: number, to: number, onFrame: (v: number) => void, config: SpringConfig = {}, v0 = 0): Cleanup {
+export function runSpring(
+  from: number,
+  to: number,
+  onFrame: (v: number) => void,
+  config: SpringConfig = {},
+  v0 = 0
+): Cleanup {
   if (reducedMotion()) {
     onFrame(to)
     return () => {}
@@ -214,4 +272,3 @@ export function runSpring(from: number, to: number, onFrame: (v: number) => void
   frame = requestAnimationFrame(tick)
   return () => cancelAnimationFrame(frame)
 }
-

@@ -555,3 +555,32 @@ describe("testing kit", () => {
     expect(seen).toEqual(["a", "b"])
   })
 })
+
+describe("flip", () => {
+  it("applies the change at once and moves only the drawing, from where it was", async () => {
+    const { flip } = await import("@/registry/aimy/lib/behaviors")
+    const el = document.createElement("div")
+    document.body.append(el)
+    let top = 0
+    el.getBoundingClientRect = () =>
+      ({ left: 0, top, width: 10, height: 10, right: 10, bottom: top + 10, x: 0, y: top, toJSON() {} }) as DOMRect
+    const frames: Keyframe[][] = []
+    ;(el as unknown as { animate: (k: Keyframe[]) => { finished: Promise<void> } }).animate = (k) => {
+      frames.push(k)
+      return { finished: Promise.resolve() }
+    }
+    let changed = false
+    await flip(
+      [el],
+      () => {
+        changed = true
+        top = 40
+      },
+      { duration: 1 }
+    )
+    expect(changed).toBe(true)
+    expect(frames[0]![0]!.transform).toBe("translate(0px, -40px) scale(1, 1)")
+    expect(frames[0]![1]!.transform).toBe("none")
+    el.remove()
+  })
+})
