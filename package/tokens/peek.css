@@ -18,14 +18,14 @@
 .aimy-peek-card {
   pointer-events: all; position: relative; width: 100%; max-width: 47.5rem;
   display: flex; flex-direction: column; padding: 5px; border-radius: 24px;
-  background: #1e2428; border: 1px solid rgba(255,255,255,0.09);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.34), 0 0 0 1px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.05);
+  background: var(--panel-bg); border: 1px solid var(--card-border); /* the refresh (REFRESH-LOG 1.14): the panel, one soft shadow */
+  box-shadow: var(--shadow-pop);
   transition: transform var(--t-slow) var(--ease-out), max-width var(--t-base) var(--ease-out);
   animation: aimy-peek-in var(--t-slow) var(--ease-out);
 }
 [data-theme="light"] .aimy-peek-card:not(:where([data-theme="light"] [data-theme="dark"] *)) {
-  background: #fafcfe; border-color: rgba(16,24,40,0.14);
-  box-shadow: 0 4px 16px rgba(16,24,40,0.09), 0 0 0 1px rgba(16,24,40,0.03);
+  background: var(--panel-bg); border-color: var(--card-border);
+  box-shadow: var(--shadow-pop);
 }
 @keyframes aimy-peek-in {
   from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.985); filter: blur(6px); }
@@ -66,14 +66,14 @@
 .aimy-peek-open:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
 .aimy-peek-body {
   position: relative; display: block; overflow: hidden; max-height: calc(16px * 1.5 * 3);
-  font-size: 16px; line-height: 1.5; color: var(--d100); text-wrap: pretty;
+  font-size: 16px; line-height: 1.5; color: var(--ink-secondary); text-wrap: pretty;
 }
-.aimy-peek-body b { color: var(--d50); font-weight: var(--fw-semibold); }
+.aimy-peek-body b { color: var(--ink-primary); font-weight: var(--fw-semibold); }
 .aimy-peek.is-clipped .aimy-peek-body::after {
   content: ""; position: absolute; inset-inline-start: 0; inset-inline-end: 0; bottom: 0; height: 1.7em;
-  background: linear-gradient(to bottom, transparent, #1e2428);
+  background: linear-gradient(to bottom, transparent, var(--panel-bg));
 }
-[data-theme="light"] .aimy-peek.is-clipped .aimy-peek-body:not(:where([data-theme="light"] [data-theme="dark"] *))::after { background: linear-gradient(to bottom, transparent, #fafcfe); }
+[data-theme="light"] .aimy-peek.is-clipped .aimy-peek-body:not(:where([data-theme="light"] [data-theme="dark"] *))::after { background: linear-gradient(to bottom, transparent, var(--panel-bg)); }
 .aimy-peek.is-thinking .aimy-peek-body { max-height: none; }
 .aimy-peek-acts { display: block; padding: 0 16px 12px; }
 .aimy-peek-acts:empty { display: none; }

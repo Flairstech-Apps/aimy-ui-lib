@@ -1,13 +1,18 @@
 import { cn } from "@/lib/utils"
 
-// The wash Sales and Knowledge draw behind the whole app: two ellipse glows on
-// the ground, below every surface, in both themes with each theme's own
-// alphas. It never moves and takes no pointer. AppShell draws it for you; on
-// a page without the shell, put it first in <body> and give the app's root a
-// position so it paints above the wash.
+// The light behind the whole app, below every surface: six soft lights spread over the frame that drift
+// slowly on transform only (the visual-identity refresh, REFRESH-LOG 1.8 and 1.9), in each theme's own colours.
+// Still under reduced motion. It takes no pointer. AppShell draws it for you; on a page without the shell, put
+// it first in <body> and give the app's root a position so it paints above the lights.
 //
 //   <body><AmbientBackground /><div className="relative">…</div></body>
 
 export function AmbientBackground({ className }: { className?: string }) {
-  return <div aria-hidden="true" className={cn("ambient-bg", className)} data-slot="ambient-background" />
+  return (
+    <div aria-hidden="true" className={cn("ambient-bg", className)} data-slot="ambient-background">
+      {[1, 2, 3, 4, 5, 6].map((n) => (
+        <i key={n} className="ambient-light" />
+      ))}
+    </div>
+  )
 }

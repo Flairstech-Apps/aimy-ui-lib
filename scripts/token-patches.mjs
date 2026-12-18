@@ -315,6 +315,17 @@ export const PATCHES = [
       light.set("--aimy-chip-edge", "rgba(105,84,246,0.22)")
       light.set("--aimy-chip-edge-hover", "rgba(105,84,246,0.36)")
 
+      // The ground the lights sit on is the page itself now (1.8): the six lights are calibrated on it.
+      dark.set("--ambient-body", "#0b101a")
+      light.set("--ambient-body", "#f9f9f7")
+
+      // AiMY's own act (1.2): the voice and send button, flat violet with no shadow or lift.
+      for (const map of [dark, light]) {
+        map.set("--aimy-act", "#6740cc")
+        map.set("--aimy-act-hover", "#5b37b8")
+        map.set("--aimy-act-rgb", "103,64,204")
+      }
+
       // Shapes mean something: 8px is what you do, 12px a menu or panel, 16px a big surface, round a place or AiMY.
       dark.set("--r-action", "var(--r-md)")
       dark.set("--r-menu", "var(--r-xl)")

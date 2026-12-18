@@ -20,60 +20,46 @@
 .aimy-float-bar,
 .overlay-input-bar { position: relative; isolation: isolate; }
 
+/* The refresh (REFRESH-LOG 1.13): the card's colour and edge with the floating shadow; focus is the brand's,
+   never violet; AiMY's mark has no glow; the voice and send button is flat violet with no shadow or lift. */
 .aimy-float-bar {
   width: 100%; max-width: 47.5rem;
-  background: #1e2428;
-  border: 1px solid rgba(255,255,255,0.09);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
   border-radius: 40px;
-  box-shadow:
-    0 8px 32px rgba(0,0,0,0.55),
-    0 0 0 1px rgba(0,0,0,0.3),
-    inset 0 1px 0 rgba(255,255,255,0.05);
+  box-shadow: var(--shadow-pop);
   display: flex; align-items: center; gap: 0.625rem;
   padding: 0.5rem;
   transition: border-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
 }
 .aimy-float-bar:focus-within {
-  border-color: rgba(var(--accent-rgb),0.55);
-  box-shadow:
-    0 12px 40px rgba(0,0,0,0.6),
-    0 0 0 3px rgba(var(--accent-rgb),0.18),
-    0 0 24px rgba(var(--accent-rgb),0.12),
-    inset 0 1px 0 rgba(255,255,255,0.07);
+  border-color: var(--card-border-focus);
+  box-shadow: var(--shadow-pop);
   outline: none;
 }
 
 .overlay-input-bar {
   display: flex; align-items: center; gap: 0.625rem;
-  background: #1e2428; border: 1px solid rgba(255,255,255,0.1);
+  background: var(--card-bg); border: 1px solid var(--card-border);
   border-radius: 40px; padding: 0.5rem;
   transition: border-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
 }
 .overlay-input-bar:focus-within {
-  border-color: rgba(var(--accent-rgb),0.45);
-  box-shadow: 0 0 0 3px rgba(var(--accent-rgb),0.12);
+  border-color: var(--card-border-focus);
 }
 
-[data-theme="light"] .aimy-float-bar:not(:where([data-theme="light"] [data-theme="dark"] *)),
-[data-theme="light"] .overlay-input-bar:not(:where([data-theme="light"] [data-theme="dark"] *)) {
-  background: #fafcfe;
-  border-color: rgba(16,24,40,0.14);
-  box-shadow: 0 8px 32px rgba(16,24,40,0.14), 0 0 0 1px rgba(16,24,40,0.03);
-}
 
 .aimy-float-icon {
   width: 2.25rem; height: 2.25rem; border-radius: 50%; position: relative;
   background: linear-gradient(135deg, #3d1f6b 0%, #1a3a6e 50%, #163b5e 100%);
   border: 1px solid rgba(139,79,244,0.3);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  box-shadow: 0 0 12px rgba(100,60,200,0.25);
 }
 .aimy-float-icon svg { width: 1.125rem; height: 1.25rem; }
 .overlay-input-bar .aimy-float-icon svg { width: 1rem; height: 1.125rem; }
 [data-theme="light"] .aimy-float-icon:not(:where([data-theme="light"] [data-theme="dark"] *)) {
   background: linear-gradient(135deg, #f2ecff, #e6efff);
   border-color: rgba(110,70,220,0.28);
-  box-shadow: 0 0 12px rgba(110,70,220,0.15);
 }
 
 .aimy-float-input,
@@ -96,16 +82,14 @@
 .overlay-send {
   position: relative;
   width: 2.25rem; height: 2.25rem; border-radius: 50%;
-  background: var(--accent); border: none; cursor: pointer;
+  background: var(--aimy-act); border: none; cursor: pointer;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
-  box-shadow: 0 2px 10px rgba(var(--accent-rgb),0.4);
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
   color: var(--on-brand);
 }
 .aimy-float-send:hover,
 .overlay-send:hover {
-  box-shadow: 0 4px 18px rgba(var(--accent-rgb),0.55);
-  transform: translateY(-1px);
+  background: var(--aimy-act-hover);
 }
 .aimy-float-send:active { transform: scale(0.97); }
 .aimy-float-send svg,
@@ -117,13 +101,13 @@
    it cross-fades in with the products' own face swap. */
 .is-generating .aimy-float-send,
 .is-generating .overlay-send {
-  background: rgba(var(--accent-rgb),0.22);
+  background: rgba(var(--aimy-act-rgb),0.22);
   box-shadow: none;
   transform: none;
 }
 .is-generating .aimy-float-send:hover,
 .is-generating .overlay-send:hover {
-  background: rgba(var(--accent-rgb),0.34);
+  background: rgba(var(--aimy-act-rgb),0.34);
   box-shadow: none;
   transform: none;
 }
@@ -160,15 +144,16 @@
 }
 .is-generating > .beam { opacity: 1; animation: beam-spin 4.2s linear infinite; }
 
+/* The refresh (REFRESH-LOG 1.13): blue, violet and a moon-peach only, no teal or mint (they read harsh). */
 .beam {
   --beam-blobs:
     radial-gradient(ellipse 130px 30px at  16%  -8%, rgb(139, 79,244), transparent),
-    radial-gradient(ellipse 104px 26px at  41%  -5%, rgb( 51,105,255), transparent),
+    radial-gradient(ellipse 104px 26px at  41%  -5%, rgb( 74,156,255), transparent),
     radial-gradient(ellipse  84px 26px at  87%  -4%, rgb(106, 91,245), transparent),
-    radial-gradient(ellipse  30px 42px at   1%  60%, rgb( 97,173,241), transparent),
-    radial-gradient(ellipse  28px 40px at 100%  32%, rgb( 76,203,224), transparent),
-    radial-gradient(ellipse 168px 28px at  68% 104%, rgb(  0,102,255), transparent),
-    radial-gradient(ellipse  96px 24px at  31% 104%, rgb(111,223,226), transparent);
+    radial-gradient(ellipse  30px 42px at   1%  60%, rgb(120,170,255), transparent),
+    radial-gradient(ellipse  28px 40px at 100%  32%, rgb(236,200,214), transparent),
+    radial-gradient(ellipse 168px 28px at  68% 104%, rgb( 74,156,255), transparent),
+    radial-gradient(ellipse  96px 24px at  31% 104%, rgb(168,120,255), transparent);
 }
 
 .beam::before,
@@ -257,27 +242,27 @@
 
 [data-theme="light"] .beam:not(:where([data-theme="light"] [data-theme="dark"] *)) {
   --beam-blobs:
-    radial-gradient(ellipse 130px 30px at  16%  -8%, rgb(109, 40,217), transparent),
-    radial-gradient(ellipse 104px 26px at  41%  -5%, rgb( 29, 78,216), transparent),
-    radial-gradient(ellipse  84px 26px at  87%  -4%, rgb( 76, 50,224), transparent),
-    radial-gradient(ellipse  30px 42px at   1%  60%, rgb( 14,116,180), transparent),
-    radial-gradient(ellipse  28px 40px at 100%  32%, rgb( 13,148,160), transparent),
-    radial-gradient(ellipse 168px 28px at  68% 104%, rgb(  0, 88,200), transparent),
-    radial-gradient(ellipse  96px 24px at  31% 104%, rgb( 16,168,170), transparent);
+    radial-gradient(ellipse 130px 30px at  16%  -8%, rgb(160,130,240), transparent),
+    radial-gradient(ellipse 104px 26px at  41%  -5%, rgb(120,160,240), transparent),
+    radial-gradient(ellipse  84px 26px at  87%  -4%, rgb(170,150,240), transparent),
+    radial-gradient(ellipse  30px 42px at   1%  60%, rgb(150,180,245), transparent),
+    radial-gradient(ellipse  28px 40px at 100%  32%, rgb(240,200,215), transparent),
+    radial-gradient(ellipse 168px 28px at  68% 104%, rgb(130,165,240), transparent),
+    radial-gradient(ellipse  96px 24px at  31% 104%, rgb(185,160,245), transparent);
 }
 [data-theme="light"] .beam:not(:where([data-theme="light"] [data-theme="dark"] *))::before {
-  opacity: 0.8;
+  opacity: 0.45;
   box-shadow: inset 0 0 9px 1px rgba(16,24,40,0.10);
 }
-[data-theme="light"] .beam:not(:where([data-theme="light"] [data-theme="dark"] *))::after { opacity: 0.7; }
-[data-theme="light"] .beam > i:not(:where([data-theme="light"] [data-theme="dark"] *))   { opacity: 0.4; }
+[data-theme="light"] .beam:not(:where([data-theme="light"] [data-theme="dark"] *))::after { opacity: 0.4; }
+[data-theme="light"] .beam > i:not(:where([data-theme="light"] [data-theme="dark"] *))   { opacity: 0.25; }
 
 @keyframes beam-spin {
   to { --beam-angle: 360deg; }
 }
 @keyframes beam-hue {
-  0%, 100% { filter: hue-rotate(-30deg) brightness(1.3) saturate(1.2); }
-  50%      { filter: hue-rotate( 30deg) brightness(1.3) saturate(1.2); }
+  0%, 100% { filter: hue-rotate(-10deg) brightness(1.3) saturate(1.2); }
+  50%      { filter: hue-rotate( 10deg) brightness(1.3) saturate(1.2); }
 }
 
 /* ── Suggestion chips ── */

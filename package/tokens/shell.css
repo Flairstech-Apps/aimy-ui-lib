@@ -47,17 +47,46 @@
   pointer-events: none; z-index: 0; overflow: hidden;
 }
 .app-shell > .ambient-bg { position: absolute; }
-.ambient-bg::before {
-  content: ""; position: absolute;
-  top: 42%; left: 50%; transform: translate(-50%, -50%);
-  width: 81.25rem; height: 65.625rem;
-  background: var(--ambient-1);
+/* The refresh (REFRESH-LOG 1.8 and 1.9): six soft lights spread over the whole frame instead of two fixed ellipses.
+   Dark: radial fades, blurred and scaled so they overlap into one radiance, at 32%. Light: pastel discs (periwinkle,
+   lilac, aqua, mint, orchid, a pale cream), blurred wider, at 70%, and one still warm note low on the right. Each
+   light drifts on transform only, 12-16vw sideways and 35-50px up or down over 34-44s. The moving element carries no
+   filter; its still ::before carries the blur, so the blur is painted once and the motion only composites. */
+.ambient-light {
+  position: absolute; width: var(--l-size); height: var(--l-size);
+  left: var(--l-x); top: var(--l-y); margin: calc(var(--l-size) / -2) 0 0 calc(var(--l-size) / -2);
+  will-change: transform;
+  animation: ambient-drift var(--l-time) ease-in-out infinite alternate;
 }
-.ambient-bg::after {
-  content: ""; position: absolute;
-  bottom: -8%; inset-inline-end: -4%;
-  width: 46.875rem; height: 40.625rem;
-  background: var(--ambient-2);
+.ambient-light::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--l-colour), transparent);
+  filter: blur(40px); transform: scale(2); opacity: 0.32;
+}
+.ambient-light:nth-child(1) { --l-size: 300px; --l-x: 10%; --l-y: 4%;  --l-time: 38s; --l-dx: 14vw;  --l-dy: 40px;  --l-colour: rgba(74,156,255,0.9); }
+.ambient-light:nth-child(2) { --l-size: 240px; --l-x: 58%; --l-y: 0%;  --l-time: 42s; --l-dx: -12vw; --l-dy: 45px;  --l-colour: rgba(168,120,255,0.9); }
+.ambient-light:nth-child(3) { --l-size: 300px; --l-x: 90%; --l-y: 36%; --l-time: 34s; --l-dx: -16vw; --l-dy: -35px; --l-colour: rgba(236,200,214,0.9); }
+.ambient-light:nth-child(4) { --l-size: 260px; --l-x: 24%; --l-y: 56%; --l-time: 44s; --l-dx: 13vw;  --l-dy: -50px; --l-colour: rgba(110,190,255,0.8); }
+.ambient-light:nth-child(5) { --l-size: 340px; --l-x: 52%; --l-y: 96%; --l-time: 40s; --l-dx: -15vw; --l-dy: -40px; --l-colour: rgba(168,120,255,0.85); }
+.ambient-light:nth-child(6) { --l-size: 280px; --l-x: 94%; --l-y: 90%; --l-time: 36s; --l-dx: -14vw; --l-dy: 38px;  --l-colour: rgba(74,156,255,0.85); }
+[data-theme="light"] .ambient-light:not(:where([data-theme="light"] [data-theme="dark"] *))::before {
+  background: var(--l-colour); filter: blur(80px); transform: scale(1.45); opacity: 0.7;
+}
+[data-theme="light"] .ambient-light:nth-child(1) { --l-colour: rgb(207,224,255); }
+[data-theme="light"] .ambient-light:nth-child(2) { --l-colour: rgb(227,215,255); }
+[data-theme="light"] .ambient-light:nth-child(3) { --l-colour: rgb(200,236,246); }
+[data-theme="light"] .ambient-light:nth-child(4) { --l-colour: rgb(205,239,230); }
+[data-theme="light"] .ambient-light:nth-child(5) { --l-colour: rgb(234,215,252); }
+[data-theme="light"] .ambient-light:nth-child(6) { --l-colour: rgb(252,242,230); }
+[data-theme="light"] .ambient-bg:not(:where([data-theme="light"] [data-theme="dark"] *))::after {
+  content: ""; position: absolute; right: -6vw; bottom: -10vw; width: 46vw; height: 46vw; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,218,200,0.32), rgba(255,218,200,0.12) 55%, transparent);
+}
+@keyframes ambient-drift {
+  to { transform: translate(var(--l-dx), var(--l-dy)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-light { animation: none; }
 }
 :has(> .ambient-bg) { --body-bg: var(--ambient-body); }
 

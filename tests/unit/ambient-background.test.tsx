@@ -10,7 +10,9 @@ describe("AmbientBackground", () => {
     const layer = container.querySelector("[data-slot=ambient-background]")
     expect(layer).toHaveAttribute("aria-hidden", "true")
     expect(layer).toHaveClass("ambient-bg", "extra")
-    expect(layer).toBeEmptyDOMElement()
+    // Six lights and nothing to read.
+    expect(layer?.querySelectorAll(".ambient-light")).toHaveLength(6)
+    expect(layer).toHaveTextContent("")
     expect(await a11yViolations(container)).toEqual([])
   })
 

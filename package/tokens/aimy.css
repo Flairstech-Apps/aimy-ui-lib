@@ -230,7 +230,7 @@
   --safe-right: env(safe-area-inset-right, 0px);
   --ambient-1: radial-gradient(ellipse at center, rgba(0,102,255,0.18) 0%, rgba(97,173,241,0.1) 28%, transparent 60%);
   --ambient-2: radial-gradient(ellipse at center, rgba(111,223,226,0.1) 0%, rgba(139,79,244,0.07) 38%, transparent 60%);
-  --ambient-body: #171a1c;
+  --ambient-body: #0b101a;
   --white-surface: #f7f9fc;
   --white-ink: #f5f7fb;
   --control-border: rgba(173,196,250,0.14);
@@ -246,6 +246,9 @@
   --aimy-chip-hover: linear-gradient(135deg, rgba(140,79,244,0.26), rgba(6,102,255,0.26));
   --aimy-chip-edge: rgba(105,84,246,0.28);
   --aimy-chip-edge-hover: rgba(105,84,246,0.45);
+  --aimy-act: #6740cc;
+  --aimy-act-hover: #5b37b8;
+  --aimy-act-rgb: 103,64,204;
   --r-action: var(--r-md);
   --r-menu: var(--r-xl);
   --r-surface: var(--r-2xl);
@@ -392,7 +395,7 @@
   --aimy-tile-edge: rgba(110,70,220,0.28);
   --ambient-1: radial-gradient(ellipse at center, rgba(0,102,255,0.11) 0%, rgba(97,173,241,0.065) 28%, transparent 60%);
   --ambient-2: radial-gradient(ellipse at center, rgba(111,223,226,0.09) 0%, rgba(139,79,244,0.06) 38%, transparent 60%);
-  --ambient-body: #f4f5f8;
+  --ambient-body: #f9f9f7;
   --white-surface: #f7f9fc;
   --white-ink: #f5f7fb;
   --ink-faint: var(--ink-secondary);
@@ -411,6 +414,9 @@
   --aimy-chip-hover: linear-gradient(135deg, rgba(140,79,244,0.18), rgba(6,102,255,0.18));
   --aimy-chip-edge: rgba(105,84,246,0.22);
   --aimy-chip-edge-hover: rgba(105,84,246,0.36);
+  --aimy-act: #6740cc;
+  --aimy-act-hover: #5b37b8;
+  --aimy-act-rgb: 103,64,204;
   --teal: var(--cyan);
   --teal-dim: var(--cyan-bg);
   --topbar-height: calc(3.75rem + var(--safe-top));
