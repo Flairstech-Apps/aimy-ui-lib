@@ -70,7 +70,12 @@ const WIDTHS = [
 function ThemeAction() {
   const { theme, toggle } = useTheme()
   return (
-    <NavCardAction label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} icon={<Sun />} onClick={toggle} />
+    <NavCardAction
+      label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+      icon={<Sun />}
+      onClick={toggle}
+      hideInSmallCard
+    />
   )
 }
 

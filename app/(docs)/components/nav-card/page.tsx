@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { A11y, Install, Source } from "@/components/docs/component"
-import { NavCardDemo } from "@/components/docs/nav-card-demos"
+import { NavCardDemo, NavCardShellDemo } from "@/components/docs/nav-card-demos"
 import { CodeBlock, DoDont, PageHeader, Section, ThemePair } from "@/components/docs/page"
 
 export const metadata: Metadata = { title: "Nav card" }
@@ -19,6 +19,12 @@ export default function NavCardPage() {
         <ThemePair>
           <NavCardDemo />
         </ThemePair>
+      </Section>
+      <Section
+        title="In the shell, at three widths"
+        lead="Below 1040px of the shell the card is a drawer: the small card at the top left opens it, and runs across its top while it is open."
+      >
+        <NavCardShellDemo />
       </Section>
       <Install name="nav-card" exports="NavCard, NavCardHead, NavCardAction, NavCardBack, NavCardAccount" />
       <Section title="Use it">
@@ -46,10 +52,10 @@ export default function NavCardPage() {
       <Source>
         <p>
           The visual-identity refresh, your direction B of three (drafted from a quiet list, status lines and
-          needs-you-first references), shell B, with the recent filters (<code>REFRESH-LOG.md</code> 1.23). Every value is
-          measured from the review build&apos;s Knowledge console at 1536px, open, folded and with a group open, in both
-          themes. The card holds what the top bar held: the product switcher, the theme, the bell and the account. The
-          fold is remembered under <code>foldKey</code>.
+          needs-you-first references), shell B, with the recent filters (<code>REFRESH-LOG.md</code> 1.23). Every value
+          is measured from the review build&apos;s Knowledge console at 1536px, open, folded and with a group open, in
+          both themes. The card holds what the top bar held: the product switcher, the theme, the bell and the account.
+          The fold is remembered under <code>foldKey</code>.
         </p>
       </Source>
       <A11y

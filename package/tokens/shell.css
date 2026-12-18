@@ -295,6 +295,7 @@
 .rail-float {
   position: absolute; z-index: 710; top: 12px; inset-inline-start: 2rem; display: flex; align-items: center; gap: 2px;
   height: 48px; padding: 4px 6px 4px 4px; border: 1px solid var(--card-border); border-radius: var(--r-2xl); background: var(--card-bg);
+  box-shadow: var(--shadow-pop);
 }
 .rail-float.is-open { inset-inline-start: 12px; width: min(18.5rem, calc(100% - 24px)); }
 .rail-float .navc-head { flex: 1; min-width: 0; height: auto; padding: 0; }
@@ -305,11 +306,14 @@
   background: none; color: var(--ink-secondary); cursor: pointer;
 }
 .rail-float-toggle svg { width: 16px; height: 16px; }
+/* Open, the drawer closes from the page behind it, Escape or a choice, so the card drops its button (Nour, 18 Dec:
+   "why even the collapse icon is there?") and the product has the room. */
+.rail-float.is-open .rail-float-toggle { display: none; }
+.rail-float.is-open { padding-inline-start: 6px; }
 .rail-float-toggle:hover { background: color-mix(in srgb, var(--ink-primary) 6%, transparent); color: var(--ink-primary); }
 .rail-float-toggle:focus-visible { outline: 2px solid var(--text-link); outline-offset: -2px; }
 .app-shell:has(.rail-float) .page-scroll { padding-top: 76px; }
 @container shell (max-width: 720px) { .rail-float:not(.is-open) { inset-inline-start: 1rem; } }
-@container shell (max-width: 1040px) { .rail-fold { display: none; } }
 /* data-mini is only set while the rail is a column (Rail reads the shell's width), so these need no query. */
 .app-rail[data-mini] { width: 5.5rem; }
 .app-rail[data-mini] :is(.navc-prod-name, .navc-prod-ud, .snav-tab-name, .snav-tab-n, .rail-console-name, .navc-who, .navc-account-chev, .b-door > :not(.b-door-icon)) {

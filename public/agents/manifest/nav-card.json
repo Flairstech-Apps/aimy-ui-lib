@@ -210,6 +210,12 @@
       "kind": "function",
       "signature": "useNavPeek(navRef: RefObject<HTMLElement | null>, on: boolean): Element | null",
       "description": "The folded strip's peek (the review's rf-nav.js): pointing at a row's icon, or reaching it with the keyboard, shows a bubble to its right, its tail on the icon: the row's name (data-peek-name) and, where AiMY noticed something there (data-peek-line), the words and \"Open <name>\", which presses the r…"
+    },
+    {
+      "name": "useShellNarrow",
+      "kind": "function",
+      "signature": "useShellNarrow(ref: RefObject<HTMLElement | null>): boolean",
+      "description": "True while the shell is 1040px or narrower, where the rail is a drawer. Outside a shell, never."
     }
   ],
   "types": [
@@ -241,6 +247,7 @@
     "utils",
     "aimy-mark",
     "avatar",
-    "menu"
+    "menu",
+    "app-shell"
   ]
 }

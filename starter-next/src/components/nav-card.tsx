@@ -1,9 +1,10 @@
 // From AiMY UI (@aimy/nav-card). To update: npx shadcn@latest add @aimy/nav-card --overwrite
 "use client"
 
-import { ChevronDown, ChevronRight, ChevronsUpDown, PanelLeftClose, PanelLeftOpen } from "lucide-react"
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
+import { ChevronDown, ChevronRight, ChevronsUpDown, PanelLeft, PanelLeftClose, PanelLeftOpen } from "lucide-react"
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import { AimyMark } from "@/components/aimy-mark"
+import { useShell } from "@/components/app-shell"
 import { Avatar } from "@/components/avatar"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/menu"
 import { cn } from "@/lib/utils"
@@ -105,14 +106,29 @@ export function NavCard({
   label = "Pages",
   className,
 }: NavCardProps) {
-  const [mini, setMini] = useRememberedFlag(foldKey)
+  const [folded, setMini] = useRememberedFlag(foldKey)
   const [recentOpen, setRecentOpen] = useRememberedFlag(`${foldKey}-recents`)
   const [open, setOpen] = useState<Record<string, boolean>>({})
   const ref = useRef<HTMLElement>(null)
+  // Below 1040px of the shell (the review's Knowledge): the card is a drawer, opened from a small card at the page's
+  // top left that holds the head; folding is for the column only.
+  const narrow = useShellNarrow(ref)
+  const { railOpen: drawer, setRailOpen: setDrawer } = useShell()
+  const mini = folded && !narrow
+  const navId = useId()
+  const toggleRef = useRef<HTMLButtonElement>(null)
   const peek = useNavPeek(ref, mini)
+  useEffect(() => {
+    if (!narrow) return
+    const nav = ref.current
+    if (drawer) nav?.querySelector<HTMLElement>("a[href], button:not([disabled])")?.focus()
+    else if (nav?.contains(document.activeElement)) toggleRef.current?.focus()
+  }, [drawer, narrow])
   const beside = useRef<DOMRect | null>(null)
 
   const fold = () => {
+    // In the drawer the foot's button closes it: the collapse button's place is the foot, open or narrow.
+    if (narrow) return setDrawer(false)
     // Where the page beside it is now, so it can slide from there once the width has changed.
     beside.current = ref.current?.nextElementSibling?.getBoundingClientRect() ?? null
     setMini(!mini)
@@ -131,6 +147,7 @@ export function NavCard({
   }, [mini])
 
   const pick = (item: NavCardItem) => (e: React.MouseEvent) => {
+    if (narrow) setDrawer(false)
     if (!onSelect) return
     if (item.href) e.preventDefault()
     onSelect(item.id)
@@ -221,64 +238,90 @@ export function NavCard({
   }
 
   return (
-    <nav
-      ref={ref}
-      aria-label={label}
-      data-slot="nav-card"
-      data-mini={mini || undefined}
-      className={cn("navc", className)}
-    >
-      {head}
-      <div className="navc-scroll">
-        {sections.map((s, i) => (
-          <div key={s.label ?? i} className="navc-section">
-            {s.label ? <h2 className="navc-label">{s.label}</h2> : null}
-            <ul className="navc-list">{s.items.map(row)}</ul>
-          </div>
-        ))}
-        {recents?.length && !mini ? (
-          <div className="navc-section">
+    <>
+      {narrow ? (
+        <>
+          <div className={cn("rail-scrim", drawer && "is-open")} aria-hidden="true" onClick={() => setDrawer(false)} />
+          <div className={cn("rail-float for-nav", drawer && "is-open")} data-slot="nav-card-head">
             <button
+              ref={toggleRef}
               type="button"
-              className="navc-label navc-recents-head"
-              aria-expanded={recentOpen}
-              onClick={() => setRecentOpen(!recentOpen)}
+              className="rail-float-toggle"
+              aria-controls={navId}
+              aria-expanded={drawer}
+              aria-label={drawer ? "Close the menu" : "Open the menu"}
+              title={drawer ? "Close" : "Open the menu"}
+              onClick={() => setDrawer(!drawer)}
             >
-              Recent filters
-              <ChevronRight aria-hidden="true" strokeWidth={2} />
+              <PanelLeft aria-hidden="true" strokeWidth={2} />
             </button>
-            {recentOpen ? (
-              <div className="navc-chips">
-                {recents.map((r) => (
-                  <button key={r.label} type="button" className="navc-chip" onClick={r.onSelect}>
-                    {r.label}
-                  </button>
-                ))}
-              </div>
-            ) : null}
+            {head}
           </div>
-        ) : null}
-      </div>
-      <div className="navc-foot">
-        {back}
-        <button
-          type="button"
-          className="navc-fold"
-          aria-pressed={mini}
-          aria-label={mini ? "Expand the menu" : "Collapse the menu"}
-          title={mini ? "Expand" : "Collapse"}
-          onClick={fold}
-        >
-          {mini ? (
-            <PanelLeftOpen aria-hidden="true" strokeWidth={2} />
-          ) : (
-            <PanelLeftClose aria-hidden="true" strokeWidth={2} />
-          )}
-        </button>
-      </div>
-      {account ? <div className="navc-account-wrap">{account}</div> : null}
-      {peek}
-    </nav>
+        </>
+      ) : null}
+      <nav
+        ref={ref}
+        id={navId}
+        aria-label={label}
+        data-slot="nav-card"
+        data-mini={mini || undefined}
+        data-narrow={narrow || undefined}
+        data-open={(narrow && drawer) || undefined}
+        inert={narrow && !drawer}
+        className={cn("navc", className)}
+      >
+        {narrow ? null : head}
+        <div className="navc-scroll">
+          {sections.map((s, i) => (
+            <div key={s.label ?? i} className="navc-section">
+              {s.label ? <h2 className="navc-label">{s.label}</h2> : null}
+              <ul className="navc-list">{s.items.map(row)}</ul>
+            </div>
+          ))}
+          {recents?.length && !mini ? (
+            <div className="navc-section">
+              <button
+                type="button"
+                className="navc-label navc-recents-head"
+                aria-expanded={recentOpen}
+                onClick={() => setRecentOpen(!recentOpen)}
+              >
+                Recent filters
+                <ChevronRight aria-hidden="true" strokeWidth={2} />
+              </button>
+              {recentOpen ? (
+                <div className="navc-chips">
+                  {recents.map((r) => (
+                    <button key={r.label} type="button" className="navc-chip" onClick={r.onSelect}>
+                      {r.label}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+        <div className="navc-foot">
+          {back}
+          <button
+            type="button"
+            className="navc-fold"
+            aria-pressed={narrow ? undefined : mini}
+            aria-label={narrow ? "Close the menu" : mini ? "Expand the menu" : "Collapse the menu"}
+            title={narrow ? "Close" : mini ? "Expand" : "Collapse"}
+            onClick={fold}
+          >
+            {mini ? (
+              <PanelLeftOpen aria-hidden="true" strokeWidth={2} />
+            ) : (
+              <PanelLeftClose aria-hidden="true" strokeWidth={2} />
+            )}
+          </button>
+        </div>
+        {account ? <div className="navc-account-wrap">{account}</div> : null}
+        {peek}
+      </nav>
+    </>
   )
 }
 
@@ -562,5 +605,27 @@ export function useNavPeek(navRef: React.RefObject<HTMLElement | null>, on: bool
         </>
       ) : null}
     </div>
+  )
+}
+
+/** True while the shell is 1040px or narrower, where the rail is a drawer. Outside a shell, never. */
+export function useShellNarrow(ref: React.RefObject<HTMLElement | null>) {
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      const host = ref.current?.closest<HTMLElement>(".app-shell")
+      if (!host || typeof ResizeObserver === "undefined") return () => {}
+      const ro = new ResizeObserver(onChange)
+      ro.observe(host)
+      return () => ro.disconnect()
+    },
+    [ref]
+  )
+  return useSyncExternalStore(
+    subscribe,
+    () => {
+      const host = ref.current?.closest<HTMLElement>(".app-shell")
+      return host ? host.clientWidth <= 1040 : false
+    },
+    () => false
   )
 }

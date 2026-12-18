@@ -1,8 +1,8 @@
 // From AiMY UI (@aimy/rail). To update: npx shadcn@latest add @aimy/rail --overwrite
 import { ChevronRight, Clock, PanelLeft, PanelLeftClose, PanelLeftOpen } from "lucide-react"
-import { useCallback, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react"
+import { useEffect, useLayoutEffect, useRef } from "react"
 import { useShell } from "@/components/app-shell"
-import { useNavPeek, useRememberedFlag } from "@/components/nav-card"
+import { useNavPeek, useRememberedFlag, useShellNarrow } from "@/components/nav-card"
 import { cn } from "@/lib/utils"
 
 // The rail: Sales' left column (.app-rail), the standing facts beside every
@@ -51,6 +51,8 @@ export function Rail({ label = "Briefing", foot, head, account, foldKey, classNa
   // The page beside it slides from where it was once the width has changed (transform only), as NavCard's fold.
   const beside = useRef<DOMRect | null>(null)
   const fold = () => {
+    // In the drawer the foot's button closes it: the collapse button's place is the foot, open or narrow.
+    if (narrow) return setRailOpen(false)
     beside.current = ref.current?.nextElementSibling?.getBoundingClientRect() ?? null
     setFolded(!mini)
   }
@@ -114,9 +116,9 @@ export function Rail({ label = "Briefing", foot, head, account, foldKey, classNa
                 <button
                   type="button"
                   className="rail-fold"
-                  aria-pressed={mini}
-                  aria-label={mini ? "Expand the rail" : "Collapse the rail"}
-                  title={mini ? "Expand" : "Collapse"}
+                  aria-pressed={narrow ? undefined : mini}
+                  aria-label={narrow ? "Close the rail" : mini ? "Expand the rail" : "Collapse the rail"}
+                  title={narrow ? "Close" : mini ? "Expand" : "Collapse"}
                   onClick={fold}
                 >
                   {mini ? (
@@ -264,26 +266,4 @@ export function RailDoor({ cap, fig, of, clock, who, kind, bar, say, go, onClick
 /** The part of a door's sentence that is bad news, in the error ink. */
 export function RailDoorMiss({ children }: { children: React.ReactNode }) {
   return <span className="b-door-miss">{children}</span>
-}
-
-/** True while the shell is 1040px or narrower, where the rail is a drawer. Outside a shell, never. */
-function useShellNarrow(ref: React.RefObject<HTMLElement | null>) {
-  const subscribe = useCallback(
-    (onChange: () => void) => {
-      const host = ref.current?.closest<HTMLElement>(".app-shell")
-      if (!host || typeof ResizeObserver === "undefined") return () => {}
-      const ro = new ResizeObserver(onChange)
-      ro.observe(host)
-      return () => ro.disconnect()
-    },
-    [ref]
-  )
-  return useSyncExternalStore(
-    subscribe,
-    () => {
-      const host = ref.current?.closest<HTMLElement>(".app-shell")
-      return host ? host.clientWidth <= 1040 : false
-    },
-    () => false
-  )
 }

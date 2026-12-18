@@ -42,8 +42,9 @@ export default function Page() {
         <QaSideNavDemo />
         <p data-ai="p" className="mt-3 max-w-[46rem] text-meta text-ink-secondary">
           Knowledge&apos;s card with QA&apos;s findings: point at a page with AiMY&apos;s mark to read what it found,
-          and fold the card from the button at its foot, then point at an icon. Narrow the shell and it stays folded,
-          and the same button opens it as a drawer. In this demo it goes narrow below 900px; in an app it is 1100px.
+          and fold the card from the button at its foot, then point at an icon. Narrow the shell (820) and it is
+          Knowledge&apos;s narrow form: a small card at the top left opens the card as a drawer, and the foot&apos;s
+          button closes it. In this demo it goes narrow below 900px; in an app it is 1100px.
         </p>
       </Section>
       <Section

@@ -3,8 +3,8 @@
  * card: AiMY's mark and the product at the top, the pages as quiet rows (the current one on the selected ground),
  * the current page's findings hanging under it, any other page with something to look at carrying AiMY's mark at
  * the right (opening to its tip), and the fold button in the foot. Folded, the 56px strip, a dot for AiMY's mark.
- * Below the breakpoint of the shell's width (1100px, QA's) it stays folded and the open card comes in as a drawer
- * over a scrim. Classes are snav-* only where the QA variant adds to the card.
+ * Below the breakpoint of the shell's width (1100px, QA's) it is Knowledge's narrow form: a small card at the
+ * page's top left opens the card as a drawer over a scrim. Classes are snav-* only where the QA variant adds to the card.
  */
 .snav-fig { font-weight: var(--fw-semibold); color: var(--ink-primary); font-variant-numeric: tabular-nums; }
 .snav-groups { gap: 1px; }
@@ -18,21 +18,10 @@
   opacity: 0; pointer-events: none; transition: opacity 220ms var(--ease-out);
 }
 .snav-scrim.is-open { opacity: 1; pointer-events: auto; }
-.snav-drawer {
-  position: absolute; top: 12px; bottom: 12px; inset-inline-start: 12px; z-index: 700; display: flex; flex-direction: column;
-  width: min(16rem, calc(100% - 24px)); overflow: hidden; border: 1px solid var(--card-border); border-radius: var(--r-2xl);
-  background: var(--card-bg); box-shadow: var(--shadow-pop);
-  transform: translateX(calc(-100% - 24px)); visibility: hidden;
-  transition: transform var(--duration-close) var(--ease-open), visibility 0s linear var(--duration-close);
-}
-.snav-drawer.is-open { transform: none; visibility: visible; transition: transform var(--duration-open) var(--ease-open), visibility 0s; }
-/* Right to left: the drawer comes in from the right, the side it sits on. */
-.snav-drawer:dir(rtl):not(.is-open) { transform: translateX(calc(100% + 24px)); }
-.snav-drawer :where(button, a) { font: inherit; text-decoration: none; }
 
 /* Motion: the rows arrive in turn when the card opens. */
 @keyframes snav-section-in { from { opacity: 0; transform: translateY(0.375rem); } to { opacity: 1; transform: none; } }
-.snav-qa.is-entering .snav-section, .snav-drawer.is-open .snav-section { animation: snav-section-in 240ms var(--ease-out) both; }
+.snav-qa.is-entering .snav-section, .snav-qa[data-narrow][data-open] .snav-section { animation: snav-section-in 240ms var(--ease-out) both; }
 .snav-section:nth-child(2) { animation-delay: 30ms; }
 .snav-section:nth-child(3) { animation-delay: 60ms; }
 .snav-section:nth-child(4) { animation-delay: 90ms; }
@@ -40,7 +29,7 @@
 .snav-section:nth-child(6) { animation-delay: 150ms; }
 @media (prefers-reduced-motion: reduce) {
   .snav-section { animation: none !important; }
-  .snav-scrim, .snav-drawer { transition: none; }
+  .snav-scrim { transition: none; }
 }
 
 
@@ -228,12 +217,12 @@
 .navc-aimy-mark { width: 12px; height: 12px; flex: none; margin-inline-end: 6px; }
 /* The chip stays closed; the words show in a small bubble under it while the row is pointed at or reached with the
    keyboard, so the name is never covered (the review's final rule; its words are also read with the row's name). */
-:is(.navc:not([data-mini]), .snav-drawer) .navc-row[data-insight]:is(:hover, :focus-visible)::after {
+ .navc:not([data-mini]) .navc-row[data-insight]:is(:hover, :focus-visible)::after {
   content: attr(data-insight); position: absolute; z-index: 6; right: 4px; top: calc(100% + 2px); pointer-events: none; white-space: nowrap;
   padding: 6px 10px; border-radius: 10px; background: var(--panel-bg); border: 1px solid var(--card-border-hover); box-shadow: var(--shadow-pop);
   font-size: 12px; line-height: 16px; font-weight: var(--fw-semibold); color: var(--ai-ink);
 }
-:is(.navc:not([data-mini]), .snav-drawer) .navc-row[aria-expanded][data-insight]:is(:hover, :focus-visible)::after { right: 26px; }
+.navc:not([data-mini]) .navc-row[aria-expanded][data-insight]:is(:hover, :focus-visible)::after { right: 26px; }
 
 /* The folded strip's peek: a bubble right of the icon, centred on it, its tail on the icon. The name; where AiMY
    noticed something, its words and the action. It fades and slides in 4px. */
@@ -335,3 +324,38 @@
 .navc[data-mini] .navc-back { display: grid; grid-template-columns: 16px; place-content: center; flex: none; width: 32px; height: 32px; padding: 0; }
 .navc[data-mini] .navc-account-wrap { display: flex; justify-content: center; padding: 25px 0 3px; }
 .navc[data-mini] .navc-account { justify-content: center; width: 40px; height: 40px; padding: 0; }
+
+/* Narrow (the review's Knowledge at 1024 and on a phone): the card is a drawer, 268px, the full height, the card
+   ground with no corners, a faint edge and a heavy shadow, 72px at the top for the small card that runs across it;
+   the foot's button closes it (the collapse button's place is the foot, Nour, 18 Dec); the person a bordered card
+   12px from the foot. Shut, it is out of view and inert. */
+.navc[data-narrow] {
+  position: absolute; z-index: 700; top: 0; bottom: 0; inset-inline-start: 0; width: 16.75rem; margin: 0; padding-top: 72px;
+  border: 0; border-inline-end: 1px solid var(--w08); border-radius: 0; background: var(--card-bg);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  transform: translateX(-100%); visibility: hidden;
+  transition: transform var(--duration-close) var(--ease-open), visibility 0s linear var(--duration-close);
+}
+.navc[data-narrow][data-open] { transform: none; visibility: visible; transition: transform var(--duration-open) var(--ease-open), visibility 0s; }
+.navc[data-narrow]:dir(rtl):not([data-open]) { transform: translateX(100%); }
+[data-theme="light"] .navc[data-narrow]:not(:where([data-theme="light"] [data-theme="dark"] *)) { background: var(--card-bg); box-shadow: 0 16px 48px rgba(16, 24, 40, 0.16); }
+.navc[data-narrow] .navc-scroll { margin-top: 6px; }
+.navc[data-narrow] .navc-account-wrap { padding: 12px; }
+.navc[data-narrow] .navc-account { border-color: var(--card-border); background: var(--card-bg); }
+.rail-float.for-nav.is-open { width: calc(16.75rem - 24px); }
+/* The small card's own measure (the review's Knowledge): 12px after the drawer button, a 24px mark, the name at 16px
+   while shut; open across the drawer, the product narrows (4px sides, 6px gaps, 15px name, 14px chevrons) and the
+   actions sit flush at the right. */
+.rail-float.for-nav { gap: 0; }
+.rail-float.for-nav .rail-float-toggle { margin-inline-end: 12px; }
+.rail-float.for-nav .navc-head { gap: 4px; }
+.rail-float.for-nav .navc-prod { padding: 0 8px 0 6px; gap: 8px; }
+.rail-float.for-nav .navc-prod-mark { width: 24px; height: 24px; }
+.rail-float.for-nav .navc-prod-name { font-size: 16px; }
+.rail-float.for-nav .navc-acts { gap: 0; }
+.rail-float.for-nav.is-open { padding-inline-end: 4px; }
+.rail-float.for-nav.is-open .navc-head { gap: 0; }
+.rail-float.for-nav.is-open .navc-prod { padding: 0 4px; gap: 6px; }
+.rail-float.for-nav.is-open .navc-prod-name { font-size: 15px; }
+.rail-float.for-nav.is-open .navc-prod-ud { width: 14px; height: 14px; }
+@media (prefers-reduced-motion: reduce) { .navc[data-narrow], .navc[data-narrow][data-open] { transition: none; } }

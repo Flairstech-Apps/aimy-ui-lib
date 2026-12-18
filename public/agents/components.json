@@ -1064,7 +1064,8 @@
       "NavCardBack",
       "NavCardAccount",
       "useRememberedFlag",
-      "useNavPeek"
+      "useNavPeek",
+      "useShellNarrow"
     ],
     "use": [
       "Say what needs someone on a line under the name: 2 need you today.",

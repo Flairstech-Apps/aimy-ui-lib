@@ -1,6 +1,6 @@
 "use client"
 
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react"
+import { PanelLeft, PanelLeftClose, PanelLeftOpen } from "lucide-react"
 import { Fragment, useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import { AimyMark } from "@/components/aimy-mark"
 import { useShell } from "@/components/app-shell"
@@ -275,7 +275,7 @@ function QaSideNav({
   const ref = useRef<HTMLElement>(null)
   const narrow = useNarrow(ref, breakpoint)
   const [pref, save] = usePref(storageKey)
-  const peek = useNavPeek(ref, !narrow ? pref !== "open" : true)
+  const peek = useNavPeek(ref, !narrow && pref !== "open")
   const [drawerWanted, setDrawer] = useState(false)
   // A wide shell has no drawer.
   const drawer = narrow && drawerWanted
@@ -294,7 +294,7 @@ function QaSideNav({
   const expand = () => {
     if (narrow) {
       setDrawer(true)
-      requestAnimationFrame(() => drawerCollapseRef.current?.focus())
+      requestAnimationFrame(() => ref.current?.querySelector<HTMLElement>("a[href], button:not([disabled])")?.focus())
       return
     }
     save("open")
@@ -457,41 +457,61 @@ function QaSideNav({
     </div>
   )
 
-  return (
-    <>
-      <nav
-        ref={ref}
-        aria-label={label}
-        data-slot="side-nav"
-        data-variant="qa"
-        data-rail={mode}
-        data-mini={mode === "collapsed" || undefined}
-        data-narrow={narrow || undefined}
-        className={cn("navc snav-qa", entering && "is-entering", className)}
-      >
-        {head}
-        {list(mode === "collapsed")}
-        {fold(false, mode === "collapsed")}
-        {account ? <div className="navc-account-wrap">{account}</div> : null}
-        {peek}
-      </nav>
-      {narrow ? (
-        <>
-          <div className={cn("snav-scrim", drawer && "is-open")} onClick={closeDrawer} aria-hidden="true" />
-          <div
-            id={drawerId}
-            role="region"
-            aria-label={label}
-            className={cn("snav-drawer", drawer && "is-open")}
-            inert={!drawer}
+  // Narrow (below the breakpoint; the review's Knowledge, which QA now is): the card is a drawer, opened from a small
+  // card at the page's top left that holds the head; open, the small card runs across the drawer's top.
+  if (narrow)
+    return (
+      <>
+        <div className={cn("snav-scrim", drawer && "is-open")} onClick={closeDrawer} aria-hidden="true" />
+        <div className={cn("rail-float for-nav", drawer && "is-open")} data-slot="side-nav-head">
+          <button
+            ref={expandRef}
+            type="button"
+            className="rail-float-toggle"
+            aria-controls={drawerId}
+            aria-expanded={drawer}
+            aria-label={drawer ? "Close the pages" : "Open the pages"}
+            title={drawer ? "Close" : "Open the pages"}
+            onClick={drawer ? closeDrawer : expand}
           >
-            {head}
-            {list(false)}
-            {fold(true, false)}
-            {account ? <div className="navc-account-wrap">{account}</div> : null}
-          </div>
-        </>
-      ) : null}
-    </>
+            <PanelLeft aria-hidden="true" strokeWidth={2} />
+          </button>
+          {head}
+        </div>
+        <nav
+          ref={ref}
+          id={drawerId}
+          aria-label={label}
+          data-slot="side-nav"
+          data-variant="qa"
+          data-rail={mode}
+          data-narrow="true"
+          data-open={drawer || undefined}
+          inert={!drawer}
+          className={cn("navc snav-qa", className)}
+        >
+          {list(false)}
+          {fold(true, false)}
+          {account ? <div className="navc-account-wrap">{account}</div> : null}
+        </nav>
+      </>
+    )
+
+  return (
+    <nav
+      ref={ref}
+      aria-label={label}
+      data-slot="side-nav"
+      data-variant="qa"
+      data-rail={mode}
+      data-mini={mode === "collapsed" || undefined}
+      className={cn("navc snav-qa", entering && "is-entering", className)}
+    >
+      {head}
+      {list(mode === "collapsed")}
+      {fold(false, mode === "collapsed")}
+      {account ? <div className="navc-account-wrap">{account}</div> : null}
+      {peek}
+    </nav>
   )
 }

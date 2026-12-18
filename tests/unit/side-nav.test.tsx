@@ -144,14 +144,14 @@ describe("SideNav", () => {
 })
 
 describe("SideNav, narrow", () => {
-  it("stays collapsed and opens the open form as a drawer, closed by Escape", async () => {
+  it("is a drawer opened from the small card, closed by Escape", async () => {
     render(<SideNav variant="qa" pages={PAGES} label="QA pages" breakpoint={5000} />)
     expect(screen.getByRole("navigation", { name: "QA pages" })).toHaveAttribute("data-narrow", "true")
     const open = screen.getByRole("button", { name: "Open the pages" })
     expect(open).toHaveAttribute("aria-expanded", "false")
     await userEvent.click(open)
     expect(open).toHaveAttribute("aria-expanded", "true")
-    expect(screen.getByRole("region", { name: "QA pages" })).not.toHaveAttribute("inert")
+    expect(screen.getByRole("navigation", { name: "QA pages" })).not.toHaveAttribute("inert")
     await userEvent.keyboard("{Escape}")
     expect(open).toHaveAttribute("aria-expanded", "false")
   })

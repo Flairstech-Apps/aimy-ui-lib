@@ -1689,7 +1689,8 @@
         "@aimy/utils",
         "@aimy/aimy-mark",
         "@aimy/avatar",
-        "@aimy/menu"
+        "@aimy/menu",
+        "@aimy/app-shell"
       ],
       "files": [
         {
