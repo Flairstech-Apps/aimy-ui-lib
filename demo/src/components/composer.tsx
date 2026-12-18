@@ -1,7 +1,7 @@
 // From AiMY UI (@aimy/composer). To update: npx shadcn@latest add @aimy/composer --overwrite
 import { AudioLines, Check, FileText, Mic, Paperclip, Send, X } from "lucide-react"
 import * as Popover from "@/lib/popover-primitive"
-import { useEffect, useId, useRef, useState } from "react"
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 import { AimyMark } from "@/components/aimy-mark"
 import { CountBadge } from "@/components/count-badge"
 import { useDictation, voiceClock } from "@/hooks/use-voice"
@@ -201,6 +201,10 @@ export function Composer({
   const id = useId()
   const float = variant === "float"
   const empty = !text.trim()
+  // The float bar opens into two rows on focus and while it holds text (the visual-identity refresh, REFRESH-LOG
+  // 1.13): the text across the top, AiMY's mark, the tools and send below. Dictation keeps the one-line bar.
+  const [focused, setFocused] = useState(false)
+  const barRef = useRef<HTMLDivElement>(null)
   const voiceFace = !!onVoice && empty && !generating && !unavailable
 
   const set = (v: string) => {
@@ -221,6 +225,8 @@ export function Composer({
     onText: (said) => set((prefix.current ? prefix.current + " " : "") + said),
   })
   const vx = dictation.state === "idle" ? undefined : dictation.state
+  const open = float && !vx && (focused || !empty)
+  useMorph(barRef, open)
 
   const startDictation = async () => {
     prefix.current = text.replace(/\s+$/, "")
@@ -253,7 +259,14 @@ export function Composer({
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (history?.length && (e.key === "ArrowUp" || e.key === "ArrowDown") && !e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+    if (
+      history?.length &&
+      (e.key === "ArrowUp" || e.key === "ArrowDown") &&
+      !e.altKey &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.shiftKey
+    ) {
       const el = e.currentTarget as HTMLInputElement | HTMLTextAreaElement
       const atStart = el.selectionStart === 0 && el.selectionEnd === 0
       const atEnd = el.selectionStart === el.value.length
@@ -327,9 +340,18 @@ export function Composer({
 
   const bar = (
     <div
+      ref={barRef}
       data-slot="composer"
       data-variant={variant}
       data-vx={vx}
+      data-open={open || undefined}
+      onFocus={float ? () => setFocused(true) : undefined}
+      onBlur={
+        float
+          ? (e: React.FocusEvent<HTMLDivElement>) =>
+              setFocused(e.currentTarget.contains(e.relatedTarget as Node | null))
+          : undefined
+      }
       className={cn(
         float ? "aimy-float-bar" : "overlay-input-bar",
         generating && "is-generating",
@@ -351,7 +373,8 @@ export function Composer({
         </span>
       )}
       {float ? (
-        <input {...fieldProps} className="aimy-float-input" onChange={(e) => set(e.target.value)} />
+        // A text area, so it can grow: Shift+Enter adds a line, Enter sends.
+        <textarea {...fieldProps} rows={1} className="aimy-float-input" onChange={(e) => set(e.target.value)} />
       ) : (
         <textarea {...fieldProps} rows={1} className="overlay-input" onChange={(e) => set(e.target.value)} />
       )}
@@ -491,4 +514,53 @@ export function Composer({
       {bar}
     </div>
   )
+}
+
+/**
+ * One smooth change between the closed bar and the open one (REFRESH-LOG 1.13 and 1.9b): the layout snaps once to its
+ * final shape; then each control slides from where it was with transform only, and the bar's surface is uncovered
+ * from its old top (clip-path), so nothing around it is laid out again. The opening motion's tokens set the time.
+ * Nothing moves under reduced motion.
+ */
+function useMorph(ref: React.RefObject<HTMLDivElement | null>, open: boolean) {
+  const last = useRef<{ bar: DOMRect; parts: Map<Element, DOMRect> } | null>(null)
+  const was = useRef(open)
+  useLayoutEffect(() => {
+    const bar = ref.current
+    if (!bar) return
+    const read = () => ({
+      bar: bar.getBoundingClientRect(),
+      parts: new Map([...bar.children].map((c) => [c, c.getBoundingClientRect()] as const)),
+    })
+    const before = last.current
+    const now = read()
+    last.current = now
+    if (was.current === open || !before) {
+      was.current = open
+      return
+    }
+    was.current = open
+    const reduced = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches
+    const css = getComputedStyle(document.documentElement)
+    const ms = parseFloat(css.getPropertyValue(open ? "--duration-open" : "--duration-close")) || 0
+    const easing = css.getPropertyValue("--ease-open").trim() || "ease-out"
+    if (reduced || !ms || typeof bar.animate !== "function") return
+    const grew = before.bar.top - now.bar.top
+    if (grew > 0)
+      bar.animate([{ clipPath: `inset(${grew}px 0 0 0 round 28px)` }, { clipPath: "inset(0 0 0 0 round 28px)" }], {
+        duration: ms,
+        easing,
+      })
+    for (const [el, r] of now.parts) {
+      const o = before.parts.get(el)
+      if (!o || typeof (el as HTMLElement).animate !== "function") continue
+      const dx = o.left - r.left
+      const dy = o.top - r.top
+      if (dx || dy)
+        (el as HTMLElement).animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], {
+          duration: ms,
+          easing,
+        })
+    }
+  })
 }

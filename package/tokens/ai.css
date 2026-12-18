@@ -414,3 +414,20 @@
   transition: box-shadow var(--t-base) var(--ease-out);
 }
 @media (prefers-reduced-motion: reduce) { [data-agent-acting] { transition: none; } }
+
+/* ── The float bar, open (the refresh, REFRESH-LOG 1.13) ──
+   Closed it is the one slim line it always was. Open, on focus and while it holds text, it is two rows: the text
+   across the whole width on top, AiMY's mark at the left and the tools and send at the right below. It grows upward
+   (the bar is anchored to the bottom, so nothing under it moves); the field grows to 6 lines, then scrolls. The
+   corners go from the pill to 28px (10px inside plus the round buttons' 18px). Composer's useMorph moves it. */
+.aimy-float-input { resize: none; overflow-y: auto; min-height: 1.4em; max-height: 8.25rem; field-sizing: content; white-space: pre; }
+.aimy-float-bar[data-open] {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "text text text text" "ai . tools send";
+  column-gap: 6px; row-gap: 10px; padding: 14px 10px 10px; border-radius: 28px;
+}
+.aimy-float-bar[data-open] > .aimy-float-input { grid-area: text; white-space: pre-wrap; padding: 0 6px; }
+.aimy-float-bar[data-open] > .aimy-float-icon { grid-area: ai; } /* the mark, or the usage mark that wears its class */
+.aimy-float-bar[data-open] > .vx-tools { grid-area: tools; }
+.aimy-float-bar[data-open] > .aimy-float-send { grid-area: send; }
+.aimy-float-bar[data-open] > .vx-att { grid-column: 1 / -1; }
