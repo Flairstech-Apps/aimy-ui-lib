@@ -1,7 +1,7 @@
 "use client"
 
 import { ChevronDown, ChevronRight, ChevronsUpDown, PanelLeftClose, PanelLeftOpen } from "lucide-react"
-import { useCallback, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import { AimyMark } from "@/components/aimy-mark"
 import { cn } from "@/lib/utils"
 
@@ -11,12 +11,13 @@ import { cn } from "@/lib/utils"
 // button on a hairline, and the account at the foot.
 //
 // Pages are a quiet list: a 16px icon and the name on one line, a quiet note at the right. A page AiMY noticed
-// something on carries AiMY's mark at the right instead, which opens to say what ("10 waiting") while the row is
-// hovered or focused. An error is said on a line under the name in the error ink. A group opens from its own row; its
+// something on carries AiMY's mark at the right instead; pointing at the row or reaching it with the keyboard shows
+// the words ("10 waiting") in a small bubble under the mark, so the name is never covered. An error is said on a line under the name in the error ink. A group opens from its own row; its
 // pages hang under it at the group's name edge, each with its state under its name, and an AiMY fix as a link.
 //
 // Folding makes it a 56px strip (remembered): the mark, the actions and the icons stay, centred; names are still read;
-// each icon's title is its name and note; what needs someone is a 6px dot on its icon; section labels are 20px
+// pointing at an icon shows a peek beside it, a bubble whose tail points at the icon: the name, and where AiMY noticed
+// something, its words and "Open <name>", which does what the row does; what needs someone is a 6px dot on its icon; section labels are 20px
 // hairlines. The width changes at once and the page beside it slides from where it was, on transform only.
 //
 //   <NavCard head={<NavCardHead product="Console" onSwitch={…} actions={<NavCardAction label="Notifications" icon={<Bell />} dot />} />}
@@ -104,6 +105,7 @@ export function NavCard({
   const [recentOpen, setRecentOpen] = usePref(`${foldKey}-recents`)
   const [open, setOpen] = useState<Record<string, boolean>>({})
   const ref = useRef<HTMLElement>(null)
+  const peek = useNavPeek(ref, mini)
   const beside = useRef<DOMRect | null>(null)
 
   const fold = () => {
@@ -159,7 +161,6 @@ export function NavCard({
     const kids = item.children?.length ? item.children : null
     const expanded = kids ? (open[item.id] ?? kids.some((k) => k.id === current)) : false
     const need = item.need ? { ...item.need, tone: item.need.tone ?? "aimy" } : null
-    const tip = [item.label, need?.text ?? item.note].filter(Boolean).join(" · ")
     const inner = (
       <>
         <span className="navc-icon" aria-hidden="true">
@@ -181,7 +182,9 @@ export function NavCard({
     const common = {
       className: "navc-row",
       "data-need": need?.tone,
-      title: mini ? tip : undefined,
+      "data-insight": need?.tone === "aimy" ? need.text : undefined,
+      "data-peek-name": item.label,
+      "data-peek-line": need?.text,
     }
     return (
       <li key={item.id}>
@@ -270,6 +273,7 @@ export function NavCard({
         </button>
       </div>
       {account ? <div className="navc-account-wrap">{account}</div> : null}
+      {peek}
     </nav>
   )
 }
@@ -376,5 +380,102 @@ export function NavCardAccount({
       </span>
       <ChevronDown aria-hidden="true" strokeWidth={2} className="navc-account-chev" />
     </button>
+  )
+}
+
+/**
+ * The folded strip's peek (the review's rf-nav.js): pointing at a row's icon, or reaching it with the keyboard, shows a
+ * bubble to its right, its tail on the icon: the row's name (data-peek-name) and, where AiMY noticed something there
+ * (data-peek-line), the words and "Open <name>", which presses the row. The pointer can move into the bubble; it goes
+ * 160ms after the pointer leaves both, on Escape, on a scroll or a press elsewhere. Fixed controls have no peek.
+ */
+export function useNavPeek(navRef: React.RefObject<HTMLElement | null>, on: boolean) {
+  const [peek, setPeek] = useState<{ row: HTMLElement; top: number; left: number; name: string; line?: string } | null>(
+    null
+  )
+  const hideT = useRef(0)
+  useEffect(() => {
+    const nav = navRef.current
+    if (!on || !nav) return
+    const show = (row: HTMLElement) => {
+      window.clearTimeout(hideT.current)
+      const nr = nav.getBoundingClientRect()
+      const r = row.getBoundingClientRect()
+      setPeek((p) =>
+        p?.row === row
+          ? p
+          : {
+              row,
+              top: r.top - nr.top + r.height / 2,
+              left: r.right - nr.left + 14,
+              name: row.dataset.peekName ?? "",
+              line: row.dataset.peekLine,
+            }
+      )
+    }
+    const hide = () => {
+      window.clearTimeout(hideT.current)
+      setPeek(null)
+    }
+    const later = () => {
+      window.clearTimeout(hideT.current)
+      hideT.current = window.setTimeout(() => setPeek(null), 160)
+    }
+    const rowOf = (t: EventTarget | null) => (t instanceof Element ? t.closest<HTMLElement>("[data-peek-name]") : null)
+    const over = (e: PointerEvent) => {
+      const row = rowOf(e.target)
+      if (row) return show(row)
+      if (e.target instanceof Element && e.target.closest(".navc-peek")) return window.clearTimeout(hideT.current)
+      later()
+    }
+    const focus = (e: FocusEvent) => {
+      const row = rowOf(e.target)
+      if (row && row.matches(":focus-visible")) show(row)
+    }
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") hide()
+    }
+    const press = (e: PointerEvent) => {
+      if (!(e.target instanceof Element && e.target.closest(".navc-peek"))) hide()
+    }
+    nav.addEventListener("pointerover", over)
+    nav.addEventListener("pointerleave", later)
+    nav.addEventListener("focusin", focus)
+    nav.addEventListener("focusout", later)
+    document.addEventListener("keydown", key)
+    document.addEventListener("scroll", hide, true)
+    document.addEventListener("pointerdown", press, true)
+    return () => {
+      window.clearTimeout(hideT.current)
+      nav.removeEventListener("pointerover", over)
+      nav.removeEventListener("pointerleave", later)
+      nav.removeEventListener("focusin", focus)
+      nav.removeEventListener("focusout", later)
+      document.removeEventListener("keydown", key)
+      document.removeEventListener("scroll", hide, true)
+      document.removeEventListener("pointerdown", press, true)
+    }
+  }, [navRef, on])
+  if (!on || !peek) return null
+  return (
+    <div className="navc-peek" role="tooltip" style={{ top: peek.top, left: peek.left }}>
+      <b>{peek.name}</b>
+      {peek.line ? (
+        <>
+          <span className="navc-peek-line">{peek.line}</span>
+          <button
+            type="button"
+            className="navc-peek-act"
+            onClick={() => {
+              const row = peek.row
+              setPeek(null)
+              row.click()
+            }}
+          >
+            Open {peek.name}
+          </button>
+        </>
+      ) : null}
+    </div>
   )
 }

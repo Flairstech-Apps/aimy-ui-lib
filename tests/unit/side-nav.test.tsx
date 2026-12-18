@@ -81,20 +81,23 @@ describe("SideNav, Sales' tabs (the default)", () => {
 })
 
 describe("SideNav", () => {
-  it("opens with the current page first, saying so, and its figures", async () => {
-    const { container } = render(<SideNav variant="qa" pages={PAGES} summary="6 insights" label="QA pages" breakpoint={0} />)
+  it("opens with the current page first, on the selected ground, and its figures under it", async () => {
+    const { container } = render(
+      <SideNav variant="qa" pages={PAGES} summary="6 insights" label="QA pages" breakpoint={0} />
+    )
     const nav = screen.getByRole("navigation", { name: "QA pages" })
     expect(nav).toHaveAttribute("data-rail", "open")
     const sections = container.querySelectorAll(".snav-section")
     expect(sections[0]).toHaveTextContent("Dashboard")
-    expect(sections[0]).toHaveTextContent("You're here")
-    expect(screen.getByText("points below target")).toBeInTheDocument()
+    expect(container.querySelector(".snav-section .navc-row")).toHaveAttribute("aria-current", "page")
+    expect(sections[0]).not.toHaveTextContent("You're here")
+    expect(container.querySelector(".snav-section .snav-finding")).toHaveTextContent("29 points below target")
     expect(screen.getByRole("link", { name: /Settings/ })).toHaveAttribute("href", "/settings")
     expect(await a11yViolations(container)).toEqual([])
   })
 
-  it("drops the You're here word with here={false} and still marks the page as current", () => {
-    const { container } = render(<SideNav variant="qa" pages={PAGES} label="QA pages" breakpoint={0} here={false} />)
+  it("draws no You're here word by default and still marks the page as current", () => {
+    const { container } = render(<SideNav variant="qa" pages={PAGES} label="QA pages" breakpoint={0} />)
     expect(container.querySelector(".snav-here")).toBeNull()
     expect(container.querySelector('[aria-current="page"]')).toHaveTextContent("Dashboard")
   })
@@ -117,14 +120,15 @@ describe("SideNav", () => {
   })
 
   it('keeps the order given with order="fixed", in both forms, the current page marked in its place', async () => {
-    const { container } = render(<SideNav variant="qa" order="fixed" pages={PAGES} label="QA pages" storageKey="t-fixed" breakpoint={0} />)
+    const { container } = render(
+      <SideNav variant="qa" order="fixed" pages={PAGES} label="QA pages" storageKey="t-fixed" breakpoint={0} />
+    )
     const sections = container.querySelectorAll(".snav-section")
     expect([...sections].map((s) => s.querySelector(".snav-section-head")?.textContent)).toEqual([
       expect.stringContaining("Settings"),
       expect.stringContaining("Dashboard"),
     ])
     expect(sections[1]).toHaveClass("is-current")
-    expect(sections[1]).toHaveTextContent("You're here")
     await userEvent.click(screen.getByRole("button", { name: "Collapse the pages" }))
     const icons = screen.getAllByRole("link").map((l) => l.getAttribute("aria-label") ?? l.textContent)
     expect(icons[0]).toMatch(/^Settings/)

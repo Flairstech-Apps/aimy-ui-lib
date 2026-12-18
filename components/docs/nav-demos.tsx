@@ -1,9 +1,24 @@
 "use client"
 
-import { Database, Flag, LayoutGrid, List, Settings, Settings2, Sun, Table, User, Users } from "lucide-react"
+import {
+  Bell,
+  Database,
+  Flag,
+  LayoutGrid,
+  List,
+  MessageSquare,
+  Settings,
+  Settings2,
+  Sun,
+  Table,
+  User,
+  Users,
+} from "lucide-react"
 import { useState } from "react"
 import { AimyMark } from "@/registry/aimy/brand/aimy-mark"
+import { useTheme } from "@/registry/aimy/hooks/use-theme"
 import { AppShell, Page, PageHead } from "@/registry/aimy/ui/app-shell"
+import { NavCardAccount, NavCardAction, NavCardBack } from "@/registry/aimy/ui/nav-card"
 import { Message } from "@/registry/aimy/ui/message"
 import { ScrollDot } from "@/registry/aimy/ui/scroll-dot"
 import { Segmented } from "@/registry/aimy/ui/segmented"
@@ -13,12 +28,6 @@ import { StatTile, StatTiles } from "@/registry/aimy/ui/stat-tile"
 import { toast } from "@/registry/aimy/ui/toast"
 import { Topnav } from "@/registry/aimy/ui/topnav"
 import { ShellBar } from "./shell-demos"
-
-const PRODUCTS = [
-  { label: "Knowledge", onSelect: () => toast("Opens Knowledge") },
-  { label: "Sales", onSelect: () => toast("Opens Sales") },
-  { label: "QA", current: true },
-]
 
 const PAGES: SideNavPage[] = [
   {
@@ -48,7 +57,7 @@ const PAGES: SideNavPage[] = [
     ],
   },
   { id: "goals", label: "Goal Hub", href: "#goals", icon: <Table strokeWidth={2} />, tip: "3 goals end this month" },
-  { id: "data", label: "Data", href: "#data", icon: <Database strokeWidth={2} />, tip: "Synced 09:12" },
+  { id: "data", label: "Data", href: "#data", icon: <Database strokeWidth={2} /> },
   { id: "settings", label: "Settings", href: "#settings", icon: <Settings strokeWidth={2} /> },
   { id: "profile", label: "My Profile", href: "#profile", icon: <User strokeWidth={2} /> },
 ]
@@ -58,6 +67,17 @@ const WIDTHS = [
   { value: "820px", label: "820" },
   { value: "390px", label: "390" },
 ]
+
+// The head's actions, as on Knowledge's card: the theme and the bell.
+function QaNavActions() {
+  const { theme, toggle } = useTheme()
+  return (
+    <>
+      <NavCardAction label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} icon={<Sun />} onClick={toggle} />
+      <NavCardAction label="Notifications" icon={<Bell />} dot onClick={() => toast("Opens the notifications")} />
+    </>
+  )
+}
 
 export function QaSideNavDemo() {
   const [w, setW] = useState("100%")
@@ -69,23 +89,31 @@ export function QaSideNavDemo() {
         style={{ width: w, maxWidth: "100%", ["--shell-h" as string]: "38rem" }}
       >
         <AppShell
-          topnav={
-            <Topnav
-              logo={<AimyMark variant="lockup" title="AiMY QA" className="h-7" />}
-              products={PRODUCTS}
-              actions={<ShellBar />}
-            />
-          }
+          topnav={null}
           nav={
             <SideNav
               variant="qa"
               pages={PAGES}
-              summary="6 insights"
-              count={6}
+              title="QA"
               label="QA pages"
               storageKey="aimy-docs-side-nav"
               breakpoint={900}
               onNavigate={(href) => toast(`Opens ${href.slice(1)}`)}
+              onSwitch={() => toast("Opens the products")}
+              actions={<QaNavActions />}
+              back={
+                <NavCardBack icon={<MessageSquare />} onClick={() => toast("Opens the chat")}>
+                  Back to chat
+                </NavCardBack>
+              }
+              account={
+                <NavCardAccount
+                  name="Engy Hassan"
+                  role="Account executive"
+                  avatar="EH"
+                  onClick={() => toast("Opens the account menu")}
+                />
+              }
             />
           }
         >

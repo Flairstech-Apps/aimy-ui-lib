@@ -1,10 +1,10 @@
 "use client"
 
-import { ChevronRight, PanelLeft } from "lucide-react"
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react"
 import { Fragment, useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import { AimyMark } from "@/components/aimy-mark"
 import { useShell } from "@/components/app-shell"
-import { Tooltip } from "@/components/tooltip"
+import { NavCardHead, useNavPeek } from "@/components/nav-card"
 import { workStateLabel } from "@/components/work-state"
 import type { WorkStateValue } from "@/lib/ai-types"
 import { cn } from "@/lib/utils"
@@ -76,9 +76,17 @@ type SideNavProps = {
   pages: SideNavPage[]
   /** qa: the head's title, in the AI ink beside the mark: "AiMY". */
   title?: string
-  /** qa: on the right of the head: "6 insights". */
+  /** qa: not drawn since the refresh (a count in the head is a static figure); each page says its own with AiMY's mark. */
   summary?: string
-  /** qa: on the mark's button when collapsed: the number of insights. */
+  /** qa: opens the product switcher from the head, as Knowledge's card does. */
+  onSwitch?: () => void
+  /** qa: the head's actions at the right: NavCardAction (the theme, the bell). */
+  actions?: React.ReactNode
+  /** qa: the foot row beside the fold button: NavCardBack. */
+  back?: React.ReactNode
+  /** qa: under the foot: NavCardAccount, the person, as on Knowledge's card. */
+  account?: React.ReactNode
+  /** qa: not drawn since the refresh; a page with something to look at is a dot on its icon when folded. */
   count?: React.ReactNode
   /** The navigation's name for screen readers. */
   label?: string
@@ -250,19 +258,22 @@ export function SideNavRead({ state, label, tone = "warn", evidence, action, chi
 function QaSideNav({
   pages,
   title = "AiMY",
-  summary,
-  count,
+  onSwitch,
+  actions,
+  back,
+  account,
   label = "Pages",
   storageKey = "aimy-side-nav",
   onNavigate,
   breakpoint = 1100,
   order = "current-first",
-  here = "You're here",
+  here = false,
   className,
 }: Omit<SideNavProps, "variant">) {
   const ref = useRef<HTMLElement>(null)
   const narrow = useNarrow(ref, breakpoint)
   const [pref, save] = usePref(storageKey)
+  const peek = useNavPeek(ref, !narrow ? pref !== "open" : true)
   const [drawerWanted, setDrawer] = useState(false)
   // A wide shell has no drawer.
   const drawer = narrow && drawerWanted
@@ -318,95 +329,130 @@ function QaSideNav({
     onNavigate(href)
   }
 
-  const open = (inDrawer: boolean) => (
-    <>
-      <div className="snav-head">
-        <span className="snav-head-mark" aria-hidden="true">
-          <AimyMark title="" />
-        </span>
-        <span className="snav-head-label">{title}</span>
-        {summary ? <span className="snav-head-count">{summary}</span> : null}
-        <button
-          ref={inDrawer ? drawerCollapseRef : collapseRef}
-          type="button"
-          className={cn("snav-collapse", !summary && "ms-auto")}
-          aria-label={inDrawer ? "Close the pages" : "Collapse the pages"}
-          aria-expanded="true"
-          aria-controls={inDrawer ? drawerId : undefined}
-          onClick={inDrawer ? closeDrawer : collapse}
-        >
-          <PanelLeft aria-hidden="true" strokeWidth={2} />
-        </button>
-      </div>
-      <ul className="snav-groups">
-        {ordered.map((p, i) => (
-          <Fragment key={p.id}>
-            {grouped && p.group && p.group !== ordered[i - 1]?.group ? (
-              <li className="snav-group-head" role="presentation">
-                <h3>{p.group}</h3>
-              </li>
-            ) : null}
-            <li className={cn("snav-section", p.current && "is-current")}>
-              {p.current ? (
-                <div className="snav-section-head" aria-current="page">
-                  <span className="snav-section-icon" aria-hidden="true">
-                    {p.icon}
-                  </span>
-                  <span className="snav-section-name">{p.label}</span>
-                  {here ? <span className="snav-here">{here}</span> : null}
-                </div>
-              ) : (
-                <a className="snav-section-head" href={p.href} onClick={follow(p.href)}>
-                  <span className="snav-section-icon" aria-hidden="true">
-                    {p.icon}
-                  </span>
-                  <span className="snav-section-name">{p.label}</span>
-                  <ChevronRight className="snav-chevron" aria-hidden="true" strokeWidth={2} />
-                </a>
-              )}
-              {p.findings?.length ? (
-                <ul className="snav-findings" aria-label={`${p.label} findings`}>
-                  {p.findings.map((f, i) => {
-                    const body = (
-                      <>
-                        <span className="snav-fig">{f.fig}</span>
-                        <span>{f.text}</span>
-                        {f.bar != null ? (
-                          <span className="snav-bar" aria-hidden="true">
-                            <span style={{ width: `${Math.round(Math.max(0, Math.min(1, f.bar)) * 100)}%` }} />
-                          </span>
-                        ) : null}
-                      </>
-                    )
-                    const cls = cn("snav-finding", f.active && "is-active")
-                    return (
-                      <li key={i}>
-                        {f.href ? (
-                          <a
-                            className={cls}
-                            href={f.href}
-                            onClick={follow(f.href)}
-                            aria-current={f.active || undefined}
-                          >
-                            {body}
-                          </a>
-                        ) : f.onSelect ? (
-                          <button type="button" className={cls} onClick={f.onSelect} aria-pressed={f.active}>
-                            {body}
-                          </button>
-                        ) : (
-                          <div className={cls}>{body}</div>
-                        )}
-                      </li>
-                    )
-                  })}
-                </ul>
+  // A page's findings show under it while you are on it; any other page with something to look at carries AiMY's
+  // mark at the right, which opens to its tip. Folded, that is a dot on its icon.
+  const finding = (f: SideNavFinding, i: number) => {
+    const body = (
+      <span className="navc-sub-name">
+        <b className="snav-fig">{f.fig}</b> {f.text}
+      </span>
+    )
+    return (
+      <li key={i}>
+        {f.href ? (
+          <a
+            className="navc-sub snav-finding"
+            href={f.href}
+            onClick={follow(f.href)}
+            aria-current={f.active || undefined}
+          >
+            {body}
+          </a>
+        ) : f.onSelect ? (
+          <button type="button" className="navc-sub snav-finding" onClick={f.onSelect} aria-pressed={f.active}>
+            {body}
+          </button>
+        ) : (
+          <div className="navc-sub snav-finding">{body}</div>
+        )}
+      </li>
+    )
+  }
+
+  const fold = (inDrawer: boolean, mini: boolean) => (
+    <div className="navc-foot">
+      {back}
+      <button
+        ref={mini ? expandRef : inDrawer ? drawerCollapseRef : collapseRef}
+        type="button"
+        className="navc-fold"
+        aria-label={
+          mini ? (narrow ? "Open the pages" : "Expand the pages") : inDrawer ? "Close the pages" : "Collapse the pages"
+        }
+        aria-expanded={mini ? (narrow ? drawer : false) : true}
+        aria-controls={narrow ? drawerId : undefined}
+        title={mini ? "Expand" : "Collapse"}
+        onClick={mini ? expand : inDrawer ? closeDrawer : collapse}
+      >
+        {mini ? (
+          <PanelLeftOpen aria-hidden="true" strokeWidth={2} />
+        ) : (
+          <PanelLeftClose aria-hidden="true" strokeWidth={2} />
+        )}
+      </button>
+    </div>
+  )
+
+  const head = <NavCardHead product={title} onSwitch={onSwitch} actions={actions} />
+
+  const list = (mini: boolean) => (
+    <div className="navc-scroll">
+      <ul className="navc-list snav-groups">
+        {ordered.map((p, i) => {
+          // A page's insight (its tip, or its findings) stays behind AiMY's mark until you are on the page; there it
+          // shows under the name (Nour, 18 Dec: "hide the insight behind aimy mark until the tab is active").
+          const found = !!p.findings?.length || p.badge != null || p.tip != null
+          const tip = p.tip ?? (p.findings?.length ? `${p.findings.length} to look at` : undefined)
+          const noticed = found && !p.current && tip != null
+          const name = `${p.label}${p.tip ? `: ${p.tip}` : ""}${p.current ? " (you're here)" : ""}`
+          const row = (
+            <a
+              className="navc-row snav-section-head"
+              href={p.href}
+              aria-current={p.current ? "page" : undefined}
+              aria-label={mini ? name : undefined}
+              data-need={noticed || (mini && found) ? "aimy" : undefined}
+              data-insight={noticed && tip ? tip : undefined}
+              data-peek-name={p.label}
+              data-peek-line={found ? tip : undefined}
+              onClick={follow(p.href)}
+            >
+              <span className="navc-icon" aria-hidden="true">
+                {p.icon}
+              </span>
+              <span className="navc-name">{p.label}</span>
+              {noticed && tip ? (
+                <span className="navc-aimy">
+                  <AimyMark title="" className="navc-aimy-mark" />
+                  <span className="navc-aimy-text">{tip}</span>
+                </span>
+              ) : p.current && here ? (
+                <span className="navc-note snav-here">{here}</span>
               ) : null}
-            </li>
-          </Fragment>
-        ))}
+            </a>
+          )
+          return (
+            <Fragment key={p.id}>
+              {grouped && p.group && p.group !== ordered[i - 1]?.group ? (
+                <li className="snav-group-head" role="presentation">
+                  {mini ? (
+                    <span className="navc-label" aria-hidden="true" />
+                  ) : (
+                    <h3 className="navc-label">{p.group}</h3>
+                  )}
+                </li>
+              ) : null}
+              <li className={cn("snav-section", p.current && "is-current")}>
+                {row}
+                {!mini && p.current && (p.findings?.length || p.tip) ? (
+                  <ul className="navc-kids snav-findings" aria-label={`${p.label} findings`}>
+                    {p.findings?.length ? (
+                      p.findings.map(finding)
+                    ) : (
+                      <li>
+                        <div className="navc-sub snav-finding">
+                          <span className="navc-sub-name">{p.tip}</span>
+                        </div>
+                      </li>
+                    )}
+                  </ul>
+                ) : null}
+              </li>
+            </Fragment>
+          )
+        })}
       </ul>
-    </>
+    </div>
   )
 
   return (
@@ -417,51 +463,15 @@ function QaSideNav({
         data-slot="side-nav"
         data-variant="qa"
         data-rail={mode}
+        data-mini={mode === "collapsed" || undefined}
         data-narrow={narrow || undefined}
-        className={cn("snav", entering && "is-entering", className)}
+        className={cn("navc snav-qa", entering && "is-entering", className)}
       >
-        <div className="snav-scroll">
-          {mode === "open" ? (
-            open(false)
-          ) : (
-            <>
-              <button
-                ref={expandRef}
-                type="button"
-                className="snav-expand"
-                aria-label={narrow ? "Open the pages" : "Expand the pages"}
-                aria-expanded={narrow ? drawer : false}
-                aria-controls={narrow ? drawerId : undefined}
-                onClick={expand}
-              >
-                <AimyMark title="" />
-                {count != null ? <span className="snav-badge">{count}</span> : null}
-              </button>
-              {ordered.map((p, i) => {
-                const name = `${p.label}${p.tip ? `: ${p.tip}` : ""}${p.current ? " (you're here)" : ""}`
-                const newGroup = grouped && i > 0 && p.group !== ordered[i - 1]?.group
-                return (
-                  <Tooltip key={p.id} side="right" content={name}>
-                    <a
-                      className={cn("snav-icon", newGroup && "is-group-start")}
-                      href={p.href}
-                      aria-label={name}
-                      aria-current={p.current ? "page" : undefined}
-                      onClick={follow(p.href)}
-                    >
-                      {p.icon}
-                      {p.badge != null ? (
-                        <span className="snav-badge" aria-hidden="true">
-                          {p.badge}
-                        </span>
-                      ) : null}
-                    </a>
-                  </Tooltip>
-                )
-              })}
-            </>
-          )}
-        </div>
+        {head}
+        {list(mode === "collapsed")}
+        {fold(false, mode === "collapsed")}
+        {account ? <div className="navc-account-wrap">{account}</div> : null}
+        {peek}
       </nav>
       {narrow ? (
         <>
@@ -473,7 +483,10 @@ function QaSideNav({
             className={cn("snav-drawer", drawer && "is-open")}
             inert={!drawer}
           >
-            <div className="snav-scroll">{open(true)}</div>
+            {head}
+            {list(false)}
+            {fold(true, false)}
+            {account ? <div className="navc-account-wrap">{account}</div> : null}
           </div>
         </>
       ) : null}

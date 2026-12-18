@@ -1062,7 +1062,8 @@
       "NavCardHead",
       "NavCardAction",
       "NavCardBack",
-      "NavCardAccount"
+      "NavCardAccount",
+      "useNavPeek"
     ],
     "use": [
       "Say what needs someone on a line under the name: 2 need you today.",

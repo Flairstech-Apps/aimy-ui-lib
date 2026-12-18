@@ -87,7 +87,7 @@ const ALL = SECTIONS.flatMap((s) => s.items.flatMap((i) => [i, ...(i.children ??
 export function NavCardDemo() {
   const [current, setCurrent] = useState("review")
   return (
-    <div className="flex h-[54rem] overflow-hidden rounded-xl border border-edge bg-body">
+    <div className="flex h-[54rem] rounded-xl border border-edge bg-body">
       <NavCard
         sections={SECTIONS}
         current={current}

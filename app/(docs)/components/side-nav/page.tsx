@@ -21,9 +21,10 @@ export default function Page() {
             short thing to read. Most AiMY products are this.
           </li>
           <li>
-            <b>QA&apos;s form (variant=&quot;qa&quot;)</b> for a product with many pages and nested flows, where each page
-            needs its own headline figures and the list has to collapse to icons. It is its own column in
-            AppShell&apos;s <code className="font-mono">nav</code> slot. QA and User Management use it.
+            <b>QA&apos;s form (variant=&quot;qa&quot;)</b> for a product with many pages and nested flows, where each
+            page needs its own headline figures and the list has to fold to icons: Knowledge&apos;s nav card with
+            QA&apos;s findings. It is its own column in AppShell&apos;s <code className="font-mono">nav</code> slot. QA
+            and User Management use it.
           </li>
           <li>Never both in one product, and never QA&apos;s form for a handful of pages.</li>
         </ul>
@@ -39,12 +40,15 @@ export default function Page() {
       <Section title="Variant: QA's pages, open and collapsed">
         <QaSideNavDemo />
         <p data-ai="p" className="mt-3 max-w-[46rem] text-meta text-ink-secondary">
-          Collapse it with the button in its head and open it again with the mark. Narrow the shell and it stays
-          collapsed, and the mark opens it as a drawer. In this demo it goes narrow below 900px, so the open form fits
-          the page; in an app it is 1100px.
+          Knowledge&apos;s card with QA&apos;s findings: point at a page with AiMY&apos;s mark to read what it found,
+          and fold the card from the button at its foot, then point at an icon. Narrow the shell and it stays folded,
+          and the same button opens it as a drawer. In this demo it goes narrow below 900px; in an app it is 1100px.
         </p>
       </Section>
-      <Section title="Groups, in a fixed order" lead={`With order="fixed", each page's group opens with a heading; collapsed, a gap stands between the groups.`}>
+      <Section
+        title="Groups, in a fixed order"
+        lead={`With order="fixed", each page's group opens with a heading; collapsed, a gap stands between the groups.`}
+      >
         <ThemePair>
           <SideNavGroupsDemo />
         </ThemePair>
@@ -61,11 +65,13 @@ export default function Page() {
           the others lets a change of page close one while the next opens. The reading&apos;s state is one of the six
           work states, in Sales&apos; words; <code className="font-mono text-ink">tone</code> paints it err, warn or ok.
         </p>
-        <p data-ai="p" className="mt-4 max-w-[46rem] text-meta text-ink-secondary">The QA variant, in its own column:</p>
+        <p data-ai="p" className="mt-4 max-w-[46rem] text-meta text-ink-secondary">
+          The QA variant, in its own column:
+        </p>
         <div className="mt-3">
           <CodeBlock>
             {
-              'const pages: SideNavPage[] = [\n  { id: "dashboard", label: "Dashboard", href: "/", icon: <LayoutGrid />, current: true,\n    badge: 2, tip: "29 points below target",\n    findings: [{ fig: "29", text: "points below target", active: true }] },\n  { id: "reviews", label: "Reviews", href: "/reviews", icon: <Settings2 />, badge: 12,\n    findings: [{ fig: "12", text: "calls waiting", href: "/reviews", bar: 0.62 }] },\n  { id: "settings", label: "Settings", href: "/settings", icon: <Settings /> },\n]\n\n<AppShell topnav={<Topnav … />} nav={<SideNav variant="qa" pages={pages} summary="6 insights" count={6} label="QA pages" />}>\n  <Page>…</Page>\n</AppShell>'
+              'const pages: SideNavPage[] = [\n  { id: "dashboard", label: "Dashboard", href: "/", icon: <LayoutGrid />, current: true,\n    badge: 2, tip: "29 points below target",\n    findings: [{ fig: "29", text: "points below target", active: true }] },\n  { id: "reviews", label: "Reviews", href: "/reviews", icon: <Settings2 />, badge: 12,\n    findings: [{ fig: "12", text: "calls waiting", href: "/reviews", bar: 0.62 }] },\n  { id: "settings", label: "Settings", href: "/settings", icon: <Settings /> },\n]\n\n<AppShell topnav={null} nav={<SideNav variant="qa" pages={pages} title="QA" label="QA pages" actions={…} back={…} account={…} />}>\n  <Page>…</Page>\n</AppShell>'
             }
           </CodeBlock>
         </div>
@@ -75,10 +81,10 @@ export default function Page() {
           instead of following the link.
         </p>
         <p data-ai="p" className="mt-3 max-w-[46rem] text-meta text-ink-secondary">
-          QA&apos;s form moves the page you are on to the top, to lead with its findings. With no findings to lead
-          with, pass <code className="font-mono text-ink">order=&quot;fixed&quot;</code>: the pages stay in the order
-          given, open and collapsed, and the current one keeps its card and &ldquo;You&apos;re here&rdquo; in its own
-          place, so the list never reshuffles under someone&apos;s pointer.
+          QA&apos;s form moves the page you are on to the top, to lead with its findings. With no findings to lead with,
+          pass <code className="font-mono text-ink">order=&quot;fixed&quot;</code>: the pages stay in the order given,
+          open and collapsed, and the current one keeps its card and &ldquo;You&apos;re here&rdquo; in its own place, so
+          the list never reshuffles under someone&apos;s pointer.
         </p>
         <p data-ai="p" className="mt-3 max-w-[46rem] text-meta text-ink-secondary">
           <code className="font-mono text-ink">here=&#123;false&#125;</code> drops the &ldquo;You&apos;re here&rdquo;
@@ -108,29 +114,30 @@ export default function Page() {
           of <code>assets/bdr.css</code> (Sales d24d176). A card (6px padding, the card border, radius 2xl, the small
           shadow and a 1px inner highlight) with a 40px pill row per page: icon 16px, name, and the count in tabular
           figures. The page you are on is the tinted block, QA&apos;s current section (a radial and a linear accent
-          wash, a 42% accent edge), its icon and count in the accent ink, and it opens to hold AiMY&apos;s reading:
-          the state in capitals in its tone, the sentence at 14px, the figures as pills and a full-width pill button.
+          wash, a 42% accent edge), its icon and count in the accent ink, and it opens to hold AiMY&apos;s reading: the
+          state in capitals in its tone, the sentence at 14px, the figures as pills and a full-width pill button.
           Changing page closes the old reading while the new one opens, grid rows 0fr to 1fr over 250ms with the tint
-          crossfading. Changed: the rows are links (Sales uses buttons carrying a script), and every page&apos;s
-          reading stays in the page, shut and inert, so React needs no timers for the accordion.
+          crossfading. Changed: the rows are links (Sales uses buttons carrying a script), and every page&apos;s reading
+          stays in the page, shut and inert, so React needs no timers for the accordion.
         </p>
         <p className="mt-3">
-          QA&apos;s form: <code>assets/aimy-rail.css</code> and <code>aimy-rail.js</code>, with the base in{" "}
-          <code>index.html</code> 883-989 (QA origin/main 9911c5e). Open it is 272px: a sticky head with the mark,
-          &quot;AiMY&quot; in the AI ink, the count of insights and the collapse button (Lucide panel-left); then a
-          section per page, the current one first in the accent card that says &quot;You&apos;re here&quot;, the others
-          with a chevron that steps right on hover. Each finding is a figure in a 42px right-aligned column and its
-          words, with an optional bar for a share. Collapsed it is 64px: the mark&apos;s button with the total, then
-          40px icon squares with count badges and tooltips. The choice is kept in localStorage. Below 1100px it stays
-          collapsed, and the mark opens a drawer of min(308px, 88%) over a 45% scrim. Not ported: QA&apos;s reorder
-          animation on clicking another page, which delays the navigation.
+          QA&apos;s form, since the visual-identity refresh (Nour, 18 Dec: &quot;the QA variant is same as knowledge but
+          with more data and actions&quot;): Knowledge&apos;s nav card (NavCard, measured from the review build) in
+          every part and place, the product and its switcher with the theme and bell at the top, the way back and the
+          fold button in the foot, the person under it. What QA adds: the current page&apos;s findings under it, each a
+          figure and its words leading to its action; any other page with findings carries AiMY&apos;s mark, whose words
+          show in a bubble under it on hover; folded, a dot on the icon and a peek beside it with the name, what AiMY
+          found and &quot;Open&quot;. The head&apos;s count of insights, the &quot;You&apos;re here&quot; word and the
+          count badges are gone (a count with nothing to do is a static figure). It started from QA&apos;s{" "}
+          <code>assets/aimy-rail.css</code> and <code>aimy-rail.js</code> (QA origin/main 9911c5e). Below 1100px it
+          stays folded and opens as a drawer over a scrim.
         </p>
       </Source>
       <A11y
         items={[
           "Both forms are a named nav, and the current page is marked aria-current.",
           "Sales' tabs are links; the shut readings are inert, so neither the keyboard nor a screen reader meets them. The reading's action is a button that says what it opens.",
-          "QA's collapsed icons are links named with the page and its figure, and say so when you are on that page. The collapse and expand buttons say what they do and carry aria-expanded; the drawer is a named region, inert while closed.",
+          "QA's folded icons are links named with the page and its figure, and say so when you are on that page; the peek beside an icon also opens on keyboard focus and closes on Escape. The fold button says what it does and carries aria-expanded; the drawer is a named region, inert while closed.",
         ]}
       />
     </>

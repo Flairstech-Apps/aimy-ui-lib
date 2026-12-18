@@ -4250,7 +4250,7 @@
         "@aimy/theme",
         "@aimy/utils",
         "@aimy/aimy-mark",
-        "@aimy/tooltip",
+        "@aimy/nav-card",
         "@aimy/app-shell",
         "@aimy/work-state"
       ],

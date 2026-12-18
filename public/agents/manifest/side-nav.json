@@ -33,13 +33,37 @@
           "name": "summary",
           "type": "string",
           "optional": true,
-          "description": "qa: on the right of the head: \"6 insights\"."
+          "description": "qa: not drawn since the refresh (a count in the head is a static figure); each page says its own with AiMY's mark."
+        },
+        {
+          "name": "onSwitch",
+          "type": "() => void",
+          "optional": true,
+          "description": "qa: opens the product switcher from the head, as Knowledge's card does."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "qa: the head's actions at the right: NavCardAction (the theme, the bell)."
+        },
+        {
+          "name": "back",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "qa: the foot row beside the fold button: NavCardBack."
+        },
+        {
+          "name": "account",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "qa: under the foot: NavCardAccount, the person, as on Knowledge's card."
         },
         {
           "name": "count",
           "type": "ReactNode",
           "optional": true,
-          "description": "qa: on the mark's button when collapsed: the number of insights."
+          "description": "qa: not drawn since the refresh; a page with something to look at is a dot on its icon when folded."
         },
         {
           "name": "label",
@@ -142,7 +166,7 @@
   ],
   "examples": [
     "const pages: SideNavPage[] = [\n  { id: \"today\", label: \"Today\", href: \"/\", icon: <Sun />, current: true,\n    read: (\n      <SideNavRead state=\"staged\" action={{ label: \"Show the 5\", onClick: showCallbacks }}>\n        <b>5 people</b> asked to be called back, across your 9 campaigns.\n      </SideNavRead>\n    ) },\n  { id: \"contacts\", label: \"Contacts\", href: \"/contacts\", icon: <Users />, badge: 109 },\n  { id: \"campaigns\", label: \"Campaigns\", href: \"/campaigns\", icon: <Flag />, badge: 9 },\n]\n\n<AppShell topnav={<Topnav … />} rail={\n  <Rail foot={…}>\n    <SideNav pages={pages} label=\"Sales pages\" />\n    <RailDoors>…</RailDoors>\n  </Rail>\n}>\n  <Page>…</Page>\n</AppShell>",
-    "const pages: SideNavPage[] = [\n  { id: \"dashboard\", label: \"Dashboard\", href: \"/\", icon: <LayoutGrid />, current: true,\n    badge: 2, tip: \"29 points below target\",\n    findings: [{ fig: \"29\", text: \"points below target\", active: true }] },\n  { id: \"reviews\", label: \"Reviews\", href: \"/reviews\", icon: <Settings2 />, badge: 12,\n    findings: [{ fig: \"12\", text: \"calls waiting\", href: \"/reviews\", bar: 0.62 }] },\n  { id: \"settings\", label: \"Settings\", href: \"/settings\", icon: <Settings /> },\n]\n\n<AppShell topnav={<Topnav … />} nav={<SideNav variant=\"qa\" pages={pages} summary=\"6 insights\" count={6} label=\"QA pages\" />}>\n  <Page>…</Page>\n</AppShell>"
+    "const pages: SideNavPage[] = [\n  { id: \"dashboard\", label: \"Dashboard\", href: \"/\", icon: <LayoutGrid />, current: true,\n    badge: 2, tip: \"29 points below target\",\n    findings: [{ fig: \"29\", text: \"points below target\", active: true }] },\n  { id: \"reviews\", label: \"Reviews\", href: \"/reviews\", icon: <Settings2 />, badge: 12,\n    findings: [{ fig: \"12\", text: \"calls waiting\", href: \"/reviews\", bar: 0.62 }] },\n  { id: \"settings\", label: \"Settings\", href: \"/settings\", icon: <Settings /> },\n]\n\n<AppShell topnav={null} nav={<SideNav variant=\"qa\" pages={pages} title=\"QA\" label=\"QA pages\" actions={…} back={…} account={…} />}>\n  <Page>…</Page>\n</AppShell>"
   ],
   "do": [
     "Use Sales' tabs for a few pages, at the top of the rail, with AiMY's reading of the page you are on.",
@@ -164,7 +188,7 @@
     "theme",
     "utils",
     "aimy-mark",
-    "tooltip",
+    "nav-card",
     "app-shell",
     "work-state"
   ]
