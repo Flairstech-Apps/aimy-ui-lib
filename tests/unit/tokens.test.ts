@@ -8,9 +8,9 @@ const index = JSON.parse(readFileSync("public/agents/tokens.json", "utf8"))
 describe("the DTCG export", () => {
   it("is generated from the CSS, dark by default, with a light context in the resolver", () => {
     const t = buildTokens()
-    expect(t.tokens.color.ink).toMatchObject({ $type: "color", $value: { colorSpace: "srgb", hex: "#f5f7fb" } })
+    expect(t.tokens.color.ink).toMatchObject({ $type: "color", $value: { colorSpace: "srgb", hex: "#f2f5ff" } })
     expect(t.tokens.color.ink.$extensions["com.aimy"]).toMatchObject({ cssVar: "--ink-primary", classes: ["text-ink"], for: ["text", "icon"] })
-    expect(t.light.color.ink.$value.hex).toBe("#0f172a")
+    expect(t.light.color.ink.$value.hex).toBe("#192137")
     expect(t.tokens.spacing["2-5"].$value).toEqual({ value: 10, unit: "px" })
     expect(t.resolver.modifiers.theme).toMatchObject({ default: "dark", contexts: { light: [{ $ref: "aimy.light.tokens.json" }] } })
     // Words never get the hairline inks.
@@ -20,7 +20,7 @@ describe("the DTCG export", () => {
 
 describe("suggest_token", () => {
   it("replaces an exact match, snaps spacing within 2px, and only suggests a colour, from the right kind", () => {
-    expect(suggestToken("#f5f7fb", "color", index)).toMatchObject({ action: "replace", tokens: [expect.objectContaining({ class: "text-ink" })] })
+    expect(suggestToken("#f2f5ff", "color", index)).toMatchObject({ action: "replace", tokens: [expect.objectContaining({ class: "text-ink" })] })
     expect(suggestToken("13px", "padding", index)).toMatchObject({ action: "replace", tokens: [{ name: "3", class: "p-3" }] })
     expect(suggestToken("28px", "gap", index).action).toBe("suggest")
     const grey = suggestToken("#9aa4b2", "color", index)
@@ -33,6 +33,6 @@ describe("suggest_token", () => {
 
   it("names the replacement in check_code's messages", () => {
     expect(suggestionFor("off-scale-space", '<div className="p-7" />', index)).toBe(" For p-7: nearest p-6 or p-8.")
-    expect(suggestionFor("raw-colour", 'style={{ color: "#f5f7fb" }}', index)).toMatch(/use text-ink/)
+    expect(suggestionFor("raw-colour", 'style={{ color: "#f2f5ff" }}', index)).toMatch(/use text-ink/)
   })
 })

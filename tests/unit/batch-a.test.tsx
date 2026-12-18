@@ -96,11 +96,20 @@ describe("Link", () => {
 })
 
 describe("Tag", () => {
-  it("has a fill and no visible edge", () => {
+  it("is a dot and plain words, no capsule", () => {
     render(<Tag tone="ok">Meeting Set</Tag>)
     const t = screen.getByText("Meeting Set").closest("[data-slot=tag]")
     expect(t).toHaveAttribute("title", "Meeting Set")
-    expect(t).toHaveClass("bg-ok-bg", "text-ok-text", "border-transparent")
+    expect(t).toHaveClass("text-ink")
+    expect(t?.className).not.toMatch(/\bbg-/)
+    expect(t?.querySelector("[data-slot=tag-dot]")).toHaveClass("bg-ok")
+  })
+  it("marks the states that need someone with an icon, in their own ink", () => {
+    render(<Tag tone="warn">Needs reply</Tag>)
+    const t = screen.getByText("Needs reply").closest("[data-slot=tag]")
+    expect(t).toHaveClass("text-warn-text", "font-bold")
+    expect(t?.querySelector("[data-slot=tag-dot]")).toBeNull()
+    expect(t?.querySelector("svg[data-slot=tag-mark]")).not.toBeNull()
   })
 })
 

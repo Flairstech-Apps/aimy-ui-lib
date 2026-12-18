@@ -188,4 +188,114 @@ export const PATCHES = [
       light.set("--grad-ellipse-2", "radial-gradient(ellipse at 75% 70%, rgba(10,115,130,0.08) 0%, rgba(115,49,224,0.06) 38%, transparent 60%)")
     },
   },
+  {
+    id: "refresh-identity",
+    why: "the visual-identity refresh's foundations (Nour, 14 to 18 Dec; aimy-refresh-review/REFRESH-LOG.md 1.1 to 1.5): two blues (dark #3b68e8, light #305edb), links in a link blue and violet only for AiMY, no muted ink (every muted, faint and quiet ink is the secondary ink), no pure white (near-white #f7f9fc surfaces, #f5f7fb ink), a darker dark card, a subtly warm light page, lighter edges, control and field edges as tokens, layered shadows (a faint contact shadow plus a wide pale blur) and the shape tokens (8px acts, 12px menus, round is a place or AiMY)",
+    apply({ dark, light }) {
+      // Grounds and surfaces. Dark card #161f2d: #192231 read too light, #141c2a too dark (17 Dec).
+      dark.set("--body-bg", "#0b101a")
+      for (const k of ["--card-bg", "--card-bg-raised", "--panel-bg"]) dark.set(k, "#161f2d")
+      dark.set("--glass-bg", "rgba(22,31,45,0.92)")
+      dark.set("--glass-strong", "rgba(22,31,45,0.95)")
+      dark.set("--glass-soft", "rgba(22,31,45,0.70)")
+      // Light: a page only subtly warm (#faf8f5 was too warm), and near-white for everything that reads white.
+      light.set("--body-bg", "#f9f9f7")
+      for (const k of ["--card-bg", "--card-bg-raised", "--surface-deep", "--surface-float", "--d850"]) light.set(k, "#f7f9fc")
+      light.set("--panel-bg", "rgba(247,249,252,0.96)")
+      light.set("--glass-bg", "rgba(247,249,252,0.92)")
+      light.set("--glass-strong", "rgba(247,249,252,0.94)")
+      light.set("--glass-soft", "rgba(247,249,252,0.72)")
+      light.set("--topbar-bg", "rgba(247,249,252,0.85)")
+      light.set("--panel-veil", "rgba(247,249,252,0.92)")
+      for (const map of [dark, light]) {
+        map.set("--white-surface", "#f7f9fc")
+        map.set("--white-ink", "#f5f7fb")
+        map.set("--on-brand", "var(--white-ink)")
+      }
+      light.set("--text-on-status", "var(--white-ink)") // dark keeps its dark ink on the light status fills
+
+      // Inks. No muted ink: every muted, faint and quiet ink is the secondary ink. Placeholders keep theirs.
+      dark.set("--d50", "#f2f5ff")
+      dark.set("--text-strong", "#f2f5ff")
+      dark.set("--d100", "#e3e8f4")
+      dark.set("--text-primary", "#e3e8f4")
+      light.set("--d50", "#192137")
+      light.set("--text-strong", "#192137")
+      light.set("--d100", "#232c44")
+      light.set("--text-primary", "#232c44")
+      for (const [map, ink] of [[dark, "#c6cfe1"], [light, "#404b62"]]) {
+        for (const k of ["--d200", "--d300", "--d400", "--text-secondary", "--text-subtext", "--text-muted", "--text-caption"]) map.set(k, ink)
+        map.set("--ink-secondary", "var(--d200)")
+        for (const k of ["--ink-muted", "--ink-faint", "--ink-quiet"]) map.set(k, "var(--ink-secondary)")
+      }
+
+      // Two blues: one blue for both themes was too dull in dark (2.85:1 on a dark card).
+      dark.set("--brand", "#3b68e8")
+      dark.set("--brand-rgb", "59,104,232")
+      dark.set("--brand-hover", "#305edb")
+      dark.set("--brand-dim", "rgba(59,104,232,0.15)")
+      dark.set("--brand-glow", "rgba(59,104,232,0.25)")
+      dark.set("--card-border-focus", "rgba(59,104,232,0.45)")
+      light.set("--brand", "#305edb")
+      light.set("--brand-rgb", "48,94,219")
+      light.set("--brand-hover", "#244fc2")
+      light.set("--brand-dim", "rgba(48,94,219,0.10)")
+      light.set("--brand-glow", "rgba(48,94,219,0.18)")
+      light.set("--card-border-focus", "rgba(48,94,219,0.45)")
+
+      // Links take the link blue, never violet; info and AiMY's own words share it.
+      for (const [map, ink, rgb, soft, bg, edge] of [
+        [dark, "#91b6ff", "145,182,255", "#b9cfff", "rgba(145,182,255,0.10)", "rgba(145,182,255,0.28)"],
+        [light, "#255bd6", "37,91,214", "#4a78e0", "rgba(37,91,214,0.08)", "rgba(37,91,214,0.24)"],
+      ]) {
+        for (const k of ["--text-link", "--info", "--info-text", "--ai-ink"]) map.set(k, ink)
+        map.set("--ink-action", "var(--text-link)")
+        map.set("--info-rgb", rgb)
+        map.set("--ai-ink-rgb", rgb)
+        map.set("--ai-ink-soft", soft)
+        map.set("--info-bg", bg)
+        map.set("--info-border", edge)
+      }
+      // Violet is AiMY's: its words a little lighter in dark, a little deeper in light.
+      dark.set("--accent-text", "#c4a6ff")
+      dark.set("--accent-label", "#c4a6ff")
+      light.set("--accent-text", "#6640ca")
+      light.set("--accent-label", "#6640ca")
+      // Light state words (the refresh's; Sales' light warn tag keeps its own #985600 in the product).
+      light.set("--ok-text", "#066640")
+      light.set("--warn-text", "#6b4500")
+      light.set("--err-text", "#a81029")
+
+      // Edges: lighter cards, and the control, field and hover edges and the hairline as tokens.
+      // Field edges stay under 3:1 by Nour's choice; they firm up under prefers-contrast: more (base.css).
+      for (const [map, c] of [[dark, "173,196,250"], [light, "37,55,92"]]) {
+        map.set("--card-border", `rgba(${c},${map === dark ? "0.10" : "0.09"})`)
+        map.set("--card-border-hover", `rgba(${c},0.18)`)
+        map.set("--control-border", `rgba(${c},0.14)`)
+        map.set("--field-border", `rgba(${c},0.20)`)
+        map.set("--control-border-hover", `rgba(${c},0.32)`)
+        map.set("--hairline", `rgba(${c},${map === dark ? "0.06" : "0.07"})`)
+      }
+
+      // Shadows: a faint contact shadow plus a wide pale blur, never one tight dark drop. --shadow-pop
+      // is for what floats (menus, panels, peek, composer, toasts); --shadow-md is a card's hover.
+      const pop = (a, b, c) => `0 1px 2px rgba(${c},${a}), 0 8px 24px -${b[0]}px rgba(${c},${b[1]}), 0 24px 48px -${b[2]}px rgba(${c},${b[1]})`
+      dark.set("--shadow-sm", "0 1px 2px rgba(0,0,0,0.12)")
+      dark.set("--shadow-md", "0 1px 2px rgba(0,0,0,0.10), 0 10px 28px -12px rgba(0,0,0,0.32)")
+      dark.set("--shadow-pop", pop("0.12", [8, "0.22", 16], "0,0,0"))
+      dark.set("--shadow-lg", "var(--shadow-pop)")
+      dark.set("--shadow-xl", "0 1px 2px rgba(0,0,0,0.12), 0 16px 40px -12px rgba(0,0,0,0.30), 0 40px 80px -24px rgba(0,0,0,0.30)")
+      light.set("--shadow-sm", "0 1px 2px rgba(25,33,55,0.04)")
+      light.set("--shadow-md", "0 1px 2px rgba(25,33,55,0.04), 0 10px 28px -14px rgba(25,33,55,0.12)")
+      light.set("--shadow-pop", pop("0.04", [10, "0.10", 20], "25,33,55"))
+      light.set("--shadow-lg", "var(--shadow-pop)")
+      light.set("--shadow-xl", "0 1px 2px rgba(25,33,55,0.04), 0 16px 40px -14px rgba(25,33,55,0.12), 0 40px 80px -28px rgba(25,33,55,0.12)")
+
+      // Shapes mean something: 8px is what you do, 12px a menu or panel, 16px a big surface, round a place or AiMY.
+      dark.set("--r-action", "var(--r-md)")
+      dark.set("--r-menu", "var(--r-xl)")
+      dark.set("--r-surface", "var(--r-2xl)")
+      dark.set("--r-place", "var(--r-pill)")
+    },
+  },
 ]

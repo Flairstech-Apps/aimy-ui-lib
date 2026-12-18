@@ -20,6 +20,15 @@
     outline-offset: 2px;
   }
 
+  /* Never one word alone on a line (the refresh, Nour 16 Dec; REFRESH-LOG 1.7): sentences wrap pretty,
+     headings balance. Where a line still orphans, rephrase or change the width; never shrink the text. */
+  :where(p, li, dd, dt, figcaption, blockquote, label, small) {
+    text-wrap: pretty;
+  }
+  :where(h1, h2, h3, h4, h5) {
+    text-wrap: balance;
+  }
+
   ::selection {
     background: var(--brand-dim);
   }
@@ -60,6 +69,13 @@
   :root.theme-swapping *::after {
     transition: none !important;
   }
+}
+
+/* Field edges are soft by default, under 3:1 by Nour's choice (the refresh, 16 Dec); they firm up to 3.55:1
+   only when the person asks for more contrast. Accessibility lives in the OS and browser settings. */
+@media (prefers-contrast: more) {
+  :root, [data-theme="dark"] { --field-border: #6b7791; --control-border: #6b7791; }
+  [data-theme="light"] { --field-border: #7f889d; --control-border: #7f889d; }
 }
 
 /* Right to left: icons that point the way the page reads (next, back, go, undo) mirror. Play and

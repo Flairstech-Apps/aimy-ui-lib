@@ -6,11 +6,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.0588,
-          0.0706,
-          0.0824
+          0.0431,
+          0.0627,
+          0.102
         ],
-        "hex": "#0f1215"
+        "hex": "#0b101a"
       },
       "$extensions": {
         "com.aimy": {
@@ -57,11 +57,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.0784,
-          0.1059,
-          0.1412
+          0.0863,
+          0.1216,
+          0.1765
         ],
-        "hex": "#141b24"
+        "hex": "#161f2d"
       },
       "$extensions": {
         "com.aimy": {
@@ -80,11 +80,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.1098,
-          0.149,
-          0.1882
+          0.0863,
+          0.1216,
+          0.1765
         ],
-        "hex": "#1c2630"
+        "hex": "#161f2d"
       },
       "$extensions": {
         "com.aimy": {
@@ -103,11 +103,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.1098,
-          0.149,
-          0.1882
+          0.0863,
+          0.1216,
+          0.1765
         ],
-        "hex": "#1c2630"
+        "hex": "#161f2d"
       },
       "$extensions": {
         "com.aimy": {
@@ -195,11 +195,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.1098,
-          0.149,
-          0.1882
+          0.0863,
+          0.1216,
+          0.1765
         ],
-        "hex": "#1c2630"
+        "hex": "#161f2d"
       },
       "$extensions": {
         "com.aimy": {
@@ -218,11 +218,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.1098,
-          0.149,
-          0.1882
+          0.0863,
+          0.1216,
+          0.1765
         ],
-        "hex": "#1c2630"
+        "hex": "#161f2d"
       },
       "$extensions": {
         "com.aimy": {
@@ -241,11 +241,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.1098,
-          0.149,
-          0.1882
+          0.0863,
+          0.1216,
+          0.1765
         ],
-        "hex": "#1c2630"
+        "hex": "#161f2d"
       },
       "$extensions": {
         "com.aimy": {
@@ -264,11 +264,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.0588,
-          0.0706,
-          0.0824
+          0.0431,
+          0.0627,
+          0.102
         ],
-        "hex": "#0f1215"
+        "hex": "#0b101a"
       },
       "$extensions": {
         "com.aimy": {
@@ -287,11 +287,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.0588,
-          0.0706,
-          0.0824
+          0.0431,
+          0.0627,
+          0.102
         ],
-        "hex": "#0f1215"
+        "hex": "#0b101a"
       },
       "$extensions": {
         "com.aimy": {
@@ -405,11 +405,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
+          0.949,
           0.9608,
-          0.9686,
-          0.9843
+          1
         ],
-        "hex": "#f5f7fb"
+        "hex": "#f2f5ff"
       },
       "$extensions": {
         "com.aimy": {
@@ -429,11 +429,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.8706,
-          0.898,
-          0.9294
+          0.8902,
+          0.9098,
+          0.9569
         ],
-        "hex": "#dee5ed"
+        "hex": "#e3e8f4"
       },
       "$extensions": {
         "com.aimy": {
@@ -453,11 +453,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.7647,
-          0.8078,
-          0.8549
+          0.7765,
+          0.8118,
+          0.8824
         ],
-        "hex": "#c3ceda"
+        "hex": "#c6cfe1"
       },
       "$extensions": {
         "com.aimy": {
@@ -477,11 +477,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.7647,
-          0.8078,
-          0.8549
+          0.7765,
+          0.8118,
+          0.8824
         ],
-        "hex": "#c3ceda"
+        "hex": "#c6cfe1"
       },
       "$extensions": {
         "com.aimy": {
@@ -501,11 +501,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.6392,
-          0.4549,
-          0.9725
+          0.5686,
+          0.7137,
+          1
         ],
-        "hex": "#a374f8"
+        "hex": "#91b6ff"
       },
       "$extensions": {
         "com.aimy": {
@@ -525,11 +525,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.5843,
-          0.6431,
-          0.7098
+          0.8902,
+          0.9098,
+          0.9569
         ],
-        "hex": "#95a4b5"
+        "hex": "#e3e8f4"
       },
       "$extensions": {
         "com.aimy": {
@@ -575,11 +575,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.4941,
-          0.6549,
+          0.5686,
+          0.7137,
           1
         ],
-        "hex": "#7ea7ff"
+        "hex": "#91b6ff"
       },
       "$extensions": {
         "com.aimy": {
@@ -623,11 +623,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          1,
-          1,
-          1
+          0.9608,
+          0.9686,
+          0.9843
         ],
-        "hex": "#ffffff"
+        "hex": "#f5f7fb"
       },
       "$extensions": {
         "com.aimy": {
@@ -665,23 +665,145 @@
         }
       }
     },
+    "white-surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9686,
+          0.9765,
+          0.9882
+        ],
+        "hex": "#f7f9fc"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--white-surface",
+          "classes": [
+            "text-white-surface",
+            "bg-white-surface",
+            "border-white-surface"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "white-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9608,
+          0.9686,
+          0.9843
+        ],
+        "hex": "#f5f7fb"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--white-ink",
+          "classes": [
+            "text-white-ink"
+          ],
+          "for": [
+            "text",
+            "icon"
+          ]
+        }
+      }
+    },
     "hairline": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          1,
-          1,
-          1
+          0.6784,
+          0.7686,
+          0.9804
         ],
-        "alpha": 0.16,
-        "hex": "#ffffff"
+        "alpha": 0.06,
+        "hex": "#adc4fa"
       },
       "$extensions": {
         "com.aimy": {
-          "cssVar": "--w07",
+          "cssVar": "--hairline",
           "classes": [
             "border-hairline"
+          ],
+          "for": [
+            "border"
+          ]
+        }
+      }
+    },
+    "control-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4196,
+          0.4667,
+          0.5686
+        ],
+        "hex": "#6b7791"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--control-border",
+          "classes": [
+            "border-control-edge"
+          ],
+          "for": [
+            "border"
+          ]
+        }
+      }
+    },
+    "control-edge-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6784,
+          0.7686,
+          0.9804
+        ],
+        "alpha": 0.32,
+        "hex": "#adc4fa"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--control-border-hover",
+          "classes": [
+            "border-control-edge-hover"
+          ],
+          "for": [
+            "border"
+          ]
+        }
+      }
+    },
+    "field-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4196,
+          0.4667,
+          0.5686
+        ],
+        "hex": "#6b7791"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--field-border",
+          "classes": [
+            "border-field-edge"
           ],
           "for": [
             "border"
@@ -742,12 +864,12 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.2,
-          0.4118,
-          1
+          0.2314,
+          0.4078,
+          0.9098
         ],
-        "alpha": 0.4,
-        "hex": "#3369ff"
+        "alpha": 0.45,
+        "hex": "#3b68e8"
       },
       "$extensions": {
         "com.aimy": {
@@ -790,11 +912,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.2,
-          0.4118,
-          1
+          0.2314,
+          0.4078,
+          0.9098
         ],
-        "hex": "#3369ff"
+        "hex": "#3b68e8"
       },
       "$extensions": {
         "com.aimy": {
@@ -818,11 +940,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.2902,
-          0.4824,
-          1
+          0.1882,
+          0.3686,
+          0.8588
         ],
-        "hex": "#4a7bff"
+        "hex": "#305edb"
       },
       "$extensions": {
         "com.aimy": {
@@ -846,12 +968,12 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.2,
-          0.4118,
-          1
+          0.2314,
+          0.4078,
+          0.9098
         ],
         "alpha": 0.15,
-        "hex": "#3369ff"
+        "hex": "#3b68e8"
       },
       "$extensions": {
         "com.aimy": {
@@ -922,11 +1044,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.6392,
-          0.4549,
-          0.9725
+          0.7686,
+          0.651,
+          1
         ],
-        "hex": "#a374f8"
+        "hex": "#c4a6ff"
       },
       "$extensions": {
         "com.aimy": {
@@ -946,11 +1068,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.6706,
-          0.498,
-          0.9843
+          0.7686,
+          0.651,
+          1
         ],
-        "hex": "#ab7ffb"
+        "hex": "#c4a6ff"
       },
       "$extensions": {
         "com.aimy": {
@@ -1102,11 +1224,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.3804,
-          0.6784,
-          0.9451
+          0.5686,
+          0.7137,
+          1
         ],
-        "hex": "#61adf1"
+        "hex": "#91b6ff"
       },
       "$extensions": {
         "com.aimy": {
@@ -1126,11 +1248,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.6588,
-          0.8,
+          0.7255,
+          0.8118,
           1
         ],
-        "hex": "#a8ccff"
+        "hex": "#b9cfff"
       },
       "$extensions": {
         "com.aimy": {
@@ -1478,11 +1600,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.4941,
-          0.6549,
+          0.5686,
+          0.7137,
           1
         ],
-        "hex": "#7ea7ff"
+        "hex": "#91b6ff"
       },
       "$extensions": {
         "com.aimy": {
@@ -1506,12 +1628,12 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.4941,
-          0.6549,
+          0.5686,
+          0.7137,
           1
         ],
-        "alpha": 0.12,
-        "hex": "#7ea7ff"
+        "alpha": 0.1,
+        "hex": "#91b6ff"
       },
       "$extensions": {
         "com.aimy": {
@@ -1530,12 +1652,12 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.4941,
-          0.6549,
+          0.5686,
+          0.7137,
           1
         ],
         "alpha": 0.28,
-        "hex": "#7ea7ff"
+        "hex": "#91b6ff"
       },
       "$extensions": {
         "com.aimy": {
@@ -1554,11 +1676,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.4941,
-          0.6549,
+          0.5686,
+          0.7137,
           1
         ],
-        "hex": "#7ea7ff"
+        "hex": "#91b6ff"
       },
       "$extensions": {
         "com.aimy": {
@@ -2274,11 +2396,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
+          0.949,
           0.9608,
-          0.9686,
-          0.9843
+          1
         ],
-        "hex": "#f5f7fb"
+        "hex": "#f2f5ff"
       },
       "$extensions": {
         "com.aimy": {
@@ -2302,11 +2424,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.8706,
-          0.898,
-          0.9294
+          0.8902,
+          0.9098,
+          0.9569
         ],
-        "hex": "#dee5ed"
+        "hex": "#e3e8f4"
       },
       "$extensions": {
         "com.aimy": {
@@ -2330,11 +2452,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.7647,
-          0.8078,
-          0.8549
+          0.7765,
+          0.8118,
+          0.8824
         ],
-        "hex": "#c3ceda"
+        "hex": "#c6cfe1"
       },
       "$extensions": {
         "com.aimy": {
@@ -2358,11 +2480,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.6588,
-          0.7098,
-          0.7725
+          0.7765,
+          0.8118,
+          0.8824
         ],
-        "hex": "#a8b5c5"
+        "hex": "#c6cfe1"
       },
       "$extensions": {
         "com.aimy": {
@@ -2386,11 +2508,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.5843,
-          0.6431,
-          0.7098
+          0.7765,
+          0.8118,
+          0.8824
         ],
-        "hex": "#95a4b5"
+        "hex": "#c6cfe1"
       },
       "$extensions": {
         "com.aimy": {
@@ -2736,6 +2858,66 @@
           "cssVar": "--r-pill",
           "classes": [
             "rounded-pill"
+          ]
+        }
+      }
+    },
+    "action": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--r-action",
+          "classes": [
+            "rounded-action"
+          ]
+        }
+      }
+    },
+    "menu": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--r-menu",
+          "classes": [
+            "rounded-menu"
+          ]
+        }
+      }
+    },
+    "surface": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--r-surface",
+          "classes": [
+            "rounded-surface"
+          ]
+        }
+      }
+    },
+    "place": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--r-place",
+          "classes": [
+            "rounded-place"
           ]
         }
       }

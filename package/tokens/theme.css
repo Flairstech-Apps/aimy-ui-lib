@@ -40,9 +40,14 @@
   --color-on-status: var(--text-on-status);
   --color-on-brand: var(--on-brand);
   --color-badge: var(--badge-ground);
+  --color-white-surface: var(--white-surface);       /* what reads as white: never pure white */
+  --color-white-ink: var(--white-ink);
 
   /* Edges */
-  --color-hairline: var(--w07);
+  --color-hairline: var(--hairline);
+  --color-control-edge: var(--control-border);       /* buttons, segmented controls, toggles */
+  --color-control-edge-hover: var(--control-border-hover);
+  --color-field-edge: var(--field-border);           /* inputs, search, select */
   --color-edge: var(--card-border);
   --color-edge-hover: var(--card-border-hover);
   --color-edge-focus: var(--card-border-focus);
@@ -182,12 +187,18 @@
   --radius-xl: var(--r-xl);
   --radius-2xl: var(--r-2xl);
   --radius-pill: var(--r-pill);
+  /* Shapes mean something: an action is 8px, a menu or panel 12px, a big surface 16px, a place or AiMY round. */
+  --radius-action: var(--r-action);
+  --radius-menu: var(--r-menu);
+  --radius-surface: var(--r-surface);
+  --radius-place: var(--r-place);
 
   --shadow-*: initial;
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
+  --shadow-pop: var(--shadow-pop);                   /* what floats: menus, panels, peek, toasts */
 
   /* Spacing stays Tailwind's 4px multiplier: p-4 is --sp-4 (16px), gap-6 is
      --sp-6 (24px). The doctrine lint flags steps that are off the AiMY scale. */
@@ -201,6 +212,7 @@
   --ease-linear: var(--ease-linear);
   --ease-bounce: var(--ease-bounce);
   --ease-spring: var(--ease-spring);
+  --ease-open: var(--ease-open);                     /* opening and closing: 240ms in, 180ms out */
 
   --blur-*: initial;
   --blur-small: var(--blur-small);

@@ -11,6 +11,5 @@
   --qa-accent-label: var(--accent-label);
   --teal-label: var(--cyan-label);
   --ai-text: var(--ai-ink);
-  --hairline: var(--w07);
   --err-line: var(--err-border);
 }

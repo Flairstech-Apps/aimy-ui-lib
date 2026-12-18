@@ -44,6 +44,14 @@
   --blur-medium: 3px; /* page slide, text reveal */
   --blur-large: 8px;  /* success check open */
 
+  /* Opening and closing (the refresh, Nour 17 Dec; REFRESH-LOG 1.9b). One motion for everything that opens
+     or closes: arrive in 240ms, leave in 180ms (going away is quicker than arriving), on one ease-out curve.
+     Draw the final layout once, then move only the drawing (transform, opacity, clip-path): never ease a
+     width or height the page around depends on. Nothing moves under reduced motion. */
+  --duration-open: 240ms;
+  --duration-close: 180ms;
+  --ease-open: cubic-bezier(0.23, 1, 0.32, 1);
+
   /* AiMY names, as Knowledge and Sales use them */
   --t-stagger: var(--duration-stagger);
   --t-intent: var(--duration-micro);
