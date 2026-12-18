@@ -2,11 +2,13 @@
 
 import {
   Bell,
+  CalendarClock,
   Database,
   Flag,
   LayoutGrid,
   List,
   MessageSquare,
+  Phone,
   Settings,
   Settings2,
   Sun,
@@ -15,19 +17,16 @@ import {
   Users,
 } from "lucide-react"
 import { useState } from "react"
-import { AimyMark } from "@/registry/aimy/brand/aimy-mark"
 import { useTheme } from "@/registry/aimy/hooks/use-theme"
 import { AppShell, Page, PageHead } from "@/registry/aimy/ui/app-shell"
-import { NavCardAccount, NavCardAction, NavCardBack } from "@/registry/aimy/ui/nav-card"
+import { NavCardAccount, NavCardAction, NavCardBack, NavCardHead } from "@/registry/aimy/ui/nav-card"
 import { Message } from "@/registry/aimy/ui/message"
 import { ScrollDot } from "@/registry/aimy/ui/scroll-dot"
 import { Segmented } from "@/registry/aimy/ui/segmented"
-import { Rail, RailDoor, RailDoors, RailLink } from "@/registry/aimy/ui/rail"
+import { Rail, RailDoor, RailDoorMiss, RailDoors, RailLink } from "@/registry/aimy/ui/rail"
 import { SideNav, SideNavRead, type SideNavPage } from "@/registry/aimy/ui/side-nav"
 import { StatTile, StatTiles } from "@/registry/aimy/ui/stat-tile"
 import { toast } from "@/registry/aimy/ui/toast"
-import { Topnav } from "@/registry/aimy/ui/topnav"
-import { ShellBar } from "./shell-demos"
 
 const PAGES: SideNavPage[] = [
   {
@@ -68,12 +67,18 @@ const WIDTHS = [
   { value: "390px", label: "390" },
 ]
 
-// The head's actions, as on Knowledge's card: the theme and the bell.
-function QaNavActions() {
+function ThemeAction() {
   const { theme, toggle } = useTheme()
   return (
+    <NavCardAction label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} icon={<Sun />} onClick={toggle} />
+  )
+}
+
+// The head's actions, as on Knowledge's card: the theme and the bell.
+function QaNavActions() {
+  return (
     <>
-      <NavCardAction label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} icon={<Sun />} onClick={toggle} />
+      <ThemeAction />
       <NavCardAction label="Notifications" icon={<Bell />} dot onClick={() => toast("Opens the notifications")} />
     </>
   )
@@ -131,32 +136,18 @@ export function QaSideNavDemo() {
   )
 }
 
-const SALES_PRODUCTS = [
-  { label: "Knowledge", onSelect: () => toast("Opens Knowledge") },
-  { label: "Sales", current: true },
-  { label: "QA", onSelect: () => toast("Opens QA") },
-]
-
 // Sales' four tabs for a desk with a book, each with the reading AiMY gives on it (tabRead in bdr.js).
+// The review's Sales rail, as drawn on 18 Dec.
 const SALES_TABS = [
-  {
-    id: "today",
-    label: "Today",
-    icon: <Sun strokeWidth={2} />,
-    read: (
-      <SideNavRead state="staged" action={{ label: "Show the 5", onClick: () => toast("Opens the 5 callbacks") }}>
-        <b>5 people</b> asked to be called back, across your 9 campaigns.
-      </SideNavRead>
-    ),
-  },
   {
     id: "contacts",
     label: "Contacts",
-    badge: 109,
+    badge: 113,
+    tip: "5 people asked to be called back",
     icon: <Users strokeWidth={2} />,
     read: (
-      <SideNavRead state="staged" evidence={[{ val: 14, cap: "steps due this week" }]}>
-        <b>3 contacts</b> have a next step past its date, out of the <b>109</b> here.
+      <SideNavRead state="staged" action={{ label: "Show the 5", onClick: () => toast("Opens the 5 callbacks") }}>
+        <b>5 people</b> asked to be called back, across your 9 campaigns.
       </SideNavRead>
     ),
   },
@@ -169,10 +160,7 @@ const SALES_TABS = [
       <SideNavRead
         state="detected"
         tone="ok"
-        evidence={[
-          { val: 1, cap: "request waiting" },
-          { val: 2, cap: "drafts" },
-        ]}
+        action={{ label: "Show the 2", onClick: () => toast("Opens the 2 campaigns") }}
       >
         <b>2 campaigns</b> close in the next two weeks, out of the <b>9</b> running.
       </SideNavRead>
@@ -181,10 +169,10 @@ const SALES_TABS = [
   {
     id: "lists",
     label: "Lists",
-    badge: 11,
+    badge: 37,
     icon: <List strokeWidth={2} />,
     read: (
-      <SideNavRead state="staged" evidence={[{ val: 6, cap: "people with no number" }]}>
+      <SideNavRead state="staged" action={{ label: "Show the list", onClick: () => toast("Opens the list") }}>
         <b>1 list</b> is on no campaign, so nobody on it is called yet.
       </SideNavRead>
     ),
@@ -197,25 +185,42 @@ const SALES_TABS = [
  * drawer, so the frame draws the rail as the column Sales shows on a laptop.
  */
 export function SideNavDemo() {
-  const [on, setOn] = useState("today")
+  const [on, setOn] = useState("contacts")
   const pages: SideNavPage[] = SALES_TABS.map((t) => ({ ...t, href: `#${t.id}`, current: t.id === on }))
   const here = SALES_TABS.find((t) => t.id === on)!
   return (
     <div
       className="flex flex-col overflow-hidden rounded-xl border border-edge text-ink"
-      style={{ height: "38rem", background: "var(--body-bg)", ["--rail-w" as string]: "20rem" }}
+      style={{ height: "52rem", background: "var(--body-bg)", ["--rail-w" as string]: "20rem" }}
     >
-      <Topnav
-        logo={<AimyMark variant="lockup" title="AiMY Sales" className="h-7" />}
-        products={SALES_PRODUCTS}
-        actions={<ShellBar />}
-      />
       <div className="flex min-h-0 flex-1">
         <Rail
+          head={
+            <NavCardHead
+              product="Sales"
+              onSwitch={() => toast("Opens the products")}
+              actions={
+                <>
+                  <NavCardAction label="Call" icon={<Phone />} onClick={() => toast("Opens the dialler")} />
+                  <ThemeAction />
+                  <NavCardAction
+                    label="Notifications"
+                    icon={<Bell />}
+                    dot
+                    onClick={() => toast("Opens the notifications")}
+                  />
+                </>
+              }
+            />
+          }
+          foldKey="aimy-docs-sales-rail"
           foot={
-            <RailLink icon={<Settings aria-hidden="true" />} onClick={() => toast("Opens the console")}>
+            <RailLink icon={<LayoutGrid aria-hidden="true" />} onClick={() => toast("Opens the console")}>
               Console
             </RailLink>
+          }
+          account={
+            <NavCardAccount name="Engy Saleh" role="BDR" avatar="ES" onClick={() => toast("Opens the account menu")} />
           }
         >
           <SideNav pages={pages} label="Sales pages" onNavigate={(href) => setOn(href.slice(1))} />
@@ -223,10 +228,14 @@ export function SideNavDemo() {
             <RailDoor
               cap="Diary"
               clock
-              fig="10:30"
-              who="Dana Whitfield"
+              fig="9:00"
+              who="Ava Thompson"
               kind="Demo"
+              say={<RailDoorMiss>18 calls to you went unanswered</RailDoorMiss>}
               go="Open"
+              icon={<CalendarClock />}
+              urgent
+              line="9:00 Ava Thompson, Demo. 18 calls to you went unanswered."
               onClick={() => toast("Opens the diary")}
             />
           </RailDoors>

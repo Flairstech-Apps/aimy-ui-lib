@@ -1063,6 +1063,7 @@
       "NavCardAction",
       "NavCardBack",
       "NavCardAccount",
+      "useRememberedFlag",
       "useNavPeek"
     ],
     "use": [

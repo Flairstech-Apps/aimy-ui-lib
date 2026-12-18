@@ -68,7 +68,7 @@
 .snav-tab.is-on::before { opacity: 1; }
 .snav-tab-link {
   display: flex; align-items: center; gap: 0.625rem; min-height: 2.5rem;
-  padding: 0.5rem 0.75rem; border-radius: var(--r-pill); text-decoration: none;
+  padding: 0.5rem 0.75rem; border-radius: var(--r-xl); text-decoration: none;
   font-family: var(--font-display); font-size: var(--fs-sm); font-weight: var(--fw-semibold);
   color: var(--d100);
   transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
@@ -78,7 +78,7 @@
 .snav-tab-name { flex: 1; min-width: 0; }
 .snav-tab-n {
   font-size: var(--fs-xs); font-weight: var(--fw-semibold);
-  font-variant-numeric: tabular-nums; color: var(--d200);
+  font-variant-numeric: normal; color: var(--d200); /* proportional, as the review's Sales draws a count */
 }
 .snav-tab:not(.is-on) .snav-tab-link:hover {
   background: color-mix(in srgb, var(--ink-primary) 5%, transparent); color: var(--ink-primary);
@@ -93,22 +93,28 @@
 }
 .snav-tab.is-on .snav-tab-read { grid-template-rows: 1fr; opacity: 1; }
 .snav-tab-read-in { min-height: 0; overflow: hidden; }
-.snav-tab-body { padding: 0.125rem 0.75rem 0.75rem; }
+.snav-tab-body { padding: 0 12px 6px 38px; } /* at the name edge (the review's Sales) */
 
 /* SideNavRead: Sales' railReadHtml. The state in its tone, a sentence at the
    rail's measure, the figures as pills, and one way in across the card. */
+/* The refresh (the review's Sales): the state in sentence case with its icon (a clock when it waits on you), the
+   sentence at 14/21, the way in as a link with a chevron, never a pill button. */
 .snav-read-state {
-  margin: 0 0 0.5rem; font-size: var(--fs-xs); font-weight: var(--fw-bold);
-  letter-spacing: 0.05em; text-transform: uppercase; color: var(--warn-text);
+  display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 14px; line-height: 21px; font-weight: 600;
+  color: var(--warn-text);
 }
+.snav-read-state::before {
+  content: ""; flex: none; width: 13px; height: 13px; background: currentColor;
+  -webkit-mask: var(--snav-state-ico) center / contain no-repeat; mask: var(--snav-state-ico) center / contain no-repeat;
+  --snav-state-ico: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M12 6v6l4 2'/></svg>");
+}
+.snav-read-state[data-tone="err"]::before { --snav-state-ico: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='m15 9-6 6'/><path d='m9 9 6 6'/></svg>"); }
+.snav-read-state[data-tone="ok"]::before { --snav-state-ico: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6 9 17l-5-5'/></svg>"); }
 .snav-read-state[data-tone="err"] { color: var(--err-text); }
 .snav-read-state[data-tone="ok"] { color: var(--ok-text); }
-.snav-read-text {
-  margin: 0 0 0.75rem; font-size: var(--fs-xs); font-weight: var(--fw-medium);
-  line-height: var(--lh-base); color: var(--d100);
-}
+.snav-read-text { margin: 0; font-size: 14px; line-height: 21px; font-weight: 400; color: var(--d100); }
 .snav-read-text b { font-weight: var(--fw-semibold); color: var(--d50); }
-.snav-read-evidence { display: flex; flex-wrap: wrap; gap: 0.3125rem; margin: 0 0 0.75rem; padding: 0; list-style: none; }
+.snav-read-evidence { display: flex; flex-wrap: wrap; gap: 0.3125rem; margin: 8px 0 0; padding: 0; list-style: none; }
 .snav-read-pill {
   display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.1875rem 0.5rem;
   border: 0.0625rem solid var(--w08); border-radius: var(--r-pill); background: var(--w04);
@@ -116,14 +122,17 @@
 }
 .snav-read-val { font-weight: var(--fw-bold); color: var(--d50); }
 .snav-read-act {
-  display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 1.75rem;
-  padding: 0 0.75rem; border: 0.0625rem solid var(--w10); border-radius: var(--r-pill);
-  background: var(--w05); font-family: inherit; font-size: var(--fs-xs); font-weight: var(--fw-semibold);
-  color: var(--d100); cursor: pointer;
-  transition: transform var(--t-press) var(--ease-out), background-color var(--t-fast), color var(--t-fast);
+  display: inline-flex; align-items: center; gap: 2px; height: 32px; margin: 4px 0 -2px; padding: 0; border: 0;
+  background: none; font-family: inherit; font-size: 14px; line-height: 21px; font-weight: var(--fw-semibold);
+  color: var(--text-link); cursor: pointer;
 }
-.snav-read-act:hover { background: var(--w08); color: var(--d50); }
-.snav-read-act:active { transform: scale(0.97); }
+.snav-read-act::after {
+  content: ""; width: 14px; height: 14px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m9 18 6-6-6-6'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m9 18 6-6-6-6'/></svg>") center / contain no-repeat;
+}
+.snav-read-act:dir(rtl)::after { scale: -1 1; }
+.snav-read-act:hover { text-decoration: underline; text-underline-offset: 3px; }
 .snav-read-act:focus-visible { outline: 0.125rem solid var(--brand); outline-offset: 0.125rem; }
 @media (prefers-reduced-motion: reduce) {
   .snav-tab::before, .snav-tab-link, .snav-tab-read, .snav-read-act { transition: none; }

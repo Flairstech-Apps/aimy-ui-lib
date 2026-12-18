@@ -58,7 +58,8 @@ type NavCardProps = {
 }
 
 const PREF_EVENT = "aimy-nav-card-pref"
-function usePref(key: string) {
+/** A remembered on/off choice (localStorage), read as an external store so the server render and the browser agree. */
+export function useRememberedFlag(key: string) {
   const subscribe = useCallback((onChange: () => void) => {
     window.addEventListener("storage", onChange)
     window.addEventListener(PREF_EVENT, onChange)
@@ -101,8 +102,8 @@ export function NavCard({
   label = "Pages",
   className,
 }: NavCardProps) {
-  const [mini, setMini] = usePref(foldKey)
-  const [recentOpen, setRecentOpen] = usePref(`${foldKey}-recents`)
+  const [mini, setMini] = useRememberedFlag(foldKey)
+  const [recentOpen, setRecentOpen] = useRememberedFlag(`${foldKey}-recents`)
   const [open, setOpen] = useState<Record<string, boolean>>({})
   const ref = useRef<HTMLElement>(null)
   const peek = useNavPeek(ref, mini)

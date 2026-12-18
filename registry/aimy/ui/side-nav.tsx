@@ -184,6 +184,8 @@ function SalesSideNav({ pages, label = "Pages", onNavigate, className }: Omit<Si
               href={p.href}
               aria-current={p.current ? "page" : undefined}
               onClick={follow(p.href)}
+              data-peek-name={p.label}
+              data-peek-line={p.tip}
             >
               <span className="snav-tab-icon" aria-hidden="true">
                 {p.icon}

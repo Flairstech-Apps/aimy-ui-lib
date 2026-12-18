@@ -32,9 +32,10 @@ export default function Page() {
       <Section title="Sales' tabs, in the rail">
         <SideNavDemo />
         <p data-ai="p" className="mt-3 max-w-[46rem] text-meta text-ink-secondary">
-          Click a tab: its reading opens while the last one shuts. The rail is drawn here as the column Sales shows on a
-          laptop. Below 1040px of the shell it becomes a drawer with the tabs in it, opened from the bar&apos;s rail
-          toggle (see App shell), so the tabs need no narrow form of their own, and choosing a page closes the drawer.
+          Click a tab: its reading opens while the last one shuts. There is no top bar: the rail&apos;s head card holds
+          AiMY&apos;s mark, the product switcher, the call, theme and bell, and its foot card Console, the fold button
+          and the person, as the review&apos;s Sales draws them. Fold the rail from its foot to an 88px strip of icons,
+          remembered; point at an icon for its peek. Below 1040px of the shell the rail is a drawer and opens whole.
         </p>
       </Section>
       <Section title="Variant: QA's pages, open and collapsed">

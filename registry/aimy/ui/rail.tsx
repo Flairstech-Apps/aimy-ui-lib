@@ -1,8 +1,9 @@
 "use client"
 
-import { ChevronRight, Clock } from "lucide-react"
-import { useEffect, useRef } from "react"
+import { ChevronRight, Clock, PanelLeftClose, PanelLeftOpen } from "lucide-react"
+import { useCallback, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react"
 import { useShell } from "@/components/app-shell"
+import { useNavPeek, useRememberedFlag } from "@/components/nav-card"
 import { cn } from "@/lib/utils"
 
 // The rail: Sales' left column (.app-rail), the standing facts beside every
@@ -27,15 +28,45 @@ import { cn } from "@/lib/utils"
 type RailProps = {
   /** Names the rail for screen readers. */
   label?: string
-  /** At the foot, under everything: RailLink rows. */
+  /** At the foot, under everything: RailLink rows. With foldKey or account they sit in a card. */
   foot?: React.ReactNode
+  /** The top: a card with NavCardHead (AiMY's mark, the product switcher, the call, theme and bell), where the top
+      bar was (the refresh: no top bar). */
+  head?: React.ReactNode
+  /** The person, under the foot row: NavCardAccount. */
+  account?: React.ReactNode
+  /** Folding: a button in the foot folds the rail to 88px (56px cards of icons) and is remembered under this key. */
+  foldKey?: string
   className?: string
   children: React.ReactNode
 }
 
-export function Rail({ label = "Briefing", foot, className, children }: RailProps) {
+export function Rail({ label = "Briefing", foot, head, account, foldKey, className, children }: RailProps) {
   const { railOpen, setRailOpen, railId } = useShell()
   const ref = useRef<HTMLElement>(null)
+  const [folded, setFolded] = useRememberedFlag(foldKey ?? "aimy-rail-mini")
+  const narrow = useShellNarrow(ref)
+  // Folding is for the column; below 1040px of the shell the rail is a drawer and opens whole.
+  const mini = !!foldKey && folded && !narrow
+  const peek = useNavPeek(ref, mini)
+  // The page beside it slides from where it was once the width has changed (transform only), as NavCard's fold.
+  const beside = useRef<DOMRect | null>(null)
+  const fold = () => {
+    beside.current = ref.current?.nextElementSibling?.getBoundingClientRect() ?? null
+    setFolded(!mini)
+  }
+  useLayoutEffect(() => {
+    const was = beside.current
+    beside.current = null
+    const page = ref.current?.nextElementSibling as HTMLElement | null
+    if (!was || !page || typeof page.animate !== "function") return
+    if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const css = getComputedStyle(document.documentElement)
+    const ms = parseFloat(css.getPropertyValue(mini ? "--duration-close" : "--duration-open")) || 0
+    const easing = css.getPropertyValue("--ease-open").trim() || "ease-out"
+    const dx = was.left - page.getBoundingClientRect().left
+    if (ms && dx) page.animate([{ transform: `translateX(${dx}px)` }, { transform: "none" }], { duration: ms, easing })
+  }, [mini])
   useEffect(() => {
     const el = ref.current
     if (!el) return
@@ -54,9 +85,37 @@ export function Rail({ label = "Briefing", foot, className, children }: RailProp
         aria-label={label}
         tabIndex={-1}
         data-slot="rail"
+        data-mini={mini || undefined}
       >
+        {head ? <div className="rail-head">{head}</div> : null}
         {children}
-        {foot ? <div className="rail-foot">{foot}</div> : null}
+        {foldKey || account ? (
+          <div className="rail-foot is-card">
+            <div className="rail-foot-row">
+              {foot}
+              {foldKey ? (
+                <button
+                  type="button"
+                  className="rail-fold"
+                  aria-pressed={mini}
+                  aria-label={mini ? "Expand the rail" : "Collapse the rail"}
+                  title={mini ? "Expand" : "Collapse"}
+                  onClick={fold}
+                >
+                  {mini ? (
+                    <PanelLeftOpen aria-hidden="true" strokeWidth={2} />
+                  ) : (
+                    <PanelLeftClose aria-hidden="true" strokeWidth={2} />
+                  )}
+                </button>
+              ) : null}
+            </div>
+            {account}
+          </div>
+        ) : foot ? (
+          <div className="rail-foot">{foot}</div>
+        ) : null}
+        {peek}
       </aside>
     </>
   )
@@ -81,11 +140,21 @@ export function RailLink({
     </>
   )
   return href ? (
-    <a className="rail-console" href={href} onClick={onClick}>
+    <a
+      className="rail-console"
+      href={href}
+      onClick={onClick}
+      title={typeof children === "string" ? children : undefined}
+    >
       {inner}
     </a>
   ) : (
-    <button type="button" className="rail-console" onClick={onClick}>
+    <button
+      type="button"
+      className="rail-console"
+      onClick={onClick}
+      title={typeof children === "string" ? children : undefined}
+    >
       {inner}
     </button>
   )
@@ -114,14 +183,33 @@ type RailDoorProps = {
   /** Where it opens: "Open" when the caption already names the page (Diary), otherwise in words: "Open the report". */
   go: string
   onClick: () => void
+  /** The folded rail's icon for the door (Diary: CalendarClock). */
+  icon?: React.ReactNode
+  /** Something here went wrong (calls to you unanswered): a red dot on the folded icon. */
+  urgent?: boolean
+  /** What the folded peek says under the name: "18 calls to you went unanswered". */
+  line?: string
 }
 
-export function RailDoor({ cap, fig, of, clock, who, kind, bar, say, go, onClick }: RailDoorProps) {
+export function RailDoor({ cap, fig, of, clock, who, kind, bar, say, go, onClick, icon, urgent, line }: RailDoorProps) {
   // Sales' scale: the target plus a fifth, or what is in if that is more.
   const scale = bar ? Math.max(bar.target * 1.2, bar.value + (bar.open ?? 0)) || 1 : 1
   const pc = (v: number) => `${Math.max(0, Math.min(100, (v / scale) * 100)).toFixed(1)}%`
   return (
-    <button type="button" className="b-door" onClick={onClick} data-slot="rail-door">
+    <button
+      type="button"
+      className="b-door"
+      onClick={onClick}
+      data-slot="rail-door"
+      data-urgent={urgent || undefined}
+      data-peek-name={cap}
+      data-peek-line={line}
+    >
+      {icon ? (
+        <span className="b-door-icon" aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
       {/* Spaces between the parts keep the button's name readable aloud. */}
       <span className="b-door-cap">{cap}</span>{" "}
       {fig ? (
@@ -159,4 +247,26 @@ export function RailDoor({ cap, fig, of, clock, who, kind, bar, say, go, onClick
 /** The part of a door's sentence that is bad news, in the error ink. */
 export function RailDoorMiss({ children }: { children: React.ReactNode }) {
   return <span className="b-door-miss">{children}</span>
+}
+
+/** True while the shell is 1040px or narrower, where the rail is a drawer. Outside a shell, never. */
+function useShellNarrow(ref: React.RefObject<HTMLElement | null>) {
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      const host = ref.current?.closest<HTMLElement>(".app-shell")
+      if (!host || typeof ResizeObserver === "undefined") return () => {}
+      const ro = new ResizeObserver(onChange)
+      ro.observe(host)
+      return () => ro.disconnect()
+    },
+    [ref]
+  )
+  return useSyncExternalStore(
+    subscribe,
+    () => {
+      const host = ref.current?.closest<HTMLElement>(".app-shell")
+      return host ? host.clientWidth <= 1040 : false
+    },
+    () => false
+  )
 }

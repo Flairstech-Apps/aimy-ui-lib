@@ -78,6 +78,24 @@
           "name": "onClick",
           "type": "() => void",
           "description": "Called when it is pressed."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The folded rail's icon for the door (Diary: CalendarClock)."
+        },
+        {
+          "name": "urgent",
+          "type": "boolean",
+          "optional": true,
+          "description": "Something here went wrong (calls to you unanswered): a red dot on the folded icon."
+        },
+        {
+          "name": "line",
+          "type": "string",
+          "optional": true,
+          "description": "What the folded peek says under the name: \"18 calls to you went unanswered\"."
         }
       ]
     },
@@ -108,7 +126,25 @@
           "name": "foot",
           "type": "ReactNode",
           "optional": true,
-          "description": "At the foot, under everything: RailLink rows."
+          "description": "At the foot, under everything: RailLink rows. With foldKey or account they sit in a card."
+        },
+        {
+          "name": "head",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The top: a card with NavCardHead (AiMY's mark, the product switcher, the call, theme and bell), where the top bar was (the refresh: no top bar)."
+        },
+        {
+          "name": "account",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The person, under the foot row: NavCardAccount."
+        },
+        {
+          "name": "foldKey",
+          "type": "string",
+          "optional": true,
+          "description": "Folding: a button in the foot folds the rail to 88px (56px cards of icons) and is remembered under this key."
         },
         {
           "name": "className",

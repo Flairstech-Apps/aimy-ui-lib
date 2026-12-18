@@ -11,7 +11,6 @@
     {
       "name": "NavCard",
       "kind": "component",
-      "description": "The side nav as a floating card, the visual-identity refresh's Knowledge console nav (Nour's direction B, shell B; aimy-refresh-review/REFRESH-LOG.md 1.23), measured from the review build itself. The card holds the whole chrome: AiMY's mark and the product (its switcher) with the theme and bell at …",
       "props": [
         {
           "name": "sections",
@@ -174,6 +173,12 @@
           "description": "Called when it is pressed."
         }
       ]
+    },
+    {
+      "name": "useRememberedFlag",
+      "kind": "function",
+      "signature": "useRememberedFlag(key: string): readonly [boolean, (next: boolean) => void]",
+      "description": "A remembered on/off choice (localStorage), read as an external store so the server render and the browser agree."
     },
     {
       "name": "useNavPeek",

@@ -218,7 +218,7 @@
   width: var(--rail-w); flex-shrink: 0;
   display: flex; flex-direction: column;
   padding: 1rem; overflow-y: auto; scrollbar-gutter: stable;
-  background: transparent; border-inline-end: 0.0625rem solid var(--hairline);
+  background: transparent; border-inline-end: 0.0625rem solid transparent; /* no edge line: its cards float (the refresh) */
 }
 .rail-scrim { display: none; }
 @container shell (max-width: 1040px) {
@@ -263,6 +263,57 @@
 .rail-console > svg { width: 0.9375rem; height: 0.9375rem; flex: none; }
 .rail-console-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
 
+/* ── The refresh's rail (REFRESH-LOG 1.24, measured from the review's Sales at 1536): no top bar; its parts are a
+   head card at the top of the rail (AiMY's mark, the product switcher, the call, theme and bell), and the foot is a
+   card holding Console, the fold button and the person. Folded (remembered), the rail is 88px: 50px cards of icons,
+   names still read, a peek beside each icon. ── */
+.app-rail:has(> .rail-head) { padding-top: 1.5rem; }
+.rail-head {
+  flex: none; margin-bottom: 0.75rem; padding: 5px 6px; border: 1px solid var(--card-border); border-radius: var(--r-2xl);
+  background: var(--card-bg);
+}
+.rail-head .navc-head { height: auto; padding: 0; }
+.rail-head .navc-prod { margin: 0; }
+.rail-foot.is-card {
+  display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding: 6px;
+  border: 1px solid var(--card-border); border-radius: var(--r-2xl); background: var(--card-bg);
+}
+.app-rail:has(> .rail-foot.is-card) > .rail-doors { margin-bottom: 0.75rem; }
+.rail-foot-row { display: flex; align-items: center; gap: 4px; }
+.rail-foot-row > .rail-console { flex: 1; min-width: 0; border-radius: var(--r-xl); }
+.rail-foot-row > .rail-console:hover { background: color-mix(in srgb, var(--ink-primary) 5%, transparent); }
+.rail-fold {
+  display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: var(--r-xl);
+  background: none; color: var(--ink-secondary); cursor: pointer;
+}
+.rail-fold svg { width: 16px; height: 16px; }
+.rail-fold:hover { background: color-mix(in srgb, var(--ink-primary) 6%, transparent); color: var(--ink-primary); }
+.rail-fold:focus-visible { outline: 2px solid var(--text-link); outline-offset: -2px; }
+.b-door-icon { display: none; }
+@container shell (max-width: 1040px) { .rail-fold { display: none; } }
+/* data-mini is only set while the rail is a column (Rail reads the shell's width), so these need no query. */
+.app-rail[data-mini] { width: 5.5rem; }
+.app-rail[data-mini] :is(.navc-prod-name, .navc-prod-ud, .snav-tab-name, .snav-tab-n, .rail-console-name, .navc-who, .navc-account-chev, .b-door > :not(.b-door-icon)) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.app-rail[data-mini] .rail-head { padding: 5px 0; }
+.app-rail[data-mini] .rail-head .navc-head { flex-direction: column; gap: 4px; }
+.app-rail[data-mini] .rail-head .navc-prod { justify-content: center; width: 36px; height: 36px; padding: 0; }
+.app-rail[data-mini] .rail-head .navc-prod-mark { width: 24px; height: 24px; }
+.app-rail[data-mini] .rail-head .navc-acts { flex-direction: column; gap: 4px; }
+.app-rail[data-mini] .snav-tab-link { justify-content: center; padding: 8px 0; }
+.app-rail[data-mini] .snav-tab-read { display: none; }
+.app-rail[data-mini] .b-door { display: grid; place-items: center; height: auto; padding: 13px 0; }
+.app-rail[data-mini] .b-door-icon { position: relative; display: grid; place-items: center; color: var(--ink-secondary); }
+.app-rail[data-mini] .b-door-icon svg { width: 16px; height: 16px; }
+.app-rail[data-mini] .b-door[data-urgent] .b-door-icon::after {
+  content: ""; position: absolute; top: -2px; right: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--err);
+}
+.app-rail[data-mini] .rail-foot.is-card { align-items: center; padding: 6px 0; }
+.app-rail[data-mini] .rail-foot-row { flex-direction: column; }
+.app-rail[data-mini] .rail-foot-row > .rail-console { flex: none; justify-content: center; width: 32px; height: 32px; padding: 0; }
+.app-rail[data-mini] .navc-account { justify-content: center; width: 40px; height: 40px; padding: 0; }
+
 /* ── Doors: Sales' rail cards (.b-door in .rail-doors) ──────────────────
    A standing fact and the page it opens: what is in the diary, what has been
    signed against target, how long the year has left. Each is a button that
@@ -298,7 +349,7 @@
 .b-door-mark { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--d50); border-radius: var(--r-pill); transform: translateX(-1px); }
 .b-door-say { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--d200); }
 .b-door-miss { color: var(--err-text); font-weight: var(--fw-bold); }
-.b-door-go { display: inline-flex; align-items: center; gap: 0.3125rem; margin-top: auto; padding-top: 2px; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--accent-text); }
+.b-door-go { display: inline-flex; align-items: center; gap: 0.3125rem; margin-top: auto; padding-top: 2px; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--text-link); } /* link blue, the refresh: violet is AiMY's */
 .b-door-go svg { width: 13px; height: 13px; transition: transform 160ms var(--ease-out); }
 .b-door:hover .b-door-go svg { transform: translateX(2px); }
 /* Right to left: the arrow points the way the page reads, and nudges that way. */
