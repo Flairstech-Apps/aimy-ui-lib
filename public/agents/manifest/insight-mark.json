@@ -1,0 +1,79 @@
+{
+  "name": "insight-mark",
+  "title": "Insight mark",
+  "group": "Containers & navigation",
+  "kind": "component",
+  "description": "AiMY's line about a record behind AiMY's mark: a 28px round chip in AiMY's two colours, named What AiMY noticed, that shows the line on hover, focus or a tap and puts it away on leave, Escape or a tap elsewhere. For cards: the sentence AiMY writes is no longer printed on the card; the action it explains stays on the card beside its figure.",
+  "lead": "AiMY's line about a record, behind AiMY's mark. The card stays clean; point at the mark, Tab to it or tap it to read what AiMY noticed.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/insight-mark/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/insight-mark.json",
+  "exports": [
+    {
+      "name": "InsightMark",
+      "kind": "component",
+      "description": "AiMY's line about a record, behind AiMY's mark (the visual-identity refresh, Nour 17 Dec: \"hide aimy insights on the cards behind an aimy icon that reveals the insight on hover\", \"goal is to make things cleaner\"; aimy-refresh-review/REFRESH-LOG.md 1.20b). The sentence AiMY writes on a card is no lo…",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "AiMY's line. Bold is kept."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "The mark's name for screen readers and the card's label."
+        },
+        {
+          "name": "action",
+          "type": "HoverCardAction",
+          "optional": true,
+          "description": "One action the line leads to, if any; the card's own action stays on the card."
+        },
+        {
+          "name": "side",
+          "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+          "optional": true,
+          "description": "Which side of its trigger it opens on; it flips when there's no room."
+        },
+        {
+          "name": "align",
+          "type": "\"end\" | \"start\" | \"center\"",
+          "optional": true,
+          "description": "How it lines up along that side: start, center or end."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Extra classes for its outer element."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "HoverCardAction",
+      "from": "hover-card",
+      "definition": "type HoverCardAction = { label: string; onClick: () => void }"
+    }
+  ],
+  "examples": [
+    "<div className=\"flex items-start justify-between gap-3 pe-4\">\n  <CardTitle>Mia Bell</CardTitle>\n  <InsightMark className=\"mt-1\">Retail at <b>40 staff</b>: a weak fit for this campaign.</InsightMark>\n</div>"
+  ],
+  "do": [
+    "Put AiMY's line behind the mark and keep its lever on the card: the figure and the button that acts on it stay side by side.",
+    "One mark per card, at the end of the title's row."
+  ],
+  "dont": [
+    "Move the action into the mark's card too, so the card no longer says what to do.",
+    "Repeat the mark on every row of a list, or print the line and the mark both."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "aimy-mark",
+    "hover-card"
+  ]
+}

@@ -293,6 +293,7 @@ export { BandFit, bandFit, bandFitPercent, type BandFitResult, type BandFitState
 export { Timeline, TimelineMonth, TimelineItem } from "../../../registry/aimy/ui/timeline"
 export { Journey, trimJourney, type JourneyStep, type JourneyTone } from "../../../registry/aimy/ui/journey"
 export { HoverCard, HoverCardPanel, useHoverIntent, type HoverCardAction, type HoverCardBody } from "../../../registry/aimy/ui/hover-card"
+export { InsightMark } from "../../../registry/aimy/ui/insight-mark"
 export {
   DataTable,
   SortHeader,

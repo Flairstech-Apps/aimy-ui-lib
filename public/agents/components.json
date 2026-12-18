@@ -686,6 +686,21 @@
     ]
   },
   {
+    "name": "insight-mark",
+    "title": "Insight mark",
+    "group": "Containers & navigation",
+    "kind": "component",
+    "description": "AiMY's line about a record behind AiMY's mark: a 28px round chip in AiMY's two colours, named What AiMY noticed, that shows the line on hover, focus or a tap and puts it away on leave, Escape or a tap elsewhere. For cards: the sentence AiMY writes is no longer printed on the card; the action it explains stays on the card beside its figure.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/insight-mark/",
+    "words": [
+      "InsightMark"
+    ],
+    "use": [
+      "Put AiMY's line behind the mark and keep its lever on the card: the figure and the button that acts on it stay side by side.",
+      "One mark per card, at the end of the title's row."
+    ]
+  },
+  {
     "name": "disclosure",
     "title": "Disclosure",
     "group": "Containers & navigation",

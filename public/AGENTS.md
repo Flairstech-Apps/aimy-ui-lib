@@ -100,7 +100,7 @@ Topics:
 Which component (one file per family; with the AiMY UI MCP server, `search_components` finds a part by what the screen needs):
 - Components (16) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-components.md`
 - Forms (13) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-forms.md`
-- Containers & navigation (9) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-containers-and-navigation.md`
+- Containers & navigation (10) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-containers-and-navigation.md`
 - Feedback & overlays (10) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-feedback-and-overlays.md`
 - Shell (8) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-shell.md`
 - Documents (2) → `https://aimy-ui-lib.aimy.flairstech.com/agents/reference/components-documents.md`

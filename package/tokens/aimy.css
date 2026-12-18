@@ -241,6 +241,11 @@
   --secondary-bg: rgba(242,245,255,0.07);
   --secondary-bg-hover: rgba(242,245,255,0.11);
   --selected-bg: rgba(59,104,232,0.12);
+  --card-bg-hover: color-mix(in srgb, var(--white-surface) 3%, var(--card-bg));
+  --aimy-chip: linear-gradient(135deg, rgba(140,79,244,0.16), rgba(6,102,255,0.16));
+  --aimy-chip-hover: linear-gradient(135deg, rgba(140,79,244,0.26), rgba(6,102,255,0.26));
+  --aimy-chip-edge: rgba(105,84,246,0.28);
+  --aimy-chip-edge-hover: rgba(105,84,246,0.45);
   --r-action: var(--r-md);
   --r-menu: var(--r-xl);
   --r-surface: var(--r-2xl);
@@ -401,6 +406,11 @@
   --secondary-bg: rgba(25,33,55,0.05);
   --secondary-bg-hover: rgba(25,33,55,0.085);
   --selected-bg: rgba(16,24,40,0.045);
+  --card-bg-hover: color-mix(in srgb, rgb(16,24,40) 3%, var(--card-bg));
+  --aimy-chip: linear-gradient(135deg, rgba(140,79,244,0.10), rgba(6,102,255,0.10));
+  --aimy-chip-hover: linear-gradient(135deg, rgba(140,79,244,0.18), rgba(6,102,255,0.18));
+  --aimy-chip-edge: rgba(105,84,246,0.22);
+  --aimy-chip-edge-hover: rgba(105,84,246,0.36);
   --teal: var(--cyan);
   --teal-dim: var(--cyan-bg);
   --topbar-height: calc(3.75rem + var(--safe-top));

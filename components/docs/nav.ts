@@ -80,6 +80,7 @@ const LIBRARY: NavGroup[] = [
       { href: "/components/command-bar/", label: "Command bar" },
       { href: "/components/tooltip/", label: "Tooltip & popover" },
       { href: "/components/hover-card/", label: "Hover card" },
+      { href: "/components/insight-mark/", label: "Insight mark" },
       { href: "/components/disclosure/", label: "Disclosure" },
       { href: "/components/pager/", label: "Pager" },
       { href: "/components/resizable-panels/", label: "Resizable panels" },

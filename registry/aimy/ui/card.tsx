@@ -7,7 +7,10 @@ import { cn } from "@/lib/utils"
 // a title that is a real button or link, a one-line summary, fact rows and a
 // foot. The title's hit area stretches over the whole card, so the card opens
 // from anywhere while buttons in the foot still work on their own.
-// A status tints the edge (Sales .st-*, Knowledge data-status), never a stripe.
+// The refresh (REFRESH-LOG 1.20): no inset shine and no shadow at rest, and neutral edges: the status is already in
+// words, so status keeps its data attribute and no longer tints the edge. With a pointer (hover: hover), the edge
+// takes its hover tone, the hover shadow shows and the fill lifts 3%; on touch nothing moves. Put AiMY's line about
+// the record behind an InsightMark at the end of the title row, never printed on the card.
 type CardProps = React.ComponentProps<"article"> & { status?: "ok" | "warn" | "err" }
 
 export function Card({ status, className, ...props }: CardProps) {
@@ -16,13 +19,10 @@ export function Card({ status, className, ...props }: CardProps) {
       data-slot="card"
       data-status={status}
       className={cn(
-        "group/card relative flex flex-col overflow-hidden rounded-xl border border-edge bg-card shadow-[inset_0_1px_0_var(--w04)]",
-        "transition-[border-color,box-shadow,scale] duration-(--t-base) ease-out",
-        "has-[[data-slot=card-title]:hover]:border-edge-hover has-[[data-slot=card-title]:hover]:shadow-md",
-        "has-[[data-slot=card-title]:active]:scale-[0.995] motion-reduce:has-[[data-slot=card-title]:active]:scale-100",
-        "data-[status=ok]:border-[color-mix(in_srgb,var(--ok)_16%,var(--card-border))]",
-        "data-[status=warn]:border-[color-mix(in_srgb,var(--warn)_20%,var(--card-border))]",
-        "data-[status=err]:border-[color-mix(in_srgb,var(--err)_20%,var(--card-border))]",
+        "group/card relative flex flex-col overflow-hidden rounded-xl border border-edge bg-card",
+        "transition-[border-color,box-shadow,background-color,scale] duration-(--t-fast) ease-open",
+        "[@media(hover:hover)]:has-[[data-slot=card-title]:hover]:border-edge-hover [@media(hover:hover)]:has-[[data-slot=card-title]:hover]:bg-(--card-bg-hover) [@media(hover:hover)]:has-[[data-slot=card-title]:hover]:shadow-md",
+        "has-[[data-slot=card-title]:active]:scale-[0.995] motion-reduce:transition-none motion-reduce:has-[[data-slot=card-title]:active]:scale-100",
         className
       )}
       {...props}

@@ -302,6 +302,19 @@ export const PATCHES = [
       dark.set("--selected-bg", "rgba(59,104,232,0.12)")
       light.set("--selected-bg", "rgba(16,24,40,0.045)")
 
+      // A card under a pointer lifts its fill 3% (the refresh, 1.20): toward near-white in dark, toward ink in light.
+      dark.set("--card-bg-hover", "color-mix(in srgb, var(--white-surface) 3%, var(--card-bg))")
+      light.set("--card-bg-hover", "color-mix(in srgb, rgb(16,24,40) 3%, var(--card-bg))")
+      // AiMY's round chip behind its mark (1.20b): AiMY's two colours, a faint ring, stronger on hover and while open.
+      dark.set("--aimy-chip", "linear-gradient(135deg, rgba(140,79,244,0.16), rgba(6,102,255,0.16))")
+      dark.set("--aimy-chip-hover", "linear-gradient(135deg, rgba(140,79,244,0.26), rgba(6,102,255,0.26))")
+      dark.set("--aimy-chip-edge", "rgba(105,84,246,0.28)")
+      dark.set("--aimy-chip-edge-hover", "rgba(105,84,246,0.45)")
+      light.set("--aimy-chip", "linear-gradient(135deg, rgba(140,79,244,0.10), rgba(6,102,255,0.10))")
+      light.set("--aimy-chip-hover", "linear-gradient(135deg, rgba(140,79,244,0.18), rgba(6,102,255,0.18))")
+      light.set("--aimy-chip-edge", "rgba(105,84,246,0.22)")
+      light.set("--aimy-chip-edge-hover", "rgba(105,84,246,0.36)")
+
       // Shapes mean something: 8px is what you do, 12px a menu or panel, 16px a big surface, round a place or AiMY.
       dark.set("--r-action", "var(--r-md)")
       dark.set("--r-menu", "var(--r-xl)")

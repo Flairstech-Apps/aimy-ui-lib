@@ -103,7 +103,7 @@ Topics:
 Which component (one file per family; with the AiMY UI MCP server, `search_components` finds a part by what the screen needs):
 - Components (16) → `reference/components-components.md`
 - Forms (13) → `reference/components-forms.md`
-- Containers & navigation (9) → `reference/components-containers-and-navigation.md`
+- Containers & navigation (10) → `reference/components-containers-and-navigation.md`
 - Feedback & overlays (10) → `reference/components-feedback-and-overlays.md`
 - Shell (8) → `reference/components-shell.md`
 - Documents (2) → `reference/components-documents.md`

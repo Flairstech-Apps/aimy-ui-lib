@@ -29,7 +29,7 @@ Find the part in its family's file, read only the one you need (`https://aimy-ui
 
 - Components (16): `components-components.md`
 - Forms (13): `components-forms.md`
-- Containers & navigation (9): `components-containers-and-navigation.md`
+- Containers & navigation (10): `components-containers-and-navigation.md`
 - Feedback & overlays (10): `components-feedback-and-overlays.md`
 - Shell (8): `components-shell.md`
 - Documents (2): `components-documents.md`
