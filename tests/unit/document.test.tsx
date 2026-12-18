@@ -3,6 +3,8 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 import { AiMenu, BlockMenu, SelectionMenu, WritingToolbar } from "@/registry/aimy/ui/doc-editor"
 import {
+  DocBody,
+  DocEdited,
   DocByline,
   DocComments,
   DocNotice,
@@ -185,5 +187,31 @@ describe("Writing tools", () => {
     await userEvent.click(screen.getByRole("button", { name: "Rewrite this with AiMY" }))
     await userEvent.click(await screen.findByRole("menuitem", { name: "Shorten" }))
     expect(pick).toHaveBeenCalledWith("Shorten")
+  })
+})
+
+describe("DocEdited", () => {
+  it("marks a changed block and opens the change side by side", async () => {
+    const { container } = render(
+      <DocBody>
+        <DocEdited
+          before="Anything above that needs the owner."
+          after={
+            <>
+              Anything above that needs the owner<ins>, logged first</ins>.
+            </>
+          }
+        >
+          <p>Anything above that needs the owner.</p>
+        </DocEdited>
+      </DocBody>
+    )
+    const tog = screen.getByRole("button", { name: "Edited" })
+    expect(tog).toHaveAttribute("aria-expanded", "false")
+    await userEvent.click(tog)
+    expect(tog).toHaveAttribute("aria-expanded", "true")
+    expect(screen.getByText("Live now")).toBeInTheDocument()
+    expect(screen.getByText(", logged first")).toBeInTheDocument()
+    expect(await a11yViolations(container)).toEqual([])
   })
 })

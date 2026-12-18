@@ -1,11 +1,12 @@
 import { Bell, Check, ExternalLink, FileText, MessageSquare, RefreshCw, Share2, Sun } from "lucide-react"
 import { useState } from "react"
 import { AppShell, Page } from "@/components/app-shell"
-import { DocEditor } from "@/components/doc-editor"
 import {
   DocBarAction,
+  DocBody,
   DocByline,
   DocComments,
+  DocEdited,
   DocHead,
   DocInsights,
   DocNotice,
@@ -32,7 +33,81 @@ import { useTheme } from "@/hooks/use-theme"
 
 // The review build's Knowledge document (aimy-refresh-review, "Refund eligibility — EU customers"), word for word,
 // so the library's document can be laid beside it at 1536px. Open with ?screen=document.
-const BODY = `<p>A customer on the EU storefront may return a purchase for a full refund within <strong>30 days of the purchase date</strong>, provided the item has not been activated. The window runs from purchase, not from delivery, and it does not pause while an item is in&nbsp;transit.</p><h3>What counts as activation</h3><p>An item is activated the first time its licence key is redeemed, its seat is assigned to a named user, or its trial is converted. Activation is recorded against the order and is visible to support on the account timeline. Once it appears there, the refund window is closed regardless of how many days&nbsp;remain.</p><ul><li><strong>Licence keys</strong> — redeemed is activated, even if the customer never signed in&nbsp;afterwards.</li><li><strong>Seats</strong> — assigning a seat activates it. Unassigning does not reverse&nbsp;this.</li><li><strong>Trials</strong> — a converted trial is activated on the conversion date, not on the trial&nbsp;start.</li></ul><h3>What happens after activation</h3><p>An activated item is out of scope for a refund and in scope for warranty. If the customer's complaint is that the product does not work, route it to the warranty process rather than declining it — the two are different remedies for different problems, and declining a fault as a late refund is the most common mishandling of this&nbsp;policy.</p><h3>Exceptions</h3><p>Support may grant a goodwill credit outside the window without approval up to the value of one seat-month. Anything above that needs the policy owner. Every exception is logged against the account so the pattern is visible at renewal — an account with three goodwill credits is a signal, not three unrelated&nbsp;incidents.</p><blockquote>An exception is a decision about one customer. It does not change the policy, and it must not be cited back as though it&nbsp;did.</blockquote><h3>What support may confirm</h3><ul><li>The purchase date, and therefore the last day of the&nbsp;window.</li><li>Whether the item shows as activated, and on what&nbsp;date.</li><li>That an activated item is handled under warranty&nbsp;instead.</li></ul><p>Support may not confirm whether an exception will be granted before it has been. Saying "that should be fine" and then declining is the single largest driver of escalation on this&nbsp;policy.</p>`
+const ACTIVATED =
+  "An activated item is out of scope for a refund and in scope for warranty. If the customer's complaint is that the product does not work, route it to the warranty process rather than declining it — the two are different remedies for different problems, and declining a fault as a late refund is the most common mishandling of this\u00a0policy."
+const EXCEPTIONS =
+  "Support may grant a goodwill credit outside the window without approval up to the value of one seat-month. Anything above that needs the policy owner. Every exception is logged against the account so the pattern is visible at renewal — an account with three goodwill credits is a signal, not three unrelated\u00a0incidents."
+
+function Body() {
+  return (
+    <DocBody>
+      <p>
+        A customer on the EU storefront may return a purchase for a full refund within{" "}
+        <strong>30 days of the purchase date</strong>, provided the item has not been activated. The window runs from
+        purchase, not from delivery, and it does not pause while an item is in&nbsp;transit.
+      </p>
+      <h3>What counts as activation</h3>
+      <p>
+        An item is activated the first time its licence key is redeemed, its seat is assigned to a named user, or its
+        trial is converted. Activation is recorded against the order and is visible to support on the account timeline.
+        Once it appears there, the refund window is closed regardless of how many days&nbsp;remain.
+      </p>
+      <ul>
+        <li>
+          <strong>Licence keys</strong> — redeemed is activated, even if the customer never signed in&nbsp;afterwards.
+        </li>
+        <li>
+          <strong>Seats</strong> — assigning a seat activates it. Unassigning does not reverse&nbsp;this.
+        </li>
+        <li>
+          <strong>Trials</strong> — a converted trial is activated on the conversion date, not on the trial&nbsp;start.
+        </li>
+      </ul>
+      <h3>What happens after activation</h3>
+      <DocEdited
+        before={ACTIVATED}
+        after={
+          <>
+            An activated item is out of scope for a refund and in scope for warranty. If the customer&apos;s complaint
+            is that the product does not work, route it to the warranty process <ins>(Warranty process — EU) </ins>
+            rather than declining it — the two are different remedies for different problems, and declining a fault as a
+            late refund is the most common mishandling of this policy.
+          </>
+        }
+      >
+        <p>{ACTIVATED}</p>
+      </DocEdited>
+      <h3>Exceptions</h3>
+      <DocEdited
+        before={EXCEPTIONS}
+        after={
+          <>
+            Support may grant a goodwill credit outside the window without approval up to the value of one seat-month.
+            Anything above that needs the policy owner<ins>, and the credit is logged before it is promised</ins>. Every
+            exception is logged against the account so the pattern is visible at renewal — an account with three
+            goodwill credits is a signal, not three unrelated incidents.
+          </>
+        }
+      >
+        <p>{EXCEPTIONS}</p>
+      </DocEdited>
+      <blockquote>
+        An exception is a decision about one customer. It does not change the policy, and it must not be cited back as
+        though it&nbsp;did.
+      </blockquote>
+      <h3>What support may confirm</h3>
+      <ul>
+        <li>The purchase date, and therefore the last day of the&nbsp;window.</li>
+        <li>Whether the item shows as activated, and on what&nbsp;date.</li>
+        <li>That an activated item is handled under warranty&nbsp;instead.</li>
+      </ul>
+      <p>
+        Support may not confirm whether an exception will be granted before it has been. Saying &quot;that should be
+        fine&quot; and then declining is the single largest driver of escalation on this&nbsp;policy.
+      </p>
+    </DocBody>
+  )
+}
 
 const COMMENTS: DocComment[] = [
   {
@@ -246,7 +321,7 @@ export function DocumentScreen() {
             note="Not your document. Your edit is recorded against your name."
           />
           <DocTitle>Refund eligibility — EU customers</DocTitle>
-          <DocEditor html={BODY} />
+          <Body />
           <DocRecord rows={[{ label: "Applies to", value: "EU storefront · all plans" }]} />
           <DocComments
             comments={comments}

@@ -1137,14 +1137,14 @@
       "SaveState",
       "DocBarAction",
       "DocRecord",
+      "DocBody",
+      "DocEdited",
       "DocHead",
       "DocNotice",
       "DocByline",
       "DocVersions",
       "VersionPreview",
-      "DocTitle",
-      "DocStart",
-      "DocComments"
+      "DocTitle"
     ],
     "use": [
       "Say the document's state and the way out of it."

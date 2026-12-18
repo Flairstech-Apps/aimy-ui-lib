@@ -562,3 +562,60 @@
 .page-inner > .doc-wrap .doc-topbar { margin-inline-end: -32px; }
 .doc-topbar .doc-back { margin-block: -2px; }
 .doc-top-end:has(> *) { margin-block: -5px; }
+
+/* ── Edited blocks (the review's Knowledge .ed and its side-by-side change .gd, measured at 1536) ──
+   A 3px bar 14px left of the text, in the brand (ok for a new block, err for a removed one). Shut: the block, then
+   an "Edited" chip (26px, 8px corners, the brand's dim ground and 40% edge, 12px link ink) 6px under it. Open: the
+   chip, then 8px under it the change in a card: "Live now" and "With the change" over two columns, the removed side
+   on an err tint with a −, the new side on an ok tint with a +, added words on a stronger ok tint. Under 720px the
+   two columns stack. */
+.doc-paper > [data-slot="doc-body"] { margin-top: 28px; }
+.doc-body.is-reading { cursor: auto; }
+.ed { position: relative; display: flow-root; margin: 0 0 1rem; scroll-margin: 8rem; }
+.doc-paper .doc-body .ed { margin: 0 0 14px; }
+.ed::before { content: ""; position: absolute; left: -14px; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--brand); }
+.ed.is-add::before { background: var(--ok); }
+.ed.is-del::before { background: var(--err); }
+.ed-fold > :last-child, .doc-paper .doc-body .ed-fold > :last-child { margin-bottom: 0; }
+.ed-fold + .ed-tog { margin-top: 2px; } /* the chip 2px under the block, as measured in the review */
+.ed-tog {
+  display: flex; width: fit-content; align-items: center; gap: 5px; height: 26px; padding: 0 8px 0 10px; border: 1px solid color-mix(in srgb, var(--brand) 40%, transparent);
+  border-radius: var(--r-action); background: var(--brand-dim); font: inherit; font-size: 12px; line-height: 1.7; font-weight: var(--fw-semibold);
+  color: var(--text-link); cursor: pointer;
+}
+.ed.is-add .ed-tog { border-color: color-mix(in srgb, var(--ok) 40%, transparent); background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok-text); }
+.ed.is-del .ed-tog { border-color: color-mix(in srgb, var(--err) 40%, transparent); background: color-mix(in srgb, var(--err) 12%, transparent); color: var(--err-text); }
+.ed-tog svg { width: 12px; height: 12px; transition: transform var(--t-fast) var(--ease-out); }
+.ed.is-open .ed-tog svg { transform: rotate(180deg); }
+.ed-tog:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.ed-open { display: none; margin-top: 8px; }
+.ed.is-open .ed-open { display: block; }
+.ed.is-open .ed-fold { display: none; }
+.gd {
+  --gd-del: color-mix(in srgb, var(--err) 9%, transparent); --gd-add: color-mix(in srgb, var(--ok) 9%, transparent);
+  --gd-add-w: color-mix(in srgb, var(--ok) 32%, transparent); --gd-del-w: color-mix(in srgb, var(--err) 32%, transparent);
+  overflow: hidden; border: 1px solid var(--card-border-hover); border-radius: var(--r-lg); background: var(--card-bg);
+}
+.gd-row { display: grid; grid-template-columns: 1fr; }
+.gd.is-split .gd-row { grid-template-columns: 1fr 1fr; }
+.gd.is-split .gd-row > .gd-cell + .gd-cell { border-inline-start: 1px solid var(--card-border-hover); }
+.gd-cols .gd-col-h { padding: 6px 14px; border-bottom: 1px solid var(--card-border-hover); font-size: 12px; line-height: 1.7; font-weight: var(--fw-semibold); color: var(--ink-secondary); }
+.gd.is-split .gd-cols .gd-col-h + .gd-col-h { border-inline-start: 1px solid var(--card-border-hover); }
+.gd-cell { display: grid; grid-template-columns: 28px 1fr; min-width: 0; }
+.gd-cell.is-del { background: var(--gd-del); }
+.gd-cell.is-add { background: var(--gd-add); }
+.gd-sign { padding: 6px 0 6px 10px; font-family: var(--font-mono); font-size: 14px; line-height: 1.5; color: var(--ink-secondary); user-select: none; }
+.gd-cell.is-del .gd-sign { color: var(--err-text); }
+.gd-cell.is-add .gd-sign { color: var(--ok-text); }
+.gd-txt { min-width: 0; padding: 6px 14px 6px 0; font-size: 14px; line-height: 1.5; color: var(--ink-primary); overflow-wrap: anywhere; }
+.gd-txt ins { background: var(--gd-add-w); border-radius: 3px; text-decoration: none; }
+.gd-txt del { background: var(--gd-del-w); border-radius: 3px; text-decoration: none; }
+@container (max-width: 720px) {
+  .ed .gd.is-split { display: grid; grid-template-columns: 1fr; }
+  .ed .gd.is-split .gd-row { display: contents; }
+  .ed .gd.is-split .gd-cols > :first-child { order: 1; }
+  .ed .gd.is-split .gd-row:not(.gd-cols) > :first-child { order: 2; }
+  .ed .gd.is-split .gd-cols > :last-child { order: 3; border-inline-start: 0; border-top: 1px solid var(--card-border-hover); }
+  .ed .gd.is-split .gd-row:not(.gd-cols) > :last-child { order: 4; border-inline-start: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ed-tog svg { transition: none; } }

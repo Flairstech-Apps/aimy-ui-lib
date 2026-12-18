@@ -24,7 +24,7 @@ import {
   X,
 } from "lucide-react"
 import * as Primitive from "@/lib/popover-primitive"
-import { useState } from "react"
+import { useId, useState } from "react"
 import { AimyMark } from "@/components/aimy-mark"
 import { Avatar } from "@/components/avatar"
 import { Button } from "@/components/button"
@@ -197,6 +197,74 @@ export function DocRecord({ rows }: { rows: { label: string; value: React.ReactN
         </div>
       ))}
     </section>
+  )
+}
+
+/** The body read, not edited: a document under review, where changes waiting are marked (DocEdited). */
+export function DocBody({ label = "The document", children }: { label?: string; children: React.ReactNode }) {
+  return (
+    <div className="doc-body is-reading" data-slot="doc-body" role="document" aria-label={label}>
+      {children}
+    </div>
+  )
+}
+
+/** A block someone changed, waiting for review (the review's .ed): a bar at its left and an "Edited" chip under it,
+    which opens the change side by side, what is live now against what it would say. Mark the added words with <ins>. */
+export function DocEdited({
+  before,
+  after,
+  kind = "mod",
+  label = "Edited",
+  children,
+}: {
+  /** What is live now. */
+  before: React.ReactNode
+  /** What it would say with the change. */
+  after: React.ReactNode
+  /** mod: changed (the brand); add: new (ok); del: removed (err). */
+  kind?: "mod" | "add" | "del"
+  label?: string
+  children: React.ReactNode
+}) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  return (
+    <div className={cn("ed", `is-${kind}`, open && "is-open")}>
+      <div className="ed-fold">{children}</div>
+      <button
+        type="button"
+        className="ed-tog"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span className="ed-tog-l">{label}</span>
+        <ChevronDown aria-hidden="true" />
+      </button>
+      <div className="ed-open" id={id}>
+        <div className="gd is-split">
+          <div className="gd-row gd-cols">
+            <div className="gd-col-h">Live now</div>
+            <div className="gd-col-h">With the change</div>
+          </div>
+          <div className="gd-row">
+            <div className="gd-cell is-del">
+              <span className="gd-sign" aria-hidden="true">
+                −
+              </span>
+              <span className="gd-txt">{before}</span>
+            </div>
+            <div className="gd-cell is-add">
+              <span className="gd-sign" aria-hidden="true">
+                +
+              </span>
+              <span className="gd-txt">{after}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
 

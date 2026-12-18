@@ -135,6 +135,58 @@
       ]
     },
     {
+      "name": "DocBody",
+      "kind": "component",
+      "description": "The body read, not edited: a document under review, where changes waiting are marked (DocEdited).",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Its name, shown and said by screen readers."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "What it holds."
+        }
+      ]
+    },
+    {
+      "name": "DocEdited",
+      "kind": "component",
+      "description": "A block someone changed, waiting for review (the review's .ed): a bar at its left and an \"Edited\" chip under it, which opens the change side by side, what is live now against what it would say. Mark the added words with <ins>.",
+      "props": [
+        {
+          "name": "before",
+          "type": "ReactNode",
+          "description": "What is live now."
+        },
+        {
+          "name": "after",
+          "type": "ReactNode",
+          "description": "What it would say with the change."
+        },
+        {
+          "name": "kind",
+          "type": "\"del\" | \"mod\" | \"add\"",
+          "optional": true,
+          "description": "mod: changed (the brand); add: new (ok); del: removed (err)."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Its name, shown and said by screen readers."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "What it holds."
+        }
+      ]
+    },
+    {
       "name": "DocHead",
       "kind": "component",
       "description": "The notice, the byline and a note, over the title.",
