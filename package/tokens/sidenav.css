@@ -359,3 +359,23 @@
 .rail-float.for-nav.is-open .navc-prod-name { font-size: 15px; }
 .rail-float.for-nav.is-open .navc-prod-ud { width: 14px; height: 14px; }
 @media (prefers-reduced-motion: reduce) { .navc[data-narrow], .navc[data-narrow][data-open] { transition: none; } }
+
+/* Docked (a document page, the review's Knowledge at 1536): the nav steps aside to two small cards in an 80px column.
+   The top card, 22px down and 12px in, 56px wide, 6px inside: the 36px switcher (its 24px mark alone) and the 34px
+   actions 4px apart. The person's card, 56px square, 12px from the foot, the 40px button with the photo. */
+.navc-docked { position: relative; flex: none; width: 80px; }
+.navc-docked .navc-head {
+  position: absolute; top: 22px; left: 12px; flex-direction: column; justify-content: flex-start; gap: 4px; width: 56px; height: auto;
+  padding: 6px 0; border: 1px solid var(--card-border); border-radius: var(--r-2xl); background: var(--card-bg);
+}
+.navc-docked .navc-prod { justify-content: center; width: 36px; height: 36px; margin: 0; padding: 0; }
+.navc-docked .navc-prod-mark { width: 24px; height: 24px; }
+.navc-docked :is(.navc-prod-name, .navc-prod-ud, .navc-who, .navc-account-chev) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.navc-docked .navc-acts { flex-direction: column; gap: 4px; }
+.navc-docked .navc-account-wrap {
+  position: absolute; left: 12px; bottom: 12px; display: grid; place-items: center; width: 56px; height: 56px; padding: 0;
+  border: 1px solid var(--card-border); border-radius: var(--r-2xl); background: var(--card-bg);
+}
+.navc-docked .navc-account { justify-content: center; width: 40px; height: 40px; padding: 0; }

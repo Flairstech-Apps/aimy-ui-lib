@@ -1135,6 +1135,8 @@
       "page",
       "DocPage",
       "SaveState",
+      "DocBarAction",
+      "DocRecord",
       "DocHead",
       "DocNotice",
       "DocByline",
@@ -1142,9 +1144,7 @@
       "VersionPreview",
       "DocTitle",
       "DocStart",
-      "DocComments",
-      "DocRail",
-      "RailBlock"
+      "DocComments"
     ],
     "use": [
       "Say the document's state and the way out of it."

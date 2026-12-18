@@ -57,6 +57,9 @@ type NavCardProps = {
   account?: React.ReactNode
   /** Folding is remembered under this key; recent filters under key + "-recents". */
   foldKey?: string
+  /** On a document page (the review's Knowledge): the nav steps aside to two small cards, the switcher with its
+      actions at the top left and the person at the foot, and the page starts 80px in. */
+  docked?: boolean
   label?: string
   className?: string
 }
@@ -103,6 +106,7 @@ export function NavCard({
   back,
   account,
   foldKey = "aimy-nav-mini",
+  docked,
   label = "Pages",
   className,
 }: NavCardProps) {
@@ -114,7 +118,7 @@ export function NavCard({
   // top left that holds the head; folding is for the column only.
   const narrow = useShellNarrow(ref)
   const { railOpen: drawer, setRailOpen: setDrawer } = useShell()
-  const mini = folded && !narrow
+  const mini = folded && !narrow && !docked
   const navId = useId()
   const toggleRef = useRef<HTMLButtonElement>(null)
   const peek = useNavPeek(ref, mini)
@@ -236,6 +240,14 @@ export function NavCard({
       </li>
     )
   }
+
+  if (docked && !narrow)
+    return (
+      <nav aria-label={label} data-slot="nav-card" data-docked="true" className={cn("navc-docked", className)}>
+        {head}
+        {account ? <div className="navc-account-wrap">{account}</div> : null}
+      </nav>
+    )
 
   return (
     <>

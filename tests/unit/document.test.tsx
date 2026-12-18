@@ -123,7 +123,7 @@ describe("DocComments", () => {
     )
     expect(screen.getByRole("heading", { name: "1 comment" })).toBeInTheDocument()
     expect(screen.getByText("Reported a problem")).toBeInTheDocument()
-    await userEvent.click(screen.getByRole("button", { name: "Mark it resolved" }))
+    await userEvent.click(screen.getByRole("button", { name: "Resolve" }))
     expect(resolve).toHaveBeenCalledWith("1")
     await userEvent.type(screen.getByRole("textbox", { name: "Add a comment" }), "Fixed{Enter}")
     expect(add).toHaveBeenCalledWith("Fixed")

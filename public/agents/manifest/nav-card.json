@@ -57,6 +57,12 @@
           "description": "Folding is remembered under this key; recent filters under key + \"-recents\"."
         },
         {
+          "name": "docked",
+          "type": "boolean",
+          "optional": true,
+          "description": "On a document page (the review's Knowledge): the nav steps aside to two small cards, the switcher with its actions at the top left and the person at the foot, and the page starts 80px in."
+        },
+        {
           "name": "label",
           "type": "string",
           "optional": true,

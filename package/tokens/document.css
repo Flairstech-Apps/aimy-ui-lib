@@ -341,7 +341,7 @@
 .doc-paper > .ver-preview { order: 0; }
 .doc-paper > .doc-head { display: contents; }
 .doc-paper .doc-title {
-  order: 1; margin: 0 0 20px; padding: 0; border: 0; font-size: 40px; line-height: 1.15; font-weight: 700;
+  order: 1; margin: 0 0 20px; padding: 0; border: 1px solid transparent; font-size: 40px; line-height: 1.15; font-weight: 700;
   letter-spacing: -0.02em; color: var(--ink-primary);
 }
 .doc-paper .doc-title[contenteditable]:is(:hover, :focus) { border-color: transparent; background: transparent; }
@@ -358,7 +358,7 @@
 .doc-paper .doc-byline :is(.doc-by-ent:hover, .doc-versions-btn:hover .doc-by-vd) {
   text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-secondary);
 }
-.doc-paper .doc-byline .doc-versions-btn { display: inline-flex; align-items: baseline; gap: 6px; line-height: 20px; padding: 0 8px; margin-inline: -8px; }
+.doc-paper .doc-byline .doc-versions-btn { display: inline-flex; align-items: baseline; gap: 6px; line-height: 20px; padding: 4px 8px; margin: 0 -8px; border-radius: 6px; }
 /* Its hover ground reaches 8px past the words, so the words keep the line's 24px gaps and its left edge when it wraps. */
 .doc-paper .doc-byline .doc-versions-btn > svg { align-self: center; }
 .doc-paper .doc-by-vn { margin-inline-start: 4px; font-size: 12px; line-height: 20px; font-weight: var(--fw-semibold); }
@@ -400,10 +400,6 @@
   gap: 4px; padding: 4px; border: 1px solid var(--card-border); border-radius: var(--r-menu); background: var(--card-bg);
   box-shadow: var(--shadow-pop);
 }
-.doc-top-end > :is(button, a, [data-slot="button"]) {
-  min-height: 26px; height: auto; padding: 5px 11px; border: 0; border-radius: var(--r-action);
-  background: color-mix(in srgb, var(--ink-primary) 7%, transparent); font-size: 14px; font-weight: var(--fw-semibold); color: var(--ink-primary);
-}
 .doc-top-end > .doc-rail-toggle { width: auto; height: auto; min-height: 26px; padding: 5px 9px; }
 .doc-top-end > .doc-rail-toggle svg { width: 14px; height: 14px; }
 .doc-top-end > :is(.doc-saved, .doc-unsaved) { padding-inline: 8px; }
@@ -433,3 +429,136 @@
   .doc-paper > [data-slot="doc-editor"] { margin-top: 20px; }
   .doc-paper .doc-byline :is(.doc-by-vd, .doc-by-vn, .doc-by-ent, .doc-by-kind) { white-space: nowrap; }
 }
+
+/* ── The details' parts, as the review's Knowledge draws them (measured at 1536) ── */
+.rail-act { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 8px; margin-top: 12px; }
+.rail-act-btn {
+  gap: 7px; height: 28px; padding: 0 12px; border: 1px solid var(--control-border); border-radius: var(--r-action);
+  font-size: 14px; font-weight: var(--fw-semibold); color: var(--ink-primary);
+}
+.rail-act-btn svg { width: 14px; height: 14px; }
+.rail-act-btn:hover { border-color: var(--control-border-hover); color: var(--ink-primary); }
+.rail-act-btn.is-brand { border-color: var(--brand); background: var(--brand); color: var(--white-ink); }
+.rail-act-btn.is-brand:hover { border-color: var(--brand-hover); background: var(--brand-hover); color: var(--white-ink); }
+.rail-act-btn .rail-act-mark { width: 12px; height: 14px; }
+.props { display: flex; flex-direction: column; gap: 12px; }
+.prop-status { display: flex; flex-direction: column; gap: 4px; }
+.prop-rows { display: flex; flex-direction: column; gap: 2px; }
+.prop-btn {
+  display: flex; align-items: center; gap: 6px; width: calc(100% + 8px); margin-inline-start: -8px; padding: 6px 8px;
+  border: 0; border-radius: 6px; background: none; font: inherit; font-size: 14px; line-height: 21px; color: var(--ink-secondary);
+  text-align: start; cursor: pointer;
+}
+.prop-btn:hover { background: color-mix(in srgb, var(--ink-primary) 5%, transparent); }
+.prop-btn:focus-visible { outline: 2px solid var(--text-link); outline-offset: -2px; }
+.prop-lead { font-weight: 400; color: var(--ink-secondary); }
+.prop-lead::after { content: ":"; }
+.prop-value { min-width: 0; font-weight: var(--fw-semibold); color: var(--text-primary); }
+.prop-chev { width: 9px; height: 9px; flex: none; color: var(--ink-secondary); }
+.prop-why { font-size: 12px; line-height: 1.45; color: var(--ink-secondary); }
+.prop-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; width: calc(100% + 8px); margin-inline-start: -8px; padding: 6px 8px;
+  font-size: 16px; line-height: 24px; color: var(--ink-secondary);
+}
+.tag-input { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; flex: 1 1 100%; min-width: 0; border-radius: var(--r-action); }
+.tag-input.is-empty { flex: 1 1 0%; }
+.tag-token {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px 3px 9px; border: 1px solid var(--card-border); border-radius: 999px;
+  background: var(--card-bg); font-size: 14px; line-height: 21px; font-weight: var(--fw-semibold); color: var(--ink-primary);
+}
+.tag-token > button { padding: 0 2px; border: 0; background: none; font: inherit; font-size: 12px; line-height: 12px; color: var(--ink-secondary); cursor: pointer; }
+.tag-token > button:hover { color: var(--ink-primary); }
+.tag-input input {
+  flex: 1 1 4rem; min-width: 0; padding: 3px; border: 0; background: none; font: inherit; font-size: 14px; color: var(--ink-primary); outline: none;
+}
+.tag-input input::placeholder { color: var(--ink-secondary); }
+.rail-conn { display: flex; flex-direction: column; gap: 2px; margin: 0 0 16px; }
+.rail-conn-phrase { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--ink-secondary); }
+.rail-conn-row { display: flex; align-items: center; gap: 2px; margin-inline-start: -8px; }
+.rail-conn-item {
+  display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; padding: 4px 8px; border: 0; border-radius: 6px;
+  background: none; font: inherit; text-align: start; cursor: pointer;
+}
+.rail-conn-item:hover { background: color-mix(in srgb, var(--ink-primary) 5%, transparent); }
+.rail-conn-label { font-size: 16px; font-weight: var(--fw-semibold); color: var(--ink-primary); }
+.rail-conn-by { font-size: 12px; color: var(--ink-secondary); }
+.rail-conn-drop {
+  display: grid; place-items: center; flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px;
+  background: none; color: var(--ink-secondary); cursor: pointer;
+}
+.rail-conn-drop svg { width: 14px; height: 14px; }
+.rail-conn-drop:hover { background: color-mix(in srgb, var(--ink-primary) 6%, transparent); color: var(--ink-primary); }
+.rail-facts { display: flex; flex-direction: column; gap: 4px; }
+.rail-facts > p { margin: 0; font-size: 14px; line-height: 21px; color: var(--ink-secondary); }
+.rail-facts > .rail-lead-fact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin-bottom: 4px; font-size: 16px; line-height: 1.4; font-weight: var(--fw-semibold); color: var(--ink-primary); }
+.rail-lead-ago { font-size: 12px; font-weight: 400; color: var(--ink-secondary); }
+.rail-facts > p.is-overdue { color: var(--err-text); }
+/* Comments as the review's thread: an avatar beside each, the quoted words on a yellow bar, mentions in the link
+   ink, replies nested under, Reply and Resolve as links; the field is a 42px card field. */
+.doc-comment-list { gap: 20px; }
+.doc-comment-list > .comment { flex-direction: row; gap: 11px; max-width: none; }
+.comment-body { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.comment-head { gap: 8px; }
+.comment-author { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.comment-time { font-size: 14px; }
+.cm-quote { margin: 0; padding: 2px 0 2px 10px; border-inline-start: 2px solid var(--warn); font-size: 14px; line-height: 1.4; color: var(--ink-secondary); }
+.comment-text { margin: 3px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-secondary); }
+.cm-at { font-weight: var(--fw-semibold); color: var(--text-link); }
+.cm-reply { display: flex; gap: 10px; margin-top: 4px; }
+.cm-acts { display: flex; gap: 4px; margin-inline-start: -6px; }
+.cm-act {
+  height: 28px; padding: 0 6px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 14px;
+  font-weight: var(--fw-semibold); color: var(--text-link); cursor: pointer;
+}
+.cm-act:hover { background: color-mix(in srgb, var(--ink-primary) 5%, transparent); }
+.doc-paper .comment-compose { margin-top: 32px; }
+.comment-compose input { height: 42px; padding: 10px 40px 10px 12px; border-radius: var(--r-action); font-size: 14px !important; } /* !important: over the field's own size utility */
+/* The bar's right pill, as the review draws it: 26px actions on an ink tint with the control edge; icon-only Share
+   and Comments (its count a small blue chip); the one to press in the brand; the details toggle a 28px eye. */
+.doc-bar-act {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border: 1px solid var(--control-border); border-radius: var(--r-action);
+  background: color-mix(in srgb, var(--ink-primary) 7%, transparent); font: inherit; font-size: 14px; line-height: 15px;
+  font-weight: var(--fw-semibold); color: var(--ink-primary); white-space: nowrap; cursor: pointer;
+}
+.doc-bar-act:hover { border-color: var(--control-border-hover); }
+.doc-bar-act:focus-visible { outline: 2px solid var(--text-link); outline-offset: 2px; }
+.doc-bar-act svg { width: 14px; height: 14px; flex: none; }
+.doc-bar-act.is-icon { gap: 6px; padding: 5px 9px; }
+.doc-bar-act.is-brand { border-color: var(--brand); background: var(--brand); color: var(--white-ink); }
+.doc-bar-act.is-brand:hover { border-color: var(--brand-hover); background: var(--brand-hover); }
+.doc-bar-n {
+  display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-block: -2px; padding: 0 5px; border-radius: 999px;
+  background: rgba(var(--brand-rgb, 59, 104, 232), 0.15); font-size: 12px; line-height: 12px; font-weight: 600; color: var(--text-link);
+}
+.doc-top-end > .doc-rail-toggle {
+  width: 28px; height: 28px; min-height: 0; padding: 0; border: 1px solid var(--card-border); border-radius: 6px; background: none; color: var(--ink-secondary);
+}
+.doc-top-end > .doc-rail-toggle svg { width: 15px; height: 15px; }
+/* The record under the body: a 160px name column, values in the primary ink. */
+.doc-paper .dv-record { order: 7; display: flex; flex-direction: column; gap: 4px; margin: 24px 0 32px; }
+.rec-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 8px; margin-inline-start: -8px; padding: 6px 8px; border-radius: 6px; font-size: 16px; line-height: 24px; }
+.rec-lead { color: var(--ink-secondary); }
+.rec-val { font-weight: var(--fw-semibold); color: var(--ink-primary); }
+/* The review notice: who changed what in the primary ink, Compare and the wait at its end. */
+.doc-paper .dv-notice.is-review > svg { color: var(--text-link); }
+.rv-info-end { display: inline-flex; align-items: center; gap: 16px; align-self: flex-start; margin-inline-start: auto; }
+.rv-compare {
+  display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px;
+  font-weight: var(--fw-semibold); color: var(--text-link); cursor: pointer;
+}
+.rv-compare svg { width: 14px; height: 14px; }
+.rv-compare:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rv-wait { font-size: 14px; font-weight: var(--fw-semibold); color: var(--ink-secondary); }
+/* Quotes in the body. */
+.doc-paper .doc-body blockquote { margin: 0 0 14px; padding: 0; border: 0; color: var(--ink-secondary); } /* plain, as the review draws it */
+/* A document as the page (the review's Knowledge): the whole width, no page padding; the bar has its own 24px 32px
+   12px and the sheet's column 16px at the left and 8px at the right. Its pills sit 2px and 5px into the bar's padding. */
+.page-inner:has(> .doc-wrap) { max-width: none; }
+.page-scroll:has(> .page-inner > .doc-wrap) { padding: 0 0 6rem; }
+.page-inner > .doc-wrap .doc-topbar { margin-bottom: 0; padding: 24px 32px 12px; }
+.page-inner > .doc-wrap .doc-canvas { margin: 16px 0 0 16px; }
+.page-inner > .doc-wrap .doc-rail { margin-top: 16px; }
+.page-inner > .doc-wrap .doc-page { padding-inline-end: 32px; }
+.page-inner > .doc-wrap .doc-topbar { margin-inline-end: -32px; }
+.doc-topbar .doc-back { margin-block: -2px; }
+.doc-top-end:has(> *) { margin-block: -5px; }

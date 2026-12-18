@@ -76,6 +76,65 @@
       ]
     },
     {
+      "name": "DocBarAction",
+      "kind": "component",
+      "description": "An action in the bar's right pill: Share, Comments (with how many are open), Turn it down, Approve and publish.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Its name, shown and said by screen readers."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "A Lucide icon drawn before its words."
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "optional": true,
+          "description": "A count beside the icon: open comments."
+        },
+        {
+          "name": "countLabel",
+          "type": "string",
+          "optional": true,
+          "description": "What the count means, read aloud: \"1 open\"."
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "optional": true,
+          "description": "Only the icon shows; the label is still its name."
+        },
+        {
+          "name": "tone",
+          "type": "\"brand\"",
+          "optional": true,
+          "description": "Which tone it says the moment in: none for plain, or the tones it lists."
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called when it is pressed."
+        }
+      ]
+    },
+    {
+      "name": "DocRecord",
+      "kind": "component",
+      "description": "The record under the body: facts the document applies to, a name and a value per row.",
+      "props": [
+        {
+          "name": "rows",
+          "type": "{ label: string; value: ReactNode; }[]"
+        }
+      ]
+    },
+    {
       "name": "DocHead",
       "kind": "component",
       "description": "The notice, the byline and a note, over the title.",
@@ -104,7 +163,7 @@
       "props": [
         {
           "name": "kind",
-          "type": "\"outdated\" | \"archived\" | \"replaced\""
+          "type": "\"outdated\" | \"review\" | \"archived\" | \"replaced\""
         },
         {
           "name": "children",
@@ -116,13 +175,24 @@
           "name": "link",
           "type": "{ label: string; onClick: () => void; }",
           "optional": true
+        },
+        {
+          "name": "compare",
+          "type": "() => void",
+          "optional": true,
+          "description": "The review notice's end: Compare, and how long it has waited."
+        },
+        {
+          "name": "waiting",
+          "type": "string",
+          "optional": true
         }
       ]
     },
     {
       "name": "DocByline",
       "kind": "component",
-      "description": "Knowledge's byline: state, kind, owner, source, collection, versions.",
+      "description": "Knowledge's byline, in the review's order: state, kind, owner, versions, source, collection.",
       "props": [
         {
           "name": "status",
@@ -277,6 +347,12 @@
           "name": "onResolve",
           "type": "(id: string) => void",
           "optional": true
+        },
+        {
+          "name": "onReply",
+          "type": "(id: string) => void",
+          "optional": true,
+          "description": "Reply to a comment: shows Reply under it."
         }
       ]
     },
@@ -334,7 +410,7 @@
     {
       "name": "RailAction",
       "kind": "component",
-      "description": "A rail action: an outlined button, or a link out.",
+      "description": "A rail action: an outlined 28px button, or a link out; \"brand\" is the one to press, \"aimy\" is AiMY's (its mark).",
       "props": [
         {
           "name": "icon",
@@ -354,8 +430,137 @@
           "description": "Called when it is pressed."
         },
         {
+          "name": "tone",
+          "type": "\"aimy\" | \"brand\"",
+          "optional": true,
+          "description": "Which tone it says the moment in: none for plain, or the tones it lists."
+        },
+        {
           "name": "children",
           "type": "ReactNode",
+          "description": "What it holds."
+        }
+      ]
+    },
+    {
+      "name": "RailActions",
+      "kind": "component",
+      "description": "The rail's actions, one under the other.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "What it holds."
+        }
+      ]
+    },
+    {
+      "name": "RailProps",
+      "kind": "component",
+      "description": "\"What it is\": the status with why it is so, then a property per row, each opening its choices.",
+      "props": [
+        {
+          "name": "status",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "What it holds."
+        }
+      ]
+    },
+    {
+      "name": "RailProp",
+      "kind": "component",
+      "description": "A property: its name, its value and a chevron; why it is so on a line under it (the status).",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Its name, shown and said by screen readers."
+        },
+        {
+          "name": "value",
+          "type": "ReactNode",
+          "description": "The current value, when the app holds it (controlled)."
+        },
+        {
+          "name": "why",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called when it is pressed."
+        }
+      ]
+    },
+    {
+      "name": "RailTags",
+      "kind": "component",
+      "description": "A property of words you add and remove: tags, services. Empty, the field sits beside the name.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Its name, shown and said by screen readers."
+        },
+        {
+          "name": "tags",
+          "type": "string[]"
+        },
+        {
+          "name": "onRemove",
+          "type": "(tag: string) => void",
+          "optional": true
+        },
+        {
+          "name": "onAdd",
+          "type": "(tag: string) => void",
+          "optional": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": "An example of what to type. Never a label."
+        }
+      ]
+    },
+    {
+      "name": "RailLinks",
+      "kind": "component",
+      "description": "\"What it connects to\": what it disagrees with, relates to, answers, replaces; each opens, each can be unlinked.",
+      "props": [
+        {
+          "name": "groups",
+          "type": "{ phrase: string; links: RailLink[]; }[]"
+        }
+      ]
+    },
+    {
+      "name": "RailFacts",
+      "kind": "component",
+      "description": "\"Where it came from\": the lead fact and how long ago, then the history, a line in the error ink when it went wrong.",
+      "props": [
+        {
+          "name": "lead",
+          "type": "{ text: string; ago?: string | undefined; }"
+        },
+        {
+          "name": "lines",
+          "type": "{ text: string; tone?: \"err\" | undefined; }[]",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
           "description": "What it holds."
         }
       ]
@@ -415,7 +620,12 @@
     {
       "name": "DocComment",
       "from": "document",
-      "definition": "type DocComment = { id: string; author: string; time: string; text: string; problem?: boolean; done?: boolean }"
+      "definition": "type DocComment = {\n  id: string\n  author: string\n  time: string\n  text: string\n  /** The words of the document it is about, quoted over it. */\n  quote?: string\n  problem?: boolean\n  done?: boolean\n  replies?: DocComment[]\n}"
+    },
+    {
+      "name": "RailLink",
+      "from": "document",
+      "definition": "type RailLink = { id: string; label: string; by: string; onOpen?: () => void; onUnlink?: () => void }"
     }
   ],
   "examples": [

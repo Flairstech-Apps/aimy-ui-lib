@@ -12,8 +12,11 @@ import {
   FileText,
   Flag,
   Link2,
-  PanelRightClose,
-  PanelRightOpen,
+  Link2Off,
+  Columns2,
+  Eye,
+  EyeOff,
+  Scale,
   RefreshCw,
   Send,
   Upload,
@@ -22,6 +25,7 @@ import {
 import * as Primitive from "@/lib/popover-primitive"
 import { useState } from "react"
 import { AimyMark } from "@/components/aimy-mark"
+import { Avatar } from "@/components/avatar"
 import { Button } from "@/components/button"
 import { Input } from "@/components/input"
 import { Textarea } from "@/components/textarea"
@@ -76,7 +80,7 @@ export function DocPage({ back, end, rail, className, children }: DocPageProps) 
                 aria-expanded={open}
                 onClick={() => setOpen((o) => !o)}
               >
-                {open ? <PanelRightClose aria-hidden="true" /> : <PanelRightOpen aria-hidden="true" />}
+                {open ? <Eye aria-hidden="true" /> : <EyeOff aria-hidden="true" />}
               </button>
             ) : null}
           </span>
@@ -142,6 +146,59 @@ export function SaveState({ state, savedAt, onSave, onDiscard, publish }: SaveSt
   )
 }
 
+/** An action in the bar's right pill: Share, Comments (with how many are open), Turn it down, Approve and publish. */
+export function DocBarAction({
+  label,
+  icon,
+  count,
+  countLabel,
+  iconOnly,
+  tone,
+  onClick,
+}: {
+  label: string
+  icon?: React.ReactNode
+  /** A count beside the icon: open comments. */
+  count?: number
+  /** What the count means, read aloud: "1 open". */
+  countLabel?: string
+  /** Only the icon shows; the label is still its name. */
+  iconOnly?: boolean
+  tone?: "brand"
+  onClick?: () => void
+}) {
+  return (
+    <button
+      type="button"
+      className={cn("doc-bar-act", iconOnly && "is-icon", tone && `is-${tone}`)}
+      title={iconOnly ? label : undefined}
+      onClick={onClick}
+    >
+      {icon}
+      <span className={iconOnly ? "sr-only" : undefined}>{label}</span>
+      {count != null ? (
+        <span className="doc-bar-n" aria-label={countLabel}>
+          {count}
+        </span>
+      ) : null}
+    </button>
+  )
+}
+
+/** The record under the body: facts the document applies to, a name and a value per row. */
+export function DocRecord({ rows }: { rows: { label: string; value: React.ReactNode }[] }) {
+  return (
+    <section className="dv-record" aria-label="Record">
+      {rows.map((r) => (
+        <div key={r.label} className="rec-row">
+          <span className="rec-lead">{r.label}</span>
+          <span className="rec-val">{r.value}</span>
+        </div>
+      ))}
+    </section>
+  )
+}
+
 /** The notice, the byline and a note, over the title. */
 export function DocHead({
   notice,
@@ -175,6 +232,8 @@ const NOTICE = {
     say: "A newer document replaced it. Not used in answers.",
   },
   outdated: { cls: "is-outdated", Icon: RefreshCw, word: "Out of date.", say: "" },
+  /** An edit waiting for review: who changed what, then how to ask for a change. */
+  review: { cls: "is-review", Icon: Scale, word: "", say: "" },
 } as const
 
 /** What state the document is in, and the way out of it. Never a silent redirect. */
@@ -182,19 +241,37 @@ export function DocNotice({
   kind,
   children,
   link,
+  compare,
+  waiting,
 }: {
   kind: keyof typeof NOTICE
   /** The sentence after the word; each kind has its own by default ("out of date" needs one). */
   children?: React.ReactNode
   link?: { label: string; onClick: () => void }
+  /** The review notice's end: Compare, and how long it has waited. */
+  compare?: () => void
+  waiting?: string
 }) {
   const n = NOTICE[kind]
   return (
     <div className={cn("dv-notice", n.cls)} role="status">
       <n.Icon aria-hidden="true" />
       <span className="dv-notice-text">
-        <strong>{n.word}</strong> {children ?? n.say}
+        {n.word ? <strong>{n.word}</strong> : null}
+        {n.word ? " " : null}
+        {children ?? n.say}
       </span>
+      {compare || waiting ? (
+        <span className="rv-info-end">
+          {compare ? (
+            <button type="button" className="rv-compare" onClick={compare}>
+              <Columns2 aria-hidden="true" />
+              Compare
+            </button>
+          ) : null}
+          {waiting ? <span className="rv-wait">{waiting}</span> : null}
+        </span>
+      ) : null}
       {link ? (
         <button type="button" className="dv-notice-link" onClick={link.onClick}>
           {link.label}
@@ -227,7 +304,7 @@ const Ent = ({ onClick, children }: { onClick?: () => void; children: React.Reac
     <span>{children}</span>
   )
 
-/** Knowledge's byline: state, kind, owner, source, collection, versions. */
+/** Knowledge's byline, in the review's order: state, kind, owner, versions, source, collection. */
 export function DocByline({ status, type, owner, source, collection, versions }: DocBylineProps) {
   return (
     <p className="doc-byline">
@@ -247,6 +324,7 @@ export function DocByline({ status, type, owner, source, collection, versions }:
           <Ent onClick={owner.onClick}>Nobody owns it</Ent>
         )
       ) : null}
+      {versions}
       {source === "here" ? (
         <span>Written here</span>
       ) : source ? (
@@ -270,7 +348,6 @@ export function DocByline({ status, type, owner, source, collection, versions }:
           In <Ent onClick={collection.onClick}>{collection.name}</Ent>
         </span>
       ) : null}
-      {versions}
     </p>
   )
 }
@@ -425,17 +502,48 @@ export function DocStart({
 }
 
 /* ── Comments ─────────────────────────────────────────────────────────── */
-export type DocComment = { id: string; author: string; time: string; text: string; problem?: boolean; done?: boolean }
+export type DocComment = {
+  id: string
+  author: string
+  time: string
+  text: string
+  /** The words of the document it is about, quoted over it. */
+  quote?: string
+  problem?: boolean
+  done?: boolean
+  replies?: DocComment[]
+}
+
+/** A comment's words, with each @mention in the link ink. */
+function CommentText({ text }: { text: string }) {
+  const parts = text.split(/(@[A-Z][\w.]*(?: [A-Z][\w.]*)?)/)
+  return (
+    <div className="comment-text">
+      {parts.map((p, i) =>
+        p.startsWith("@") ? (
+          <span key={i} className="cm-at">
+            {p}
+          </span>
+        ) : (
+          p
+        )
+      )}
+    </div>
+  )
+}
 
 /** The comments under the document; a reported problem is marked and can be resolved. */
 export function DocComments({
   comments,
   onAdd,
   onResolve,
+  onReply,
 }: {
   comments: DocComment[]
   onAdd: (text: string) => void
   onResolve?: (id: string) => void
+  /** Reply to a comment: shows Reply under it. */
+  onReply?: (id: string) => void
 }) {
   const [draft, setDraft] = useState("")
   const send = () => {
@@ -453,22 +561,47 @@ export function DocComments({
         <ul className="doc-comment-list">
           {comments.map((c) => (
             <li key={c.id} className={cn("comment", c.problem && "is-problem", c.done && "is-done")}>
-              {c.problem ? (
-                <span className="comment-flag">
-                  {c.done ? <Check aria-hidden="true" /> : <Flag aria-hidden="true" />}
-                  {c.done ? "Resolved" : "Reported a problem"}
+              <Avatar name={c.author} size="xs" />
+              <div className="comment-body">
+                {c.problem ? (
+                  <span className="comment-flag">
+                    {c.done ? <Check aria-hidden="true" /> : <Flag aria-hidden="true" />}
+                    {c.done ? "Resolved" : "Reported a problem"}
+                  </span>
+                ) : null}
+                <span className="comment-head">
+                  <span className="comment-author">{c.author}</span>
+                  <span className="comment-time">{c.time}</span>
                 </span>
-              ) : null}
-              <span className="comment-head">
-                <span className="comment-author">{c.author}</span>
-                <span className="comment-time">{c.time}</span>
-              </span>
-              <p className="comment-text">{c.text}</p>
-              {c.problem && !c.done && onResolve ? (
-                <button type="button" className="comment-resolve" onClick={() => onResolve(c.id)}>
-                  Mark it resolved
-                </button>
-              ) : null}
+                {c.quote ? <blockquote className="cm-quote">“{c.quote}”</blockquote> : null}
+                <CommentText text={c.text} />
+                {c.replies?.map((r) => (
+                  <div key={r.id} className="cm-reply">
+                    <Avatar name={r.author} size="xs" />
+                    <div className="comment-body">
+                      <span className="comment-head">
+                        <span className="comment-author">{r.author}</span>
+                        <span className="comment-time">{r.time}</span>
+                      </span>
+                      <CommentText text={r.text} />
+                    </div>
+                  </div>
+                ))}
+                {(onReply || onResolve) && !c.done ? (
+                  <div className="cm-acts">
+                    {onReply ? (
+                      <button type="button" className="cm-act" onClick={() => onReply(c.id)}>
+                        Reply
+                      </button>
+                    ) : null}
+                    {onResolve ? (
+                      <button type="button" className="cm-act" onClick={() => onResolve(c.id)}>
+                        Resolve
+                      </button>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
             </li>
           ))}
         </ul>
@@ -484,7 +617,7 @@ export function DocComments({
       >
         <Input
           aria-label="Add a comment"
-          placeholder="Add a comment…"
+          placeholder="Add a comment, or @ someone"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
         />
@@ -539,28 +672,180 @@ export function RailBlock({
   )
 }
 
-/** A rail action: an outlined button, or a link out. */
+/** A rail action: an outlined 28px button, or a link out; "brand" is the one to press, "aimy" is AiMY's (its mark). */
 export function RailAction({
   icon,
   href,
   onClick,
+  tone,
   children,
 }: {
   icon?: React.ReactNode
   href?: string
   onClick?: () => void
+  tone?: "brand" | "aimy"
   children: React.ReactNode
 }) {
+  const mark = tone === "aimy" ? <AimyMark title="" className="rail-act-mark" /> : icon
+  const cls = cn("rail-act-btn", tone && `is-${tone}`)
   return href ? (
-    <a className="rail-act-btn" href={href} target="_blank" rel="noreferrer" onClick={onClick}>
-      {icon}
+    <a className={cls} href={href} target="_blank" rel="noreferrer" onClick={onClick}>
+      {mark}
       {children}
     </a>
   ) : (
-    <button type="button" className="rail-act-btn" onClick={onClick}>
-      {icon}
+    <button type="button" className={cls} onClick={onClick}>
+      {mark}
       {children}
     </button>
+  )
+}
+
+/** The rail's actions, one under the other. */
+export function RailActions({ children }: { children: React.ReactNode }) {
+  return <div className="rail-act">{children}</div>
+}
+
+/** "What it is": the status with why it is so, then a property per row, each opening its choices. */
+export function RailProps({ status, children }: { status?: React.ReactNode; children?: React.ReactNode }) {
+  return (
+    <div className="props">
+      {status ? <div className="prop-status">{status}</div> : null}
+      {children ? <div className="prop-rows">{children}</div> : null}
+    </div>
+  )
+}
+
+/** A property: its name, its value and a chevron; why it is so on a line under it (the status). */
+export function RailProp({
+  label,
+  value,
+  why,
+  onClick,
+}: {
+  label: string
+  value: React.ReactNode
+  why?: React.ReactNode
+  onClick?: () => void
+}) {
+  return (
+    <>
+      <button type="button" className="prop-btn" onClick={onClick}>
+        <span className="prop-lead">{label}</span>
+        <span className="prop-value">{value}</span>
+        <ChevronDown aria-hidden="true" className="prop-chev" />
+      </button>
+      {why ? <span className="prop-why">{why}</span> : null}
+    </>
+  )
+}
+
+/** A property of words you add and remove: tags, services. Empty, the field sits beside the name. */
+export function RailTags({
+  label,
+  tags,
+  onRemove,
+  onAdd,
+  placeholder = "add…",
+}: {
+  label: string
+  tags: string[]
+  onRemove?: (tag: string) => void
+  onAdd?: (tag: string) => void
+  placeholder?: string
+}) {
+  const [draft, setDraft] = useState("")
+  return (
+    <div className="prop-row">
+      <span className="prop-lead">{label}</span>
+      <div className={cn("tag-input", !tags.length && "is-empty")}>
+        {tags.map((t) => (
+          <span key={t} className="tag-token">
+            {t}
+            {onRemove ? (
+              <button type="button" aria-label={`Remove ${t}`} onClick={() => onRemove(t)}>
+                ×
+              </button>
+            ) : null}
+          </span>
+        ))}
+        {onAdd ? (
+          <input
+            value={draft}
+            aria-label={`Add to ${label.toLowerCase()}`}
+            placeholder={placeholder}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if ((e.key === "Enter" || e.key === ",") && draft.trim()) {
+                e.preventDefault()
+                onAdd(draft.trim())
+                setDraft("")
+              }
+            }}
+          />
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+export type RailLink = { id: string; label: string; by: string; onOpen?: () => void; onUnlink?: () => void }
+
+/** "What it connects to": what it disagrees with, relates to, answers, replaces; each opens, each can be unlinked. */
+export function RailLinks({ groups }: { groups: { phrase: string; links: RailLink[] }[] }) {
+  return (
+    <>
+      {groups.map((g) => (
+        <div key={g.phrase} className="rail-conn">
+          <span className="rail-conn-phrase">{g.phrase}</span>
+          {g.links.map((l) => (
+            <div key={l.id} className="rail-conn-row">
+              <button type="button" className="rail-conn-item" onClick={l.onOpen}>
+                <span className="rail-conn-label">{l.label}</span>
+                <span className="rail-conn-by">{l.by}</span>
+              </button>
+              {l.onUnlink ? (
+                <button
+                  type="button"
+                  className="rail-conn-drop"
+                  aria-label={`Unlink ${l.label}`}
+                  title="Unlink"
+                  onClick={l.onUnlink}
+                >
+                  <Link2Off aria-hidden="true" />
+                </button>
+              ) : null}
+            </div>
+          ))}
+        </div>
+      ))}
+    </>
+  )
+}
+
+/** "Where it came from": the lead fact and how long ago, then the history, a line in the error ink when it went wrong. */
+export function RailFacts({
+  lead,
+  lines,
+  children,
+}: {
+  lead: { text: string; ago?: string }
+  lines?: { text: string; tone?: "err" }[]
+  children?: React.ReactNode
+}) {
+  return (
+    <div className="rail-facts">
+      <p className="rail-lead-fact">
+        {lead.text}
+        {lead.ago ? <span className="rail-lead-ago">{lead.ago}</span> : null}
+      </p>
+      {lines?.map((l) => (
+        <p key={l.text} className={cn(l.tone === "err" && "is-overdue")}>
+          {l.text}
+        </p>
+      ))}
+      {children}
+    </div>
   )
 }
 
