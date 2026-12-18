@@ -2,7 +2,6 @@
 
 import { Inbox, Settings } from "lucide-react"
 import { useState } from "react"
-import { AimyMark } from "@/components/aimy-mark"
 import { AppShell, Page, PageHead } from "@/components/app-shell"
 import { BriefLink, DayBrief } from "@/components/brief"
 import { Button } from "@/components/button"
@@ -13,12 +12,13 @@ import { NotificationCenter, type NotificationItem } from "@/components/notifica
 import { Rail, RailDoor, RailDoors, RailLink } from "@/components/rail"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { toast, Toaster } from "@/components/toast"
-import { Topnav, UserMenu } from "@/components/topnav"
+import { NavCardAccount, NavCardHead } from "@/components/nav-card"
 import { AimyCanvas, useConversation } from "./conversation"
 
-// A new AiMY product on Next.js starts here, already in the AiMY shell: the bar with the
-// products, the bell and the account; the rail of standing facts (a drawer
-// below 1040px); the page with its head and a briefing; the float bar that
+// A new AiMY product on Next.js starts here, already in the AiMY shell: no top
+// bar (the refresh); the rail with its head card (the product switcher, the
+// theme, the bell), its standing facts, and its foot card (Console, the fold,
+// the account), a drawer below 1040px; the page with its head and a briefing; the float bar that
 // opens the AiMY Canvas; toast with undo. Rename PRODUCT, then replace the
 // page's content with your own. Add components with `pnpm aimy:add @aimy/<name>`.
 const PRODUCT = "AiMY New"
@@ -45,30 +45,33 @@ export function App() {
   return (
     <>
       <AppShell
-        topnav={
-          <Topnav
-            logo={<AimyMark variant="lockup" title={PRODUCT} className="h-7" />}
-            products={PRODUCTS}
-            actions={
-              <>
-                <ThemeToggle />
-                <NotificationCenter
-                  items={items}
-                  onMarkAllRead={() => setItems((all) => all.map((i) => ({ ...i, read: true })))}
-                  onAsk={() => ask("What should I do first?")}
-                />
-                <UserMenu name={ME} role={PRODUCT}>
-                  <MenuLabel>Signed in</MenuLabel>
-                  <MenuItem onSelect={() => toast("Settings go here")}>Settings</MenuItem>
-                  <MenuSeparator />
-                  <MenuItem onSelect={() => toast("Signed out")}>Sign out</MenuItem>
-                </UserMenu>
-              </>
-            }
-          />
-        }
         rail={
           <Rail
+            head={
+              <NavCardHead
+                product={PRODUCT.replace(/^AiMY /, "")}
+                products={PRODUCTS}
+                actions={
+                  <>
+                    <ThemeToggle />
+                    <NotificationCenter
+                      items={items}
+                      onMarkAllRead={() => setItems((all) => all.map((i) => ({ ...i, read: true })))}
+                      onAsk={() => ask("What should I do first?")}
+                    />
+                  </>
+                }
+              />
+            }
+            foldKey="aimy-rail-mini"
+            account={
+              <NavCardAccount name={ME} role={PRODUCT}>
+                <MenuLabel>Signed in</MenuLabel>
+                <MenuItem onSelect={() => toast("Settings go here")}>Settings</MenuItem>
+                <MenuSeparator />
+                <MenuItem onSelect={() => toast("Signed out")}>Sign out</MenuItem>
+              </NavCardAccount>
+            }
             foot={
               <RailLink icon={<Settings aria-hidden="true" />} onClick={() => toast("The console goes here")}>
                 Console
@@ -136,12 +139,7 @@ export function App() {
       {/* aimy-allow physical-side: the safe-area insets are physical sides (a notch is on the left or right whatever the language) */}
       <div className="pointer-events-none fixed right-[calc(1.25rem+var(--safe-right,0px))] bottom-[calc(0.875rem+var(--safe-bottom,0px))] left-[calc(1.25rem+var(--safe-left,0px))] z-(--z-float) flex justify-center">
         <div className="pointer-events-auto w-full max-w-[47.5rem]">
-          <Composer
-            onSubmit={ask}
-            generating={conversation.busy}
-            onStop={conversation.stop}
-            placeholder="Ask AiMY"
-          />
+          <Composer onSubmit={ask} generating={conversation.busy} onStop={conversation.stop} placeholder="Ask AiMY" />
         </div>
       </div>
       <AimyCanvas

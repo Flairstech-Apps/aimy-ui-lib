@@ -23,7 +23,7 @@
     }
   ],
   "examples": [
-    "<AppShell topnav={…} ambient={false}>…</AppShell>",
+    "<AppShell rail={…} ambient={false}>…</AppShell>",
     "<body>\n  <AmbientBackground />\n  <div className=\"relative\">…</div>\n</body>"
   ],
   "do": [

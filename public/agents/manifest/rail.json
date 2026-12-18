@@ -206,6 +206,7 @@
   "dependsOn": [
     "theme",
     "utils",
-    "app-shell"
+    "app-shell",
+    "nav-card"
   ]
 }

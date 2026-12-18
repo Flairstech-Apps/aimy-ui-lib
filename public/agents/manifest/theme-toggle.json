@@ -22,7 +22,7 @@
     }
   ],
   "examples": [
-    "<AppShell\n  topnav={<Topnav logo={<AimyMark variant=\"lockup\" />} products={products}\n    actions={<><ThemeToggle /><NotificationCenter items={items} /><UserMenu name=\"Engy Hassan\" role=\"Account executive\">…</UserMenu></>} />}\n  rail={<Rail foot={<RailLink icon={<Settings />} href=\"/console\">Console</RailLink>}>…</Rail>}>\n  <Page><PageHead title=\"Today\" stamp=\"Read 09:12\" /></Page>\n</AppShell>"
+    "<AppShell\n  rail={<Rail\n    head={<NavCardHead product=\"Sales\" products={products} actions={<><ThemeToggle /><NotificationCenter items={items} /></>} />}\n    foldKey=\"aimy-rail-mini\"\n    account={<NavCardAccount name=\"Engy Hassan\" role=\"Account executive\">…</NavCardAccount>}\n    foot={<RailLink icon={<LayoutGrid />} href=\"/console\">Console</RailLink>}>…</Rail>}>\n  <Page><PageHead title=\"Today\" stamp=\"Read 09:12\" /></Page>\n</AppShell>"
   ],
   "do": [],
   "dont": [],

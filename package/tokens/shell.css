@@ -225,10 +225,10 @@
   .app-rail {
     position: absolute; z-index: 700; top: 0; bottom: 0; inset-inline-start: 0;
     width: min(var(--rail-w), calc(100cqw - 3.5rem));
-    background: var(--panel-bg);
-    border-inline-end: 0.0625rem solid var(--glass-border);
-    box-shadow: var(--shadow-xl);
-    -webkit-backdrop-filter: blur(1.125rem); backdrop-filter: blur(1.125rem);
+    padding-top: 72px;
+    background: var(--card-bg); /* the review's drawer: the card ground, no blur */
+    border-inline-end: 0.0625rem solid var(--card-border);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
     transform: translateX(-100%); visibility: hidden;
   }
   .app-rail.is-open { transform: none; visibility: visible; }
@@ -290,6 +290,25 @@
 .rail-fold:hover { background: color-mix(in srgb, var(--ink-primary) 6%, transparent); color: var(--ink-primary); }
 .rail-fold:focus-visible { outline: 2px solid var(--text-link); outline-offset: -2px; }
 .b-door-icon { display: none; }
+/* Narrow (the review at 1024 and on a phone): the head is a 48px card at the page's top left, 12px down, with the
+   drawer's button; the page starts 16px under it. Open, it runs across the drawer's top and shows every action. */
+.rail-float {
+  position: absolute; z-index: 710; top: 12px; inset-inline-start: 2rem; display: flex; align-items: center; gap: 2px;
+  height: 48px; padding: 4px 6px 4px 4px; border: 1px solid var(--card-border); border-radius: var(--r-2xl); background: var(--card-bg);
+}
+.rail-float.is-open { inset-inline-start: 12px; width: min(18.5rem, calc(100% - 24px)); }
+.rail-float .navc-head { flex: 1; min-width: 0; height: auto; padding: 0; }
+.rail-float .navc-prod { margin: 0; }
+.rail-float:not(.is-open) :is(.navc-act[data-small-hide], [data-slot="theme-toggle"]) { display: none; } /* the theme waits in the drawer, as in the review */
+.rail-float-toggle {
+  display: grid; place-items: center; flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: var(--r-action);
+  background: none; color: var(--ink-secondary); cursor: pointer;
+}
+.rail-float-toggle svg { width: 16px; height: 16px; }
+.rail-float-toggle:hover { background: color-mix(in srgb, var(--ink-primary) 6%, transparent); color: var(--ink-primary); }
+.rail-float-toggle:focus-visible { outline: 2px solid var(--text-link); outline-offset: -2px; }
+.app-shell:has(.rail-float) .page-scroll { padding-top: 76px; }
+@container shell (max-width: 720px) { .rail-float:not(.is-open) { inset-inline-start: 1rem; } }
 @container shell (max-width: 1040px) { .rail-fold { display: none; } }
 /* data-mini is only set while the rail is a column (Rail reads the shell's width), so these need no query. */
 .app-rail[data-mini] { width: 5.5rem; }

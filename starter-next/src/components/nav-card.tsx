@@ -4,6 +4,8 @@
 import { ChevronDown, ChevronRight, ChevronsUpDown, PanelLeftClose, PanelLeftOpen } from "lucide-react"
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import { AimyMark } from "@/components/aimy-mark"
+import { Avatar } from "@/components/avatar"
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/menu"
 import { cn } from "@/lib/utils"
 
 // The side nav as a floating card, the visual-identity refresh's Knowledge console nav (Nour's direction B, shell B;
@@ -280,29 +282,73 @@ export function NavCard({
   )
 }
 
-/** The top: AiMY's mark and the product, which opens the product switcher, and the actions at the right. */
+export type NavCardProduct = {
+  label: string
+  href?: string
+  icon?: React.ReactNode
+  current?: boolean
+  /** Not open to this person yet: shown, not pressable, with this short word beside it ("soon"). */
+  soon?: string
+  onSelect?: () => void
+}
+
+/** The top: AiMY's mark and the product, which opens the product switcher (products, as the top bar's menu did, or
+    onSwitch), and the actions at the right. */
 export function NavCardHead({
   product,
+  products,
   onSwitch,
   actions,
 }: {
   product: string
+  products?: NavCardProduct[]
   onSwitch?: () => void
   actions?: React.ReactNode
 }) {
+  const inner = (
+    <>
+      <AimyMark title="" className="navc-prod-mark" />
+      <span className="navc-prod-name">{product}</span>
+      <ChevronsUpDown aria-hidden="true" strokeWidth={2} className="navc-prod-ud" />
+    </>
+  )
   return (
     <div className="navc-head">
-      <button
-        type="button"
-        className="navc-prod"
-        onClick={onSwitch}
-        aria-label={`${product}, switch product`}
-        title={product}
-      >
-        <AimyMark title="" className="navc-prod-mark" />
-        <span className="navc-prod-name">{product}</span>
-        <ChevronsUpDown aria-hidden="true" strokeWidth={2} className="navc-prod-ud" />
-      </button>
+      {products?.length ? (
+        <Menu>
+          <MenuTrigger className="navc-prod" aria-label={`${product}, switch product`} title={product}>
+            {inner}
+          </MenuTrigger>
+          <MenuContent align="start">
+            {products.map((p) => (
+              <MenuItem
+                key={p.label}
+                aria-current={p.current ? "page" : undefined}
+                disabled={!!p.soon}
+                leading={p.icon}
+                description={p.soon}
+                onSelect={() => {
+                  if (p.current) return
+                  if (p.onSelect) p.onSelect()
+                  else if (p.href) window.location.assign(p.href)
+                }}
+              >
+                {p.label}
+              </MenuItem>
+            ))}
+          </MenuContent>
+        </Menu>
+      ) : (
+        <button
+          type="button"
+          className="navc-prod"
+          onClick={onSwitch}
+          aria-label={`${product}, switch product`}
+          title={product}
+        >
+          {inner}
+        </button>
+      )}
       {actions ? <div className="navc-acts">{actions}</div> : null}
     </div>
   )
@@ -314,14 +360,24 @@ export function NavCardAction({
   icon,
   dot,
   onClick,
+  hideInSmallCard,
 }: {
   label: string
   icon: React.ReactNode
   dot?: boolean
   onClick?: () => void
+  /** Left out of the small card a narrow screen shows while the drawer is shut (the theme, in the review). */
+  hideInSmallCard?: boolean
 }) {
   return (
-    <button type="button" className="navc-act" aria-label={label} title={label} onClick={onClick}>
+    <button
+      type="button"
+      className="navc-act"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      data-small-hide={hideInSmallCard || undefined}
+    >
       {icon}
       {dot ? <i className="navc-act-dot" aria-hidden="true" /> : null}
     </button>
@@ -359,28 +415,55 @@ export function NavCardBack({
   )
 }
 
-/** The account at the foot: the photo (or initials), the name and the role; it opens the account menu. */
+/** The account at the foot: the photo (or initials), the name and the role. With children (MenuItem rows: Settings,
+    Sign out) it opens the account menu above it, as UserMenu did in the top bar. */
 export function NavCardAccount({
   name,
   role,
   avatar,
+  src,
   onClick,
+  children,
 }: {
   name: string
   role?: string
-  avatar: React.ReactNode
+  /** Drawn in place of Avatar: initials or an <img>. */
+  avatar?: React.ReactNode
+  /** The person's photo, for Avatar. */
+  src?: string
   onClick?: () => void
+  children?: React.ReactNode
 }) {
-  return (
-    <button type="button" className="navc-account" onClick={onClick} title={name}>
-      <span className="navc-avatar" aria-hidden="true">
-        {avatar}
-      </span>
-      <span className="navc-who">
+  const inner = (
+    <>
+      {avatar != null ? (
+        <span className="navc-avatar" aria-hidden="true">
+          {avatar}
+        </span>
+      ) : (
+        <Avatar name={name} src={src} size="sm" />
+      )}
+      <span className="navc-who" aria-hidden={children ? true : undefined}>
         <span className="navc-who-name">{name}</span>
         {role ? <span className="navc-who-role">{role}</span> : null}
       </span>
       <ChevronDown aria-hidden="true" strokeWidth={2} className="navc-account-chev" />
+    </>
+  )
+  if (children)
+    return (
+      <Menu>
+        <MenuTrigger className="navc-account" aria-label={`Account: ${name}`} title={name}>
+          {inner}
+        </MenuTrigger>
+        <MenuContent side="top" align="start">
+          {children}
+        </MenuContent>
+      </Menu>
+    )
+  return (
+    <button type="button" className="navc-account" onClick={onClick} title={name}>
+      {inner}
     </button>
   )
 }

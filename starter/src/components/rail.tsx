@@ -1,5 +1,5 @@
 // From AiMY UI (@aimy/rail). To update: npx shadcn@latest add @aimy/rail --overwrite
-import { ChevronRight, Clock, PanelLeftClose, PanelLeftOpen } from "lucide-react"
+import { ChevronRight, Clock, PanelLeft, PanelLeftClose, PanelLeftOpen } from "lucide-react"
 import { useCallback, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react"
 import { useShell } from "@/components/app-shell"
 import { useNavPeek, useRememberedFlag } from "@/components/nav-card"
@@ -77,6 +77,24 @@ export function Rail({ label = "Briefing", foot, head, account, foldKey, classNa
   return (
     <>
       <div className={cn("rail-scrim", railOpen && "is-open")} aria-hidden="true" onClick={() => setRailOpen(false)} />
+      {/* No top bar (the refresh): below 1040px the head is a small card at the page's top left, with the button that
+          opens the rail as a drawer; open, it sits across the drawer's top. */}
+      {narrow && head ? (
+        <div className={cn("rail-float", railOpen && "is-open")} data-slot="rail-head">
+          <button
+            type="button"
+            className="rail-float-toggle"
+            aria-controls={railId}
+            aria-expanded={railOpen}
+            aria-label={railOpen ? "Close what is here" : "Open what is here"}
+            title={railOpen ? "Close" : "Open what is here"}
+            onClick={() => setRailOpen(!railOpen)}
+          >
+            <PanelLeft aria-hidden="true" strokeWidth={2} />
+          </button>
+          {head}
+        </div>
+      ) : null}
       <aside
         ref={ref}
         id={railId}
@@ -86,7 +104,7 @@ export function Rail({ label = "Briefing", foot, head, account, foldKey, classNa
         data-slot="rail"
         data-mini={mini || undefined}
       >
-        {head ? <div className="rail-head">{head}</div> : null}
+        {head && !narrow ? <div className="rail-head">{head}</div> : null}
         {children}
         {foldKey || account ? (
           <div className="rail-foot is-card">

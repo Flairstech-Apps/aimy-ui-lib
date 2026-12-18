@@ -36,7 +36,7 @@ export default function Page() {
           <p data-ai="p" className="max-w-[46rem] text-body text-ink-secondary">
             AppShell draws it for you, on by default. To leave the plain ground, turn it off:
           </p>
-          <CodeBlock>{`<AppShell topnav={…} ambient={false}>…</AppShell>`}</CodeBlock>
+          <CodeBlock>{`<AppShell rail={…} ambient={false}>…</AppShell>`}</CodeBlock>
           <p data-ai="p" className="max-w-[46rem] text-body text-ink-secondary">
             On a page without the shell, put it first in the body and give the app&apos;s root a position, so the app
             paints above the wash:

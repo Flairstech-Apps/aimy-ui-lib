@@ -10,7 +10,7 @@ export default function Page() {
     <>
       <PageHeader
         title="Top navigation"
-        lead="The bar across the top of every AiMY product: the mark, the products, and on the right the theme, the bell and the account."
+        lead="The bar that used to run across the top. Since the refresh no product draws it: its parts live in the rail's head and foot cards (App shell) or the nav card. It stays for apps that still need it."
       />
       <Section title="The bar at four widths">
         <TopnavDemo />

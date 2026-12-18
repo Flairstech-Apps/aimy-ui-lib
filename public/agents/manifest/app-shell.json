@@ -4,7 +4,7 @@
   "group": "Shell",
   "kind": "component",
   "description": "The frame every AiMY product sits in: topnav, rail, page. Knowledge's widths on the shell's own width (rail a drawer below 1040, products to a menu below 900); the rail width a setting, 320px by default. useShell gives the rail state. Page and PageHead are Knowledge's page and head. The products' ambient wash sits behind it all (AmbientBackground; ambient={false} leaves the plain ground). On a phone (viewport-fit=cover) the topnav clears the status bar, the shell a landscape notch, and the page leaves room above the home indicator.",
-  "lead": "The frame every AiMY product sits in: the bar, the rail, the page.",
+  "lead": "The frame every AiMY product sits in: the rail with its head and foot cards, and the page. There is no top bar.",
   "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/app-shell/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/app-shell.json",
   "exports": [
@@ -20,7 +20,9 @@
       "props": [
         {
           "name": "topnav",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Not used since the refresh: there is no top bar. The product, theme, bell and person live in the rail's head and foot cards (Rail head, account) or the nav card. Kept for apps that still draw one."
         },
         {
           "name": "nav",
@@ -113,7 +115,7 @@
     }
   ],
   "examples": [
-    "<AppShell\n  topnav={<Topnav logo={<AimyMark variant=\"lockup\" />} products={products}\n    actions={<><ThemeToggle /><NotificationCenter items={items} /><UserMenu name=\"Engy Hassan\" role=\"Account executive\">…</UserMenu></>} />}\n  rail={<Rail foot={<RailLink icon={<Settings />} href=\"/console\">Console</RailLink>}>…</Rail>}>\n  <Page><PageHead title=\"Today\" stamp=\"Read 09:12\" /></Page>\n</AppShell>"
+    "<AppShell\n  rail={<Rail\n    head={<NavCardHead product=\"Sales\" products={products} actions={<><ThemeToggle /><NotificationCenter items={items} /></>} />}\n    foldKey=\"aimy-rail-mini\"\n    account={<NavCardAccount name=\"Engy Hassan\" role=\"Account executive\">…</NavCardAccount>}\n    foot={<RailLink icon={<LayoutGrid />} href=\"/console\">Console</RailLink>}>…</Rail>}>\n  <Page><PageHead title=\"Today\" stamp=\"Read 09:12\" /></Page>\n</AppShell>"
   ],
   "do": [
     "Change a part's form as the shell narrows: a menu, a drawer, the face alone."

@@ -169,6 +169,19 @@
 .navc-act:hover { border-color: var(--card-border-hover); color: var(--ink-primary); }
 .navc-act svg { width: 16px; height: 16px; }
 .navc-act-dot { position: absolute; top: 6px; right: 6px; box-sizing: border-box; width: 6px; height: 6px; border-radius: 50%; background: var(--err); border: 1px solid var(--body-bg); }
+/* The library's own theme toggle and notification bell, placed in a card's head, take the head's form: 34px, quiet,
+   and the bell's count a 6px dot (no badges in the nav; the bell's name still says the count). */
+.navc-acts :is([data-slot="icon-button"], [data-slot="theme-toggle"], .aimy-bell) {
+  width: 34px; height: 34px; min-width: 0; padding: 0; border: 1px solid transparent !important; border-radius: var(--r-action);
+  background: none !important; box-shadow: none; color: var(--ink-secondary); /* !important: over the button's own utilities */
+}
+.navc-acts :is([data-slot="icon-button"], [data-slot="theme-toggle"], .aimy-bell):hover { border-color: var(--card-border-hover) !important; color: var(--ink-primary); }
+.navc-acts :is([data-slot="icon-button"], [data-slot="theme-toggle"], .aimy-bell) svg { width: 16px; height: 16px; }
+.navc-acts [data-slot="notification-bell"] .t-badge { top: 6px; inset-inline-end: 6px; pointer-events: none; }
+.navc-acts [data-slot="notification-bell"] .t-badge-dot {
+  box-sizing: border-box; width: 6px; min-width: 6px; height: 6px; padding: 0; border-width: 1px; border-color: var(--body-bg);
+  background: var(--err); font-size: 0; line-height: 0;
+}
 
 /* The list. */
 .navc-scroll {

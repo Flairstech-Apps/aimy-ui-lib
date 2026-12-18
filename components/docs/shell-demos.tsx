@@ -1,12 +1,14 @@
 "use client"
 
-import { Settings } from "lucide-react"
+import { LayoutGrid, Phone, Sun } from "lucide-react"
 import { useState } from "react"
 import { AimyMark } from "@/registry/aimy/brand/aimy-mark"
+import { useTheme } from "@/registry/aimy/hooks/use-theme"
 import { AppShell, Page, PageHead } from "@/registry/aimy/ui/app-shell"
 import { Brief, BriefHead, BriefLines, BriefLink } from "@/registry/aimy/ui/brief"
 import { Button } from "@/registry/aimy/ui/button"
 import { MenuItem, MenuLabel, MenuSeparator } from "@/registry/aimy/ui/menu"
+import { NavCardAccount, NavCardAction, NavCardHead } from "@/registry/aimy/ui/nav-card"
 import { NotificationCenter, type NotificationItem } from "@/registry/aimy/ui/notification-center"
 import { Rail, RailDoor, RailDoorMiss, RailDoors, RailLink } from "@/registry/aimy/ui/rail"
 import { Segmented } from "@/registry/aimy/ui/segmented"
@@ -71,11 +73,48 @@ const PRODUCTS = [
   { label: "Talent", soon: "soon" },
 ]
 
-export function ShellRail() {
+/** The head's actions, as in the review's Sales: the call, the theme (left out of the small card) and the bell. */
+export function ShellActions() {
+  const [items, setItems] = useState(ITEMS)
+  const { theme, toggle } = useTheme()
+  return (
+    <>
+      <NavCardAction label="Call a number" icon={<Phone />} onClick={go("the dialler")} />
+      <NavCardAction
+        label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+        icon={<Sun />}
+        onClick={toggle}
+        hideInSmallCard
+      />
+      <NotificationCenter
+        items={items}
+        onMarkAllRead={() => setItems((all) => all.map((i) => ({ ...i, read: true })))}
+        onAsk={go("AiMY, asked what to do first")}
+      />
+    </>
+  )
+}
+
+/** The person at the rail's foot, with the account menu the top bar's UserMenu had. */
+export function ShellAccount() {
+  return (
+    <NavCardAccount name="Engy Hassan" role="Account executive">
+      <MenuLabel>Signed in as engy@flairstech.com</MenuLabel>
+      <MenuItem onSelect={go("settings")}>Settings</MenuItem>
+      <MenuSeparator />
+      <MenuItem onSelect={go("the sign-out")}>Sign out</MenuItem>
+    </NavCardAccount>
+  )
+}
+
+export function ShellRail({ foldKey = "aimy-docs-shell-rail" }: { foldKey?: string }) {
   return (
     <Rail
+      head={<NavCardHead product="Sales" onSwitch={go("the products")} actions={<ShellActions />} />}
+      foldKey={foldKey}
+      account={<ShellAccount />}
       foot={
-        <RailLink icon={<Settings aria-hidden="true" />} onClick={go("the console")}>
+        <RailLink icon={<LayoutGrid aria-hidden="true" />} onClick={go("the console")}>
           Console
         </RailLink>
       }
@@ -92,15 +131,7 @@ export function ShellRail() {
         />
       </Brief>
       <RailDoors>
-        <RailDoor
-          cap="Diary"
-          clock
-          fig="10:30"
-          who="Dana Whitfield"
-          kind="Demo"
-          go="Open"
-          onClick={go("the diary")}
-        />
+        <RailDoor cap="Diary" clock fig="10:30" who="Dana Whitfield" kind="Demo" go="Open" onClick={go("the diary")} />
         <RailDoor
           cap="Financials"
           fig="€182k"
@@ -135,16 +166,7 @@ export function AppShellDemo() {
         className="overflow-hidden rounded-xl border border-edge"
         style={{ width: w, maxWidth: "100%", ["--shell-h" as string]: "40rem" }}
       >
-        <AppShell
-          topnav={
-            <Topnav
-              logo={<AimyMark variant="lockup" title="AiMY Sales" className="h-7" />}
-              products={PRODUCTS}
-              actions={<ShellBar />}
-            />
-          }
-          rail={<ShellRail />}
-        >
+        <AppShell rail={<ShellRail />}>
           <Page>
             <PageHead
               title="Today"

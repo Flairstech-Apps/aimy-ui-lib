@@ -8,19 +8,27 @@ export const metadata: Metadata = { title: "App shell" }
 export default function Page() {
   return (
     <>
-      <PageHeader title="App shell" lead="The frame every AiMY product sits in: the bar, the rail, the page." />
+      <PageHeader
+        title="App shell"
+        lead="The frame every AiMY product sits in: the rail with its head and foot cards, and the page. There is no top bar."
+      />
       <Section title="Sales in the shell, at four widths">
         <AppShellDemo />
       </Section>
       <Install
-        name="app-shell topnav rail notification-center"
-        exports="AppShell, useShell, Page, PageHead, Topnav, UserMenu, Rail, RailLink"
+        name="app-shell rail nav-card notification-center"
+        exports="AppShell, useShell, Page, PageHead, Rail, RailLink, NavCardHead, NavCardAccount"
       />
       <Section title="Use it">
         <CodeBlock>
-          {
-            '<AppShell\n  topnav={<Topnav logo={<AimyMark variant="lockup" />} products={products}\n    actions={<><ThemeToggle /><NotificationCenter items={items} /><UserMenu name="Engy Hassan" role="Account executive">…</UserMenu></>} />}\n  rail={<Rail foot={<RailLink icon={<Settings />} href="/console">Console</RailLink>}>…</Rail>}>\n  <Page><PageHead title="Today" stamp="Read 09:12" /></Page>\n</AppShell>'
-          }
+          {`<AppShell
+  rail={<Rail
+    head={<NavCardHead product="Sales" products={products} actions={<><ThemeToggle /><NotificationCenter items={items} /></>} />}
+    foldKey="aimy-rail-mini"
+    account={<NavCardAccount name="Engy Hassan" role="Account executive">…</NavCardAccount>}
+    foot={<RailLink icon={<LayoutGrid />} href="/console">Console</RailLink>}>…</Rail>}>
+  <Page><PageHead title="Today" stamp="Read 09:12" /></Page>
+</AppShell>`}
         </CodeBlock>
       </Section>
       <Section title="Rules">
@@ -33,26 +41,23 @@ export default function Page() {
       </Section>
       <Source>
         <p>
-          Your calls on 28 Oct: Knowledge&apos;s widths, Knowledge&apos;s markup with Sales&apos; values where they
-          differ, and the rail&apos;s width a setting, 320px by default (Sales&apos;) so the doors fit. The bar is
-          Knowledge&apos;s (<code>.app-topnav</code>, knowledge.css 1985-2470): 60px, a hairline under it, the mark on
-          the left, the products in a pill strip centred by two equal flanks (a <code>nav</code>, as Knowledge marks
-          it), and on the right the theme, the bell and the account pill. The current product is in the accent&apos;s
-          text ink and a step bolder. A product not open to you yet is shown and says so. The ladder, on the
-          shell&apos;s own width so it can be shown here: below 1120 the account drops its name; below 1040 the rail
-          becomes Knowledge&apos;s drawer (fixed under the bar, glass, a scrim behind it, in on --t-slow and out on
-          --t-medium) and a toggle for it joins the bar; below 900 the strip leaves the bar for a chevron menu beside
-          the mark; below 355 the bar tightens. Opening the drawer moves focus into it; Escape, the scrim or the toggle
-          closes it and focus returns to the toggle. The rail is Sales&apos; column (<code>.app-rail</code>, sales.css
-          4390-4459) with its gutter always kept, so nothing reflows when it grows a scrollbar, and Sales&apos; Console
-          row at its foot. The page is Knowledge&apos;s: 1.5rem by 2rem padding, a 72.5rem measure, and a head with the
-          title, its stamp and controls on the right. Behind it all is the products&apos; ambient wash (AmbientBackground, on its own page under
-          Background), on by default; <code>ambient={"{false}"}</code> leaves the plain ground.
+          The visual-identity refresh (Nour, 18 Dec: &quot;top nav is removed everywhere now, our new direction is the
+          default&quot;), measured from the review build&apos;s Sales. No top bar: the rail opens with a head card
+          (AiMY&apos;s mark, the product switcher, the call, the theme and the bell: NavCardHead) and ends with a foot
+          card (Console, the fold button and the person with the account menu: NavCardAccount). Folding makes the rail
+          88px, remembered. Below 1040px of the shell the rail is a drawer: the head is a small 48px card at the
+          page&apos;s top left, 12px down, with the button that opens the drawer (the theme waits in the drawer); the
+          page starts 16px under it. Open, the card runs across the drawer&apos;s top. Opening moves focus in; Escape,
+          the scrim or the button closes it. A product with many pages puts the nav card (NavCard, or SideNav
+          variant=&quot;qa&quot;) in the <code>nav</code> slot instead. The page is Knowledge&apos;s: 1.5rem by 2rem
+          padding, a 72.5rem measure. Behind it all is the ambient wash (AmbientBackground), on by default;{" "}
+          <code>ambient={"{false}"}</code> leaves the plain ground. Topnav stays for apps that still draw a bar; pass it
+          as <code>topnav</code>.
         </p>
       </Source>
       <A11y
         items={[
-          "The products are a named nav with the current one marked aria-current; the rail toggle has aria-expanded and aria-controls; the rail is a named region that takes focus as a drawer; the page has one h1.",
+          "The product switcher is a menu button with the current product marked; the drawer button has aria-expanded and aria-controls; the rail is a named region that takes focus as a drawer; the fold button says what it does; the page has one h1.",
         ]}
       />
     </>

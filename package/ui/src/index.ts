@@ -340,6 +340,7 @@ export {
   NavCardBack,
   NavCardHead,
   type NavCardItem,
+  type NavCardProduct,
   type NavCardSection,
 } from "../../../registry/aimy/ui/nav-card"
 export {

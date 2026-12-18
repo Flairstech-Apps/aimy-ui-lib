@@ -10,7 +10,7 @@ import { DatePicker } from "@/components/date-picker"
 import { type BellPing } from "@/components/notification-bell"
 import { NotificationCenter, type NotificationItem } from "@/components/notification-center"
 import { AppShell, Page, PageHead } from "@/components/app-shell"
-import { Topnav, UserMenu } from "@/components/topnav"
+import { NavCardAccount, NavCardHead } from "@/components/nav-card"
 import { Rail, RailDoor, RailDoors, RailLink } from "@/components/rail"
 import { MenuItem, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuSeparator } from "@/components/menu"
 import { Pager } from "@/components/pager"
@@ -167,42 +167,45 @@ export function App() {
   return (
     <>
       <AppShell
-        topnav={
-          <Topnav
-            logo={<AimyMark variant="lockup" title="AiMY Sales" className="h-7" />}
-            products={PRODUCTS}
-            actions={
-              <>
-                <ThemeToggle />
-                <NotificationCenter
-                  items={notes}
-                  ping={ping}
-                  onMarkAllRead={() => setNotes((n) => n.map((x) => ({ ...x, read: true })))}
-                  onAsk={() => openCanvas(["My contacts", "134 contacts"], "What should I do first today?")}
-                />
-                <UserMenu name={who} role={PEOPLE.find((p) => p.name === who)?.role}>
-                  <MenuLabel>View as</MenuLabel>
-                  <MenuRadioGroup value={who} onValueChange={setWho}>
-                    {PEOPLE.map((p) => (
-                      <MenuRadioItem
-                        key={p.name}
-                        value={p.name}
-                        description={p.role}
-                        leading={<Avatar name={p.name} size="xs" />}
-                      >
-                        {p.name}
-                      </MenuRadioItem>
-                    ))}
-                  </MenuRadioGroup>
-                  <MenuSeparator />
-                  <MenuItem onSelect={() => toast("Signed out")}>Sign out</MenuItem>
-                </UserMenu>
-              </>
-            }
-          />
-        }
         rail={
           <Rail
+            head={
+              <NavCardHead
+                product="Sales"
+                products={PRODUCTS}
+                actions={
+                  <>
+                    <ThemeToggle />
+                    <NotificationCenter
+                      items={notes}
+                      ping={ping}
+                      onMarkAllRead={() => setNotes((n) => n.map((x) => ({ ...x, read: true })))}
+                      onAsk={() => openCanvas(["My contacts", "134 contacts"], "What should I do first today?")}
+                    />
+                  </>
+                }
+              />
+            }
+            foldKey="aimy-demo-rail-mini"
+            account={
+              <NavCardAccount name={who} role={PEOPLE.find((p) => p.name === who)?.role}>
+                <MenuLabel>View as</MenuLabel>
+                <MenuRadioGroup value={who} onValueChange={setWho}>
+                  {PEOPLE.map((p) => (
+                    <MenuRadioItem
+                      key={p.name}
+                      value={p.name}
+                      description={p.role}
+                      leading={<Avatar name={p.name} size="xs" />}
+                    >
+                      {p.name}
+                    </MenuRadioItem>
+                  ))}
+                </MenuRadioGroup>
+                <MenuSeparator />
+                <MenuItem onSelect={() => toast("Signed out")}>Sign out</MenuItem>
+              </NavCardAccount>
+            }
             foot={
               <RailLink icon={<Settings aria-hidden="true" />} onClick={() => toast("Opens the console")}>
                 Console

@@ -25,7 +25,8 @@ export function useShell() {
 }
 
 type AppShellProps = {
-  topnav: React.ReactNode
+  /** Not used since the refresh: there is no top bar. The product, theme, bell and person live in the rail's head and foot cards (Rail head, account) or the nav card. Kept for apps that still draw one. */
+  topnav?: React.ReactNode
   /** QA's left navigation (SideNav variant="qa"), before the rail, for many pages and nested flows. It brings its own collapse and drawer. Sales' tabs, the default SideNav, go in the rail instead. */
   nav?: React.ReactNode
   rail?: React.ReactNode
