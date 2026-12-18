@@ -243,6 +243,7 @@ const LIBRARY: NavGroup[] = [
     label: "AI: memory",
     items: [
       { href: "/components/brief/", label: "Brief" },
+      { href: "/components/brief-greeting/", label: "Brief greeting" },
       { href: "/components/memory/", label: "Memory" },
       { href: "/components/aimy-note/", label: "AiMY note" },
       { href: "/components/briefing/", label: "Briefing" },

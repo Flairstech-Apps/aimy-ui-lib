@@ -223,7 +223,7 @@ Find the part in its family's file, read only the one you need (`../aimy-ui/refe
 - AI: conversation (14): `components-ai-conversation.md`
 - AI: trust (7): `components-ai-trust.md`
 - AI: actions (23): `components-ai-actions.md`
-- AI: memory (8): `components-ai-memory.md`
+- AI: memory (9): `components-ai-memory.md`
 - AI: voice (5): `components-ai-voice.md`
 - AI: standards (2): `components-ai-standards.md`
 - Also in the registry (18): `components-also-in-the-registry.md`

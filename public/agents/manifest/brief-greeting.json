@@ -1,0 +1,91 @@
+{
+  "name": "brief-greeting",
+  "title": "Brief greeting",
+  "group": "AI: memory",
+  "kind": "component",
+  "description": "The head of a home brief: a date line over the greeting, with AiMY's orb beside them as the Listen to brief button (ListenOrb), which reads the brief aloud and becomes Stop listening; its label shows on hover, focus and while reading. The brief and its actions go inside. Under 760px of room the orb moves under the brief at 56px with its label beside it.",
+  "lead": "The head of a home brief: the day and the greeting, with AiMY's orb beside them. Press the orb to hear the brief.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/brief-greeting/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/brief-greeting.json",
+  "exports": [
+    {
+      "name": "BriefGreeting",
+      "kind": "component",
+      "description": "The head of a home brief, shared by both products (the visual-identity refresh; aimy-refresh-review/REFRESH-LOG.md 1.15 and 1.16): a date line (a calendar, then the day and time, in the secondary ink) over the greeting (\"Good morning, Engy.\"), and AiMY's orb beside them, centred on both lines. The …",
+      "props": [
+        {
+          "name": "date",
+          "type": "ReactNode"
+        },
+        {
+          "name": "greeting",
+          "type": "ReactNode"
+        },
+        {
+          "name": "read",
+          "type": "string",
+          "optional": true,
+          "description": "The words the orb reads aloud. Without them there is no orb."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The brief and its actions."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Extra classes for its outer element."
+        }
+      ]
+    },
+    {
+      "name": "ListenOrb",
+      "kind": "component",
+      "description": "AiMY's orb as the button that reads a brief aloud with the browser's own voice.",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": "What it reads aloud."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Its name, shown and said by screen readers."
+        },
+        {
+          "name": "stopLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Extra classes for its outer element."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "<BriefGreeting date=\"Friday 18 December · 9:12\" greeting=\"Good morning, Engy.\" read={briefText}>\n  <BriefLines lines={lines} />\n  <BriefActions>…</BriefActions>\n</BriefGreeting>"
+  ],
+  "do": [
+    "Greet only on the home brief.",
+    "Give the orb the brief's own words to read."
+  ],
+  "dont": [
+    "Greet at the top of a document's side panel; there it is an ordinary AiMY insight.",
+    "Leave the orb as decoration with nothing to say: without read there is no orb."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils",
+    "orb"
+  ]
+}

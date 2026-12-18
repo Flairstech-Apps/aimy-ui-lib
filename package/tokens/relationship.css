@@ -344,3 +344,50 @@
 
 /* Right to left: shares grow from the right, where the row starts. */
 .agg-bar:dir(rtl), .use-pop-m i:dir(rtl) { transform-origin: right; }
+
+/* ── BriefGreeting and ListenOrb (the refresh, REFRESH-LOG 1.15 and 1.16) ──
+   The date line and the greeting with the orb beside them, centred on both lines (a -20px margin keeps the 104px orb
+   from making the block taller); the brief under them in the secondary ink. Under 760px of room the orb goes under
+   the brief at 56px with its label beside it, always shown. */
+.brief-greet { container-type: inline-size; }
+.brief-greet-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "text orb" "body body";
+  column-gap: 24px; align-items: center;
+}
+.brief-greet-text { grid-area: text; min-width: 0; }
+.brief-greet-date {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 6px;
+  font-size: 13px; line-height: 18px; color: var(--ink-secondary);
+}
+.brief-greet-date svg { width: 15px; height: 15px; flex: none; }
+.brief-greet-hello {
+  margin: 0; font-size: 38px; line-height: 1.12; font-weight: var(--fw-bold); letter-spacing: var(--ls-tighter);
+  color: var(--ink-primary); text-wrap: balance;
+}
+.brief-greet-body { grid-area: body; min-width: 0; margin-top: 16px; font-size: 16px; line-height: 1.5; color: var(--ink-secondary); }
+.brief-greet-body b, .brief-greet-body strong { color: var(--ink-primary); }
+.brief-greet > .brief-greet-grid > .listen-orb { grid-area: orb; }
+
+.listen-orb {
+  position: relative; display: grid; place-items: center; width: 104px; height: 104px; margin: -20px 0;
+  padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-primary); cursor: pointer;
+}
+.listen-orb-canvas { position: absolute; inset: 0; }
+.listen-orb-label {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
+  border-radius: var(--r-action); background: var(--glass-bg); font-size: 12px; line-height: 16px; font-weight: var(--fw-semibold);
+  white-space: nowrap; opacity: 0; transition: opacity 150ms var(--ease-out);
+}
+.listen-orb-label svg { width: 13px; height: 13px; flex: none; }
+.listen-orb:hover .listen-orb-label, .listen-orb:focus-visible .listen-orb-label, .listen-orb[data-on] .listen-orb-label { opacity: 1; }
+.listen-orb:focus-visible { outline: 2px solid var(--text-link); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .listen-orb-label { transition: none; } }
+@container (max-width: 760px) {
+  .brief-greet-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "body" "orb"; }
+  .brief-greet-hello { font-size: 30px; }
+  .brief-greet > .brief-greet-grid > .listen-orb {
+    justify-self: start; width: auto; height: 56px; margin: 16px 0 0; grid-template-columns: 56px auto; column-gap: 10px;
+  }
+  .listen-orb-canvas { position: relative; width: 56px; height: 56px; }
+  .listen-orb-label { opacity: 1; background: none; padding: 0; font-size: 13px; }
+}

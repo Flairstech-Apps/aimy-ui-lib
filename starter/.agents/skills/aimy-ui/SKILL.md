@@ -114,7 +114,7 @@ Which component (one file per family; with the AiMY UI MCP server, `search_compo
 - AI: conversation (14) → `reference/components-ai-conversation.md`
 - AI: trust (7) → `reference/components-ai-trust.md`
 - AI: actions (23) → `reference/components-ai-actions.md`
-- AI: memory (8) → `reference/components-ai-memory.md`
+- AI: memory (9) → `reference/components-ai-memory.md`
 - AI: voice (5) → `reference/components-ai-voice.md`
 - AI: standards (2) → `reference/components-ai-standards.md`
 - Also in the registry (18) → `reference/components-also-in-the-registry.md`

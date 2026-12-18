@@ -1,8 +1,9 @@
 # AiMY UI: AI: memory
 
-> 8 pages. Each link is the page as Markdown; drop .md for the page with live previews.
+> 9 pages. Each link is the page as Markdown; drop .md for the page with live previews.
 
 - [Brief](https://aimy-ui-lib.aimy.flairstech.com/components/brief.md): What AiMY has to say at the top of a page, from parts: Brief (wash, accent or plain ground), BriefHead (Sales' large Today title, or the small AiMY label with a work state), BriefLines with BriefLink numbers, BriefFigure (one large figure and its sentence), BriefDeck, BriefActions, BriefStarts (ways to start with counts and reasons), BriefNext (Knowledge's 'Worth asking'). Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/brief.json`
+- [Brief greeting](https://aimy-ui-lib.aimy.flairstech.com/components/brief-greeting.md): The head of a home brief: a date line over the greeting, with AiMY's orb beside them as the Listen to brief button (ListenOrb), which reads the brief aloud and becomes Stop listening; its label shows on hover, focus and while reading. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/brief-greeting.json`
 - [Memory](https://aimy-ui-lib.aimy.flairstech.com/components/memory.md)
 - [AiMY note](https://aimy-ui-lib.aimy.flairstech.com/components/aimy-note.md): A sentence from AiMY on a record or card with where it came from (Sales' .b-aimy): the mark, one useful sentence, the source line, one optional control. Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/aimy-note.json`
 - [Briefing](https://aimy-ui-lib.aimy.flairstech.com/components/briefing.md): A briefing item's Acknowledge, and Dismiss with one-click reasons in place, each with Undo (doctrine §5.9; design system spec). Install: `npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/briefing.json`

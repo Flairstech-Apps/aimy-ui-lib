@@ -99,6 +99,7 @@ export type {
   Rating,
 } from "../../../registry/aimy/lib/ai-types"
 export { Orb } from "../../../registry/aimy/ui/orb"
+export { BriefGreeting, ListenOrb } from "../../../registry/aimy/ui/brief-greeting"
 export { VoiceStage } from "../../../registry/aimy/ui/voice-stage"
 export {
   NoteTaker,

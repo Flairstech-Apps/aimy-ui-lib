@@ -1663,6 +1663,23 @@
       ]
     },
     {
+      "name": "brief-greeting",
+      "type": "registry:component",
+      "title": "BriefGreeting",
+      "description": "The head of a home brief: a date line over the greeting, with AiMY's orb beside them as the Listen to brief button (ListenOrb), which reads the brief aloud and becomes Stop listening; its label shows on hover, focus and while reading. The brief and its actions go inside. Under 760px of room the orb moves under the brief at 56px with its label beside it.",
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils",
+        "@aimy/orb"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/brief-greeting.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "insight-mark",
       "type": "registry:component",
       "title": "InsightMark",

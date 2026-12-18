@@ -2727,6 +2727,22 @@
     ]
   },
   {
+    "name": "brief-greeting",
+    "title": "Brief greeting",
+    "group": "AI: memory",
+    "kind": "component",
+    "description": "The head of a home brief: a date line over the greeting, with AiMY's orb beside them as the Listen to brief button (ListenOrb), which reads the brief aloud and becomes Stop listening; its label shows on hover, focus and while reading. The brief and its actions go inside. Under 760px of room the orb moves under the brief at 56px with its label beside it.",
+    "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/brief-greeting/",
+    "words": [
+      "BriefGreeting",
+      "ListenOrb"
+    ],
+    "use": [
+      "Greet only on the home brief.",
+      "Give the orb the brief's own words to read."
+    ]
+  },
+  {
     "name": "aimy-note",
     "title": "AiMY note",
     "group": "AI: memory",

@@ -111,7 +111,7 @@ Which component (one file per family; with the AiMY UI MCP server, `search_compo
 - AI: conversation (14) → `.agents/skills/aimy-ui/reference/components-ai-conversation.md`
 - AI: trust (7) → `.agents/skills/aimy-ui/reference/components-ai-trust.md`
 - AI: actions (23) → `.agents/skills/aimy-ui/reference/components-ai-actions.md`
-- AI: memory (8) → `.agents/skills/aimy-ui/reference/components-ai-memory.md`
+- AI: memory (9) → `.agents/skills/aimy-ui/reference/components-ai-memory.md`
 - AI: voice (5) → `.agents/skills/aimy-ui/reference/components-ai-voice.md`
 - AI: standards (2) → `.agents/skills/aimy-ui/reference/components-ai-standards.md`
 - Also in the registry (18) → `.agents/skills/aimy-ui/reference/components-also-in-the-registry.md`
