@@ -1,23 +1,32 @@
 // From AiMY UI (@aimy/doc-editor). To update: npx shadcn@latest add @aimy/doc-editor --overwrite
 import {
+  AlignLeft,
   ArrowDown,
   ArrowUp,
   Code,
   Copy,
+  FilePenLine,
+  FoldVertical,
   GripVertical,
   Heading1,
   Heading2,
   Heading3,
+  Link,
   List,
   ListOrdered,
+  ListPlus,
+  ListTree,
   MessageSquare,
   Minus,
+  PenLine,
   Pilcrow,
   Plus,
   Quote,
   Redo2,
+  Search,
   Trash2,
   Type,
+  UnfoldVertical,
   Undo2,
 } from "lucide-react"
 import * as Primitive from "@/lib/popover-primitive"
@@ -158,17 +167,50 @@ const rove = (e: React.KeyboardEvent<HTMLElement>, keys: [string, string] = ["Ar
 /** Pressing a tool must not take the selection away from the words. */
 const keep = (e: React.MouseEvent) => e.preventDefault()
 
+/** What an AiMY action does, as its own Lucide icon (the refresh, REFRESH-LOG 1.27: no repeated sparkle). */
+function aiIcon(label: string) {
+  const l = label.toLowerCase()
+  const I = l.startsWith("rewrite")
+    ? PenLine
+    : l.startsWith("shorten")
+      ? FoldVertical
+      : l.startsWith("expand")
+        ? UnfoldVertical
+        : l.startsWith("fill the gaps") || l.startsWith("add the missing")
+          ? ListPlus
+          : l.startsWith("write a first draft")
+            ? FilePenLine
+            : l.startsWith("draft from")
+              ? Link
+              : l.startsWith("outline")
+                ? ListTree
+                : l.startsWith("find a source")
+                  ? Search
+                  : AlignLeft
+  return <I aria-hidden="true" className="ai-menu-ico" />
+}
+
 type SelectionMenuProps = {
   active?: Active
   onFormat: (f: Format) => void
-  /** What AiMY can do with the selected words; the first is the primary. */
+  /** What AiMY can do with the selected words, each with its own icon. */
   actions?: string[]
   onAction?: (label: string) => void
+  /** Comment on the selected words: Comment beside B, I and U. */
+  onComment?: () => void
   className?: string
   style?: React.CSSProperties
 }
 
-export function SelectionMenu({ active = {}, onFormat, actions = [], onAction, className, style }: SelectionMenuProps) {
+export function SelectionMenu({
+  active = {},
+  onFormat,
+  actions = [],
+  onAction,
+  onComment,
+  className,
+  style,
+}: SelectionMenuProps) {
   const fmt = (f: Format, label: string, glyph: React.ReactNode) => (
     <button
       type="button"
@@ -182,6 +224,7 @@ export function SelectionMenu({ active = {}, onFormat, actions = [], onAction, c
       {glyph}
     </button>
   )
+  // One form (the refresh): B, I, U and Comment in a row, a hairline, then AiMY's actions, one per line.
   return (
     <div
       className={cn("ai-menu", className)}
@@ -194,19 +237,18 @@ export function SelectionMenu({ active = {}, onFormat, actions = [], onAction, c
       {fmt("bold", "Bold", <b>B</b>)}
       {fmt("italic", "Italic", <i>I</i>)}
       {fmt("underline", "Underline", <u>U</u>)}
-      {actions.map((a, i) => (
-        <span key={a} className="contents">
-          <span className="sep" aria-hidden="true" />
-          <button
-            type="button"
-            className={cn(i === 0 && "ai-menu-primary")}
-            onMouseDown={keep}
-            onClick={() => onAction?.(a)}
-          >
-            {i === 0 ? <AimyMark title="" className="h-3.5 w-3" /> : null}
-            {a}
-          </button>
-        </span>
+      {onComment ? (
+        <button type="button" className="ai-menu-cm" onMouseDown={keep} onClick={onComment}>
+          <Quote aria-hidden="true" />
+          Comment
+        </button>
+      ) : null}
+      {actions.length ? <span className="sep" aria-hidden="true" /> : null}
+      {actions.map((a) => (
+        <button key={a} type="button" className="ai-menu-act" onMouseDown={keep} onClick={() => onAction?.(a)}>
+          {aiIcon(a)}
+          {a}
+        </button>
       ))}
     </div>
   )
@@ -407,21 +449,20 @@ export function AiMenu({
           onCloseAutoFocus={(e) => e.preventDefault()}
         >
           <div className="ai-menu is-static is-entering" role="menu" aria-label="AiMY" onKeyDown={rove}>
-            {items.map((a, i) => (
-              <span key={a} className="contents">
-                {i ? <span className="sep" aria-hidden="true" /> : null}
-                <button
-                  type="button"
-                  role="menuitem"
-                  className={cn(i === 0 && "ai-menu-primary")}
-                  onClick={() => {
-                    setOpen(false)
-                    onPick(a)
-                  }}
-                >
-                  {a}
-                </button>
-              </span>
+            {items.map((a) => (
+              <button
+                key={a}
+                type="button"
+                role="menuitem"
+                className="ai-menu-act"
+                onClick={() => {
+                  setOpen(false)
+                  onPick(a)
+                }}
+              >
+                {aiIcon(a)}
+                {a}
+              </button>
             ))}
           </div>
         </Primitive.Content>
@@ -467,6 +508,8 @@ type DocEditorProps = {
   /** What AiMY can do with selected words; the first is the primary. */
   selectionActions?: string[]
   onSelectionAction?: (label: string, text: string) => void
+  /** Comment on the selected words: Comment in the writing menu, with the words it quotes. */
+  onComment?: (quote: string) => void
   /** What AiMY can do with the whole document, under the toolbar's AiMY. */
   docActions?: string[]
   onDocAction?: (label: string) => void
@@ -637,6 +680,7 @@ export function DocEditor({
   onChange,
   selectionActions = ["Rewrite", "Shorten", "Find a source"],
   onSelectionAction,
+  onComment,
   docActions,
   onDocAction,
   readOnly,
@@ -1023,6 +1067,14 @@ export function DocEditor({
               onSelectionAction?.(a, sel.text)
               setSel(null)
             }}
+            onComment={
+              onComment
+                ? () => {
+                    onComment(sel.text)
+                    setSel(null)
+                  }
+                : undefined
+            }
           />
         </div>
       ) : null}

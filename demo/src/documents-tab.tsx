@@ -228,6 +228,9 @@ function DocumentView({ doc, onBack }: { doc: Doc; onBack: () => void }) {
           onChange={() => setDirty(true)}
           selectionActions={["Rewrite", "Shorten", "Find a source"]}
           onSelectionAction={(label, text) => propose(label, text)}
+          onComment={(quote) =>
+            setComments((c) => [...c, { id: String(Date.now()), author: "You", time: "Just now", text: "", quote }])
+          }
           docActions={["Rewrite for a first call", "Shorten", "Fill the gaps"]}
           onDocAction={(label) => propose(label)}
         />

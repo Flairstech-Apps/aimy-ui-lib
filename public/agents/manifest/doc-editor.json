@@ -34,6 +34,12 @@
           "optional": true
         },
         {
+          "name": "onComment",
+          "type": "(quote: string) => void",
+          "optional": true,
+          "description": "Comment on the selected words: Comment in the writing menu, with the words it quotes."
+        },
+        {
           "name": "docActions",
           "type": "string[]",
           "optional": true,
@@ -81,12 +87,18 @@
           "name": "actions",
           "type": "string[]",
           "optional": true,
-          "description": "What AiMY can do with the selected words; the first is the primary."
+          "description": "What AiMY can do with the selected words, each with its own icon."
         },
         {
           "name": "onAction",
           "type": "(label: string) => void",
           "optional": true
+        },
+        {
+          "name": "onComment",
+          "type": "() => void",
+          "optional": true,
+          "description": "Comment on the selected words: Comment beside B, I and U."
         },
         {
           "name": "className",
