@@ -38,7 +38,7 @@ export function SearchField({
       className={cn(
         "flex min-h-8 items-center gap-2 text-ink-quiet transition-[border-color] duration-(--t-fast) ease-out",
         variant === "box"
-          ? "rounded-lg border border-edge bg-card px-2.5 focus-within:border-brand"
+          ? "rounded-action border border-field-edge bg-card px-2.5 hover:border-control-edge-hover focus-within:border-brand"
           : "border-b border-edge-hover hover:border-ink-quiet focus-within:border-brand",
         current && variant === "line" && "border-brand",
         className

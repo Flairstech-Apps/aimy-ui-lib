@@ -6,9 +6,11 @@ import { cn } from "@/lib/utils"
 // The toolbar form (.toolbar .icon-btn) drops the box until hovered, and an
 // on state takes the accent tint. An icon alone needs a name, so `label` is
 // required: it becomes the accessible name and the tooltip.
+// The refresh (REFRESH-LOG 1.10 and 1.21): 8px corners, the control edge, and no violet, which is AiMY's: hover
+// turns the glyph to the primary ink; pressed is the selected look, a brand edge and ground with link-blue ink.
 const iconButtonVariants = cva(
   [
-    "inline-grid shrink-0 place-items-center rounded-md border",
+    "inline-grid shrink-0 place-items-center rounded-action border",
     "transition-[background-color,border-color,color,scale] duration-(--t-fast) ease-out",
     "active:not-disabled:scale-(--press-scale) active:not-disabled:duration-(--t-press)",
     "disabled:cursor-not-allowed disabled:opacity-[0.38]",
@@ -19,9 +21,9 @@ const iconButtonVariants = cva(
     variants: {
       variant: {
         default:
-          "border-edge bg-raised text-ink-secondary hover:not-disabled:border-edge-hover hover:not-disabled:text-accent-text",
+          "border-control-edge bg-raised text-ink-secondary hover:not-disabled:border-control-edge-hover hover:not-disabled:text-ink",
         toolbar:
-          "border-transparent bg-transparent text-ink-secondary hover:not-disabled:bg-card hover:not-disabled:text-ink aria-pressed:border-[color-mix(in_srgb,var(--accent)_35%,transparent)] aria-pressed:bg-accent-dim aria-pressed:text-ink-action",
+          "border-transparent bg-transparent text-ink-secondary hover:not-disabled:bg-[color-mix(in_srgb,var(--ink-primary)_6%,transparent)] hover:not-disabled:text-ink aria-pressed:border-[color-mix(in_srgb,var(--brand)_45%,transparent)] aria-pressed:bg-brand-dim aria-pressed:text-link",
       },
       size: {
         sm: "size-7 [&_svg]:size-3.5",

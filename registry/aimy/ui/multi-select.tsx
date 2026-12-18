@@ -57,8 +57,8 @@ export function MultiSelect({ options, value, defaultValue = [], onValueChange, 
           aria-invalid={field?.invalid || undefined}
           aria-describedby={field?.describedBy}
           className={cn(
-            "t-input group/multi inline-flex min-h-8 max-w-full items-center justify-between gap-1.5 rounded-pill bg-transparent py-1 pe-2 ps-3 text-xs font-semibold",
-            "shadow-[inset_0_0_0_1px_var(--card-border-hover)] transition-[background-color,box-shadow,color] duration-(--t-fast) ease-out",
+            "t-input group/multi inline-flex min-h-8 max-w-full items-center justify-between gap-1.5 rounded-action bg-transparent py-1 pe-2 ps-3 text-xs font-semibold",
+            "shadow-[inset_0_0_0_1px_var(--field-border)] transition-[background-color,box-shadow,color] duration-(--t-fast) ease-out",
             "hover:not-disabled:bg-raised hover:not-disabled:text-ink data-[state=open]:text-ink data-[state=open]:shadow-[inset_0_0_0_1px_var(--brand)]",
             "aria-invalid:shadow-[inset_0_0_0_1px_var(--err)] disabled:cursor-not-allowed disabled:opacity-[0.38]",
             shown ? "text-ink-secondary" : "text-ink-placeholder",

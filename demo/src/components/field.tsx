@@ -120,13 +120,14 @@ export const controlStyles = {
     "disabled:cursor-not-allowed disabled:opacity-[0.38]",
   ],
   box: [
-    "rounded-md border border-edge bg-card px-3 py-1.5",
-    "hover:not-disabled:border-edge-hover",
+    // The field edge (the refresh, REFRESH-LOG 1.3): soft by default, firmer under prefers-contrast: more.
+    "rounded-action border border-field-edge bg-card px-3 py-1.5",
+    "hover:not-disabled:border-control-edge-hover",
     "focus-visible:border-transparent focus-visible:outline-offset-[-1px]",
     "aria-invalid:border-err",
   ],
   line: [
-    "rounded-none border-0 border-b border-edge-hover bg-transparent px-0 py-1.5",
+    "rounded-none border-0 border-b border-field-edge bg-transparent px-0 py-1.5",
     "focus-visible:border-brand focus-visible:outline-none",
     "aria-invalid:border-err",
   ],

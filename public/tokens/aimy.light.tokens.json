@@ -291,6 +291,45 @@
         "hex": "#f5f7fb"
       }
     },
+    "secondary-fill": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.098,
+          0.1294,
+          0.2157
+        ],
+        "alpha": 0.05,
+        "hex": "#192137"
+      }
+    },
+    "secondary-fill-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.098,
+          0.1294,
+          0.2157
+        ],
+        "alpha": 0.085,
+        "hex": "#192137"
+      }
+    },
+    "selected": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0627,
+          0.0941,
+          0.1569
+        ],
+        "alpha": 0.045,
+        "hex": "#101828"
+      }
+    },
     "hairline": {
       "$type": "color",
       "$value": {

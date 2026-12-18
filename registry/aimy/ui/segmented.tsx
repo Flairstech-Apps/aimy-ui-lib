@@ -132,18 +132,18 @@ export function Segmented({ options, value, defaultValue, onValueChange, label, 
         if (value === undefined) setInner(next)
         onValueChange?.(next)
       }}
-      className={cn("relative inline-flex w-fit items-center gap-0.5 rounded-pill p-[3px] shadow-[inset_0_0_0_1px_var(--card-border-hover)]", className)}
+      className={cn("relative inline-flex w-fit items-center gap-0.5 rounded-action p-0.5 shadow-[inset_0_0_0_1px_var(--control-border)]", className)}
     >
       <span
         ref={pill}
         aria-hidden="true"
-        className="t-tabs-pill rounded-pill bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] shadow-[inset_0_0_0_1px_var(--brand)]"
+        className="t-tabs-pill rounded-sm bg-selected"
       />
       {options.map((o) => (
         <RadioGroup.Item
           key={o.value}
           value={o.value}
-          className="t-tab min-h-7 rounded-pill px-3.5 text-xs font-semibold text-ink-secondary hover:text-ink data-[state=checked]:text-ink"
+          className="t-tab min-h-7 rounded-sm px-3.5 text-xs font-semibold text-ink-secondary hover:text-ink data-[state=checked]:text-ink"
         >
           {o.label}
         </RadioGroup.Item>

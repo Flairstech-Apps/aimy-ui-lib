@@ -40,6 +40,9 @@
   --color-on-status: var(--text-on-status);
   --color-on-brand: var(--on-brand);
   --color-badge: var(--badge-ground);
+  --color-secondary-fill: var(--secondary-bg);       /* the secondary action's ground (bg-secondary-fill) */
+  --color-secondary-fill-hover: var(--secondary-bg-hover);
+  --color-selected: var(--selected-bg);              /* a selected view tab, an "on" toggle (bg-selected) */
   --color-white-surface: var(--white-surface);       /* what reads as white: never pure white */
   --color-white-ink: var(--white-ink);
 

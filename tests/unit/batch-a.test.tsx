@@ -14,12 +14,12 @@ import { Tag } from "@/registry/aimy/ui/tag"
 import { a11yViolations } from "../a11y"
 
 describe("Button", () => {
-  it("is a type=button pill that defaults to ghost", () => {
+  it("is a type=button with 8px corners that defaults to secondary", () => {
     render(<Button>Send the follow-up</Button>)
     const b = screen.getByRole("button", { name: "Send the follow-up" })
     expect(b).toHaveAttribute("type", "button")
-    expect(b).toHaveAttribute("data-variant", "ghost")
-    expect(b).toHaveClass("rounded-pill")
+    expect(b).toHaveAttribute("data-variant", "secondary")
+    expect(b).toHaveClass("rounded-action", "bg-secondary-fill", "border-control-edge", "text-ink")
   })
 
   it("turns the AiMY mark white on brand", () => {
@@ -50,7 +50,7 @@ describe("Button", () => {
       </Button>
     )
     const a = screen.getByRole("link", { name: "View the call" })
-    expect(a).toHaveClass("rounded-pill")
+    expect(a).toHaveClass("rounded-action")
     expect(a).not.toHaveAttribute("type")
   })
 

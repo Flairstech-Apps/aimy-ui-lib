@@ -22,7 +22,7 @@
     {
       "name": "StatusDot",
       "kind": "component",
-      "description": ".status-dot and .status-pill. The dot carries real state only (online, busy, away, offline), and never alone: StatusPill always says the state in words beside it. No pulse: the doctrine forbids pulsing decorative dots.",
+      "description": ".status-dot and .status-pill. The dot carries real state only (online, busy, away, offline), and never alone: StatusPill always says the state in words beside it. No pulse: the doctrine forbids pulsing decorative dots. The refresh (REFRESH-LOG 1.12): a 7px dot and the words in the primary ink, as o…",
       "props": [
         {
           "name": "state",

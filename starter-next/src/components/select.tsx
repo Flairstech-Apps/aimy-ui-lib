@@ -79,16 +79,16 @@ export function Select({ placeholder = "Choose", label, className, children, age
         aria-invalid={field?.invalid || undefined}
         aria-describedby={field?.describedBy}
         className={cn(
-          "t-input group/select inline-flex min-h-8 max-w-full items-center justify-between gap-1.5 rounded-pill bg-transparent py-1 pe-2 ps-3 text-xs font-semibold text-ink-secondary",
-          "shadow-[inset_0_0_0_1px_var(--card-border-hover)] transition-[background-color,box-shadow,color] duration-(--t-fast) ease-out",
+          "t-input group/select inline-flex min-h-8 max-w-full items-center justify-between gap-1.5 rounded-action bg-transparent py-1 pe-2 ps-3 text-xs font-semibold text-ink-secondary",
+          "shadow-[inset_0_0_0_1px_var(--field-border)] transition-[background-color,box-shadow,color] duration-(--t-fast) ease-out",
           "hover:not-disabled:bg-raised hover:not-disabled:text-ink data-[state=open]:text-ink data-[state=open]:shadow-[inset_0_0_0_1px_var(--brand)]",
           "aria-invalid:shadow-[inset_0_0_0_1px_var(--err)] data-placeholder:text-ink-placeholder",
           "disabled:cursor-not-allowed disabled:opacity-[0.38]",
           // Inside a Field it sits beside text fields, so it takes their height (Nour, 1 Dec: B): the same
           // 1px border, 6px padding and 24px line as Input, which keeps them equal at any device pixel
-          // ratio. Still the pill, in its own type size.
+          // ratio. 8px corners, in its own type size.
           field &&
-            "min-h-0 border border-edge-hover py-1.5 leading-6 shadow-none data-[state=open]:border-brand data-[state=open]:shadow-none aria-invalid:border-err aria-invalid:shadow-none",
+            "min-h-0 border border-field-edge py-1.5 leading-6 shadow-none data-[state=open]:border-brand data-[state=open]:shadow-none aria-invalid:border-err aria-invalid:shadow-none",
           className
         )}
       >

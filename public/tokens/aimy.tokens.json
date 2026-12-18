@@ -665,6 +665,93 @@
         }
       }
     },
+    "secondary-fill": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.949,
+          0.9608,
+          1
+        ],
+        "alpha": 0.07,
+        "hex": "#f2f5ff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--secondary-bg",
+          "classes": [
+            "text-secondary-fill",
+            "bg-secondary-fill",
+            "border-secondary-fill"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "secondary-fill-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.949,
+          0.9608,
+          1
+        ],
+        "alpha": 0.11,
+        "hex": "#f2f5ff"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--secondary-bg-hover",
+          "classes": [
+            "text-secondary-fill-hover",
+            "bg-secondary-fill-hover",
+            "border-secondary-fill-hover"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
+    "selected": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2314,
+          0.4078,
+          0.9098
+        ],
+        "alpha": 0.12,
+        "hex": "#3b68e8"
+      },
+      "$extensions": {
+        "com.aimy": {
+          "cssVar": "--selected-bg",
+          "classes": [
+            "text-selected",
+            "bg-selected",
+            "border-selected"
+          ],
+          "for": [
+            "text",
+            "surface",
+            "border",
+            "icon"
+          ]
+        }
+      }
+    },
     "white-surface": {
       "$type": "color",
       "$value": {

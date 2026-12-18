@@ -4,14 +4,14 @@
   "group": "Components",
   "kind": "component",
   "description": "The AiMY button, a pill as both products draw it. Variants: brand (the one filled primary per surface, white words, the AiMY mark turns white), ghost (the quiet control: an edge, no fill; the default), accent (an action AiMY will take), ok, warn, err (tinted ground, readable ink), text (a quiet verb in the accent ink). Sizes sm 28, md 32, lg 40. loading shows a spinner and blocks clicks. Label every button with a verb; never Open or Learn more when the action has a name. Use asChild to style a router link.",
-  "lead": "A pill, as both products draw their buttons. One filled primary per surface; everything else is a quiet control with an edge. Every button is a verb.",
+  "lead": "8px corners: 8px is something you do, round is a place or AiMY. One filled primary per surface, first in its row; the action beside it is secondary. Every button is a verb.",
   "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/button/",
   "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/button.json",
   "exports": [
     {
       "name": "Button",
       "kind": "component",
-      "description": "AiMY buttons are pills, as both products draw them: - brand Sales .s-insight-lnk.primary and Knowledge .btn-brand: the one",
+      "description": "AiMY buttons have 8px corners: 8px is what you do, round is a place or AiMY (the visual-identity refresh, Nour 14 Dec; aimy-refresh-review/REFRESH-LOG.md 1.10). - brand Sales .s-insight-lnk.primary and Knowledge .btn-brand: the one filled primary per surface. Near-white",
       "props": [
         {
           "name": "size",
@@ -21,7 +21,7 @@
         },
         {
           "name": "variant",
-          "type": "\"accent\" | \"text\" | \"brand\" | \"ghost\" | \"ok\" | \"warn\" | \"err\" | null",
+          "type": "\"accent\" | \"text\" | \"brand\" | \"secondary\" | \"ghost\" | \"ok\" | \"warn\" | \"err\" | null",
           "optional": true,
           "description": "Which look, from the variants it lists."
         },
@@ -43,7 +43,7 @@
     {
       "name": "buttonVariants",
       "kind": "function",
-      "signature": "buttonVariants(props?: (ConfigVariants<{ variant: { brand: string; ghost: string; accent: string; ok: string; warn: string; err: string; text: string[]; }; size: { sm: string; md: string; lg: string; }; }> & ClassProp) | undefined): string"
+      "signature": "buttonVariants(props?: (ConfigVariants<{ variant: { brand: string; secondary: string; ghost: string; accent: string; ok: string; warn: string; err: string; text: string[]; }; size: { sm: string; md: string; lg: string; }; }> & ClassProp) | undefined): string"
     }
   ],
   "examples": [

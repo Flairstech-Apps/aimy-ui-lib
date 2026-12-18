@@ -21,7 +21,7 @@
         },
         {
           "name": "variant",
-          "type": "\"accent\" | \"text\" | \"brand\" | \"ghost\" | \"ok\" | \"warn\" | \"err\" | null",
+          "type": "\"accent\" | \"text\" | \"brand\" | \"secondary\" | \"ghost\" | \"ok\" | \"warn\" | \"err\" | null",
           "optional": true,
           "description": "Which look, from the variants it lists."
         },

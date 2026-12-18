@@ -163,7 +163,7 @@ describe("Select beside text fields", () => {
     )
     const inField = screen.getByRole("combobox", { name: "Pay period" })
     const alone = screen.getByRole("combobox", { name: "Owner" })
-    expect(inField).toHaveClass("border", "border-edge-hover", "py-1.5", "leading-6", "min-h-0", "rounded-pill")
+    expect(inField).toHaveClass("border", "border-field-edge", "py-1.5", "leading-6", "min-h-0", "rounded-action")
     expect(inField).not.toHaveClass("min-h-8")
     expect(alone).toHaveClass("min-h-8", "py-1")
     expect(alone).not.toHaveClass("border")

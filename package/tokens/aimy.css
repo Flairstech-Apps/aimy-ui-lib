@@ -238,6 +238,9 @@
   --control-border-hover: rgba(173,196,250,0.32);
   --hairline: rgba(173,196,250,0.06);
   --shadow-pop: 0 1px 2px rgba(0,0,0,0.12), 0 8px 24px -8px rgba(0,0,0,0.22), 0 24px 48px -16px rgba(0,0,0,0.22);
+  --secondary-bg: rgba(242,245,255,0.07);
+  --secondary-bg-hover: rgba(242,245,255,0.11);
+  --selected-bg: rgba(59,104,232,0.12);
   --r-action: var(--r-md);
   --r-menu: var(--r-xl);
   --r-surface: var(--r-2xl);
@@ -395,6 +398,9 @@
   --control-border-hover: rgba(37,55,92,0.32);
   --hairline: rgba(37,55,92,0.07);
   --shadow-pop: 0 1px 2px rgba(25,33,55,0.04), 0 8px 24px -10px rgba(25,33,55,0.10), 0 24px 48px -20px rgba(25,33,55,0.10);
+  --secondary-bg: rgba(25,33,55,0.05);
+  --secondary-bg-hover: rgba(25,33,55,0.085);
+  --selected-bg: rgba(16,24,40,0.045);
   --teal: var(--cyan);
   --teal-dim: var(--cyan-bg);
   --topbar-height: calc(3.75rem + var(--safe-top));

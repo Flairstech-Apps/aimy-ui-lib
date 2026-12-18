@@ -129,8 +129,8 @@ export function DatePicker(props: DatePickerProps) {
       <PopoverTrigger
         aria-label={`${label}: ${shown ?? placeholder}`}
         className={cn(
-          "group/date inline-flex min-h-8 items-center gap-1.5 rounded-pill py-1 pe-2 ps-3 text-xs font-semibold text-ink-secondary",
-          "shadow-[inset_0_0_0_1px_var(--card-border-hover)] transition-[background-color,box-shadow,color] duration-(--t-fast) ease-out",
+          "group/date inline-flex min-h-8 items-center gap-1.5 rounded-action py-1 pe-2 ps-3 text-xs font-semibold text-ink-secondary",
+          "shadow-[inset_0_0_0_1px_var(--field-border)] transition-[background-color,box-shadow,color] duration-(--t-fast) ease-out",
           "hover:bg-raised hover:text-ink data-[state=open]:text-ink data-[state=open]:shadow-[inset_0_0_0_1px_var(--brand)]",
           className
         )}

@@ -12,7 +12,7 @@ export default function ButtonPage() {
     <>
       <PageHeader
         title="Button"
-        lead="A pill, as both products draw their buttons. One filled primary per surface; everything else is a quiet control with an edge. Every button is a verb."
+        lead="8px corners: 8px is something you do, round is a place or AiMY. One filled primary per surface, first in its row; the action beside it is secondary. Every button is a verb."
       />
       <Section title="Variants">
         <ThemePair>
@@ -24,12 +24,16 @@ export default function ButtonPage() {
               </Button>
               <Button variant="brand">Send the follow-up</Button>
             </Row>
-            <Row label="ghost: the quiet control (default)">
+            <Row label="secondary: the action beside a primary (default)">
+              <Button variant="brand">Call Amelia</Button>
               <Button>
                 <Phone aria-hidden="true" />
-                Call back
+                Handover
               </Button>
               <Button>Snooze a week</Button>
+            </Row>
+            <Row label="ghost: the edge alone, for an action that sits further back">
+              <Button variant="ghost">Re-sync</Button>
             </Row>
             <Row label="accent: an action AiMY will take">
               <Button variant="accent">
@@ -92,7 +96,14 @@ export default function ButtonPage() {
         <p>
           brand is Sales&apos; <code>.s-insight-lnk.primary</code> and Knowledge&apos;s <code>.btn-brand</code>; ghost is
           Sales&apos; <code>.b-ghost</code>; accent is Sales&apos; <code>.b-ai</code>; ok, warn and err are Knowledge&apos;s
-          tinted <code>.btn-*</code>; text is Sales&apos; <code>.s-inline-btn</code>. Both products draw pills at 14px.
+          tinted <code>.btn-*</code>; text is Sales&apos; <code>.s-inline-btn</code>. Both products drew pills at 14px.
+        </p>
+        <p className="mt-3">
+          The visual-identity refresh (your choice, 14 to 17 Dec; <code>REFRESH-LOG.md</code> 1.10): every button has 8px
+          corners, the shape of an action. Secondary is new, the quiet action beside a primary and the default: an ink tint
+          that shows on the page, a card or a panel (7% dark, 5% light), the control edge and the primary ink, at the
+          primary&apos;s height. Ghost keeps the control edge alone. The text button takes the link blue, not violet, which
+          is AiMY&apos;s.
         </p>
         <p className="mt-3">
           Settled here, where they differed: height 32 (Sales 32, Knowledge 34), weight 500 for every variant (Knowledge

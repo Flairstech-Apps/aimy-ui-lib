@@ -291,6 +291,17 @@ export const PATCHES = [
       light.set("--shadow-lg", "var(--shadow-pop)")
       light.set("--shadow-xl", "0 1px 2px rgba(25,33,55,0.04), 0 16px 40px -14px rgba(25,33,55,0.12), 0 40px 80px -28px rgba(25,33,55,0.12)")
 
+      // The secondary action's ground (16 Dec): an ink tint that shows on any surface, the page, a card or a panel.
+      dark.set("--secondary-bg", "rgba(242,245,255,0.07)")
+      dark.set("--secondary-bg-hover", "rgba(242,245,255,0.11)")
+      light.set("--secondary-bg", "rgba(25,33,55,0.05)")
+      light.set("--secondary-bg-hover", "rgba(25,33,55,0.085)")
+
+      // The selected view tab and an "on" toggle (16 Dec): a 12% brand ground in dark; in light a 4.5% ink ground,
+      // which read cleaner than blue on the pale surfaces.
+      dark.set("--selected-bg", "rgba(59,104,232,0.12)")
+      light.set("--selected-bg", "rgba(16,24,40,0.045)")
+
       // Shapes mean something: 8px is what you do, 12px a menu or panel, 16px a big surface, round a place or AiMY.
       dark.set("--r-action", "var(--r-md)")
       dark.set("--r-menu", "var(--r-xl)")

@@ -26,9 +26,11 @@ export function Chip({ className, selected = false, onRemove, removeLabel, child
         "transition-[background-color,border-color,color,scale] duration-(--t-fast) ease-out",
         "active:scale-(--press-scale) active:duration-(--t-press) motion-reduce:transition-none motion-reduce:active:scale-100",
         "[&_svg]:size-3 [&_svg]:shrink-0",
+        // A filter chip stays a capsule (the refresh, REFRESH-LOG 1.21): the card edge on no fill in the secondary ink;
+        // selected is the brand's, a 45% brand edge, a 10% brand ground and link-blue words. Never violet, AiMY's.
         selected
-          ? "border-[color-mix(in_srgb,var(--accent)_30%,transparent)] bg-accent-dim text-accent-text"
-          : "border-w08 bg-w04 text-ink-secondary hover:bg-w07 hover:text-ink",
+          ? "border-[color-mix(in_srgb,var(--brand)_45%,transparent)] bg-brand-dim text-link"
+          : "border-edge bg-transparent text-ink-secondary hover:border-edge-hover hover:text-ink",
         // Beside its remove control it may shrink, so the × always stays on screen.
         // Room at the end for the remove control, which sits inside the pill.
         onRemove && "min-w-0 shrink pe-8",
@@ -53,7 +55,7 @@ export function Chip({ className, selected = false, onRemove, removeLabel, child
         aria-label={`Remove ${removeLabel ?? (typeof children === "string" ? children : "filter")}`}
         className={cn(
           "absolute end-1 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-pill transition-[background-color,color] duration-(--t-fast) ease-out hover:bg-w07",
-          selected ? "text-accent-text" : "text-ink-secondary hover:text-ink"
+          selected ? "text-link" : "text-ink-secondary hover:text-ink"
         )}
       >
         <X aria-hidden="true" strokeWidth={2} className="size-3" />
