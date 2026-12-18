@@ -269,7 +269,7 @@ export function DocByline({ status, type, owner, source, collection, versions }:
       ) : null}
       {collection ? (
         <span>
-          Filed in <Ent onClick={collection.onClick}>{collection.name}</Ent>
+          In <Ent onClick={collection.onClick}>{collection.name}</Ent>
         </span>
       ) : null}
       {versions}

@@ -324,3 +324,112 @@
 @media (prefers-reduced-motion: reduce) {
   .rail-block::details-content, .rail-block-chev, .doc-versions-btn > svg { transition: none; }
 }
+
+/* ── The Paper layout (the visual-identity refresh, REFRESH-LOG 1.25; Nour chose Paper on 15 Dec) ──
+   Measured from the review build's Knowledge document at 1536px. The document sits on a sheet (at most 1000px,
+   centred, 56px 72px 64px inside, the card ground and edge, 16px corners, the pop shadow), its top level with the
+   details beside it; with the details hidden the sheet widens to at most 1280px. Top to bottom: the title, the
+   details as one line, the note, the notices as soft callouts, the body, the comments. Nothing is capped to a
+   narrower measure inside the sheet. */
+.doc-canvas { padding: 0 8px 40px 16px; }
+.doc-paper {
+  display: flex; flex-direction: column; max-width: 1000px; margin-inline: auto; padding: 56px 72px 64px;
+  border: 1px solid var(--card-border); border-radius: var(--r-2xl); background: var(--card-bg); box-shadow: var(--shadow-pop);
+}
+.doc-page.rail-closed .doc-paper { max-width: 1280px; }
+.doc-paper > * { order: 6; }
+.doc-paper > .ver-preview { order: 0; }
+.doc-paper > .doc-head { display: contents; }
+.doc-paper .doc-title {
+  order: 1; margin: 0 0 20px; padding: 0; border: 0; font-size: 40px; line-height: 1.15; font-weight: 700;
+  letter-spacing: -0.02em; color: var(--ink-primary);
+}
+.doc-paper .doc-title[contenteditable]:is(:hover, :focus) { border-color: transparent; background: transparent; }
+/* The details: one wrapping line, baseline-aligned, no separators, no dotted underlines; what can be pressed takes
+   the primary ink and underlines on hover. */
+.doc-paper .doc-byline {
+  order: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin: 0 0 16px;
+  font-size: 14px; color: var(--ink-secondary);
+}
+.doc-paper .doc-byline > * { display: inline-flex; align-items: baseline; gap: 6px; margin: 0; line-height: 20px; }
+.doc-paper .doc-byline svg { align-self: center; }
+.doc-paper .doc-byline :is(.doc-by-ent, .doc-by-vd) { border-bottom: 0; }
+.doc-paper .doc-byline :is(.doc-by-ent, .doc-versions-btn):hover { color: var(--ink-primary); }
+.doc-paper .doc-byline :is(.doc-by-ent:hover, .doc-versions-btn:hover .doc-by-vd) {
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-secondary);
+}
+.doc-paper .doc-byline .doc-versions-btn { display: inline-flex; align-items: baseline; gap: 6px; line-height: 20px; padding: 0 8px; margin-inline: -8px; }
+/* Its hover ground reaches 8px past the words, so the words keep the line's 24px gaps and its left edge when it wraps. */
+.doc-paper .doc-byline .doc-versions-btn > svg { align-self: center; }
+.doc-paper .doc-by-vn { margin-inline-start: 4px; font-size: 12px; line-height: 20px; font-weight: var(--fw-semibold); }
+.doc-paper .doc-note { order: 3; margin: 0 0 16px; font-size: 14px; color: var(--warn-text); }
+/* Notices: soft callouts, an ink tint with no edge; the state's word in its ink. */
+.doc-paper .dv-notice {
+  order: 5; align-items: flex-start; gap: 10px; margin: 0 0 8px; padding: 12px 16px; border: 0; border-radius: var(--r-action);
+  background: color-mix(in srgb, var(--ink-primary) 5%, transparent); color: var(--ink-secondary); font-size: 14px; line-height: 1.4;
+}
+[data-theme="light"] .doc-paper .dv-notice:not(:where([data-theme="light"] [data-theme="dark"] *)) { background: color-mix(in srgb, var(--ink-primary) 4%, transparent); }
+.doc-paper .doc-head > .dv-notice:last-of-type { margin-bottom: 20px; }
+.doc-paper .dv-notice > svg { flex: none; width: 16px; height: 16px; margin-top: 1.8px; }
+.doc-paper .dv-notice-text { color: var(--ink-secondary); }
+.doc-paper .dv-notice-text strong { color: var(--ink-primary); font-weight: 600; }
+.doc-paper .dv-notice:is(.is-expired, .is-outdated) > svg, .doc-paper .dv-notice:is(.is-expired, .is-outdated) .dv-notice-text strong { color: var(--err-text); }
+.doc-paper .dv-notice.is-superseded > svg { color: var(--text-link); }
+.doc-paper .dv-notice-link { color: var(--text-link); }
+/* The body: 16px at 1.7, headings 20px/600 with 32px above, paragraphs 14px apart, lists 22px in, items 6px apart. */
+.doc-paper > [data-slot="doc-editor"] { margin-top: 28px; }
+.doc-paper .doc-body { margin: 0; padding: 8px 0; border: 0; font-size: 16px; line-height: 1.7; }
+.doc-paper .doc-body > * { max-width: none; }
+.doc-paper .doc-body > :first-child { margin-top: 0; }
+.doc-paper .doc-body p { margin: 0 0 14px; }
+.doc-paper .doc-body :is(h2, h3) { margin: 32px 0 8px; font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; color: var(--ink-secondary); }
+.doc-paper .doc-body :is(ul, ol) { margin: 0 0 14px; padding-inline-start: 22px; }
+.doc-paper .doc-body li { margin: 0 0 6px; }
+.doc-paper .doc-body :is(b, strong) { font-weight: var(--fw-semibold); }
+.doc-paper > [data-slot="suggestion"] { max-width: none; margin-top: 24px; }
+.doc-paper .doc-comments { order: 8; margin-top: 48px; padding-top: 24px; }
+.doc-paper .doc-comments-head { margin: 0 0 12px; font-size: 16px; font-weight: 600; color: var(--ink-secondary); }
+.doc-paper .comment-compose { max-width: none; }
+/* The top bar: two pills on the card surface, the way back on the left and the actions on the right. */
+.doc-topbar .doc-back {
+  gap: 6px; padding: 6px 14px 6px 10px; border: 1px solid var(--card-border); border-radius: var(--r-action);
+  background: var(--card-bg); box-shadow: var(--shadow-pop); font-size: 14px; font-weight: var(--fw-semibold); color: var(--ink-secondary);
+}
+.doc-topbar .doc-back:hover { color: var(--ink-primary); }
+.doc-top-end:has(> *) {
+  gap: 4px; padding: 4px; border: 1px solid var(--card-border); border-radius: var(--r-menu); background: var(--card-bg);
+  box-shadow: var(--shadow-pop);
+}
+.doc-top-end > :is(button, a, [data-slot="button"]) {
+  min-height: 26px; height: auto; padding: 5px 11px; border: 0; border-radius: var(--r-action);
+  background: color-mix(in srgb, var(--ink-primary) 7%, transparent); font-size: 14px; font-weight: var(--fw-semibold); color: var(--ink-primary);
+}
+.doc-top-end > .doc-rail-toggle { width: auto; height: auto; min-height: 26px; padding: 5px 9px; }
+.doc-top-end > .doc-rail-toggle svg { width: 14px; height: 14px; }
+.doc-top-end > :is(.doc-saved, .doc-unsaved) { padding-inline: 8px; }
+/* The details beside the sheet: its top level with the sheet's, blocks divided by hairlines. */
+.doc-rail .ins-band { margin-bottom: 16px; background: transparent; }
+.doc-rail .ins-rail-lead { gap: 6px; font-size: 12px; font-weight: var(--fw-medium); letter-spacing: 0; text-transform: none; }
+.doc-rail .ins-row-text { font-size: 16px; line-height: 1.4; color: var(--ink-secondary); }
+.doc-rail .ins-row-act { font-size: 14px; font-weight: 600; color: var(--text-link); }
+.doc-rail .rail-block { padding-top: 4px; border-top: 1px solid var(--card-border); border-bottom-color: var(--hairline); }
+.doc-rail .rail-block + .rail-block { border-top: 0; }
+.doc-rail .rail-block-chev { width: 11px; height: 11px; }
+.doc-rail .rail-block-title { font-size: 18px; font-weight: 600; }
+.doc-rail .rail-block-n { font-size: 12px; font-weight: 400; }
+.doc-rail .rail-block > summary { align-items: baseline; padding: 12px 4px; }
+.doc-rail .rail-block > summary > .rail-block-chev { align-self: center; } /* the title and its count share a baseline; the chevron stays on the line's middle */
+.doc-rail .rail-block-body { padding: 0 4px 16px; }
+/* Tablet and phone (the review's 3.8): up to 1040px the sheet is padded 40px and the title is 34px; at 720px and
+   narrower it is padded 24px 20px 32px with 12px corners and no gutter, the title 28px, each detail on one line. */
+@container (max-width: 1040px) {
+  .doc-paper { padding: 40px 40px 48px; }
+  .doc-paper .doc-title { font-size: 34px; }
+}
+@container (max-width: 720px) {
+  .doc-canvas { padding-inline: 0; }
+  .doc-paper { padding: 24px 20px 32px; border-radius: var(--r-menu); }
+  .doc-paper .doc-title { margin-bottom: 16px; font-size: 28px; line-height: 1.2; }
+  .doc-paper > [data-slot="doc-editor"] { margin-top: 20px; }
+  .doc-paper .doc-byline :is(.doc-by-vd, .doc-by-vn, .doc-by-ent, .doc-by-kind) { white-space: nowrap; }
+}
