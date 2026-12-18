@@ -102,7 +102,7 @@ Which component (one file per family; with the AiMY UI MCP server, `search_compo
 - Forms (13) → `node_modules/@flairstech-aimy/ui/agents/reference/components-forms.md`
 - Containers & navigation (10) → `node_modules/@flairstech-aimy/ui/agents/reference/components-containers-and-navigation.md`
 - Feedback & overlays (10) → `node_modules/@flairstech-aimy/ui/agents/reference/components-feedback-and-overlays.md`
-- Shell (8) → `node_modules/@flairstech-aimy/ui/agents/reference/components-shell.md`
+- Shell (9) → `node_modules/@flairstech-aimy/ui/agents/reference/components-shell.md`
 - Documents (2) → `node_modules/@flairstech-aimy/ui/agents/reference/components-documents.md`
 - Presentations (3) → `node_modules/@flairstech-aimy/ui/agents/reference/components-presentations.md`
 - Data display (11) → `node_modules/@flairstech-aimy/ui/agents/reference/components-data-display.md`

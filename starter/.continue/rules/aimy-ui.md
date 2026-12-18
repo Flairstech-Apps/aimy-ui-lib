@@ -106,7 +106,7 @@ Which component (one file per family; with the AiMY UI MCP server, `search_compo
 - Forms (13) → `.agents/skills/aimy-ui/reference/components-forms.md`
 - Containers & navigation (10) → `.agents/skills/aimy-ui/reference/components-containers-and-navigation.md`
 - Feedback & overlays (10) → `.agents/skills/aimy-ui/reference/components-feedback-and-overlays.md`
-- Shell (8) → `.agents/skills/aimy-ui/reference/components-shell.md`
+- Shell (9) → `.agents/skills/aimy-ui/reference/components-shell.md`
 - Documents (2) → `.agents/skills/aimy-ui/reference/components-documents.md`
 - Presentations (3) → `.agents/skills/aimy-ui/reference/components-presentations.md`
 - Data display (11) → `.agents/skills/aimy-ui/reference/components-data-display.md`

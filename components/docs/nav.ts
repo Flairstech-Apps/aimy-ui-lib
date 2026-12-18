@@ -108,6 +108,7 @@ const LIBRARY: NavGroup[] = [
       { href: "/components/ambient-background/", label: "Background" },
       { href: "/components/topnav/", label: "Top navigation" },
       { href: "/components/side-nav/", label: "Side navigation" },
+      { href: "/components/nav-card/", label: "Nav card" },
       { href: "/components/scroll-dot/", label: "Scroll dot" },
       { href: "/components/rail-door/", label: "Rail doors" },
       { href: "/components/notification-center/", label: "Notification center" },

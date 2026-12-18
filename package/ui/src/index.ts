@@ -71,13 +71,25 @@ export { Popover, PopoverTrigger, PopoverContent, PopoverClose } from "../../../
 export { Calendar, type DateRange } from "../../../registry/aimy/ui/calendar"
 export { DatePicker, formatRange } from "../../../registry/aimy/ui/date-picker"
 export { toast, Toaster, TOAST_LIMITS } from "../../../registry/aimy/ui/toast"
-export { Dialog, DialogTrigger, DialogClose, DialogContent, TypeToConfirm, TypeToConfirmInline } from "../../../registry/aimy/ui/dialog"
+export {
+  Dialog,
+  DialogTrigger,
+  DialogClose,
+  DialogContent,
+  TypeToConfirm,
+  TypeToConfirmInline,
+} from "../../../registry/aimy/ui/dialog"
 export { Sheet, SheetTrigger, SheetClose, SheetContent } from "../../../registry/aimy/ui/sheet"
 export { Notice } from "../../../registry/aimy/ui/notice"
 export { EmptyState, ErrorState } from "../../../registry/aimy/ui/empty-state"
 export { RecoveryState, RecoveryStatus, ErrorSummary, RecoveryDialog } from "../../../registry/aimy/ui/recovery"
 export { classifyError, retryingCopy, RECOVERY_COPY } from "../../../registry/aimy/lib/recovery-kinds"
-export type { RecoveryKind, RecoveryTone, RecoveryCopy, ClassifiedError } from "../../../registry/aimy/lib/recovery-kinds"
+export type {
+  RecoveryKind,
+  RecoveryTone,
+  RecoveryCopy,
+  ClassifiedError,
+} from "../../../registry/aimy/lib/recovery-kinds"
 export { Skeleton, SkeletonCard, Reveal } from "../../../registry/aimy/ui/skeleton"
 export { Progress } from "../../../registry/aimy/ui/progress"
 export { ThinkingIndicator, ThinkMark } from "../../../registry/aimy/ui/thinking"
@@ -174,7 +186,14 @@ export {
   type Answered,
 } from "../../../registry/aimy/lib/agent-run"
 export { toolCallEnded, type ToolCall, type ToolCallState } from "../../../registry/aimy/lib/ai-types"
-export { aiSdkText, aiSdkReasoning, aiSdkToolCalls, reviewFromAiSdk, aiSdkApprovals, aiSdkSources } from "../../../registry/aimy/lib/ai-sdk"
+export {
+  aiSdkText,
+  aiSdkReasoning,
+  aiSdkToolCalls,
+  reviewFromAiSdk,
+  aiSdkApprovals,
+  aiSdkSources,
+} from "../../../registry/aimy/lib/ai-sdk"
 export { announce } from "../../../registry/aimy/lib/announce"
 export { RunProblem, type RunProblemKind } from "../../../registry/aimy/ui/run-problem"
 export { RunRecap } from "../../../registry/aimy/ui/run-recap"
@@ -289,12 +308,40 @@ export {
 export { UsageLimit } from "../../../registry/aimy/ui/usage-limit"
 export { StatTiles, StatTile } from "../../../registry/aimy/ui/stat-tile"
 export { DescriptionList, FactGroup, FactGroups, type Fact } from "../../../registry/aimy/ui/description-list"
-export { Formula, Formulas, formulaProblems, formulaSigns, type FormulaTerm, type FormulaToken } from "../../../registry/aimy/ui/formula"
-export { BandFit, bandFit, bandFitPercent, type BandFitResult, type BandFitState } from "../../../registry/aimy/ui/band-fit"
+export {
+  Formula,
+  Formulas,
+  formulaProblems,
+  formulaSigns,
+  type FormulaTerm,
+  type FormulaToken,
+} from "../../../registry/aimy/ui/formula"
+export {
+  BandFit,
+  bandFit,
+  bandFitPercent,
+  type BandFitResult,
+  type BandFitState,
+} from "../../../registry/aimy/ui/band-fit"
 export { Timeline, TimelineMonth, TimelineItem } from "../../../registry/aimy/ui/timeline"
 export { Journey, trimJourney, type JourneyStep, type JourneyTone } from "../../../registry/aimy/ui/journey"
-export { HoverCard, HoverCardPanel, useHoverIntent, type HoverCardAction, type HoverCardBody } from "../../../registry/aimy/ui/hover-card"
+export {
+  HoverCard,
+  HoverCardPanel,
+  useHoverIntent,
+  type HoverCardAction,
+  type HoverCardBody,
+} from "../../../registry/aimy/ui/hover-card"
 export { InsightMark } from "../../../registry/aimy/ui/insight-mark"
+export {
+  NavCard,
+  NavCardAccount,
+  NavCardAction,
+  NavCardBack,
+  NavCardHead,
+  type NavCardItem,
+  type NavCardSection,
+} from "../../../registry/aimy/ui/nav-card"
 export {
   DataTable,
   SortHeader,
@@ -403,9 +450,27 @@ export { Tree, type TreeItem } from "../../../registry/aimy/ui/tree"
 export { SortableList } from "../../../registry/aimy/ui/sortable-list"
 export { SwipeRow, type SwipeAction } from "../../../registry/aimy/ui/swipe-row"
 export { ResizablePanels } from "../../../registry/aimy/ui/resizable-panels"
-export { AgentAsks, AgentLog, AgentProvider, useAgent, useAgentActivity, useAgentHistory, useAgentSurface, useCommand } from "../../../registry/aimy/ui/agent-bridge"
+export {
+  AgentAsks,
+  AgentLog,
+  AgentProvider,
+  useAgent,
+  useAgentActivity,
+  useAgentHistory,
+  useAgentSurface,
+  useCommand,
+} from "../../../registry/aimy/ui/agent-bridge"
 export { AIMY_UI, AIMY_UI_RENDER, GenerativeUI } from "../../../registry/aimy/ui/generative-ui"
-export { checkUi, parsePartialJson, showUiTool, uiPrompt, type UiCatalog, type UiField, type UiNode, type UiPart } from "../../../registry/aimy/lib/generative-ui"
+export {
+  checkUi,
+  parsePartialJson,
+  showUiTool,
+  uiPrompt,
+  type UiCatalog,
+  type UiField,
+  type UiNode,
+  type UiPart,
+} from "../../../registry/aimy/lib/generative-ui"
 export { CommandBar } from "../../../registry/aimy/ui/command-bar"
 export { ActionButton, SaveStatus, useUndoable } from "../../../registry/aimy/ui/feedback"
 export { AimyPet } from "../../../registry/aimy/ui/aimy-pet"

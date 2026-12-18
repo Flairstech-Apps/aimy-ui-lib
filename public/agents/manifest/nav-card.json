@@ -1,0 +1,202 @@
+{
+  "name": "nav-card",
+  "title": "Nav card",
+  "group": "Shell",
+  "kind": "component",
+  "description": "The side nav as a floating card that holds the whole chrome: AiMY's mark and the product switcher with the theme and bell, pages as an icon and a name with a quiet note, AiMY's mark at the right of a page it noticed something on (opening to the words on hover), errors on a line under the name, groups whose pages hang under them with their state and AiMY's fix, recent filters as chips, the way back and the fold button, and the account. Folds to a 56px strip, remembered; the words are still read and a need becomes a dot.",
+  "lead": "The side nav as a floating card that holds the whole chrome: the product, the pages, what AiMY noticed, the way back and the account, folding to a strip of icons.",
+  "docs": "https://aimy-ui-lib.aimy.flairstech.com/components/nav-card/",
+  "install": "npx shadcn@latest add https://aimy-ui-lib.aimy.flairstech.com/r/nav-card.json",
+  "exports": [
+    {
+      "name": "NavCard",
+      "kind": "component",
+      "description": "The side nav as a floating card, the visual-identity refresh's Knowledge console nav (Nour's direction B, shell B; aimy-refresh-review/REFRESH-LOG.md 1.23), measured from the review build itself. The card holds the whole chrome: AiMY's mark and the product (its switcher) with the theme and bell at …",
+      "props": [
+        {
+          "name": "sections",
+          "type": "NavCardSection[]"
+        },
+        {
+          "name": "current",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onSelect",
+          "type": "(id: string) => void",
+          "optional": true
+        },
+        {
+          "name": "head",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The top: NavCardHead."
+        },
+        {
+          "name": "recents",
+          "type": "{ label: string; onSelect: () => void; }[]",
+          "optional": true,
+          "description": "Recent filters: chips that apply a filter, under a heading that opens them."
+        },
+        {
+          "name": "back",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The foot row beside the fold button: NavCardBack."
+        },
+        {
+          "name": "account",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Under the foot: NavCardAccount."
+        },
+        {
+          "name": "foldKey",
+          "type": "string",
+          "optional": true,
+          "description": "Folding is remembered under this key; recent filters under key + \"-recents\"."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Its name, shown and said by screen readers."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Extra classes for its outer element."
+        }
+      ]
+    },
+    {
+      "name": "NavCardHead",
+      "kind": "component",
+      "description": "The top: AiMY's mark and the product, which opens the product switcher, and the actions at the right.",
+      "props": [
+        {
+          "name": "product",
+          "type": "string"
+        },
+        {
+          "name": "onSwitch",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "NavCardAction",
+      "kind": "component",
+      "description": "A 34px action in the head: the theme, the bell. A dot says something new waits behind it.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Its name, shown and said by screen readers."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "description": "A Lucide icon drawn before its words."
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called when it is pressed."
+        }
+      ]
+    },
+    {
+      "name": "NavCardBack",
+      "kind": "component",
+      "description": "The foot row beside the fold button: the way back to chat.",
+      "props": [
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "description": "A Lucide icon drawn before its words."
+        },
+        {
+          "name": "children",
+          "type": "string",
+          "description": "What it holds."
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called when it is pressed."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "NavCardAccount",
+      "kind": "component",
+      "description": "The account at the foot: the photo (or initials), the name and the role; it opens the account menu.",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "The field's name in a form's data."
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "avatar",
+          "type": "ReactNode"
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called when it is pressed."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "NavCardSection",
+      "from": "nav-card",
+      "definition": "type NavCardSection = { label?: string; items: NavCardItem[] }"
+    }
+  ],
+  "examples": [
+    "<NavCard\n  sections={[{ items: [{ id: \"docs\", label: \"Documents\", icon: <FileText />, note: \"128\" }] }]}\n  current={page}\n  onSelect={go}\n  head={<NavCardHead product=\"Console\" onSwitch={switcher} actions={<NavCardAction label=\"Notifications\" icon={<Bell />} dot />} />}\n  back={<NavCardBack icon={<MessageSquare />} onClick={chat}>Back to chat</NavCardBack>}\n  account={<NavCardAccount name={me.name} role={me.role} avatar={<img src={me.photo} alt=\"\" />} />}\n/>"
+  ],
+  "do": [
+    "Say what needs someone on a line under the name: 2 need you today.",
+    "Keep the note quiet: a count or a time."
+  ],
+  "dont": [
+    "Add a dot, a badge or an AiMY can fix label beside the name.",
+    "Put a sentence or an action in the note."
+  ],
+  "synonyms": [],
+  "dependsOn": [
+    "theme",
+    "utils"
+  ]
+}

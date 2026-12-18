@@ -261,4 +261,157 @@ a.snav-section-head:focus-visible::after { outline: 0.125rem solid var(--brand);
   .snav-tab::before, .snav-tab-link, .snav-tab-read, .snav-read-act { transition: none; }
 }
 
+/* ── NavCard: the side nav as a floating card (the refresh, direction B, shell B; REFRESH-LOG 1.23) ──
+   Every value is measured from the review build (aimy-refresh-review, the Knowledge console, Proposed, 1536px):
+   a 256px card 12px from the page edges, 16px corners, the card edge, no shadow and no blur; solid card ground in
+   dark, the near-white at 80% in light. Head 64px, the list 8px under it, the foot on a hairline, the account under
+   it. Rows 34px apart by 1px; 8px between a label and its rows and between sections. */
+.navc {
+  display: flex; flex-direction: column; flex-shrink: 0; width: 16rem; min-height: 0; margin: 12px 0 12px 12px;
+  border: 1px solid var(--card-border); border-radius: var(--r-2xl); background: var(--card-bg);
+}
+[data-theme="light"] .navc:not(:where([data-theme="light"] [data-theme="dark"] *)) { background: rgb(247 249 252 / 0.8); }
+.navc :where(button, a) { font: inherit; text-decoration: none; }
+.navc :where(button, a):focus-visible { outline: 2px solid var(--text-link); outline-offset: -2px; }
 
+/* Head: AiMY's mark and the product (the switcher), the actions at the right. */
+.navc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 64px; padding: 11px; flex: none; }
+.navc-prod {
+  display: flex; align-items: center; gap: 8px; height: 40px; min-width: 0; margin-inline-start: -6px; padding: 0 8px 0 6px;
+  border: 0; border-radius: 10px; background: none; color: var(--ink-primary); cursor: pointer;
+}
+.navc-prod:hover { background: color-mix(in srgb, var(--ink-primary) 5%, transparent); }
+.navc-prod-mark { width: 26px; height: 26px; flex: none; }
+.navc-prod-name { font-size: 17px; line-height: 24px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.navc-prod-ud { width: 16px; height: 16px; flex: none; color: var(--ink-secondary); }
+.navc-acts { display: flex; gap: 2px; flex: none; }
+.navc-act {
+  position: relative; display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
+  border: 1px solid transparent; border-radius: var(--r-action); background: none; color: var(--ink-secondary); cursor: pointer;
+}
+.navc-act:hover { border-color: var(--card-border-hover); color: var(--ink-primary); }
+.navc-act svg { width: 16px; height: 16px; }
+.navc-act-dot { position: absolute; top: 6px; right: 6px; box-sizing: border-box; width: 6px; height: 6px; border-radius: 50%; background: var(--err); border: 1px solid var(--body-bg); }
+
+/* The list. */
+.navc-scroll {
+  display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; margin-top: 8px; padding: 0 8px 8px;
+  overflow-y: auto; contain: paint; scrollbar-width: thin; scrollbar-color: transparent transparent;
+}
+.navc-scroll:hover, .navc-scroll:focus-within { scrollbar-color: color-mix(in srgb, var(--ink-primary) 16%, transparent) transparent; }
+.navc-section { display: flex; flex-direction: column; gap: 8px; }
+.navc-label {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 0; padding: 14px 8px 4px;
+  border: 0; background: none; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--ink-secondary); text-align: start;
+}
+.navc-list, .navc-kids { display: flex; flex-direction: column; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.navc-row {
+  position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 1px 10px; align-items: start;
+  width: 100%; padding: 7px 8px; border: 0; border-radius: var(--r-action); background: none;
+  color: var(--ink-secondary); text-align: start; cursor: pointer; transition: background-color var(--t-fast) var(--ease-out);
+}
+.navc-row:hover, .navc-sub:hover, .navc-fix:hover, .navc-back:hover, .navc-account:hover, .navc-recents-head:hover { background: color-mix(in srgb, var(--ink-primary) 5%, transparent); }
+.navc-row[aria-current="page"], .navc-sub[aria-current="page"] { background: var(--nav-selected); }
+[data-theme="light"] :is(.navc-row, .navc-sub)[aria-current="page"]:not(:where([data-theme="light"] [data-theme="dark"] *)) { background: color-mix(in srgb, var(--brand) 10%, var(--white-surface)); }
+.navc-icon { grid-area: 1 / 1; display: grid; place-items: center; height: 20px; color: var(--ink-secondary); }
+.navc-icon svg { width: 16px; height: 16px; }
+.navc-row[aria-current="page"] .navc-icon { color: var(--ink-primary); }
+.navc-name { grid-area: 1 / 2; min-width: 0; font-size: 14px; line-height: 20px; font-weight: var(--fw-semibold); color: var(--ink-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-theme="light"] .navc-row:not([aria-current="page"]) .navc-name:not(:where([data-theme="light"] [data-theme="dark"] *)) { color: var(--text-primary); }
+.navc-note { grid-area: 1 / 3; font-size: 13px; line-height: 20px; color: var(--ink-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.navc-need { grid-area: 2 / 2 / auto / 4; font-size: 13px; line-height: 20px; font-weight: var(--fw-semibold); }
+.navc-need.is-err { color: var(--err-text); }
+.navc-need.is-warn { color: var(--warn-text); }
+.navc-chev { grid-area: 1 / 3; place-self: center end; width: 11px; height: 11px; margin-inline-end: 1.5px; color: var(--ink-secondary); transition: transform 160ms var(--ease-out); }
+.navc-row[aria-expanded="true"] .navc-chev, .navc-recents-head[aria-expanded="true"] svg { transform: rotate(90deg); }
+
+/* What AiMY noticed: its mark at the right, opening to the words while the row is hovered or focused. */
+.navc-row[data-need="aimy"] .navc-name { padding-inline-end: 24px; }
+.navc-aimy {
+  position: absolute; top: 50%; right: 8px; z-index: 1; display: inline-flex; align-items: center; height: 22px; max-width: 22px;
+  padding: 0 0 0 5px; overflow: hidden; border-radius: 999px; transform: translateY(-50%);
+  background: var(--aimy-chip), var(--card-bg); box-shadow: inset 0 0 0 1px var(--aimy-chip-edge);
+  font-size: 12px; line-height: 22px; font-weight: var(--fw-semibold); color: var(--ai-ink); white-space: nowrap;
+  transition: max-width 220ms var(--ease-open), padding 220ms var(--ease-open);
+}
+.navc-row[aria-expanded] .navc-aimy { right: 30px; }
+.navc-aimy-mark { width: 12px; height: 12px; flex: none; margin-inline-end: 6px; }
+.navc-row:is(:hover, :focus-visible) .navc-aimy { max-width: 200px; padding: 0 9px 0 5px; }
+
+/* A group's pages: at the group's name edge, each state under its name, AiMY's fix as a link. */
+.navc-kids { padding: 2px 10px 0 34px; }
+.navc-kids .navc-fix { margin-top: 1px; }
+.navc-sub {
+  display: flex; flex-direction: column; gap: 1px; width: 100%; padding: 5px 8px 5px 7px; border: 0; border-radius: 6px;
+  background: none; text-align: start; cursor: pointer;
+}
+.navc-sub-name { font-size: 14px; line-height: 1.4; color: var(--ink-secondary); }
+.navc-sub-state { font-size: 12px; line-height: 1.3; color: var(--ink-secondary); }
+.navc-sub-state.is-warn { color: var(--warn-text); }
+.navc-sub-state.is-err { color: var(--err-text); }
+.navc-fix {
+  display: flex; align-items: center; gap: 6px; width: 100%; min-height: 26px; padding: 4px 8px 4px 7px; border: 0; border-radius: 6px;
+  background: none; font-size: 12px; line-height: 18px; color: var(--text-link); text-align: start; cursor: pointer;
+}
+.navc-fix-mark { width: 11px; height: 12px; flex: none; }
+.navc-fix-go { width: 10px; height: 10px; flex: none; margin-inline-start: auto; }
+
+/* Recent filters: a heading that opens them, then chips that apply them. */
+.navc-recents-head { cursor: pointer; border-radius: var(--r-action); }
+.navc-recents-head svg { width: 11px; height: 11px; margin-inline-end: 1.5px; transition: transform 160ms var(--ease-out); }
+.navc-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 8px 6px; }
+.navc-chip {
+  min-height: 30px; padding: 5px 10px; border: 1px solid var(--card-border); border-radius: var(--r-action);
+  background: color-mix(in srgb, var(--ink-primary) 4%, transparent); font-size: 13px; line-height: 18px;
+  font-weight: var(--fw-semibold); color: var(--ink-primary); text-align: start; cursor: pointer;
+}
+.navc-chip:hover { border-color: var(--card-border-hover); background: color-mix(in srgb, var(--ink-primary) 7%, transparent); }
+
+/* Foot: the way back and the fold button, on a hairline; the account under it. */
+.navc-foot { display: flex; align-items: center; gap: 4px; flex: none; padding: 6px 8px; border-top: 1px solid var(--hairline); }
+.navc-back {
+  display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: 10px; align-items: center; flex: 1; min-width: 0;
+  padding: 7px 8px; border: 0; border-radius: var(--r-action); background: none; color: var(--ink-secondary); text-align: start; cursor: pointer;
+}
+.navc-back-name { font-size: 14px; line-height: 1.5; font-weight: var(--fw-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.navc-fold {
+  display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0;
+  border-radius: var(--r-action); background: none; color: var(--ink-secondary); cursor: pointer;
+}
+.navc-fold svg { width: 16px; height: 16px; }
+.navc-fold:hover { background: color-mix(in srgb, var(--ink-primary) 6%, transparent); color: var(--ink-primary); }
+.navc-account-wrap { flex: none; padding: 13px 11px 11px; }
+.navc-account {
+  display: flex; align-items: center; gap: 10px; width: 100%; height: 52px; padding: 8px 12px 8px 8px;
+  border: 1px solid transparent; border-radius: 12px; background: none; color: var(--ink-primary); text-align: start; cursor: pointer;
+}
+.navc-avatar { display: grid; place-items: center; width: 28px; height: 28px; flex: none; overflow: hidden; border-radius: 50%; background: var(--aimy-chip); font-size: 10px; font-weight: 700; color: var(--ai-ink); }
+.navc-avatar > img { width: 100%; height: 100%; object-fit: cover; }
+.navc-who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.navc-who-name { font-size: 12px; line-height: 12px; font-weight: 700; color: var(--ink-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.navc-who-role { font-size: 10px; line-height: 10px; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.navc-account-chev { width: 12px; height: 12px; flex: none; margin-inline-start: auto; color: var(--ink-secondary); }
+@media (prefers-reduced-motion: reduce) { .navc-row, .navc-aimy, .navc-chev, .navc-recents-head svg { transition: none; } }
+
+/* Folded: a 56px strip. The mark, the actions and the icons stay, centred; the words are still read; what needs
+   someone is a 6px dot on its icon; labels are 20px hairlines (the first goes). */
+.navc[data-mini] { width: 3.5rem; }
+.navc[data-mini] :is(.navc-name, .navc-note, .navc-aimy, .navc-need, .navc-chev, .navc-prod-name, .navc-prod-ud, .navc-back-name, .navc-who, .navc-account-chev) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.navc[data-mini] .navc-head { flex-direction: column; justify-content: flex-start; gap: 2px; height: auto; padding: 14px 0 26px; }
+.navc[data-mini] .navc-prod { justify-content: center; width: 40px; margin: 0; padding: 0; }
+.navc[data-mini] .navc-prod-mark { width: 24px; height: 24px; }
+.navc[data-mini] .navc-acts { flex-direction: column; gap: 4px; }
+.navc[data-mini] .navc-scroll { margin-top: 0; }
+.navc[data-mini] .navc-row { display: flex; justify-content: center; padding: 8px 0 6px; }
+.navc[data-mini] .navc-row[data-need]::after {
+  content: ""; position: absolute; top: 6px; left: calc(50% + 5px); width: 6px; height: 6px; border-radius: 50%; background: var(--warn-text);
+}
+.navc[data-mini] .navc-row[data-need="err"]::after { background: var(--err-text); }
+.navc[data-mini] .navc-label { width: 20px; height: 0; margin: 4px auto; padding: 0; overflow: hidden; border-top: 1px solid var(--card-border-hover); }
+.navc[data-mini] .navc-section:first-child > .navc-label { display: none; }
+.navc[data-mini] .navc-foot { flex-direction: column; padding: 6px 4px; }
+.navc[data-mini] .navc-back { display: grid; grid-template-columns: 16px; place-content: center; flex: none; width: 32px; height: 32px; padding: 0; }
+.navc[data-mini] .navc-account-wrap { display: flex; justify-content: center; padding: 25px 0 3px; }
+.navc[data-mini] .navc-account { justify-content: center; width: 40px; height: 40px; padding: 0; }

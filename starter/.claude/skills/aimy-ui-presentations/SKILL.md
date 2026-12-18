@@ -214,7 +214,7 @@ Find the part in its family's file, read only the one you need (`../aimy-ui/refe
 - Forms (13): `components-forms.md`
 - Containers & navigation (10): `components-containers-and-navigation.md`
 - Feedback & overlays (10): `components-feedback-and-overlays.md`
-- Shell (8): `components-shell.md`
+- Shell (9): `components-shell.md`
 - Documents (2): `components-documents.md`
 - Presentations (3): `components-presentations.md`
 - Data display (11): `components-data-display.md`

@@ -1680,6 +1680,22 @@
       ]
     },
     {
+      "name": "nav-card",
+      "type": "registry:component",
+      "title": "NavCard",
+      "description": "The side nav as a floating card that holds the whole chrome: AiMY's mark and the product switcher with the theme and bell, pages as an icon and a name with a quiet note, AiMY's mark at the right of a page it noticed something on (opening to the words on hover), errors on a line under the name, groups whose pages hang under them with their state and AiMY's fix, recent filters as chips, the way back and the fold button, and the account. Folds to a 56px strip, remembered; the words are still read and a need becomes a dot.",
+      "registryDependencies": [
+        "@aimy/theme",
+        "@aimy/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/aimy/ui/nav-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "insight-mark",
       "type": "registry:component",
       "title": "InsightMark",

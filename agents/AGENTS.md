@@ -100,9 +100,9 @@ Topics:
 Which component (one file per family; with the AiMY UI MCP server, `search_components` finds a part by what the screen needs):
 - Components (16) → `.agents/skills/aimy-ui/reference/components-components.md`
 - Forms (13) → `.agents/skills/aimy-ui/reference/components-forms.md`
-- Containers & navigation (9) → `.agents/skills/aimy-ui/reference/components-containers-and-navigation.md`
+- Containers & navigation (10) → `.agents/skills/aimy-ui/reference/components-containers-and-navigation.md`
 - Feedback & overlays (10) → `.agents/skills/aimy-ui/reference/components-feedback-and-overlays.md`
-- Shell (8) → `.agents/skills/aimy-ui/reference/components-shell.md`
+- Shell (9) → `.agents/skills/aimy-ui/reference/components-shell.md`
 - Documents (2) → `.agents/skills/aimy-ui/reference/components-documents.md`
 - Presentations (3) → `.agents/skills/aimy-ui/reference/components-presentations.md`
 - Data display (11) → `.agents/skills/aimy-ui/reference/components-data-display.md`
@@ -111,7 +111,7 @@ Which component (one file per family; with the AiMY UI MCP server, `search_compo
 - AI: conversation (14) → `.agents/skills/aimy-ui/reference/components-ai-conversation.md`
 - AI: trust (7) → `.agents/skills/aimy-ui/reference/components-ai-trust.md`
 - AI: actions (23) → `.agents/skills/aimy-ui/reference/components-ai-actions.md`
-- AI: memory (8) → `.agents/skills/aimy-ui/reference/components-ai-memory.md`
+- AI: memory (9) → `.agents/skills/aimy-ui/reference/components-ai-memory.md`
 - AI: voice (5) → `.agents/skills/aimy-ui/reference/components-ai-voice.md`
 - AI: standards (2) → `.agents/skills/aimy-ui/reference/components-ai-standards.md`
 - Also in the registry (18) → `.agents/skills/aimy-ui/reference/components-also-in-the-registry.md`
