@@ -246,6 +246,7 @@
   --aimy-chip-hover: linear-gradient(135deg, rgba(140,79,244,0.26), rgba(6,102,255,0.26));
   --aimy-chip-edge: rgba(105,84,246,0.28);
   --aimy-chip-edge-hover: rgba(105,84,246,0.45);
+  --nav-selected: #243048;
   --aimy-act: #6740cc;
   --aimy-act-hover: #5b37b8;
   --aimy-act-rgb: 103,64,204;
@@ -414,6 +415,7 @@
   --aimy-chip-hover: linear-gradient(135deg, rgba(140,79,244,0.18), rgba(6,102,255,0.18));
   --aimy-chip-edge: rgba(105,84,246,0.22);
   --aimy-chip-edge-hover: rgba(105,84,246,0.36);
+  --nav-selected: rgba(48,94,219,0.10);
   --aimy-act: #6740cc;
   --aimy-act-hover: #5b37b8;
   --aimy-act-rgb: 103,64,204;

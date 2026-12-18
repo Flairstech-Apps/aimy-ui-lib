@@ -9,6 +9,9 @@
  * collapsed, data-narrow says so, and expanding opens the open form as a
  * drawer over a scrim. Classes are snav-* so they
  * never meet the Rail's rail-* names.
+ * The visual-identity refresh (REFRESH-LOG 1.23 and 1.24): a solid card with no blur; the current page, the
+ * active finding and the on tab are a flat selected ground (--nav-selected) in the primary ink, never violet,
+ * which is AiMY's; hover is a 5% ink ground; counts are numbers in the secondary ink; labels in sentence case.
  */
 
 .snav {
@@ -19,12 +22,6 @@
 .snav-scroll {
   display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto;
   padding: 1rem 0.75rem 1.5rem; background: var(--card-bg); isolation: isolate;
-}
-@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
-  .snav-scroll, .snav-head {
-    background: color-mix(in srgb, var(--card-bg) 85%, transparent);
-    -webkit-backdrop-filter: blur(0.75rem); backdrop-filter: blur(0.75rem);
-  }
 }
 .snav[data-rail="collapsed"] .snav-scroll { padding: 0.875rem 0.75rem; gap: 0.375rem; align-items: center; }
 
@@ -58,10 +55,8 @@
 .snav-section:not(.is-current) + .snav-section:not(.is-current) { border-top: 0.0625rem solid var(--w07); }
 .snav-section.is-current {
   margin-bottom: 0.5rem; padding: 0.5rem 0.375rem 0.625rem; border-radius: 0.75rem;
-  background:
-    radial-gradient(120% 90% at 0% 0%, rgba(var(--accent-rgb), 0.26), transparent 70%),
-    linear-gradient(120deg, rgba(var(--accent-rgb), 0.14), rgba(0, 102, 255, 0.06));
-  border: 0.0625rem solid rgba(var(--accent-rgb), 0.42);
+  background: var(--nav-selected);
+  border: 0.0625rem solid transparent;
 }
 /* order="fixed": the current card can sit mid-list, so it keeps the same gap above as below. */
 .snav-section + .snav-section.is-current { margin-top: 0.5rem; }
@@ -88,9 +83,9 @@ a.snav-section-head:hover .snav-chevron { color: var(--d200); transform: transla
 a.snav-section-head:hover .snav-chevron:dir(rtl) { transform: translateX(-0.125rem); }
 .snav-here {
   flex-shrink: 0; padding: 0.125rem 0.4375rem; border-radius: 999px;
-  background: rgba(var(--accent-rgb), 0.28); color: var(--d50);
-  /* QA's own size and spacing, kept exactly: the side nav is QA's, not raised to the library's floor. */
-  font-size: 0.59375rem; font-weight: var(--fw-bold); letter-spacing: 0.06em; text-transform: uppercase;
+  background: color-mix(in srgb, var(--ink-primary) 8%, transparent); color: var(--ink-primary);
+  /* Sentence case now (the refresh); QA's size kept. */
+  font-size: 0.59375rem; font-weight: var(--fw-bold);
 }
 .snav-findings { margin: 0.125rem 0 0; padding: 0; list-style: none; }
 .snav-finding {
@@ -102,8 +97,8 @@ a.snav-section-head:hover .snav-chevron:dir(rtl) { transform: translateX(-0.125r
   transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 a.snav-finding, button.snav-finding { cursor: pointer; }
-a.snav-finding:hover, button.snav-finding:hover { background: var(--w03); color: var(--d100); }
-.snav-finding.is-active { background: rgba(var(--accent-rgb), 0.16); color: var(--d100); }
+a.snav-finding:hover, button.snav-finding:hover { background: color-mix(in srgb, var(--ink-primary) 5%, transparent); color: var(--ink-primary); }
+.snav-finding.is-active { background: var(--nav-selected); color: var(--ink-primary); }
 .snav-fig {
   color: var(--d50); font-size: 0.9375rem; font-weight: var(--fw-bold); line-height: 1.2;
   text-align: end; font-variant-numeric: tabular-nums;
@@ -131,12 +126,12 @@ a.snav-section-head:focus-visible::after { outline: 0.125rem solid var(--brand);
   transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 .snav-icon svg { width: 1.125rem; height: 1.125rem; }
-.snav-icon:hover { background: var(--w05); color: var(--d200); }
-.snav-icon[aria-current="page"] { margin-bottom: 0.75rem; background: rgba(var(--accent-rgb), 0.14); color: var(--accent); }
+.snav-icon:hover { background: color-mix(in srgb, var(--ink-primary) 5%, transparent); color: var(--ink-primary); }
+.snav-icon[aria-current="page"] { margin-bottom: 0.75rem; background: var(--nav-selected); color: var(--ink-primary); }
 .snav-badge {
   position: absolute; top: -0.1875rem; inset-inline-end: -0.3125rem; min-width: 1.125rem; height: 1rem; padding: 0 0.25rem;
-  border-radius: 999px; background: rgba(var(--accent-rgb), 0.18);
-  color: color-mix(in srgb, var(--accent) 45%, #fff);
+  border-radius: 999px; background: var(--card-bg-raised); box-shadow: inset 0 0 0 0.0625rem var(--card-border);
+  color: var(--ink-secondary);
   font-size: 0.59375rem; line-height: 1rem; text-align: center; font-variant-numeric: tabular-nums; pointer-events: none;
 }
 
@@ -177,14 +172,9 @@ a.snav-section-head:focus-visible::after { outline: 0.125rem solid var(--brand);
 }
 
 /* ── Light ── */
-[data-theme="light"] .snav-section.is-current:not(:where([data-theme="light"] [data-theme="dark"] *)) {
-  background: linear-gradient(120deg, rgba(var(--accent-rgb), 0.12), rgba(0, 102, 255, 0.05));
-}
-[data-theme="light"] .snav-here:not(:where([data-theme="light"] [data-theme="dark"] *)) { background: rgba(var(--accent-rgb), 0.16); color: var(--d100); }
+
 [data-theme="light"] .snav-bar > span:not(:where([data-theme="light"] [data-theme="dark"] *)) { background: var(--brand); }
-[data-theme="light"] .snav-badge:not(:where([data-theme="light"] [data-theme="dark"] *)) {
-  background: rgba(var(--accent-rgb), 0.12); color: color-mix(in srgb, var(--accent) 80%, #000);
-}
+
 
 /*
  * SideNav variant="sales", the default: Sales' tabs in the rail (railNav in
@@ -198,15 +188,12 @@ a.snav-section-head:focus-visible::after { outline: 0.125rem solid var(--brand);
   display: flex; flex-direction: column; gap: 0.125rem; margin: 0; padding: 0.375rem; list-style: none;
   border: 0.0625rem solid var(--card-border); border-radius: var(--r-2xl);
   background: var(--card-bg);
-  box-shadow: var(--shadow-sm), inset 0 0.0625rem 0 rgba(255, 255, 255, 0.045);
+  border: 0.0625rem solid var(--card-border); /* flat: no shadow, no shine (the refresh, 1.4) */
 }
 .snav-tab { position: relative; isolation: isolate; border-radius: var(--r-xl); }
 .snav-tab::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  background:
-    radial-gradient(120% 90% at 0% 0%, rgba(var(--accent-rgb), 0.24), transparent 70%),
-    linear-gradient(120deg, rgba(var(--accent-rgb), 0.13), rgba(0, 102, 255, 0.05));
-  box-shadow: inset 0 0 0 0.0625rem rgba(var(--accent-rgb), 0.42);
+  background: var(--nav-selected);
   opacity: 0; transition: opacity var(--t-fast) var(--ease-out);
   pointer-events: none;
 }
@@ -226,10 +213,10 @@ a.snav-section-head:focus-visible::after { outline: 0.125rem solid var(--brand);
   font-variant-numeric: tabular-nums; color: var(--d200);
 }
 .snav-tab:not(.is-on) .snav-tab-link:hover {
-  background: color-mix(in srgb, var(--d50) 6%, transparent); color: var(--d50);
+  background: color-mix(in srgb, var(--ink-primary) 5%, transparent); color: var(--ink-primary);
 }
 .snav-tab.is-on .snav-tab-link { color: var(--d50); font-weight: var(--fw-bold); }
-.snav-tab.is-on .snav-tab-icon, .snav-tab.is-on .snav-tab-n { color: var(--accent-text); }
+.snav-tab.is-on .snav-tab-icon, .snav-tab.is-on .snav-tab-n { color: var(--ink-primary); }
 .snav-tab-link:focus-visible { outline: 0.125rem solid var(--brand); outline-offset: -0.125rem; }
 /* Padding on the body, never on the track, or the shut row keeps a strip. */
 .snav-tab-read {
@@ -273,7 +260,5 @@ a.snav-section-head:focus-visible::after { outline: 0.125rem solid var(--brand);
 @media (prefers-reduced-motion: reduce) {
   .snav-tab::before, .snav-tab-link, .snav-tab-read, .snav-read-act { transition: none; }
 }
-[data-theme="light"] .snav-tabs > ul:not(:where([data-theme="light"] [data-theme="dark"] *)) { box-shadow: var(--shadow-sm); }
-[data-theme="light"] .snav-tab:not(:where([data-theme="light"] [data-theme="dark"] *))::before {
-  background: linear-gradient(120deg, rgba(var(--accent-rgb), 0.12), rgba(0, 102, 255, 0.05));
-}
+
+

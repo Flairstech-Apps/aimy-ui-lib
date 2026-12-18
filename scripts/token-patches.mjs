@@ -315,6 +315,10 @@ export const PATCHES = [
       light.set("--aimy-chip-edge", "rgba(105,84,246,0.22)")
       light.set("--aimy-chip-edge-hover", "rgba(105,84,246,0.36)")
 
+      // A selected nav row (1.23): a flat step lighter in dark, a 10% brand tint on the near-white in light.
+      dark.set("--nav-selected", "#243048")
+      light.set("--nav-selected", "rgba(48,94,219,0.10)")
+
       // The ground the lights sit on is the page itself now (1.8): the six lights are calibrated on it.
       dark.set("--ambient-body", "#0b101a")
       light.set("--ambient-body", "#f9f9f7")
