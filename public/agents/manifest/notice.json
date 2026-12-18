@@ -11,7 +11,7 @@
     {
       "name": "Notice",
       "kind": "component",
-      "description": "A notice in the flow of the page: Knowledge's document notice (.dv-notice: expired, replaced), its settings notes (.set2-note) and sync alerts (.set2-dc-alert with Try again), Sales' outcome callout (.b-state). A tinted ground of the tone with an icon and words, never a coloured stripe on the left …",
+      "description": "A notice in the flow of the page: Knowledge's document notice (.dv-notice: expired, replaced), its settings notes (.set2-note) and sync alerts (.set2-dc-alert with Try again), Sales' outcome callout (.b-state). Never a coloured stripe on the left edge. Errors are announced at once; the rest politel…",
       "props": [
         {
           "name": "tone",

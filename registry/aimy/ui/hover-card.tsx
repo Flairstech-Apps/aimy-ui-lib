@@ -183,7 +183,7 @@ export function HoverCardPanel({
             }
           }}
           className={cn(
-            "t-dropdown z-(--z-popover) flex max-w-[min(18rem,calc(100vw-1rem))] min-w-[10rem] flex-col gap-1 rounded-lg border border-edge-hover bg-raised px-3 py-2.5 text-ink shadow-lg outline-none",
+            "t-dropdown z-(--z-popover) flex max-w-[min(18rem,calc(100vw-1rem))] min-w-[10rem] flex-col gap-1 rounded-menu border border-edge bg-panel px-3 py-2.5 text-ink shadow-pop outline-none",
             className
           )}
         >
@@ -204,7 +204,7 @@ export function HoverCardPanel({
                 onOpenChange(false)
                 action.onClick()
               }}
-              className="mt-0.5 inline-flex min-h-6 items-center self-start rounded-sm text-xs font-semibold text-accent-label underline-offset-[3px] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="mt-0.5 inline-flex min-h-6 items-center self-start rounded-sm text-xs font-semibold text-link underline-offset-[3px] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               {action.label}
             </button>

@@ -31,7 +31,7 @@ export function MenuContent({ className, align = "start", sideOffset = 8, childr
         className={cn(
           "t-dropdown z-(--z-menu) flex max-h-[min(20.5rem,var(--available-height))] max-w-[min(22rem,calc(100vw-2rem))] min-w-[13.5rem] flex-col gap-0.5 overflow-y-auto",
           // A 1px light along the top edge lifts the panel off the page, as Knowledge's panels do.
-          "rounded-xl border border-edge-hover bg-raised p-1 shadow-[var(--shadow-lg),inset_0_1px_0_var(--w06)] outline-none",
+          "rounded-menu border border-edge bg-panel p-1 shadow-pop outline-none", // a solid panel, the card edge, 12px, the floating shadow (the refresh, REFRESH-LOG 1.17)
           className
         )}
         {...props}
@@ -46,8 +46,8 @@ export function MenuContent({ className, align = "start", sideOffset = 8, childr
 // centred on a name and its description together. The row under the pointer or the keys takes a
 // neutral wash; the chosen one keeps a light accent wash and a bolder name.
 const itemStyles = [
-  "relative flex cursor-pointer items-start gap-2.5 rounded-lg px-2.5 py-2 text-xs text-ink outline-none select-none",
-  "transition-[background-color] duration-(--t-fast) ease-out data-highlighted:bg-w06",
+  "relative flex cursor-pointer items-start gap-2.5 rounded-md px-2.5 py-2 text-xs text-ink-secondary outline-none select-none",
+  "transition-[background-color,color] duration-(--t-fast) ease-out data-highlighted:bg-[color-mix(in_srgb,var(--brand)_6%,transparent)] data-highlighted:text-ink", // rows in the secondary ink turn primary on a 6% brand ground
   "data-disabled:cursor-not-allowed data-disabled:opacity-[0.38]",
   "[&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-ink-secondary",
 ]
@@ -88,7 +88,7 @@ export function MenuItem({ children, description, leading, danger, className, ..
 const tick =
   "flex transition-[opacity,scale] duration-(--t-base) ease-(--ease-spring) data-[state=unchecked]:scale-50 data-[state=unchecked]:opacity-0 data-[state=unchecked]:duration-(--t-fast) data-[state=unchecked]:ease-out motion-reduce:transition-none"
 
-const chosen = "data-[state=checked]:bg-[color-mix(in_srgb,var(--accent)_9%,transparent)] data-[state=checked]:data-highlighted:bg-[color-mix(in_srgb,var(--accent)_14%,transparent)]"
+const chosen = "data-[state=checked]:bg-brand-dim data-[state=checked]:text-ink data-[state=checked]:data-highlighted:bg-[color-mix(in_srgb,var(--brand)_18%,transparent)]" // chosen is the brand's, not violet, which is AiMY's
 
 export function MenuRadioItem({ children, description, leading, className, ...props }: Omit<React.ComponentProps<typeof Primitive.RadioItem>, "children"> & ItemText) {
   return (
@@ -136,7 +136,7 @@ export function MenuCheckboxItem({
 export function MenuLabel({ className, ...props }: React.ComponentProps<typeof Primitive.Label>) {
   return (
     <Primitive.Label
-      className={cn("sticky top-0 z-[1] bg-raised px-2.5 pt-2 pb-1.5 text-2xs font-semibold tracking-[0.06em] text-ink-secondary uppercase", className)}
+      className={cn("sticky top-0 z-[1] bg-panel px-2.5 pt-2 pb-1.5 text-2xs font-bold text-ink-secondary", className)}
       {...props}
     />
   )
@@ -151,8 +151,8 @@ type MenuSearchProps = { value: string; onValueChange: (value: string) => void; 
 /** Filters a long menu in place. You filter the items you render. */
 export function MenuSearch({ value, onValueChange, label }: MenuSearchProps) {
   return (
-    <div className="sticky top-0 z-[1] bg-raised pb-1">
-      <div className="flex items-center gap-2 rounded-lg border border-edge bg-card px-2.5 py-1.5 focus-within:border-brand">
+    <div className="sticky top-0 z-[1] bg-panel pb-1">
+      <div className="flex items-center gap-2 rounded-action border border-field-edge bg-card px-2.5 py-1.5 focus-within:border-brand">
         <Search aria-hidden="true" strokeWidth={2} className="size-3.5 text-ink-quiet" />
         <input
           type="search"

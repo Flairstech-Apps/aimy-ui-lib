@@ -29,7 +29,7 @@ export function PopoverContent({ className, align = "start", sideOffset = 6, lab
         collisionPadding={8}
         aria-label={label}
         className={cn(
-          "t-dropdown z-(--z-popover) w-[15rem] max-w-[calc(100vw-1rem)] rounded-lg border border-edge-hover bg-raised p-3 text-meta text-ink-secondary shadow-lg outline-none",
+          "t-dropdown z-(--z-popover) w-[15rem] max-w-[calc(100vw-1rem)] rounded-menu border border-edge bg-panel p-3 text-meta text-ink-secondary shadow-pop outline-none",
           className
         )}
         {...props}

@@ -178,8 +178,8 @@ export function Toaster({ offset = "1.5rem" }: ToasterProps) {
           onBlur={() => setPaused(false)}
           className={cn(
             "t-toast pointer-events-auto relative flex max-w-[22.5rem] min-w-[16.5rem] items-center gap-2.5 overflow-hidden",
-            "rounded-xl border bg-raised px-3.5 py-2.5 shadow-lg",
-            tone ? tone.edge : "border-w10",
+            "rounded-menu border bg-panel px-3.5 py-2.5 shadow-pop", // the panel, 12px, the floating shadow (the refresh, REFRESH-LOG 1.18)
+            tone ? tone.edge : "border-edge",
             open && "is-open"
           )}
         >
@@ -193,7 +193,7 @@ export function Toaster({ offset = "1.5rem" }: ToasterProps) {
             </span>
           )}
           <span className="flex min-w-0 flex-1 flex-col gap-0.5 [overflow-wrap:anywhere]">
-            <span className="text-xs leading-snug font-bold text-ink">{shown.title}</span>
+            <span className="text-xs leading-snug font-semibold text-ink">{shown.title}</span>
             {shown.sub ? <span className="text-xs leading-snug text-ink-secondary">{shown.sub}</span> : null}
           </span>
           {press ? (
