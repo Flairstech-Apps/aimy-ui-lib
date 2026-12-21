@@ -160,12 +160,12 @@
 .navc-act-dot { position: absolute; top: 6px; right: 6px; box-sizing: border-box; width: 6px; height: 6px; border-radius: 50%; background: var(--err); border: 1px solid var(--body-bg); }
 /* The library's own theme toggle and notification bell, placed in a card's head, take the head's form: 34px, quiet,
    and the bell's count a 6px dot (no badges in the nav; the bell's name still says the count). */
-.navc-acts :is([data-slot="icon-button"], [data-slot="theme-toggle"], .aimy-bell) {
+:is(.navc-acts, .navc-account-act) :is([data-slot="icon-button"], [data-slot="theme-toggle"], .aimy-bell) {
   width: 34px; height: 34px; min-width: 0; padding: 0; border: 1px solid transparent !important; border-radius: var(--r-action);
   background: none !important; box-shadow: none; color: var(--ink-secondary); /* !important: over the button's own utilities */
 }
-.navc-acts :is([data-slot="icon-button"], [data-slot="theme-toggle"], .aimy-bell):hover { border-color: var(--card-border-hover) !important; color: var(--ink-primary); }
-.navc-acts :is([data-slot="icon-button"], [data-slot="theme-toggle"], .aimy-bell) svg { width: 16px; height: 16px; }
+:is(.navc-acts, .navc-account-act) :is([data-slot="icon-button"], [data-slot="theme-toggle"], .aimy-bell):hover { border-color: var(--card-border-hover) !important; color: var(--ink-primary); }
+:is(.navc-acts, .navc-account-act) :is([data-slot="icon-button"], [data-slot="theme-toggle"], .aimy-bell) svg { width: 16px; height: 16px; }
 .navc-acts [data-slot="notification-bell"] .t-badge { top: 6px; inset-inline-end: 6px; pointer-events: none; }
 .navc-acts [data-slot="notification-bell"] .t-badge-dot {
   box-sizing: border-box; width: 6px; min-width: 6px; height: 6px; padding: 0; border-width: 1px; border-color: var(--body-bg);
@@ -379,3 +379,21 @@
   border: 1px solid var(--card-border); border-radius: var(--r-2xl); background: var(--card-bg);
 }
 .navc-docked .navc-account { justify-content: center; width: 40px; height: 40px; padding: 0; }
+
+/* The theme at the right of the person (Nour, 21 Dec: "move the theme toggle down to leave more space up"): one
+   click, a 34px quiet button beside the profile; folded, docked or in a 56px column it stacks over the photo. */
+.navc-account-row { display: flex; align-items: center; gap: 4px; width: 100%; }
+.navc-account-row > .navc-account { flex: 1; min-width: 0; }
+.navc-account-act { display: flex; flex: none; }
+.navc-account-act .navc-act { border-color: transparent; }
+/* Hover as the collapse button: no edge, a 6% ink ground, the primary ink. */
+.navc-account-act :is(.navc-act, [data-slot="icon-button"], [data-slot="theme-toggle"]):hover {
+  border-color: transparent !important; background: color-mix(in srgb, var(--ink-primary) 6%, transparent) !important; color: var(--ink-primary);
+}
+/* 36px, the collapse button's size, on its column: the card's foot row has 8px at the right, the person's row 11px. */
+.navc-account-act :is(.navc-act, [data-slot="icon-button"], [data-slot="theme-toggle"]) { width: 36px !important; height: 36px !important; }
+.navc:not([data-mini]) .navc-account-wrap .navc-account-act { margin-inline-end: -3px; }
+:is(.navc[data-mini], .navc-docked, .app-rail[data-mini]) .navc-account-row { flex-direction: column-reverse; width: auto; }
+.navc-docked .navc-account-wrap:has(.navc-account-row) { height: auto; padding: 4px 0; }
+/* In the rail's foot card the collapse button has 12px corners; the theme beside the person takes the same. */
+.rail-foot .navc-account-act :is(.navc-act, [data-slot="icon-button"], [data-slot="theme-toggle"]) { border-radius: var(--r-xl) !important; }

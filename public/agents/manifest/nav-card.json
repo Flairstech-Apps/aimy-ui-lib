@@ -198,6 +198,12 @@
           "description": "Called when it is pressed."
         },
         {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "A control at the right of the person, one click: the theme (ThemeToggle or a NavCardAction). It moved here from the head to leave the head its room (Nour, 21 Dec)."
+        },
+        {
           "name": "children",
           "type": "ReactNode",
           "optional": true,

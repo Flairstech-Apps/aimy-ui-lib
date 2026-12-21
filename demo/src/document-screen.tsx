@@ -142,12 +142,7 @@ const go = (what: string) => () => toast(`Opens ${what}`)
 function Theme() {
   const { theme, toggle } = useTheme()
   return (
-    <NavCardAction
-      label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-      icon={<Sun />}
-      onClick={toggle}
-      hideInSmallCard
-    />
+    <NavCardAction label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} icon={<Sun />} onClick={toggle} />
   )
 }
 
@@ -164,15 +159,10 @@ export function DocumentScreen() {
             <NavCardHead
               product="Console"
               onSwitch={go("the products")}
-              actions={
-                <>
-                  <Theme />
-                  <NavCardAction label="Notifications" icon={<Bell />} dot onClick={go("the notifications")} />
-                </>
-              }
+              actions={<NavCardAction label="Notifications" icon={<Bell />} dot onClick={go("the notifications")} />}
             />
           }
-          account={<NavCardAccount name="Nour Wael" role="Product Design" />}
+          account={<NavCardAccount name="Nour Wael" role="Product Design" action={<Theme />} />}
         />
       }
     >

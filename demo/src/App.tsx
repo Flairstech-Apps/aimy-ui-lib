@@ -175,7 +175,6 @@ export function App() {
                 products={PRODUCTS}
                 actions={
                   <>
-                    <ThemeToggle />
                     <NotificationCenter
                       items={notes}
                       ping={ping}
@@ -188,7 +187,7 @@ export function App() {
             }
             foldKey="aimy-demo-rail-mini"
             account={
-              <NavCardAccount name={who} role={PEOPLE.find((p) => p.name === who)?.role}>
+              <NavCardAccount name={who} role={PEOPLE.find((p) => p.name === who)?.role} action={<ThemeToggle />}>
                 <MenuLabel>View as</MenuLabel>
                 <MenuRadioGroup value={who} onValueChange={setWho}>
                   {PEOPLE.map((p) => (

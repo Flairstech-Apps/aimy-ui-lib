@@ -101,12 +101,7 @@ export function NavCardDemo() {
           <NavCardHead
             product="Console"
             onSwitch={() => {}}
-            actions={
-              <>
-                <NavCardAction label="Switch the theme" icon={<Sun />} />
-                <NavCardAction label="Notifications" icon={<Bell />} dot />
-              </>
-            }
+            actions={<NavCardAction label="Notifications" icon={<Bell />} dot />}
           />
         }
         recents={[
@@ -119,7 +114,14 @@ export function NavCardDemo() {
             Back to chat
           </NavCardBack>
         }
-        account={<NavCardAccount name="Nour Wael" role="Product Design" avatar="NW" />}
+        account={
+          <NavCardAccount
+            name="Nour Wael"
+            role="Product Design"
+            avatar="NW"
+            action={<NavCardAction label="Switch the theme" icon={<Sun />} />}
+          />
+        }
       />
       <div className="flex-1 p-6 text-sm text-ink-secondary">
         <p className="font-bold text-ink">{ALL.find((i) => i.id === current)?.label}</p>
@@ -157,12 +159,7 @@ export function NavCardShellDemo() {
                 <NavCardHead
                   product="Console"
                   onSwitch={() => toast("Opens the products")}
-                  actions={
-                    <>
-                      <NavCardAction label="Switch the theme" icon={<Sun />} hideInSmallCard />
-                      <NavCardAction label="Notifications" icon={<Bell />} dot />
-                    </>
-                  }
+                  actions={<NavCardAction label="Notifications" icon={<Bell />} dot />}
                 />
               }
               back={
@@ -170,7 +167,14 @@ export function NavCardShellDemo() {
                   Back to chat
                 </NavCardBack>
               }
-              account={<NavCardAccount name="Nour Wael" role="Product Design" avatar="NW" />}
+              account={
+                <NavCardAccount
+                  name="Nour Wael"
+                  role="Product Design"
+                  avatar="NW"
+                  action={<NavCardAction label="Switch the theme" icon={<Sun />} />}
+                />
+              }
             />
           }
         >

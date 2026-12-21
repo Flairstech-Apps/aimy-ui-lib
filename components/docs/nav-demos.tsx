@@ -70,23 +70,13 @@ const WIDTHS = [
 function ThemeAction() {
   const { theme, toggle } = useTheme()
   return (
-    <NavCardAction
-      label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-      icon={<Sun />}
-      onClick={toggle}
-      hideInSmallCard
-    />
+    <NavCardAction label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} icon={<Sun />} onClick={toggle} />
   )
 }
 
-// The head's actions, as on Knowledge's card: the theme and the bell.
+// The head's action, as on Knowledge's card: the bell. The theme is beside the person.
 function QaNavActions() {
-  return (
-    <>
-      <ThemeAction />
-      <NavCardAction label="Notifications" icon={<Bell />} dot onClick={() => toast("Opens the notifications")} />
-    </>
-  )
+  return <NavCardAction label="Notifications" icon={<Bell />} dot onClick={() => toast("Opens the notifications")} />
 }
 
 export function QaSideNavDemo() {
@@ -119,6 +109,7 @@ export function QaSideNavDemo() {
               account={
                 <NavCardAccount
                   name="Engy Hassan"
+                  action={<ThemeAction />}
                   role="Account executive"
                   avatar="EH"
                   onClick={() => toast("Opens the account menu")}
@@ -207,7 +198,6 @@ export function SideNavDemo() {
               actions={
                 <>
                   <NavCardAction label="Call" icon={<Phone />} onClick={() => toast("Opens the dialler")} />
-                  <ThemeAction />
                   <NavCardAction
                     label="Notifications"
                     icon={<Bell />}
@@ -225,7 +215,13 @@ export function SideNavDemo() {
             </RailLink>
           }
           account={
-            <NavCardAccount name="Engy Saleh" role="BDR" avatar="ES" onClick={() => toast("Opens the account menu")} />
+            <NavCardAccount
+              name="Engy Saleh"
+              role="BDR"
+              avatar="ES"
+              action={<ThemeAction />}
+              onClick={() => toast("Opens the account menu")}
+            />
           }
         >
           <SideNav pages={pages} label="Sales pages" onNavigate={(href) => setOn(href.slice(1))} />

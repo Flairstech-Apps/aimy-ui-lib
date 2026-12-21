@@ -73,19 +73,12 @@ const PRODUCTS = [
   { label: "Talent", soon: "soon" },
 ]
 
-/** The head's actions, as in the review's Sales: the call, the theme (left out of the small card) and the bell. */
+/** The head's actions, as in the review's Sales: the call and the bell. The theme is beside the person. */
 export function ShellActions() {
   const [items, setItems] = useState(ITEMS)
-  const { theme, toggle } = useTheme()
   return (
     <>
       <NavCardAction label="Call a number" icon={<Phone />} onClick={go("the dialler")} />
-      <NavCardAction
-        label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-        icon={<Sun />}
-        onClick={toggle}
-        hideInSmallCard
-      />
       <NotificationCenter
         items={items}
         onMarkAllRead={() => setItems((all) => all.map((i) => ({ ...i, read: true })))}
@@ -97,8 +90,19 @@ export function ShellActions() {
 
 /** The person at the rail's foot, with the account menu the top bar's UserMenu had. */
 export function ShellAccount() {
+  const { theme, toggle } = useTheme()
   return (
-    <NavCardAccount name="Engy Hassan" role="Account executive">
+    <NavCardAccount
+      name="Engy Hassan"
+      role="Account executive"
+      action={
+        <NavCardAction
+          label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          icon={<Sun />}
+          onClick={toggle}
+        />
+      }
+    >
       <MenuLabel>Signed in as engy@flairstech.com</MenuLabel>
       <MenuItem onSelect={go("settings")}>Settings</MenuItem>
       <MenuSeparator />

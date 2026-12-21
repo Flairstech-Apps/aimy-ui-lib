@@ -53,7 +53,6 @@ export function App() {
                 products={PRODUCTS}
                 actions={
                   <>
-                    <ThemeToggle />
                     <NotificationCenter
                       items={items}
                       onMarkAllRead={() => setItems((all) => all.map((i) => ({ ...i, read: true })))}
@@ -65,7 +64,7 @@ export function App() {
             }
             foldKey="aimy-rail-mini"
             account={
-              <NavCardAccount name={ME} role={PRODUCT}>
+              <NavCardAccount name={ME} role={PRODUCT} action={<ThemeToggle />}>
                 <MenuLabel>Signed in</MenuLabel>
                 <MenuItem onSelect={() => toast("Settings go here")}>Settings</MenuItem>
                 <MenuSeparator />

@@ -476,6 +476,7 @@ export function NavCardAccount({
   avatar,
   src,
   onClick,
+  action,
   children,
 }: {
   name: string
@@ -485,6 +486,9 @@ export function NavCardAccount({
   /** The person's photo, for Avatar. */
   src?: string
   onClick?: () => void
+  /** A control at the right of the person, one click: the theme (ThemeToggle or a NavCardAction). It moved here from
+      the head to leave the head its room (Nour, 21 Dec). */
+  action?: React.ReactNode
   children?: React.ReactNode
 }) {
   const inner = (
@@ -503,21 +507,26 @@ export function NavCardAccount({
       <ChevronDown aria-hidden="true" strokeWidth={2} className="navc-account-chev" />
     </>
   )
-  if (children)
-    return (
-      <Menu>
-        <MenuTrigger className="navc-account" aria-label={`Account: ${name}`} title={name}>
-          {inner}
-        </MenuTrigger>
-        <MenuContent side="top" align="start">
-          {children}
-        </MenuContent>
-      </Menu>
-    )
-  return (
+  const person = children ? (
+    <Menu>
+      <MenuTrigger className="navc-account" aria-label={`Account: ${name}`} title={name}>
+        {inner}
+      </MenuTrigger>
+      <MenuContent side="top" align="start">
+        {children}
+      </MenuContent>
+    </Menu>
+  ) : (
     <button type="button" className="navc-account" onClick={onClick} title={name}>
       {inner}
     </button>
+  )
+  if (!action) return person
+  return (
+    <div className="navc-account-row">
+      {person}
+      <span className="navc-account-act">{action}</span>
+    </div>
   )
 }
 
