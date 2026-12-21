@@ -202,7 +202,8 @@ type RailDoorProps = {
   /** Where it opens: "Open" when the caption already names the page (Diary), otherwise in words: "Open the report". */
   go: string
   onClick: () => void
-  /** The folded rail's icon for the door (Diary: CalendarClock). */
+  /** The folded rail's icon for the door (Diary: CalendarClock). Without one, the folded door shows a clock when it
+   *  holds a time, otherwise its Open arrow, so it is never an empty card. */
   icon?: React.ReactNode
   /** Something here went wrong (calls to you unanswered): a red dot on the folded icon. */
   urgent?: boolean
@@ -224,11 +225,9 @@ export function RailDoor({ cap, fig, of, clock, who, kind, bar, say, go, onClick
       data-peek-name={cap}
       data-peek-line={line}
     >
-      {icon ? (
-        <span className="b-door-icon" aria-hidden="true">
-          {icon}
-        </span>
-      ) : null}
+      <span className="b-door-icon" aria-hidden="true">
+        {icon ?? (clock ? <Clock /> : <ChevronRight />)}
+      </span>
       {/* Spaces between the parts keep the button's name readable aloud. */}
       <span className="b-door-cap">{cap}</span>{" "}
       {fig ? (

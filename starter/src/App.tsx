@@ -1,4 +1,4 @@
-import { Inbox, Settings } from "lucide-react"
+import { CalendarClock, Inbox, Settings } from "lucide-react"
 import { useState } from "react"
 import { AppShell, Page, PageHead } from "@/components/app-shell"
 import { BriefLink, DayBrief } from "@/components/brief"
@@ -80,6 +80,8 @@ export function App() {
                 cap="Diary"
                 fig="Nothing is in the diary"
                 say="A standing fact goes here, with the page it opens."
+                icon={<CalendarClock />}
+                line="Nothing is in the diary."
                 go="Open"
                 onClick={() => toast("The diary goes here")}
               />

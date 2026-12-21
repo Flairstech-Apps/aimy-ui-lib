@@ -1,4 +1,4 @@
-import { Phone, SearchX, Settings } from "lucide-react"
+import { CalendarClock, Phone, SearchX, Settings, Wallet } from "lucide-react"
 import { useEffect, useState } from "react"
 import { AimyMark } from "@/components/aimy-mark"
 import { AimyAvatar, Avatar } from "@/components/avatar"
@@ -220,6 +220,8 @@ export function App() {
                 kind="Demo"
                 go="Open"
                 onClick={() => setTab("diary")}
+                icon={<CalendarClock />}
+                line="10:30 Dana Whitfield, Demo."
               />
               <RailDoor
                 cap="Financials"
@@ -229,6 +231,8 @@ export function App() {
                 say="€11k behind where you should be today."
                 go="Open the customers"
                 onClick={() => setTab("customers")}
+                icon={<Wallet />}
+                line="€182k gained, €11k behind where you should be today."
               />
             </RailDoors>
           </Rail>

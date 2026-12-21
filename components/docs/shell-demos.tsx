@@ -1,6 +1,6 @@
 "use client"
 
-import { LayoutGrid, Phone, Sun } from "lucide-react"
+import { CalendarClock, LayoutGrid, Phone, Sun, Wallet } from "lucide-react"
 import { useState } from "react"
 import { AimyMark } from "@/registry/aimy/brand/aimy-mark"
 import { useTheme } from "@/registry/aimy/hooks/use-theme"
@@ -135,7 +135,17 @@ export function ShellRail({ foldKey = "aimy-docs-shell-rail" }: { foldKey?: stri
         />
       </Brief>
       <RailDoors>
-        <RailDoor cap="Diary" clock fig="10:30" who="Dana Whitfield" kind="Demo" go="Open" onClick={go("the diary")} />
+        <RailDoor
+          cap="Diary"
+          clock
+          fig="10:30"
+          who="Dana Whitfield"
+          kind="Demo"
+          go="Open"
+          onClick={go("the diary")}
+          icon={<CalendarClock />}
+          line="10:30 Dana Whitfield, Demo."
+        />
         <RailDoor
           cap="Financials"
           fig="€182k"
@@ -148,6 +158,9 @@ export function ShellRail({ foldKey = "aimy-docs-shell-rail" }: { foldKey?: stri
           }
           go="Open the report"
           onClick={go("the report")}
+          icon={<Wallet />}
+          urgent
+          line="€182k gained. 3 calls missed."
         />
       </RailDoors>
     </Rail>
