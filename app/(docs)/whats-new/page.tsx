@@ -33,6 +33,30 @@ const c = (name: string) => `/components/${name}/`
 
 const ENTRIES: Entry[] = [
   {
+    label: "2.4.0",
+    type: "Release",
+    date: "21 Dec 2026",
+    title: "The new AiMY look",
+    before: "Check your screens: buttons default to the new secondary variant (pass variant=\"brand\" where you meant the filled one), and AppShell draws no top bar unless you pass topnav.",
+    items: [
+      { kind: "changed", name: "Tokens", href: "/foundations/color/", text: "Two blues, links in a link blue, violet only for AiMY, no muted ink, no pure white, a darker dark card and lighter edges." },
+      { kind: "new", name: "NavCard", href: c("nav-card"), text: "The side nav as a floating card: products at its head, the person and the theme at its foot; it folds to a rail and becomes a drawer on small screens." },
+      { kind: "new", name: "BriefGreeting, ListenOrb", href: c("brief-greeting"), text: "The home brief's head: the greeting, the day, and AiMY's orb to listen to it." },
+      { kind: "new", name: "InsightMark", href: c("insight-mark"), text: "What AiMY noticed about a record, behind AiMY's mark." },
+      { kind: "new", name: "flip()", href: "/foundations/behaviors/", text: "A layout change moves each element from where it was instead of jumping." },
+      { kind: "changed", name: "Button", href: c("button"), text: "8px corners everywhere and a new secondary variant, now the default; the text button is in the link blue." },
+      { kind: "changed", name: "Menu, Popover, HoverCard, Toast", href: c("menu"), text: "Solid panels with the card edge, 12px corners and the floating shadow." },
+      { kind: "changed", name: "Card", href: c("card"), text: "No shine or shadow at rest; it lifts on hover with a pointer only." },
+      { kind: "changed", name: "Composer", href: c("composer"), text: "The floating bar opens into two rows; a calmer beam and a flat violet send." },
+      { kind: "changed", name: "AppShell, Rail", href: c("app-shell"), text: "No top bar: its parts move into the rail's head and foot cards; Sales' rail folds, its doors to icons." },
+      { kind: "changed", name: "SideNav", href: c("side-nav"), text: "QA's side nav is Knowledge's card with its findings; no blur, no violet." },
+      { kind: "changed", name: "Document", href: c("document"), text: "The document on a sheet, and Edited blocks that mark a change waiting." },
+      { kind: "changed", name: "DocEditor", href: c("doc-editor"), text: "Notion-style block editing with + and a / menu, and one writing menu for formatting and AiMY." },
+      { kind: "changed", name: "Package", text: "Dialog, Formula, BandFit, HoverCard, the agent bridge and generative UI are exported from @flairstech-aimy/ui." },
+    ],
+    run: BOTH,
+  },
+  {
     label: "2.3.0",
     type: "Release",
     date: "10 Dec 2026",

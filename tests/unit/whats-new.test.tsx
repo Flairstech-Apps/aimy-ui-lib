@@ -12,6 +12,6 @@ describe("What's new", () => {
     const ids = [...html.matchAll(/<h2[^>]*\sid="([^"]+)"/g)].map((m) => m[1])
     expect(ids.length).toBeGreaterThan(20)
     expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([])
-    expect(ids[0]).toBe("2-3-0-release")
+    expect(ids[0]).toBe("2-4-0-release")
   })
 })
