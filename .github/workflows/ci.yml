@@ -63,8 +63,12 @@ jobs:
             const c = JSON.parse(require("fs").readFileSync(f, "utf8"))
             c.registries["@aimy"] = "http://localhost:4000/r/{name}.json"
             require("fs").writeFileSync(f, JSON.stringify(c, null, 2))
+            // The tokens come with the parts, from this build: a new version is not live until this run ends.
+            const p = JSON.parse(require("fs").readFileSync("package.json", "utf8"))
+            delete p.dependencies["@flairstech-aimy/tokens"]
+            require("fs").writeFileSync("package.json", JSON.stringify(p, null, 2))
           '
-          pnpm install --ignore-workspace
+          pnpm install --ignore-workspace --no-frozen-lockfile
           items=$(node -e 'console.log(require(process.argv[1]).items.map(i => "@aimy/" + i.name).join(" "))' "$GITHUB_WORKSPACE/registry.json")
           pnpm exec shadcn add $items --overwrite --yes
           pnpm build
