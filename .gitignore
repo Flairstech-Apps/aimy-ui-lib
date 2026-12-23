@@ -5,8 +5,8 @@ public/r/
 .env*
 !.env.example
 .wrangler/
-test-results/
-playwright-report/
+/test-results/
+/playwright-report/
 *.log
 .DS_Store
 *.tsbuildinfo
