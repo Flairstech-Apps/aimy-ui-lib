@@ -21,7 +21,8 @@ import { TargetBar } from "@/components/target-bar"
 import { Textarea } from "@/components/textarea"
 import { TrendChart } from "@/components/trend-chart"
 import { WidgetFrame } from "@/components/widget-frame"
-import { type UiCatalog, type UiNode, checkUi, parsePartialJson } from "@/lib/generative-ui"
+// Relative on purpose: shadcn add points "@/lib/generative-ui" at the component of the same name.
+import { type UiCatalog, type UiNode, checkUi, parsePartialJson } from "../lib/generative-ui"
 import { cn } from "@/lib/utils"
 
 // AiMY's answer as interface: a spec from the model, drawn only with library

@@ -11,7 +11,7 @@
     {
       "name": "GenerativeUI",
       "kind": "component",
-      "description": "AiMY's answer as interface: a spec from the model, drawn only with library parts, so it is on brand and accessible by construction and no model code runs. Pass spec (a finished answer) or stream (the JSON so far): a streaming answer draws each part as soon as it is whole. Anything the catalogue doe…",
+      "description": "Relative on purpose: shadcn add points \"@/lib/generative-ui\" at the component of the same name.",
       "props": [
         {
           "name": "spec",

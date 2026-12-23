@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react"
 import { GenerativeUI } from "@/components/generative-ui"
 import { type A2uiFunctions, type A2uiFunctionResponse, a2uiAction, a2uiSet, a2uiUpgrade, applyA2ui, runA2uiFunction, surfaceToUi, type A2uiSurfaces } from "@/lib/a2ui"
-import type { UiCatalog } from "@/lib/generative-ui"
+// Relative on purpose: shadcn add points "@/lib/generative-ui" at the component of the same name.
+import type { UiCatalog } from "../lib/generative-ui"
 
 // An A2UI surface drawn with AiMY's own parts. Feed it the agent's messages
 // (from AG-UI's CUSTOM events, an MCP tool result, A2A or a socket), in 1.0

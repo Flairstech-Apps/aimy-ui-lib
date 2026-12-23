@@ -1,7 +1,8 @@
 // The parts a generated answer may use, with their props: plain data, so a
 // server (the /a2ui/catalog.json route, an agent's prompt builder) can read it
 // without React. GenerativeUI draws them; AIMY_UI_RENDER maps each to a part.
-import type { UiCatalog } from "@/lib/generative-ui"
+// Relative on purpose: shadcn add points "@/lib/generative-ui" at the component of the same name.
+import type { UiCatalog } from "../lib/generative-ui"
 
 /** The icons a Widget may name; GenerativeUI maps each to a Lucide icon. */
 export const ICON_NAMES = ["chart", "table", "people", "calendar", "document", "money", "grid"] as const

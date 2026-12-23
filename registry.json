@@ -2384,7 +2384,8 @@
       "files": [
         {
           "path": "registry/aimy/lib/pet-engine.ts",
-          "type": "registry:lib"
+          "type": "registry:file",
+          "target": "@lib/pet-engine.ts"
         }
       ],
       "meta": {
