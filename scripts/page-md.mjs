@@ -30,7 +30,15 @@ function pages(dir, rel = "") {
 const text = (el) => el.textContent.replace(/\s+\n/g, "\n").trim()
 
 function asMarkdown(html, url) {
-  const { document } = new JSDOM(html).window
+  const { window } = new JSDOM(html)
+  try {
+    return read(window.document, url)
+  } finally {
+    window.close()
+  }
+}
+
+function read(document, url) {
   const nodes = [...document.querySelectorAll("main [data-ai]")].filter((el) => !el.parentElement?.closest("[data-ai]"))
   const out = []
   for (const el of nodes) {
@@ -55,5 +63,8 @@ for (const p of pages(OUT)) {
   if (!md) continue
   writeFileSync(path.join(OUT, `${p}.md`), md)
   n++
+  // Let go of this page before the next: in one unbroken loop every parsed page stays in memory, and the
+  // whole site no longer fits in CI's 2 GB.
+  await new Promise((done) => setImmediate(done))
 }
 console.log(`Page markdown: wrote ${n}.`)
