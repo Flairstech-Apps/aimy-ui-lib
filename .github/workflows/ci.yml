@@ -49,7 +49,12 @@ jobs:
       # registry item fails here, before anything deploys.
       - name: Test install into the demo app
         run: |
-          npx --yes http-server@14.1.1 public -p 4000 --silent &
+          # Parts name the ones they need by their live address: point those at this build, or the
+          # install mixes in what is live now.
+          mkdir "$RUNNER_TEMP/public"
+          cp -r public/r public/npm "$RUNNER_TEMP/public/"
+          find "$RUNNER_TEMP/public/r" -name '*.json' -exec sed -i 's#https://aimy-ui-lib.aimy.flairstech.com#http://localhost:4000#g' {} +
+          npx --yes http-server@14.1.1 "$RUNNER_TEMP/public" -p 4000 --silent &
           sleep 2
           cp -r demo "$RUNNER_TEMP/demo"
           cd "$RUNNER_TEMP/demo"
