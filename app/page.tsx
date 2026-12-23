@@ -63,7 +63,9 @@ function SiteNav() {
         <span className="ml-auto" />
         <div className="flex items-center gap-3">
           <ThemeToggle className="rounded-full" />
-          <Button asChild variant="brand">
+          {/* Round, not the library's 8px: inside the pill it follows the bar's own end, at the theme button's
+              height (Nour, 23 Dec). */}
+          <Button asChild variant="brand" className="min-h-9 rounded-full">
             <Link href="/start/">Install</Link>
           </Button>
         </div>
