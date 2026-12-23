@@ -4,6 +4,8 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+pnpmfileChecksum: 6vjhcf5qybmswfkxzrl6xsydyq
+
 importers:
 
   .:
