@@ -178,7 +178,8 @@ describe("ActionReview", () => {
     expect(screen.queryByRole("button", { name: "Change it" })).toBeNull()
     await userEvent.click(screen.getByRole("button", { name: "Send the email" }))
     expect(onSubmit).not.toHaveBeenCalled()
-    expect(screen.getByText("1 of 2 answered")).toBeTruthy()
+    // The page's live region says the same words a frame later, so look only at the visible ones.
+    expect(screen.getByText("1 of 2 answered", { ignore: "[data-slot=announcer]" })).toBeTruthy()
     await userEvent.click(screen.getByRole("button", { name: "Change your answer" }))
     await userEvent.click(screen.getByRole("button", { name: "Don't do it" }))
     await userEvent.type(screen.getByLabelText("Your answer"), "Friday")
